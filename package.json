@@ -1,0 +1,21 @@
+{
+  "name": "a-bunch-of-data",
+  "private": true,
+  "packageManager": "npm@11.11.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "data-pipelines/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @a-bunch-of-data/web run dev",
+    "build": "npm --workspace @a-bunch-of-data/web run build",
+    "lint": "npm --workspace @a-bunch-of-data/web run lint",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "payload": "npm --workspace @a-bunch-of-data/web run payload"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "typescript": "5.9.3"
+  }
+}
