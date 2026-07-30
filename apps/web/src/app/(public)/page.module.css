@@ -700,7 +700,8 @@
   outline: none;
 }
 
-.chartPoint:focus-visible .goalsDot {
+.chartPoint:focus-visible .goalsDot,
+.chartPoint:focus-visible .averageDot {
   stroke: var(--yellow);
   stroke-width: 4;
 }
@@ -755,6 +756,12 @@
 
 .averageDot {
   fill: var(--coral);
+}
+
+.highlightRing {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 4;
 }
 
 .scorerDot {
@@ -869,6 +876,37 @@
 
 .dataTable tbody .bestScorerRow td:first-child {
   box-shadow: inset 4px 0 0 var(--yellow);
+}
+
+.dataTable tbody .highlightYearCell {
+  color: var(--ink);
+  font-weight: 850;
+}
+
+.dataTable tbody .highlightMetricCell {
+  background: #fff7df;
+  box-shadow: inset 0 -1px 0 var(--line), inset 4px 0 0 var(--yellow);
+  color: var(--ink);
+  font-weight: 850;
+}
+
+.tableMetricValue {
+  align-items: flex-end;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tableBadge {
+  background: var(--yellow);
+  border-radius: 999px;
+  color: #2f3437;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1;
+  padding: 4px 6px;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .groupedCell {

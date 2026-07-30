@@ -15,6 +15,11 @@ const totals = worldCupGoals.reduce(
 )
 
 const average = totals.goals / totals.matches
+const maxGoalsEdition = worldCupGoals.reduce((max, edition) => (edition.goals > max.goals ? edition : max), worldCupGoals[0])
+const maxAverageEdition = worldCupGoals.reduce(
+  (max, edition) => (edition.goalsPerMatch > max.goalsPerMatch ? edition : max),
+  worldCupGoals[0]
+)
 
 function getChartMode(mode?: string): ChartMode {
   if (mode === 'total') {
@@ -102,14 +107,31 @@ export default async function PublicacaoPage({
               </tr>
             </thead>
             <tbody>
-              {worldCupGoals.map((edition) => (
-                <tr key={edition.edition}>
-                  <td>{edition.edition}</td>
-                  <td>{edition.matches}</td>
-                  <td>{edition.goals}</td>
-                  <td>{edition.goalsPerMatch.toFixed(2).replace('.', ',')}</td>
-                </tr>
-              ))}
+              {worldCupGoals.map((edition) => {
+                const hasMostGoals = edition.edition === maxGoalsEdition.edition
+                const hasBestAverage = edition.edition === maxAverageEdition.edition
+
+                return (
+                  <tr key={edition.edition}>
+                    <td className={hasMostGoals || hasBestAverage ? styles.highlightYearCell : undefined}>
+                      {edition.edition}
+                    </td>
+                    <td>{edition.matches}</td>
+                    <td className={hasMostGoals ? styles.highlightMetricCell : undefined}>
+                      <span className={styles.tableMetricValue}>
+                        {edition.goals}
+                        {hasMostGoals && <span className={styles.tableBadge}>Máx. golos</span>}
+                      </span>
+                    </td>
+                    <td className={hasBestAverage ? styles.highlightMetricCell : undefined}>
+                      <span className={styles.tableMetricValue}>
+                        {edition.goalsPerMatch.toFixed(2).replace('.', ',')}
+                        {hasBestAverage && <span className={styles.tableBadge}>Máx. média</span>}
+                      </span>
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
             <tfoot>
               <tr>
