@@ -11,13 +11,6 @@
     "moduleResolution": "Bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
-    "baseUrl": ".",
-    "paths": {
-      "@a-bunch-of-data/content-contracts": ["packages/content-contracts/src"],
-      "@a-bunch-of-data/visualisations": ["packages/visualisations/src"],
-      "@a-bunch-of-data/social-renderer": ["packages/social-renderer/src"],
-      "@a-bunch-of-data/ui": ["packages/ui/src"]
-    }
+    "jsx": "preserve"
   }
 }

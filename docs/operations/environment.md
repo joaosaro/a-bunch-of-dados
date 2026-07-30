@@ -2,28 +2,15 @@
 
 ## Required Secrets
 
-- `PAYLOAD_SECRET`
-- `DATABASE_URI`
-- `S3_ENDPOINT`
-- `S3_REGION`
-- `S3_BUCKET`
-- `S3_ACCESS_KEY_ID`
-- `S3_SECRET_ACCESS_KEY`
-
-## Environment Boundaries
-
-Use separate Supabase projects for staging and production. Preview deployments must not write to production data.
+No secrets are required for the current file-driven public site.
 
 ## Local Startup
 
 ```bash
 npm install
-cp .env.example .env
 npm run dev
 ```
 
-Run Payload commands through:
+## Optional Future Services
 
-```bash
-npm run payload
-```
+Database, object storage and CMS credentials are intentionally not part of the current operational baseline. Add them only if the project adopts a CMS-backed publishing workflow again.

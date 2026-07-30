@@ -2,23 +2,24 @@
 
 ## Status
 
-Accepted for initial setup.
+Accepted for the current implementation.
 
 ## Decision
 
 Use an npm workspace with:
 
-- `apps/web` for Next.js App Router, Payload Admin and Payload API.
+- `apps/web` for the Next.js App Router public site.
 - `packages/content-contracts` for shared Zod schemas and publication gates.
 - `packages/visualisations` for a versioned renderer registry.
 - `packages/social-renderer` for social preset configuration and manifests.
 - `data-pipelines/shared` for reproducible data helper utilities.
 
-The setup intentionally excludes analytics, custom admin UI, custom public UI and external search services.
+Content is currently file-driven. Published articles, metadata, collection/category lists and chart data live in TypeScript/React files in the repository. Static images and social assets live under `apps/web/public`.
 
 ## Consequences
 
-- Payload is the only authentication system for the admin.
-- Public reads must explicitly filter for published content.
-- Supabase provides managed Postgres and S3-compatible object storage.
-- Social exports and visualisations can evolve through shared contracts before the public UI is built.
+- The current public site does not need a database.
+- The current public site does not need a CMS, admin authentication or object storage.
+- Publishing happens through code changes.
+- Visualisation interactivity is client-side. Shareable visual states may update query params via the browser History API without triggering route navigation.
+- A CMS can be reconsidered later if editorial workflow needs justify the operational cost.

@@ -1,18 +1,15 @@
 {
-  "name": "a-bunch-of-data",
+  "name": "a-bunch-of-dados",
   "private": true,
   "packageManager": "npm@11.11.0",
   "workspaces": [
-    "apps/*",
-    "packages/*",
-    "data-pipelines/*"
+    "apps/*"
   ],
   "scripts": {
-    "dev": "npm --workspace @a-bunch-of-data/web run dev",
-    "build": "npm --workspace @a-bunch-of-data/web run build",
-    "lint": "npm --workspace @a-bunch-of-data/web run lint",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "payload": "npm --workspace @a-bunch-of-data/web run payload"
+    "dev": "npm --workspace @a-bunch-of-dados/web run dev",
+    "build": "npm --workspace @a-bunch-of-dados/web run build",
+    "lint": "npm --workspace @a-bunch-of-dados/web run lint",
+    "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
     "@types/node": "22.20.1",

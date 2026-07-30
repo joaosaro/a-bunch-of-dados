@@ -1,33 +1,38 @@
-# A Bunch of Data
+# A Bunch of Dados
 
-Setup-only scaffold for the editorial data publication architecture.
+File-driven editorial data publication built with Next.js, React and TypeScript.
 
-## Stack
+## Current Stack
 
-- Next.js App Router and TypeScript for the public app and Payload Admin/API.
-- Payload CMS for auth, drafts, versions, scheduling and editorial collections.
-- Supabase Postgres through Payload's PostgreSQL adapter.
-- Supabase Storage through the S3-compatible endpoint.
-- Shared Zod contracts for visualisations, datasets and publication gates.
-- Package boundaries for visualisation registry, social rendering and future UI primitives.
+- Next.js App Router for the public website.
+- React + SVG for interactive data visualisations.
+- Local TypeScript content files for articles, categories, collections and chart data.
+- Static assets in `apps/web/public`.
+- Shared TypeScript/Zod packages for future validation and visualisation contracts.
+
+The current public implementation does not require a database, CMS, object storage or external search service.
 
 ## First Run
 
 ```bash
 npm install
-cp .env.example .env
 npm run dev
 ```
 
 Then open:
 
-- Public placeholder: `http://localhost:3000`
-- Payload Admin: `http://localhost:3000/admin`
+- Public site: `http://localhost:3000`
 
-## Notes
+## Content Model
 
-- This repo intentionally contains no custom public UI yet.
-- The homepage is only a setup placeholder.
-- Analytics and third-party monitoring are intentionally absent for MVP setup.
-- Public routes must always filter for published content explicitly.
-- Admin authentication is Payload's built-in auth through the `users` collection.
+Current published content lives in:
+
+- `apps/web/src/app/(public)/content.ts`
+- `apps/web/src/app/(public)/publicacoes/*`
+- `apps/web/public/*`
+
+Articles are committed as code. Interactive state that belongs to a visualisation should be handled client-side; URL query params may be mirrored with the browser History API when a shareable state is useful.
+
+## Deferred CMS Work
+
+The repository still contains an earlier Payload CMS scaffold. It is not used by the current public pages and should not be treated as an operational requirement. Reintroduce a CMS only when the project needs non-developer publishing, drafts, scheduled publishing, uploaded media workflows or database-backed search.
