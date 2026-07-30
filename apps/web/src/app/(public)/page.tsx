@@ -54,7 +54,7 @@ export default function HomePage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Link className={styles.brand} href="/">
-          <Image src="/brand/logo.svg" alt="A Bunch of Dados" width={189} height={42} priority />
+          <Image src="/brand/logo.svg" alt="A Bunch of Dados" width={149} height={60} priority />
         </Link>
         <nav className={styles.nav} aria-label="Navegação principal">
           <Link href="/recentes">Recentes</Link>

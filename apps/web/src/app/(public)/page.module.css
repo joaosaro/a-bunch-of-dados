@@ -34,13 +34,13 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.1rem;
   font-weight: 700;
-  height: 42px;
+  height: 60px;
   text-decoration: none;
 }
 
 .brand img {
   display: block;
-  height: 42px;
+  height: 60px;
   width: auto;
 }
 
