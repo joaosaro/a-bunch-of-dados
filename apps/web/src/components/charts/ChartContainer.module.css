@@ -1,0 +1,61 @@
+.frame {
+  --chart-primary: var(--teal, #2b756e);
+  --chart-comparison: var(--coral, #d75f4b);
+  --chart-highlight: var(--yellow, #f4c95d);
+  --chart-grid: var(--line, #e1ddd4);
+  --chart-muted: var(--muted, #68707a);
+  --chart-text: var(--ink, #202124);
+  background: var(--panel, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--chart-text) 10%, transparent);
+  border-radius: 8px;
+  color: var(--chart-text);
+  margin: 34px 0;
+  overflow: hidden;
+}
+
+.compact {
+  border: 0;
+  flex: 1;
+  margin: 0;
+}
+
+.heading {
+  padding: 18px 18px 0;
+}
+
+.heading h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.heading p {
+  color: var(--chart-muted);
+  line-height: 1.5;
+  margin: 7px 0 0;
+}
+
+.controls {
+  align-items: center;
+  border-bottom: 1px solid var(--chart-grid);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 16px;
+}
+
+.content {
+  min-width: 0;
+}
+
+.caption {
+  border-top: 1px solid var(--chart-grid);
+  color: var(--chart-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 0;
+  padding: 14px 18px;
+}
+

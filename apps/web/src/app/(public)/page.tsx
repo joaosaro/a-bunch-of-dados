@@ -1,8 +1,16 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
-import { categories, collections, featuredPost, recentPosts } from './content'
+import { categories, collections, recentPosts, wagesPost } from './content'
 import styles from './page.module.css'
+
+type RecentPost = (typeof recentPosts)[number]
+
+function hasPostImage(
+  post: RecentPost,
+): post is RecentPost & { image: { alt: string; src: string } } {
+  return 'image' in post && typeof post.image === 'object' && post.image !== null
+}
 
 function Sparkline({ label, variant = 'default' }: { label: string; variant?: 'default' | 'bars' | 'map' }) {
   if (variant === 'bars') {
@@ -87,42 +95,42 @@ export default function HomePage() {
         </div>
         <article className={styles.featured}>
           <div className={styles.featuredVisual}>
-            <Link className={styles.featuredImageLink} href={featuredPost.slug}>
+            <Link className={styles.featuredImageLink} href={wagesPost.slug}>
               <Image
-                alt={featuredPost.image.alt}
+                alt={wagesPost.image.alt}
                 className={styles.featuredImage}
                 height={1365}
                 priority
-                src={featuredPost.image.src}
+                src={wagesPost.image.src}
                 width={2048}
               />
             </Link>
             <p className={styles.photoCredit}>
               Foto:{' '}
-              <a href={featuredPost.image.creditUrl} rel="noreferrer" target="_blank">
-                {featuredPost.image.credit}
+              <a href={wagesPost.image.creditUrl} rel="noreferrer" target="_blank">
+                {wagesPost.image.credit}
               </a>
             </p>
           </div>
           <div className={styles.featuredContent}>
             <p className={styles.meta}>
-              <span>{featuredPost.category}</span>
-              <span>{featuredPost.date}</span>
+              <span>{wagesPost.category}</span>
+              <span>{wagesPost.date}</span>
             </p>
-            <p className={styles.eyebrow}>Última publicação</p>
+            <p className={styles.eyebrow}>Em destaque</p>
             <h2>
-              <Link className={styles.featuredTitleLink} href={featuredPost.slug}>
-                {featuredPost.title}
+              <Link className={styles.featuredTitleLink} href={wagesPost.slug}>
+                {wagesPost.title}
               </Link>
             </h2>
-            <p>{featuredPost.summary}</p>
+            <p>{wagesPost.summary}</p>
             <dl className={styles.facts}>
               <div>
                 <dt>Período</dt>
-                <dd>{featuredPost.dataPeriod}</dd>
+                <dd>{wagesPost.dataPeriod}</dd>
               </div>
             </dl>
-            <Link className={styles.primaryAction} href={featuredPost.slug}>
+            <Link className={styles.primaryAction} href={wagesPost.slug}>
               Ler artigo
             </Link>
           </div>
@@ -143,7 +151,7 @@ export default function HomePage() {
 
             return (
               <article className={styles.postCard} key={postTitle}>
-                {'image' in post ? (
+                {hasPostImage(post) ? (
                   <Link className={styles.postImageLink} href={post.slug}>
                     <Image
                       alt={post.image.alt}
