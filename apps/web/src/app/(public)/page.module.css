@@ -502,6 +502,10 @@
   padding: 72px 28px;
 }
 
+.wageArticle {
+  max-width: 1050px;
+}
+
 .simplePage > a {
   color: var(--teal);
   display: inline-flex;
@@ -579,6 +583,168 @@
   padding-top: 28px;
 }
 
+.articleBody h2,
+.sources h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 48px 0 16px;
+}
+
+.articleBody h3 {
+  font-size: 1rem;
+  line-height: 1.3;
+  margin: 0 0 9px;
+}
+
+.articleBody > ul {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  padding-left: 22px;
+}
+
+.articleBody > ul li + li {
+  margin-top: 7px;
+}
+
+.metricGrid,
+.statGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 22px 0 28px;
+}
+
+.metricCard {
+  background: #ffffff;
+  border: 1px solid rgba(32, 33, 36, 0.1);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.articleBody .metricCard p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.articleBody .metricCard .metricValue {
+  color: var(--teal);
+  font-size: 1.35rem;
+  font-weight: 850;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.exampleBox {
+  background: #f5f2eb;
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 8px 8px 0;
+  margin: 26px 0;
+  padding: 18px 20px;
+}
+
+.scopeAside {
+  background: #f5f2eb;
+  border-left: 4px solid var(--yellow);
+  border-radius: 0 8px 8px 0;
+  margin: 34px 0;
+  padding: 20px 22px;
+}
+
+.scopeAside h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+.articleBody .scopeAside p,
+.articleBody .scopeAside li {
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.scopeAside p:last-child {
+  margin-bottom: 0;
+}
+
+.articleBody .exampleBox p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.articleBody .exampleBox .kicker {
+  color: var(--coral);
+  font-size: 0.76rem;
+  margin-bottom: 8px;
+}
+
+.statGrid > div {
+  background: #ffffff;
+  border: 1px solid rgba(32, 33, 36, 0.1);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+}
+
+.statGrid span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.statGrid strong {
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 500;
+  margin: 6px 0;
+}
+
+.statGrid small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.chartToggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chartControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.chartToggle button {
+  background: #ffffff;
+  border: 1px solid rgba(32, 33, 36, 0.14);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 750;
+  padding: 9px 13px;
+}
+
+.chartToggle button:hover,
+.chartToggle .activeMode {
+  background: #2f3437;
+  border-color: #2f3437;
+  color: #ffffff;
+}
+
 .articlePhoto {
   background: #ffffff;
   border: 1px solid rgba(32, 33, 36, 0.1);
@@ -588,7 +754,7 @@
 }
 
 .articlePhoto img {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 2.2 / 1;
   display: block;
   height: auto;
   object-fit: cover;
@@ -607,6 +773,61 @@
   color: var(--teal);
   font-weight: 800;
   text-decoration: none;
+}
+
+.tableOfContents {
+  background: #f5f2eb;
+  border: 1px solid rgba(32, 33, 36, 0.1);
+  border-radius: 8px;
+  box-shadow: none;
+  margin: 28px 0 34px;
+  padding: 16px 20px;
+}
+
+.tableOfContents .kicker {
+  margin: 0 0 8px;
+}
+
+.tableOfContents ol {
+  display: grid;
+  gap: 8px;
+  list-style: decimal;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.tableOfContents li {
+  padding-left: 4px;
+}
+
+.tableOfContents a {
+  color: var(--teal);
+  font-weight: 750;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.tableOfContents a:hover { text-decoration: underline; }
+
+.sectionHeading {
+  border-top: 1px solid var(--line);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-top: 42px;
+  padding-top: 28px;
+}
+
+.articleLayout {
+  align-items: start;
+  display: grid;
+  gap: 34px;
+  grid-template-columns: 190px minmax(0, 1fr);
+}
+
+.articleContent {
+  min-width: 0;
 }
 
 .relatedBox {
@@ -824,6 +1045,45 @@
   overflow-x: auto;
 }
 
+.tableTabs {
+  margin: 34px 0;
+}
+
+.tabList {
+  border-bottom: 1px solid rgba(32, 33, 36, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tabList button {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 750;
+  padding: 10px 12px 9px;
+}
+
+.tabList button:hover,
+.tabList .activeTab {
+  border-bottom-color: var(--teal);
+  color: var(--ink);
+}
+
+.tabList button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.tabPanel {
+  min-height: 300px;
+}
+
 .dataTable {
   background: #ffffff;
   border-collapse: collapse;
@@ -888,6 +1148,39 @@
   box-shadow: inset 0 -1px 0 var(--line), inset 4px 0 0 var(--yellow);
   color: var(--ink);
   font-weight: 850;
+}
+
+.wageTable th:nth-child(2),
+.wageTable td:nth-child(2) {
+  text-align: right;
+}
+
+.sources {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding-top: 2px;
+}
+
+.sources ul {
+  color: var(--muted);
+  line-height: 1.55;
+  padding-left: 22px;
+}
+
+.sources li + li {
+  margin-top: 8px;
+}
+
+.sources a {
+  color: var(--teal);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sources p {
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin-top: 20px;
 }
 
 .tableMetricValue {
@@ -1013,6 +1306,14 @@
 }
 
 @media (max-width: 960px) {
+  .articleLayout {
+    display: block;
+  }
+
+  .tableOfContents {
+    position: static;
+  }
+
   .header {
     grid-template-columns: 1fr;
   }
@@ -1073,6 +1374,33 @@
     padding-top: 30px;
   }
 
+  .articleLayout {
+    display: block;
+  }
+
+  .tableOfContents {
+    background: #f5f2eb;
+    border: 1px solid rgba(32, 33, 36, 0.1);
+    border-radius: 8px;
+    margin: 24px 0;
+    padding: 12px 14px;
+    position: static;
+  }
+
+  .tableOfContents ol {
+    display: grid;
+    gap: 8px;
+    padding-left: 22px;
+  }
+
+  .tableOfContents li {
+    padding-left: 4px;
+  }
+
+  .tableOfContents a {
+    font-size: 0.82rem;
+  }
+
   .hero h1 {
     font-size: 3.25rem;
   }
@@ -1092,7 +1420,9 @@
   }
 
   .facts,
-  .categoryList {
+  .categoryList,
+  .metricGrid,
+  .statGrid {
     grid-template-columns: 1fr;
   }
 

@@ -1,0 +1,33 @@
+.root {
+  min-width: 0;
+  position: relative;
+  width: 100%;
+}
+
+.plot {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.empty {
+  color: var(--chart-muted, #68707a);
+  margin: 0;
+  padding: 36px 18px;
+  text-align: center;
+}
+
+.srOnly {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+

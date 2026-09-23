@@ -23,14 +23,14 @@ export default async function PesquisarPage({
         <p>{results.length} resultado(s) nas publicações disponíveis.</p>
         <div className={styles.listStack}>
           {results.map((post) => (
-            <article className={styles.listItem} key={post.title}>
+            <Link className={styles.listItem} href={post.slug} key={post.title}>
               <p className={styles.meta}>
                 <span>{post.category}</span>
                 <span>{post.date}</span>
               </p>
               <h2>{post.title}</h2>
               <p>{post.summary}</p>
-            </article>
+            </Link>
           ))}
         </div>
       </section>

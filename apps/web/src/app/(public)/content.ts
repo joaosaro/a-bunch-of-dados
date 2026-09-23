@@ -1,19 +1,20 @@
 import { featuredPost } from './publicacoes/golos-mundiais/article-data'
 import { topScorersPost } from './publicacoes/melhores-marcadores-mundiais/article-data'
+import { wagesPost } from './publicacoes/salario-minimo-mediana-media/article-data'
 
-export { featuredPost, topScorersPost }
+export { featuredPost, topScorersPost, wagesPost }
 
-export const allPosts = [featuredPost, topScorersPost]
+export const allPosts = [wagesPost, topScorersPost, featuredPost]
 
-export const recentPosts = [topScorersPost]
+export const recentPosts = [topScorersPost, featuredPost]
 
 export const categories = [
-  {
-    name: 'Desporto',
-    count: allPosts.filter((post) => post.category === 'Desporto').length,
-    slug: 'desporto'
-  }
-]
+  { name: 'Economia', slug: 'economia' },
+  { name: 'Desporto', slug: 'desporto' },
+].map((category) => ({
+  ...category,
+  count: allPosts.filter((post) => post.category === category.name).length,
+}))
 
 export const collections = [
   {
