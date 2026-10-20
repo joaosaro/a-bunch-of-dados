@@ -1,13 +1,14 @@
 import { featuredPost } from './publicacoes/golos-mundiais/article-data'
 import { topScorersPost } from './publicacoes/melhores-marcadores-mundiais/article-data'
+import { housingPost } from './publicacoes/preco-das-casas/article-data'
 import { wagesPost } from './publicacoes/salario-minimo-mediana-media/article-data'
 import { percentilesPost } from './publicacoes/percentis-salarios-rendimento/article-data'
 
-export { featuredPost, percentilesPost, topScorersPost, wagesPost }
+export { featuredPost, housingPost, percentilesPost, topScorersPost, wagesPost }
 
-export const allPosts = [wagesPost, percentilesPost, topScorersPost, featuredPost]
+export const allPosts = [housingPost, wagesPost, percentilesPost, topScorersPost, featuredPost]
 
-export const recentPosts = [wagesPost, topScorersPost, featuredPost]
+export const recentPosts = [percentilesPost, wagesPost, topScorersPost, featuredPost]
 
 export const categories = [
   { name: 'Economia', slug: 'economia' },

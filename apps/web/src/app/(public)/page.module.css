@@ -159,7 +159,7 @@
   display: grid;
   box-shadow: 0 18px 50px rgba(32, 33, 36, 0.06);
   grid-template-columns: minmax(320px, 0.95fr) minmax(320px, 1.05fr);
-  height: 375px;
+  min-height: 375px;
   margin-top: 28px;
   overflow: hidden;
 }
@@ -1403,6 +1403,238 @@
   position: absolute;
   white-space: nowrap;
   width: 1px;
+}
+
+.heroNumber {
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 8px 0 28px;
+  padding: 22px 0;
+}
+
+.simplePage .heroNumberValue {
+  color: var(--coral);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.4rem, 12vw, 5.6rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin: 0;
+  min-width: 3.2ch;
+}
+
+.simplePage .heroNumberLabel {
+  color: var(--ink);
+  flex: 1 1 260px;
+  font-size: 1.08rem;
+  font-weight: 650;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.summaryBox {
+  background: #ffffff;
+  border: 1px solid rgba(32, 33, 36, 0.1);
+  border-radius: 8px;
+  margin: 0 0 28px;
+  padding: 18px 22px;
+}
+
+.summaryBox h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.summaryBox ul {
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.summaryBox li + li {
+  margin-top: 8px;
+}
+
+.quizBox,
+.calculator {
+  background: #ffffff;
+  border: 1px solid rgba(32, 33, 36, 0.12);
+  border-radius: 8px;
+  margin: 34px 0;
+  padding: 20px 22px;
+}
+
+.quizBox h3,
+.calculator h3 {
+  margin-top: 0;
+}
+
+.quizOptions {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.quizOptions button {
+  background: #f5f2eb;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  min-height: 48px;
+  padding: 10px;
+}
+
+.quizOptions button:hover:not(:disabled) {
+  border-color: var(--teal);
+}
+
+.quizOptions button:disabled {
+  cursor: default;
+}
+
+.quizOptions button:focus-visible,
+.calculatorFields input:focus-visible,
+.calculatorFields select:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.quizOptions .quizRight {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #ffffff;
+}
+
+.quizOptions .quizWrong {
+  border: 2px dashed var(--coral);
+  text-decoration: line-through;
+}
+
+.articleBody .quizAnswer {
+  font-weight: 650;
+  margin: 14px 0 0;
+  min-height: 1.6em;
+}
+
+.calculatorFields {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.calculatorFields label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: 700;
+  gap: 6px;
+}
+
+.calculatorFields input,
+.calculatorFields select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 10px;
+}
+
+.calculatorFields input[type="range"] {
+  accent-color: var(--teal);
+  border: 0;
+  padding: 0;
+}
+
+.calculatorResult {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.calculatorResult > div {
+  background: #f5f2eb;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+}
+
+.calculatorResult span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.calculatorResult strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.calculatorResult small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.articleBody .calculatorNote {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 14px 0 0;
+}
+
+.methodBox {
+  border-top: 2px solid var(--ink);
+  margin: 44px 0 0;
+  padding-top: 18px;
+}
+
+.methodBox ul {
+  line-height: 1.6;
+  padding-left: 20px;
+}
+
+.methodBox li + li {
+  margin-top: 10px;
+}
+
+.scrollTable {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.scrollTable thead th {
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+}
+
+.sources h3 {
+  font-size: 1rem;
+  margin: 22px 0 8px;
+}
+
+@media (max-width: 620px) {
+  .quizOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calculatorFields,
+  .calculatorResult {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 960px) {

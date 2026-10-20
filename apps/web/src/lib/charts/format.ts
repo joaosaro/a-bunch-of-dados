@@ -7,6 +7,8 @@ export function formatNumber(
 ) {
   return new Intl.NumberFormat(locale, {
     maximumFractionDigits: 1,
+    // Em pt-PT o Intl não agrupa números de 4 algarismos (1191); o texto escreve 1 191.
+    useGrouping: 'always',
     ...options,
   }).format(value)
 }
@@ -32,6 +34,7 @@ export function formatCurrency(
     style: 'currency',
     currency,
     maximumFractionDigits: 0,
+    useGrouping: 'always',
     ...options,
   }).format(value)
 }
