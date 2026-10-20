@@ -1293,6 +1293,106 @@
   text-decoration: none;
 }
 
+.percentilePicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  width: 100%;
+}
+
+.percentileChips,
+.percentilePresets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.percentileChip {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid rgba(32, 33, 36, 0.14);
+  border-radius: 999px;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 750;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+}
+
+.percentileChip span {
+  border-radius: 999px;
+  height: 10px;
+  opacity: 0.25;
+  width: 10px;
+}
+
+.percentileChipOn {
+  border-color: rgba(32, 33, 36, 0.42);
+  color: var(--ink);
+}
+
+.percentileChipOn span {
+  opacity: 1;
+}
+
+.percentileChip:disabled {
+  cursor: not-allowed;
+}
+
+.percentileChip:focus-visible,
+.percentilePresets button:focus-visible,
+.percentileTableDetails summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.percentilePresets button {
+  background: transparent;
+  border: 0;
+  color: var(--teal);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 750;
+  min-height: 36px;
+  padding: 6px 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.percentileTableDetails {
+  border-top: 1px solid var(--line);
+  padding: 12px 18px 18px;
+}
+
+.percentileTableDetails summary {
+  color: var(--teal);
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.percentileTableDetails .tableWrap {
+  margin-top: 16px;
+}
+
+.percentileTable {
+  min-width: 0;
+}
+
+.percentileTable th:nth-child(n + 2),
+.percentileTable td:nth-child(n + 2) {
+  text-align: right;
+}
+
+.percentileTable tbody th {
+  color: var(--ink);
+  text-align: left;
+}
+
 .srOnly {
   border: 0;
   clip: rect(0, 0, 0, 0);
@@ -1333,11 +1433,12 @@
   }
 
   .featuredImageLink {
-    min-height: 260px;
+    min-height: 0;
   }
 
+  /* Let the box wrap the 16:9 image instead of leaving an empty band below it. */
   .featuredVisual {
-    min-height: 220px;
+    min-height: 0;
   }
 
   .featuredImage {
@@ -1416,7 +1517,7 @@
   }
 
   .featuredVisual {
-    min-height: 180px;
+    min-height: 0;
   }
 
   .facts,

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
-import { categories, collections, recentPosts, wagesPost } from './content'
+import { categories, collections, percentilesPost, recentPosts } from './content'
 import styles from './page.module.css'
 
 type RecentPost = (typeof recentPosts)[number]
@@ -95,42 +95,36 @@ export default function HomePage() {
         </div>
         <article className={styles.featured}>
           <div className={styles.featuredVisual}>
-            <Link className={styles.featuredImageLink} href={wagesPost.slug}>
+            <Link className={styles.featuredImageLink} href={percentilesPost.slug}>
               <Image
-                alt={wagesPost.image.alt}
+                alt={percentilesPost.image.alt}
                 className={styles.featuredImage}
-                height={1365}
+                height={900}
                 priority
-                src={wagesPost.image.src}
-                width={2048}
+                src={percentilesPost.image.src}
+                width={1600}
               />
             </Link>
-            <p className={styles.photoCredit}>
-              Foto:{' '}
-              <a href={wagesPost.image.creditUrl} rel="noreferrer" target="_blank">
-                {wagesPost.image.credit}
-              </a>
-            </p>
           </div>
           <div className={styles.featuredContent}>
             <p className={styles.meta}>
-              <span>{wagesPost.category}</span>
-              <span>{wagesPost.date}</span>
+              <span>{percentilesPost.category}</span>
+              <span>{percentilesPost.date}</span>
             </p>
             <p className={styles.eyebrow}>Em destaque</p>
             <h2>
-              <Link className={styles.featuredTitleLink} href={wagesPost.slug}>
-                {wagesPost.title}
+              <Link className={styles.featuredTitleLink} href={percentilesPost.slug}>
+                {percentilesPost.title}
               </Link>
             </h2>
-            <p>{wagesPost.summary}</p>
+            <p>{percentilesPost.summary}</p>
             <dl className={styles.facts}>
               <div>
                 <dt>Período</dt>
-                <dd>{wagesPost.dataPeriod}</dd>
+                <dd>{percentilesPost.dataPeriod}</dd>
               </div>
             </dl>
-            <Link className={styles.primaryAction} href={wagesPost.slug}>
+            <Link className={styles.primaryAction} href={percentilesPost.slug}>
               Ler artigo
             </Link>
           </div>

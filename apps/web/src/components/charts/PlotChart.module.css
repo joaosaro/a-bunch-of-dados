@@ -7,6 +7,8 @@
 .plot {
   display: block;
   height: auto;
+  /* Plot wraps charts with a legend in <figure>, which has default side margins. */
+  margin: 0;
   max-width: 100%;
   overflow: visible;
   width: 100%;
