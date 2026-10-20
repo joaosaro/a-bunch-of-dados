@@ -2,7 +2,7 @@ export const percentilesPost = {
   category: "Economia",
   title: "Do P10 ao P90: como mudou a distribuição dos salários e do rendimento das famílias",
   summary:
-    "Entre 2014 e 2024, puxado pelo salário mínimo, o P10 dos salários cresceu 34,6% acima da inflação e o P90 12,3%. No rendimento das famílias, a base também se aproximou do topo.",
+    "Entre 2014 e 2024, em grande parte puxado pelo salário mínimo, o P10 dos salários cresceu 34,6% descontada a inflação, e o P90 12,3%. No rendimento das famílias, a base também se aproximou do topo.",
   date: "17 de outubro de 2026",
   dataPeriod: "2000–2025",
   image: {

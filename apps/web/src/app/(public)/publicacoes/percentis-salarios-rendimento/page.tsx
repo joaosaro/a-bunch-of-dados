@@ -62,7 +62,7 @@ export default function PercentisSalariosRendimentoPage() {
             <li><a href="#salarios">Salários</a></li>
             <li><a href="#familias">Rendimento das famílias</a></li>
             <li><a href="#inflacao-por-grupo">A inflação não é igual para todos</a></li>
-            <li><a href="#fonte-estimativa">De onde vem a estimativa e os seus limites</a></li>
+            <li><a href="#fonte-estimativa">De onde vem esta estimativa e quais os seus limites</a></li>
             <li><a href="#diferencas">Porque são diferentes</a></li>
           </ol>
         </nav>
@@ -156,7 +156,7 @@ export default function PercentisSalariosRendimentoPage() {
             <li>
               <strong>Crescimento real (índice):</strong> o valor real de cada percentil
               dividido pelo do primeiro ano comparável e multiplicado por 100. Um índice de
-              135 quer dizer +35% acima da inflação. É a melhor forma de comparar
+              135 quer dizer que o valor real é 35% maior do que no ano de partida. É a melhor forma de comparar
               percentis com níveis muito diferentes.
             </li>
           </ul>
@@ -181,7 +181,10 @@ export default function PercentisSalariosRendimentoPage() {
               <li>trabalhadores independentes e quem trabalha a recibos verdes;</li>
               <li>trabalho a tempo parcial;</li>
               <li>quem não recebeu a remuneração completa no mês;</li>
-              <li>grande parte da Administração Pública com relação jurídica de nomeação;</li>
+              <li>
+                trabalhadores da Administração Pública com contrato de trabalho em funções
+                públicas ou nomeação;
+              </li>
               <li>as regiões autónomas dos Açores e da Madeira.</li>
             </ul>
             <p>
@@ -252,9 +255,9 @@ export default function PercentisSalariosRendimentoPage() {
           <p>
             Na <strong>remuneração base</strong>, sem prémios nem horas extraordinárias, o
             P10 e o P20 são iguais ao salário mínimo em todos os anos desde 2016. Em 2024,
-            ambos eram 820 euros, o valor do SMN. Pelo menos um em cada cinco
-            trabalhadores a tempo completo tinha uma remuneração base igual ao mínimo
-            legal. O ganho separa-se um pouco mais porque inclui os suplementos: o P10 do
+            ambos eram 820 euros, o valor do SMN. Um em cada cinco
+            trabalhadores a tempo completo (20,4%) tinha uma remuneração base igual ao
+            mínimo legal. O ganho separa-se um pouco mais porque inclui os suplementos: o P10 do
             ganho, 911 euros, estava 11% acima do SMN.
           </p>
           <p>
@@ -321,7 +324,7 @@ export default function PercentisSalariosRendimentoPage() {
               tem 2,1 adultos equivalentes (1 + 0,5 + 0,3 + 0,3). Cada um dos quatro conta
               com 14 286 euros. Uma pessoa desempregada que vive sozinha com 7 000 euros de
               subsídio conta com 7 000 euros. Uma pessoa desempregada que vive com um
-              parceiro empregado recebe uma parte do salário dele.
+              parceiro empregado beneficia de parte do salário do parceiro.
             </p>
           </div>
 
@@ -381,8 +384,10 @@ export default function PercentisSalariosRendimentoPage() {
             </li>
             <li>
               <strong>2014–2025: nova descida da desigualdade.</strong> O P90/P10 desceu
-              para 4,10 no inquérito de 2019. A pandemia (inquérito de 2021) e a vaga de
-              inflação (inquéritos de 2022 a 2024) interromperam a subida real. No
+              para 4,10 no inquérito de 2019. A pandemia
+              (inquérito de 2021) fez cair o P10 real, mas não a mediana nem o P90. A vaga
+              de inflação (inquéritos de 2023 e 2024, rendimentos de 2022 e 2023) travou a
+              subida real. No
               inquérito de 2025, o P90/P10 caiu para 3,97, o valor mais baixo da série, mas
               esse ano tem uma mudança de método.
             </li>
@@ -404,6 +409,11 @@ export default function PercentisSalariosRendimentoPage() {
               <small>+16,5% descontando a inflação</small>
             </div>
           </div>
+
+          <p>
+            Sem o inquérito de 2025, que mudou de método (ver abaixo), o crescimento real foi
+            de +35,2% no P10, +25,7% na mediana e +4,2% no P90.
+          </p>
 
           <h3>Cuidado com o inquérito de 2025</h3>
           <p>
@@ -463,7 +473,7 @@ export default function PercentisSalariosRendimentoPage() {
             Entre 2003 e 2024, com o cabaz de cada grupo, os preços subiram 53,6% para os
             20% com menos rendimento (P0–P20) e 48,3% para os 20% com mais
             rendimento (P80–P100). A média dos cinco grupos, calculada da mesma forma, subiu
-            51,1%. A diferença entre os extremos, cerca de 5 pontos em 21 anos, acumulou-se
+            51,1%. A diferença entre os extremos, cerca de 5 p.p. em 21 anos, acumulou-se
             depois de 2011. Até aí, foi até ligeiramente ao contrário. O
             IHPC oficial subiu 49,3%, mas não é diretamente comparável (ver secção 5).
           </p>
@@ -502,8 +512,8 @@ export default function PercentisSalariosRendimentoPage() {
           </div>
           <p>
             Com a mesma inflação para todos, seja o IHPC ou a média dos grupos, o P10 cresceu
-            cerca de 42 pontos mais do que o P90. Com a inflação de cada grupo, a distância
-            desce para cerca de 37 pontos. A conclusão não muda: a base aproximou-se do topo,
+            cerca de 42 p.p. mais do que o P90. Com a inflação de cada grupo, a distância
+            desce para cerca de 37 p.p. A conclusão não muda: a base aproximou-se do topo,
             mas um pouco menos do que um índice único sugere.
           </p>
 
@@ -516,7 +526,7 @@ export default function PercentisSalariosRendimentoPage() {
             mas não há dados para medir a sua dimensão.
           </p>
 
-          <h2 className={styles.sectionHeading} id="fonte-estimativa">5. De onde vem esta estimativa e quais os limites</h2>
+          <h2 className={styles.sectionHeading} id="fonte-estimativa">5. De onde vem esta estimativa e quais os seus limites</h2>
 
           <h3>O problema</h3>
           <p>
@@ -604,9 +614,9 @@ export default function PercentisSalariosRendimentoPage() {
             </li>
             <li>
               <strong>As diferenças de um só ano são pequenas</strong>: entre os dois grupos
-              extremos, nunca passam de 0,8 pontos, num sentido ou no outro, e são demasiado
+              extremos, nunca passam de 0,8 p.p., num sentido ou no outro, e são demasiado
               pequenas para tirar conclusões ano a ano. Só o efeito acumulado, de cerca de 5
-              pontos, é informativo.
+              p.p., é informativo.
             </li>
           </ul>
 
@@ -617,8 +627,8 @@ export default function PercentisSalariosRendimentoPage() {
             o cabaz de 2015. Para 2020, o CaixaBank estimou uma inflação
             de 0,3% para as famílias com menos rendimento e de −0,1% para as com mais; a
             nossa estimativa dá 0,2% e −0,5%. A direção e a ordem de grandeza coincidem.
-            Por isso, estes números são fiáveis para a direção e a dimensão aproximada do
-            efeito, mas não para as décimas.
+            A comparação limita-se a um ano, mas é consistente: estes números servem para a
+            direção e a dimensão aproximada do efeito, não para as décimas.
           </p>
 
           <h2 className={styles.sectionHeading} id="diferencas">6. Porque são diferentes</h2>
@@ -632,7 +642,7 @@ export default function PercentisSalariosRendimentoPage() {
           </p>
           <p>
             Outras fontes confirmam a direção. No Inquérito à Estrutura dos Ganhos do
-            Eurostat, o P90/P10 dos salários desceu de 4,98 em 2006 para 3,21 em 2022. Com
+            Eurostat, com coberturas não totalmente iguais entre edições, o P90/P10 dos salários desceu de 4,98 em 2006 para 3,21 em 2022. Com
             microdados da Segurança Social, o Banco de Portugal estima que o P90/P10 do
             salário base desceu de 3,4 em 2010 para 2,4 em 2025.
           </p>
