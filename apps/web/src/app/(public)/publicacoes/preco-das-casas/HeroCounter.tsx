@@ -1,0 +1,64 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+
+import { formatNumber } from '@/lib/charts/format'
+
+import styles from '../../page.module.css'
+
+type HeroCounterProps = {
+  value: number
+  prefix?: string
+  label: string
+}
+
+const duration = 1400
+
+/** Contador que sobe até ao valor quando entra no ecrã. Sem animação com movimento reduzido. */
+export function HeroCounter({ value, prefix = '', label }: HeroCounterProps) {
+  const [shown, setShown] = useState(value)
+  const ref = useRef<HTMLParagraphElement>(null)
+
+  useEffect(() => {
+    const element = ref.current
+    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let frame = 0
+    setShown(1)
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return
+      observer.disconnect()
+      const start = performance.now()
+      const tick = (now: number) => {
+        const progress = Math.min(1, (now - start) / duration)
+        const eased = 1 - (1 - progress) ** 3
+        setShown(1 + (value - 1) * eased)
+        if (progress < 1) frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(tick)
+    })
+    observer.observe(element)
+
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [value])
+
+  return (
+    <div className={styles.heroNumber}>
+      <p aria-hidden="true" className={styles.heroNumberValue} ref={ref}>
+        {prefix}
+        {formatNumber(shown, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+      </p>
+      <p className={styles.heroNumberLabel}>
+        <span className={styles.srOnly}>
+          {prefix}
+          {formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:{' '}
+        </span>
+        {label}
+      </p>
+    </div>
+  )
+}
