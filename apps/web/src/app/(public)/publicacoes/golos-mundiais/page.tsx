@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
+import { articleMetadata } from '@/lib/social/metadata'
+
 import { ChartMode, WorldCupGoalsChart } from './WorldCupGoalsChart'
 import { featuredPost, worldCupGoals } from './article-data'
 import { topScorersPost } from '../../content'
@@ -32,6 +34,8 @@ function getChartMode(mode?: string): ChartMode {
 
   return 'compare'
 }
+
+export const metadata = articleMetadata(featuredPost)
 
 export default async function PublicacaoPage({
   searchParams

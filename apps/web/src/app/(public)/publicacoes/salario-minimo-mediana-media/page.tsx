@@ -1,11 +1,15 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
+import { articleMetadata } from '@/lib/social/metadata'
+
 import { wagesPost, wageSources } from './article-data'
 import { WageTrendsChart } from './WageTrendsChart'
 import { WageRatiosChart } from './WageRatiosChart'
 import { WageTablesTabs } from './WageTablesTabs'
 import styles from '../../page.module.css'
+
+export const metadata = articleMetadata(wagesPost)
 
 export default function SalarioMinimoMedianaMediaPage() {
   return (

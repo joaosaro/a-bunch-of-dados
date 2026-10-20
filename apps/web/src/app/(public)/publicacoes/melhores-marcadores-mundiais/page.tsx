@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { articleMetadata } from "@/lib/social/metadata";
+
 import { TopScorersChart, TopScorersMode } from "./TopScorersChart";
 import { featuredPost } from "../../content";
 import { topScorersPost, worldCupTopScorers } from "./article-data";
@@ -59,6 +61,8 @@ function ScorerName({
     </span>
   );
 }
+
+export const metadata = articleMetadata(topScorersPost);
 
 export default async function MelhoresMarcadoresPage({
   searchParams,

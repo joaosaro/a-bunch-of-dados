@@ -8,6 +8,8 @@ import {
   withGroupsAverage,
 } from '@/lib/charts/create-group-inflation-chart'
 
+import { articleMetadata } from '@/lib/social/metadata'
+
 import { percentilesPost, percentileSources } from './article-data'
 import { GroupInflationChart } from './GroupInflationChart'
 import { groupInflation, spendingShares2015 } from './group-inflation-data'
@@ -36,6 +38,8 @@ const householdPhases = [
   { from: 2010, to: 2014, label: 'Crise', shortLabel: '2' },
   { from: 2014, to: 2025, label: 'Nova descida', shortLabel: '3' },
 ]
+
+export const metadata = articleMetadata(percentilesPost)
 
 export default function PercentisSalariosRendimentoPage() {
   return (
