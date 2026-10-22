@@ -1,753 +1,753 @@
-mes,local,eur_m2_nominal,eur_m2_real_ago2026
-2011-01,Portugal,877,1175
-2011-01,Lisboa,1705,2283
-2011-01,Porto,1067,1429
-2011-01,Coimbra,972,1302
-2011-02,Portugal,887,1188
-2011-02,Lisboa,1742,2333
-2011-02,Porto,1068,1430
-2011-02,Coimbra,992,1329
-2011-03,Portugal,898,1184
-2011-03,Lisboa,1781,2348
-2011-03,Porto,1128,1487
-2011-03,Coimbra,988,1302
-2011-04,Portugal,900,1181
-2011-04,Lisboa,1799,2361
-2011-04,Porto,1100,1444
-2011-04,Coimbra,989,1298
-2011-05,Portugal,889,1167
-2011-05,Lisboa,1764,2317
-2011-05,Porto,1096,1439
-2011-05,Coimbra,981,1288
-2011-06,Portugal,872,1148
-2011-06,Lisboa,1713,2255
-2011-06,Porto,986,1298
-2011-06,Coimbra,997,1312
-2011-07,Portugal,859,1132
-2011-07,Lisboa,1655,2180
-2011-07,Porto,1035,1363
-2011-07,Coimbra,1015,1337
-2011-08,Portugal,852,1127
-2011-08,Lisboa,1640,2170
-2011-08,Porto,1063,1406
-2011-08,Coimbra,1009,1335
-2011-09,Portugal,844,1108
-2011-09,Lisboa,1624,2131
-2011-09,Porto,1152,1512
-2011-09,Coimbra,985,1293
-2011-10,Portugal,833,1082
-2011-10,Lisboa,1633,2121
-2011-10,Porto,1063,1381
-2011-10,Coimbra,927,1204
-2011-11,Portugal,829,1077
-2011-11,Lisboa,1634,2124
-2011-11,Porto,1032,1341
-2011-11,Coimbra,941,1223
-2011-12,Portugal,818,1063
-2011-12,Lisboa,1640,2132
-2011-12,Porto,1027,1335
-2011-12,Coimbra,995,1293
-2012-01,Portugal,809,1047
-2012-01,Lisboa,1602,2073
-2012-01,Porto,1012,1309
-2012-01,Coimbra,1013,1311
-2012-02,Portugal,810,1047
-2012-02,Lisboa,1632,2110
-2012-02,Porto,1009,1304
-2012-02,Coimbra,956,1236
-2012-03,Portugal,811,1036
-2012-03,Lisboa,1597,2041
-2012-03,Porto,1009,1289
-2012-03,Coimbra,905,1156
-2012-04,Portugal,814,1037
-2012-04,Lisboa,1629,2076
-2012-04,Porto,1013,1291
-2012-04,Coimbra,912,1162
-2012-05,Portugal,800,1023
-2012-05,Lisboa,1590,2033
-2012-05,Porto,1013,1295
-2012-05,Coimbra,912,1166
-2012-06,Portugal,791,1014
-2012-06,Lisboa,1592,2040
-2012-06,Porto,1014,1299
-2012-06,Coimbra,968,1241
-2012-07,Portugal,787,1009
-2012-07,Lisboa,1535,1967
-2012-07,Porto,1038,1330
-2012-07,Coimbra,916,1174
-2012-08,Portugal,784,1006
-2012-08,Lisboa,1485,1906
-2012-08,Porto,1038,1332
-2012-08,Coimbra,881,1131
-2012-09,Portugal,784,1000
-2012-09,Lisboa,1495,1907
-2012-09,Porto,1038,1324
-2012-09,Coimbra,857,1093
-2012-10,Portugal,778,989
-2012-10,Lisboa,1560,1984
-2012-10,Porto,1029,1309
-2012-10,Coimbra,876,1114
-2012-11,Portugal,774,987
-2012-11,Lisboa,1552,1980
-2012-11,Porto,1005,1282
-2012-11,Coimbra,861,1098
-2012-12,Portugal,770,982
-2012-12,Lisboa,1546,1972
-2012-12,Porto,982,1253
-2012-12,Coimbra,907,1157
-2013-01,Portugal,759,980
-2013-01,Lisboa,1513,1954
-2013-01,Porto,955,1233
-2013-01,Coimbra,934,1206
-2013-02,Portugal,746,965
-2013-02,Lisboa,1515,1959
-2013-02,Porto,1001,1294
-2013-02,Coimbra,969,1253
-2013-03,Portugal,742,944
-2013-03,Lisboa,1497,1904
-2013-03,Porto,1097,1395
-2013-03,Coimbra,944,1201
-2013-04,Portugal,748,951
-2013-04,Lisboa,1497,1904
-2013-04,Porto,1097,1395
-2013-04,Coimbra,912,1160
-2013-05,Portugal,758,962
-2013-05,Lisboa,1469,1865
-2013-05,Porto,1034,1313
-2013-05,Coimbra,906,1150
-2013-06,Portugal,764,970
-2013-06,Lisboa,1443,1831
-2013-06,Porto,1026,1302
-2013-06,Coimbra,877,1113
-2013-07,Portugal,759,966
-2013-07,Lisboa,1465,1864
-2013-07,Porto,1025,1304
-2013-07,Coimbra,862,1097
-2013-08,Portugal,761,975
-2013-08,Lisboa,1480,1897
-2013-08,Porto,1000,1282
-2013-08,Coimbra,931,1193
-2013-09,Portugal,763,972
-2013-09,Lisboa,1520,1937
-2013-09,Porto,999,1273
-2013-09,Coimbra,949,1209
-2013-10,Portugal,765,975
-2013-10,Lisboa,1528,1948
-2013-10,Porto,999,1274
-2013-10,Coimbra,979,1248
-2013-11,Portugal,762,974
-2013-11,Lisboa,1516,1937
-2013-11,Porto,1025,1310
-2013-11,Coimbra,890,1137
-2013-12,Portugal,763,971
-2013-12,Lisboa,1503,1913
-2013-12,Porto,1039,1323
-2013-12,Coimbra,865,1101
-2014-01,Portugal,760,981
-2014-01,Lisboa,1477,1906
-2014-01,Porto,1070,1381
-2014-01,Coimbra,882,1138
-2014-02,Portugal,752,973
-2014-02,Lisboa,1458,1887
-2014-02,Porto,968,1253
-2014-02,Coimbra,962,1245
-2014-03,Portugal,739,944
-2014-03,Lisboa,1457,1860
-2014-03,Porto,954,1218
-2014-03,Coimbra,939,1199
-2014-04,Portugal,736,937
-2014-04,Lisboa,1459,1858
-2014-04,Porto,955,1216
-2014-04,Coimbra,827,1053
-2014-05,Portugal,738,941
-2014-05,Lisboa,1481,1889
-2014-05,Porto,1036,1321
-2014-05,Coimbra,767,978
-2014-06,Portugal,748,953
-2014-06,Lisboa,1463,1865
-2014-06,Porto,1069,1362
-2014-06,Coimbra,775,988
-2014-07,Portugal,763,979
-2014-07,Lisboa,1459,1872
-2014-07,Porto,1046,1342
-2014-07,Coimbra,813,1043
-2014-08,Portugal,775,997
-2014-08,Lisboa,1447,1861
-2014-08,Porto,965,1241
-2014-08,Coimbra,855,1100
-2014-09,Portugal,772,987
-2014-09,Lisboa,1450,1854
-2014-09,Porto,933,1193
-2014-09,Coimbra,894,1143
-2014-10,Portugal,756,964
-2014-10,Lisboa,1452,1851
-2014-10,Porto,960,1224
-2014-10,Coimbra,896,1142
-2014-11,Portugal,751,959
-2014-11,Lisboa,1463,1869
-2014-11,Porto,995,1271
-2014-11,Coimbra,922,1178
-2014-12,Portugal,751,959
-2014-12,Lisboa,1518,1939
-2014-12,Porto,1043,1333
-2014-12,Coimbra,894,1142
-2015-01,Portugal,756,980
-2015-01,Lisboa,1538,1993
-2015-01,Porto,1045,1354
-2015-01,Coimbra,896,1161
-2015-02,Portugal,756,980
-2015-02,Lisboa,1547,2006
-2015-02,Porto,1036,1344
-2015-02,Coimbra,857,1111
-2015-03,Portugal,756,962
-2015-03,Lisboa,1522,1937
-2015-03,Porto,991,1261
-2015-03,Coimbra,884,1125
-2015-04,Portugal,760,964
-2015-04,Lisboa,1527,1937
-2015-04,Porto,974,1236
-2015-04,Coimbra,913,1158
-2015-05,Portugal,768,970
-2015-05,Lisboa,1520,1920
-2015-05,Porto,982,1241
-2015-05,Coimbra,952,1203
-2015-06,Portugal,769,972
-2015-06,Lisboa,1529,1933
-2015-06,Porto,1039,1314
-2015-06,Coimbra,954,1206
-2015-07,Portugal,776,988
-2015-07,Lisboa,1529,1947
-2015-07,Porto,1045,1331
-2015-07,Coimbra,952,1212
-2015-08,Portugal,774,989
-2015-08,Lisboa,1546,1976
-2015-08,Porto,1063,1358
-2015-08,Coimbra,926,1183
-2015-09,Portugal,777,985
-2015-09,Lisboa,1567,1987
-2015-09,Porto,1042,1321
-2015-09,Coimbra,952,1207
-2015-10,Portugal,780,988
-2015-10,Lisboa,1584,2006
-2015-10,Porto,1069,1354
-2015-10,Coimbra,946,1198
-2015-11,Portugal,783,994
-2015-11,Lisboa,1601,2032
-2015-11,Porto,1105,1402
-2015-11,Coimbra,970,1231
-2015-12,Portugal,788,1003
-2015-12,Lisboa,1614,2054
-2015-12,Porto,1107,1409
-2015-12,Coimbra,932,1186
-2016-01,Portugal,785,1009
-2016-01,Lisboa,1643,2113
-2016-01,Porto,1121,1441
-2016-01,Coimbra,928,1193
-2016-02,Portugal,785,1014
-2016-02,Lisboa,1658,2142
-2016-02,Porto,1113,1438
-2016-02,Coimbra,882,1139
-2016-03,Portugal,788,998
-2016-03,Lisboa,1699,2153
-2016-03,Porto,1146,1452
-2016-03,Coimbra,903,1144
-2016-04,Portugal,794,1003
-2016-04,Lisboa,1689,2133
-2016-04,Porto,1112,1404
-2016-04,Coimbra,889,1123
-2016-05,Portugal,800,1007
-2016-05,Lisboa,1724,2171
-2016-05,Porto,1146,1443
-2016-05,Coimbra,906,1141
-2016-06,Portugal,803,1010
-2016-06,Lisboa,1745,2194
-2016-06,Porto,1128,1418
-2016-06,Coimbra,894,1124
-2016-07,Portugal,806,1020
-2016-07,Lisboa,1786,2261
-2016-07,Porto,1129,1429
-2016-07,Coimbra,904,1144
-2016-08,Portugal,814,1033
-2016-08,Lisboa,1830,2322
-2016-08,Porto,1130,1434
-2016-08,Coimbra,917,1163
-2016-09,Portugal,816,1028
-2016-09,Lisboa,1856,2338
-2016-09,Porto,1125,1417
-2016-09,Coimbra,930,1172
-2016-10,Portugal,820,1030
-2016-10,Lisboa,1859,2334
-2016-10,Porto,1184,1487
-2016-10,Coimbra,921,1156
-2016-11,Portugal,826,1042
-2016-11,Lisboa,1875,2366
-2016-11,Porto,1245,1571
-2016-11,Coimbra,905,1142
-2016-12,Portugal,833,1051
-2016-12,Lisboa,1905,2403
-2016-12,Porto,1281,1616
-2016-12,Coimbra,914,1153
-2017-01,Portugal,841,1067
-2017-01,Lisboa,1952,2477
-2017-01,Porto,1258,1596
-2017-01,Coimbra,929,1179
-2017-02,Portugal,847,1077
-2017-02,Lisboa,1984,2523
-2017-02,Porto,1258,1600
-2017-02,Coimbra,924,1175
-2017-03,Portugal,849,1061
-2017-03,Lisboa,2037,2546
-2017-03,Porto,1253,1566
-2017-03,Coimbra,904,1130
-2017-04,Portugal,854,1057
-2017-04,Lisboa,2064,2556
-2017-04,Porto,1263,1564
-2017-04,Coimbra,939,1163
-2017-05,Portugal,857,1064
-2017-05,Lisboa,2108,2616
-2017-05,Porto,1258,1561
-2017-05,Coimbra,972,1206
-2017-06,Portugal,860,1072
-2017-06,Lisboa,2126,2649
-2017-06,Porto,1296,1615
-2017-06,Coimbra,1007,1255
-2017-07,Portugal,861,1080
-2017-07,Lisboa,2173,2726
-2017-07,Porto,1305,1637
-2017-07,Coimbra,1032,1295
-2017-08,Portugal,868,1089
-2017-08,Lisboa,2218,2782
-2017-08,Porto,1314,1648
-2017-08,Coimbra,1019,1278
-2017-09,Portugal,881,1095
-2017-09,Lisboa,2271,2822
-2017-09,Porto,1283,1594
-2017-09,Coimbra,1021,1269
-2017-10,Portugal,886,1097
-2017-10,Lisboa,2313,2864
-2017-10,Porto,1334,1652
-2017-10,Coimbra,1011,1252
-2017-11,Portugal,889,1105
-2017-11,Lisboa,2380,2958
-2017-11,Porto,1385,1721
-2017-11,Coimbra,1043,1296
-2017-12,Portugal,891,1108
-2017-12,Lisboa,2444,3038
-2017-12,Porto,1430,1778
-2017-12,Coimbra,1053,1309
-2018-01,Portugal,902,1133
-2018-01,Lisboa,2483,3119
-2018-01,Porto,1448,1819
-2018-01,Coimbra,1073,1348
-2018-02,Portugal,911,1152
-2018-02,Lisboa,2531,3201
-2018-02,Porto,1469,1858
-2018-02,Coimbra,1061,1342
-2018-03,Portugal,920,1142
-2018-03,Lisboa,2610,3240
-2018-03,Porto,1504,1867
-2018-03,Coimbra,1055,1310
-2018-04,Portugal,924,1140
-2018-04,Lisboa,2668,3290
-2018-04,Porto,1495,1844
-2018-04,Coimbra,1040,1283
-2018-05,Portugal,929,1141
-2018-05,Lisboa,2727,3350
-2018-05,Porto,1505,1849
-2018-05,Coimbra,1010,1241
-2018-06,Portugal,932,1144
-2018-06,Lisboa,2727,3347
-2018-06,Porto,1508,1851
-2018-06,Coimbra,1023,1256
-2018-07,Portugal,941,1162
-2018-07,Lisboa,2750,3396
-2018-07,Porto,1553,1918
-2018-07,Coimbra,1036,1279
-2018-08,Portugal,951,1179
-2018-08,Lisboa,2755,3414
-2018-08,Porto,1588,1968
-2018-08,Coimbra,1044,1294
-2018-09,Portugal,959,1175
-2018-09,Lisboa,2798,3429
-2018-09,Porto,1635,2004
-2018-09,Coimbra,1052,1289
-2018-10,Portugal,967,1186
-2018-10,Lisboa,2800,3434
-2018-10,Porto,1667,2045
-2018-10,Coimbra,1051,1289
-2018-11,Portugal,968,1193
-2018-11,Lisboa,2802,3452
-2018-11,Porto,1713,2111
-2018-11,Coimbra,1049,1292
-2018-12,Portugal,977,1207
-2018-12,Lisboa,2846,3515
-2018-12,Porto,1782,2201
-2018-12,Coimbra,1030,1272
-2019-01,Portugal,983,1229
-2019-01,Lisboa,2851,3564
-2019-01,Porto,1803,2254
-2019-01,Coimbra,1037,1296
-2019-02,Portugal,1000,1253
-2019-02,Lisboa,2906,3641
-2019-02,Porto,1812,2270
-2019-02,Coimbra,1062,1330
-2019-03,Portugal,1006,1238
-2019-03,Lisboa,2880,3545
-2019-03,Porto,1796,2211
-2019-03,Coimbra,1082,1332
-2019-04,Portugal,1015,1242
-2019-04,Lisboa,2906,3557
-2019-04,Porto,1815,2221
-2019-04,Coimbra,1097,1343
-2019-05,Portugal,1023,1251
-2019-05,Lisboa,2880,3523
-2019-05,Porto,1835,2244
-2019-05,Coimbra,1131,1383
-2019-06,Portugal,1030,1259
-2019-06,Lisboa,2938,3592
-2019-06,Porto,1851,2263
-2019-06,Coimbra,1146,1401
-2019-07,Portugal,1044,1293
-2019-07,Lisboa,2944,3647
-2019-07,Porto,1854,2297
-2019-07,Coimbra,1190,1474
-2019-08,Portugal,1054,1307
-2019-08,Lisboa,3000,3721
-2019-08,Porto,1912,2372
-2019-08,Coimbra,1188,1474
-2019-09,Portugal,1066,1308
-2019-09,Lisboa,3021,3706
-2019-09,Porto,1927,2364
-2019-09,Coimbra,1200,1472
-2019-10,Portugal,1069,1311
-2019-10,Lisboa,3000,3679
-2019-10,Porto,1906,2338
-2019-10,Coimbra,1198,1469
-2019-11,Portugal,1076,1322
-2019-11,Lisboa,2989,3671
-2019-11,Porto,1936,2378
-2019-11,Coimbra,1193,1465
-2019-12,Portugal,1091,1342
-2019-12,Lisboa,3016,3709
-2019-12,Porto,1910,2349
-2019-12,Coimbra,1169,1438
-2020-01,Portugal,1103,1368
-2020-01,Lisboa,3061,3796
-2020-01,Porto,1906,2364
-2020-01,Coimbra,1169,1450
-2020-02,Portugal,1111,1387
-2020-02,Lisboa,3121,3895
-2020-02,Porto,1855,2315
-2020-02,Coimbra,1208,1508
-2020-03,Portugal,1110,1366
-2020-03,Lisboa,3133,3855
-2020-03,Porto,1889,2324
-2020-03,Coimbra,1222,1504
-2020-04,Portugal,1111,1363
-2020-04,Lisboa,3176,3895
-2020-04,Porto,1958,2402
-2020-04,Coimbra,1209,1483
-2020-05,Portugal,1114,1373
-2020-05,Lisboa,3084,3800
-2020-05,Porto,1965,2421
-2020-05,Coimbra,1191,1467
-2020-06,Portugal,1119,1367
-2020-06,Lisboa,3010,3676
-2020-06,Porto,1943,2373
-2020-06,Coimbra,1196,1461
-2020-07,Portugal,1127,1394
-2020-07,Lisboa,3005,3718
-2020-07,Porto,1928,2385
-2020-07,Coimbra,1183,1464
-2020-08,Portugal,1128,1399
-2020-08,Lisboa,3070,3808
-2020-08,Porto,1927,2390
-2020-08,Coimbra,1167,1448
-2020-09,Portugal,1128,1386
-2020-09,Lisboa,3080,3784
-2020-09,Porto,1972,2423
-2020-09,Coimbra,1172,1440
-2020-10,Portugal,1131,1388
-2020-10,Lisboa,3037,3727
-2020-10,Porto,1951,2394
-2020-10,Coimbra,1188,1458
-2020-11,Portugal,1144,1408
-2020-11,Lisboa,3015,3711
-2020-11,Porto,1982,2440
-2020-11,Coimbra,1203,1481
-2020-12,Portugal,1156,1425
-2020-12,Lisboa,2990,3686
-2020-12,Porto,2023,2494
-2020-12,Coimbra,1205,1485
-2021-01,Portugal,1170,1447
-2021-01,Lisboa,2990,3697
-2021-01,Porto,2060,2547
-2021-01,Coimbra,1219,1507
-2021-02,Portugal,1174,1458
-2021-02,Lisboa,2952,3667
-2021-02,Porto,2000,2484
-2021-02,Coimbra,1227,1524
-2021-03,Portugal,1187,1454
-2021-03,Lisboa,3013,3691
-2021-03,Porto,1984,2430
-2021-03,Coimbra,1204,1475
-2021-04,Portugal,1200,1464
-2021-04,Lisboa,3053,3724
-2021-04,Porto,2015,2458
-2021-04,Coimbra,1179,1438
-2021-05,Portugal,1212,1475
-2021-05,Lisboa,3081,3749
-2021-05,Porto,2080,2531
-2021-05,Coimbra,1194,1453
-2021-06,Portugal,1215,1476
-2021-06,Lisboa,3092,3757
-2021-06,Porto,2074,2520
-2021-06,Coimbra,1196,1453
-2021-07,Portugal,1221,1489
-2021-07,Lisboa,3094,3773
-2021-07,Porto,2076,2531
-2021-07,Coimbra,1200,1463
-2021-08,Portugal,1221,1492
-2021-08,Lisboa,3114,3805
-2021-08,Porto,2081,2542
-2021-08,Coimbra,1200,1466
-2021-09,Portugal,1236,1496
-2021-09,Lisboa,3154,3818
-2021-09,Porto,2104,2547
-2021-09,Coimbra,1220,1477
-2021-10,Portugal,1251,1508
-2021-10,Lisboa,3145,3790
-2021-10,Porto,2092,2521
-2021-10,Coimbra,1286,1550
-2021-11,Portugal,1272,1526
-2021-11,Lisboa,3165,3798
-2021-11,Porto,2088,2505
-2021-11,Coimbra,1277,1532
-2021-12,Portugal,1285,1542
-2021-12,Lisboa,3215,3857
-2021-12,Porto,2116,2539
-2021-12,Coimbra,1222,1466
-2022-01,Portugal,1292,1546
-2022-01,Lisboa,3277,3921
-2022-01,Porto,2147,2569
-2022-01,Coimbra,1233,1475
-2022-02,Portugal,1314,1566
-2022-02,Lisboa,3363,4009
-2022-02,Porto,2208,2632
-2022-02,Coimbra,1299,1549
-2022-03,Portugal,1331,1548
-2022-03,Lisboa,3359,3906
-2022-03,Porto,2261,2629
-2022-03,Coimbra,1313,1527
-2022-04,Portugal,1356,1543
-2022-04,Lisboa,3378,3844
-2022-04,Porto,2307,2625
-2022-04,Coimbra,1323,1505
-2022-05,Portugal,1380,1555
-2022-05,Lisboa,3377,3805
-2022-05,Porto,2350,2648
-2022-05,Coimbra,1331,1500
-2022-06,Portugal,1407,1572
-2022-06,Lisboa,3429,3832
-2022-06,Porto,2342,2617
-2022-06,Coimbra,1355,1514
-2022-07,Portugal,1417,1584
-2022-07,Lisboa,3484,3895
-2022-07,Porto,2327,2602
-2022-07,Coimbra,1407,1573
-2022-08,Portugal,1414,1586
-2022-08,Lisboa,3471,3893
-2022-08,Porto,2336,2620
-2022-08,Coimbra,1390,1559
-2022-09,Portugal,1429,1583
-2022-09,Lisboa,3513,3892
-2022-09,Porto,2434,2697
-2022-09,Coimbra,1404,1555
-2022-10,Portugal,1420,1554
-2022-10,Lisboa,3536,3869
-2022-10,Porto,2486,2720
-2022-10,Coimbra,1380,1510
-2022-11,Portugal,1449,1582
-2022-11,Lisboa,3671,4007
-2022-11,Porto,2617,2856
-2022-11,Coimbra,1471,1606
-2022-12,Portugal,1458,1596
-2022-12,Lisboa,3731,4084
-2022-12,Porto,2646,2897
-2022-12,Coimbra,1503,1645
-2023-01,Portugal,1485,1640
-2023-01,Lisboa,3770,4163
-2023-01,Porto,2667,2945
-2023-01,Coimbra,1540,1700
-2023-02,Portugal,1478,1628
-2023-02,Lisboa,3756,4136
-2023-02,Porto,2575,2836
-2023-02,Coimbra,1452,1599
-2023-03,Portugal,1483,1605
-2023-03,Lisboa,3657,3958
-2023-03,Porto,2500,2706
-2023-03,Coimbra,1418,1535
-2023-04,Portugal,1491,1605
-2023-04,Lisboa,3636,3914
-2023-04,Porto,2390,2573
-2023-04,Coimbra,1269,1366
-2023-05,Portugal,1510,1636
-2023-05,Lisboa,3662,3968
-2023-05,Porto,2408,2609
-2023-05,Coimbra,1410,1528
-2023-06,Portugal,1518,1641
-2023-06,Lisboa,3708,4008
-2023-06,Porto,2455,2654
-2023-06,Coimbra,1476,1595
-2023-07,Portugal,1525,1654
-2023-07,Lisboa,3712,4027
-2023-07,Porto,2502,2714
-2023-07,Coimbra,1492,1618
-2023-08,Portugal,1538,1663
-2023-08,Lisboa,3736,4040
-2023-08,Porto,2537,2743
-2023-08,Coimbra,1474,1594
-2023-09,Portugal,1541,1648
-2023-09,Lisboa,3728,3988
-2023-09,Porto,2520,2695
-2023-09,Coimbra,1474,1577
-2023-10,Portugal,1536,1646
-2023-10,Lisboa,3699,3964
-2023-10,Porto,2482,2660
-2023-10,Coimbra,1495,1602
-2023-11,Portugal,1530,1645
-2023-11,Lisboa,3667,3942
-2023-11,Porto,2328,2502
-2023-11,Coimbra,1493,1605
-2023-12,Portugal,1536,1658
-2023-12,Lisboa,3646,3935
-2023-12,Porto,2344,2530
-2023-12,Coimbra,1470,1587
-2024-01,Portugal,1550,1673
-2024-01,Lisboa,3669,3960
-2024-01,Porto,2359,2546
-2024-01,Coimbra,1489,1607
-2024-02,Portugal,1560,1683
-2024-02,Lisboa,3672,3962
-2024-02,Porto,2403,2593
-2024-02,Coimbra,1500,1618
-2024-03,Portugal,1580,1672
-2024-03,Lisboa,3675,3889
-2024-03,Porto,2427,2568
-2024-03,Coimbra,1500,1587
-2024-04,Portugal,1596,1681
-2024-04,Lisboa,3740,3939
-2024-04,Porto,2459,2590
-2024-04,Coimbra,1500,1580
-2024-05,Portugal,1610,1693
-2024-05,Lisboa,3750,3943
-2024-05,Porto,2577,2709
-2024-05,Coimbra,1472,1548
-2024-06,Portugal,1618,1701
-2024-06,Lisboa,3782,3977
-2024-06,Porto,2605,2739
-2024-06,Coimbra,1485,1561
-2024-07,Portugal,1638,1733
-2024-07,Lisboa,3792,4012
-2024-07,Porto,2635,2788
-2024-07,Coimbra,1528,1617
-2024-08,Portugal,1664,1766
-2024-08,Lisboa,3817,4052
-2024-08,Porto,2599,2759
-2024-08,Coimbra,1542,1637
-2024-09,Portugal,1695,1776
-2024-09,Lisboa,3821,4004
-2024-09,Porto,2597,2722
-2024-09,Coimbra,1591,1667
-2024-10,Portugal,1721,1802
-2024-10,Lisboa,3876,4059
-2024-10,Porto,2606,2729
-2024-10,Coimbra,1600,1676
-2024-11,Portugal,1740,1825
-2024-11,Lisboa,3922,4114
-2024-11,Porto,2655,2785
-2024-11,Coimbra,1637,1717
-2024-12,Portugal,1747,1831
-2024-12,Lisboa,3974,4164
-2024-12,Porto,2665,2793
-2024-12,Coimbra,1631,1709
-2025-01,Portugal,1774,1867
-2025-01,Lisboa,4000,4210
-2025-01,Porto,2688,2829
-2025-01,Coimbra,1643,1729
-2025-02,Portugal,1810,1907
-2025-02,Lisboa,4050,4268
-2025-02,Porto,2721,2867
-2025-02,Coimbra,1692,1783
-2025-03,Portugal,1847,1919
-2025-03,Lisboa,4108,4268
-2025-03,Porto,2800,2909
-2025-03,Coimbra,1760,1829
-2025-04,Portugal,1866,1925
-2025-04,Lisboa,4199,4331
-2025-04,Porto,2809,2898
-2025-04,Coimbra,1817,1874
-2025-05,Portugal,1886,1939
-2025-05,Lisboa,4242,4362
-2025-05,Porto,2809,2888
-2025-05,Coimbra,1826,1877
-2025-06,Portugal,1911,1963
-2025-06,Lisboa,4266,4382
-2025-06,Porto,2836,2913
-2025-06,Coimbra,1886,1937
-2025-07,Portugal,1945,2005
-2025-07,Lisboa,4313,4445
-2025-07,Porto,2974,3065
-2025-07,Coimbra,1863,1920
-2025-08,Portugal,1965,2030
-2025-08,Lisboa,4394,4539
-2025-08,Porto,3082,3184
-2025-08,Coimbra,1885,1947
-2025-09,Portugal,1995,2042
-2025-09,Lisboa,4432,4536
-2025-09,Porto,3093,3165
-2025-09,Coimbra,1884,1928
-2025-10,Portugal,2025,2072
-2025-10,Lisboa,4444,4548
-2025-10,Porto,3116,3189
-2025-10,Coimbra,1884,1928
-2025-11,Portugal,2060,2114
-2025-11,Lisboa,4498,4616
-2025-11,Porto,3081,3162
-2025-11,Coimbra,1897,1947
-2025-12,Portugal,2081,2134
-2025-12,Lisboa,4558,4674
-2025-12,Porto,3118,3197
-2025-12,Coimbra,1900,1948
-2026-01,Portugal,2105,2174
-2026-01,Lisboa,4639,4791
-2026-01,Porto,3090,3191
-2026-01,Coimbra,1921,1984
-2026-02,Portugal,2122,2190
-2026-02,Lisboa,4640,4789
-2026-02,Porto,3159,3260
-2026-02,Coimbra,1909,1970
-2026-03,Portugal,2151,2176
-2026-03,Lisboa,4621,4674
-2026-03,Porto,3247,3285
-2026-03,Coimbra,1936,1958
-2026-04,Portugal,2174,2170
-2026-04,Lisboa,4641,4632
-2026-04,Porto,3294,3288
-2026-04,Coimbra,1950,1946
-2026-05,Portugal,2208,2198
-2026-05,Lisboa,4717,4696
-2026-05,Porto,3300,3286
-2026-05,Coimbra,1992,1983
-2026-06,Portugal,2228,2217
-2026-06,Lisboa,4800,4776
-2026-06,Porto,3332,3316
-2026-06,Coimbra,2025,2015
-2026-07,Portugal,2240,2241
-2026-07,Lisboa,4813,4815
-2026-07,Porto,3356,3357
-2026-07,Coimbra,2073,2074
-2026-08,Portugal,2254,2254
-2026-08,Lisboa,4771,4771
-2026-08,Porto,3333,3333
-2026-08,Coimbra,2100,2100
+mes,local,eur_m2_nominal,eur_m2_real_ago2026,fonte
+2011-01,Portugal,877,1175,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-01,Lisboa,1705,2283,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-01,Porto,1067,1429,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-01,Coimbra,972,1302,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-02,Portugal,887,1188,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-02,Lisboa,1742,2333,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-02,Porto,1068,1430,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-02,Coimbra,992,1329,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-03,Portugal,898,1184,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-03,Lisboa,1781,2348,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-03,Porto,1128,1487,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-03,Coimbra,988,1302,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-04,Portugal,900,1181,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-04,Lisboa,1799,2361,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-04,Porto,1100,1444,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-04,Coimbra,989,1298,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-05,Portugal,889,1167,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-05,Lisboa,1764,2317,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-05,Porto,1096,1439,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-05,Coimbra,981,1288,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-06,Portugal,872,1148,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-06,Lisboa,1713,2255,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-06,Porto,986,1298,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-06,Coimbra,997,1312,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-07,Portugal,859,1132,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-07,Lisboa,1655,2180,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-07,Porto,1035,1363,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-07,Coimbra,1015,1337,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-08,Portugal,852,1127,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-08,Lisboa,1640,2170,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-08,Porto,1063,1406,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-08,Coimbra,1009,1335,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-09,Portugal,844,1108,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-09,Lisboa,1624,2131,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-09,Porto,1152,1512,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-09,Coimbra,985,1293,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-10,Portugal,833,1082,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-10,Lisboa,1633,2121,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-10,Porto,1063,1381,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-10,Coimbra,927,1204,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-11,Portugal,829,1077,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-11,Lisboa,1634,2124,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-11,Porto,1032,1341,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-11,Coimbra,941,1223,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-12,Portugal,818,1063,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-12,Lisboa,1640,2132,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-12,Porto,1027,1335,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-12,Coimbra,995,1293,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-01,Portugal,809,1047,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-01,Lisboa,1602,2073,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-01,Porto,1012,1309,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-01,Coimbra,1013,1311,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-02,Portugal,810,1047,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-02,Lisboa,1632,2110,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-02,Porto,1009,1304,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-02,Coimbra,956,1236,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-03,Portugal,811,1036,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-03,Lisboa,1597,2041,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-03,Porto,1009,1289,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-03,Coimbra,905,1156,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-04,Portugal,814,1037,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-04,Lisboa,1629,2076,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-04,Porto,1013,1291,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-04,Coimbra,912,1162,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-05,Portugal,800,1023,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-05,Lisboa,1590,2033,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-05,Porto,1013,1295,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-05,Coimbra,912,1166,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-06,Portugal,791,1014,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-06,Lisboa,1592,2040,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-06,Porto,1014,1299,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-06,Coimbra,968,1241,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-07,Portugal,787,1009,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-07,Lisboa,1535,1967,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-07,Porto,1038,1330,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-07,Coimbra,916,1174,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-08,Portugal,784,1006,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-08,Lisboa,1485,1906,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-08,Porto,1038,1332,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-08,Coimbra,881,1131,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-09,Portugal,784,1000,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-09,Lisboa,1495,1907,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-09,Porto,1038,1324,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-09,Coimbra,857,1093,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-10,Portugal,778,989,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-10,Lisboa,1560,1984,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-10,Porto,1029,1309,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-10,Coimbra,876,1114,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-11,Portugal,774,987,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-11,Lisboa,1552,1980,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-11,Porto,1005,1282,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-11,Coimbra,861,1098,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-12,Portugal,770,982,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-12,Lisboa,1546,1972,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-12,Porto,982,1253,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-12,Coimbra,907,1157,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-01,Portugal,759,980,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-01,Lisboa,1513,1954,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-01,Porto,955,1233,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-01,Coimbra,934,1206,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-02,Portugal,746,965,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-02,Lisboa,1515,1959,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-02,Porto,1001,1294,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-02,Coimbra,969,1253,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-03,Portugal,742,944,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-03,Lisboa,1497,1904,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-03,Porto,1097,1395,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-03,Coimbra,944,1201,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-04,Portugal,748,951,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-04,Lisboa,1497,1904,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-04,Porto,1097,1395,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-04,Coimbra,912,1160,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-05,Portugal,758,962,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-05,Lisboa,1469,1865,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-05,Porto,1034,1313,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-05,Coimbra,906,1150,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-06,Portugal,764,970,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-06,Lisboa,1443,1831,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-06,Porto,1026,1302,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-06,Coimbra,877,1113,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-07,Portugal,759,966,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-07,Lisboa,1465,1864,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-07,Porto,1025,1304,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-07,Coimbra,862,1097,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-08,Portugal,761,975,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-08,Lisboa,1480,1897,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-08,Porto,1000,1282,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-08,Coimbra,931,1193,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-09,Portugal,763,972,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-09,Lisboa,1520,1937,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-09,Porto,999,1273,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-09,Coimbra,949,1209,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-10,Portugal,765,975,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-10,Lisboa,1528,1948,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-10,Porto,999,1274,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-10,Coimbra,979,1248,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-11,Portugal,762,974,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-11,Lisboa,1516,1937,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-11,Porto,1025,1310,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-11,Coimbra,890,1137,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-12,Portugal,763,971,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-12,Lisboa,1503,1913,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-12,Porto,1039,1323,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-12,Coimbra,865,1101,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-01,Portugal,760,981,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-01,Lisboa,1477,1906,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-01,Porto,1070,1381,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-01,Coimbra,882,1138,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-02,Portugal,752,973,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-02,Lisboa,1458,1887,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-02,Porto,968,1253,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-02,Coimbra,962,1245,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-03,Portugal,739,944,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-03,Lisboa,1457,1860,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-03,Porto,954,1218,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-03,Coimbra,939,1199,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-04,Portugal,736,937,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-04,Lisboa,1459,1858,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-04,Porto,955,1216,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-04,Coimbra,827,1053,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-05,Portugal,738,941,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-05,Lisboa,1481,1889,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-05,Porto,1036,1321,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-05,Coimbra,767,978,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-06,Portugal,748,953,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-06,Lisboa,1463,1865,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-06,Porto,1069,1362,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-06,Coimbra,775,988,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-07,Portugal,763,979,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-07,Lisboa,1459,1872,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-07,Porto,1046,1342,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-07,Coimbra,813,1043,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-08,Portugal,775,997,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-08,Lisboa,1447,1861,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-08,Porto,965,1241,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-08,Coimbra,855,1100,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-09,Portugal,772,987,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-09,Lisboa,1450,1854,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-09,Porto,933,1193,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-09,Coimbra,894,1143,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-10,Portugal,756,964,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-10,Lisboa,1452,1851,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-10,Porto,960,1224,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-10,Coimbra,896,1142,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-11,Portugal,751,959,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-11,Lisboa,1463,1869,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-11,Porto,995,1271,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-11,Coimbra,922,1178,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-12,Portugal,751,959,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-12,Lisboa,1518,1939,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-12,Porto,1043,1333,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-12,Coimbra,894,1142,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-01,Portugal,756,980,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-01,Lisboa,1538,1993,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-01,Porto,1045,1354,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-01,Coimbra,896,1161,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-02,Portugal,756,980,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-02,Lisboa,1547,2006,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-02,Porto,1036,1344,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-02,Coimbra,857,1111,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-03,Portugal,756,962,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-03,Lisboa,1522,1937,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-03,Porto,991,1261,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-03,Coimbra,884,1125,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-04,Portugal,760,964,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-04,Lisboa,1527,1937,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-04,Porto,974,1236,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-04,Coimbra,913,1158,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-05,Portugal,768,970,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-05,Lisboa,1520,1920,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-05,Porto,982,1241,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-05,Coimbra,952,1203,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-06,Portugal,769,972,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-06,Lisboa,1529,1933,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-06,Porto,1039,1314,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-06,Coimbra,954,1206,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-07,Portugal,776,988,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-07,Lisboa,1529,1947,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-07,Porto,1045,1331,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-07,Coimbra,952,1212,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-08,Portugal,774,989,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-08,Lisboa,1546,1976,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-08,Porto,1063,1358,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-08,Coimbra,926,1183,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-09,Portugal,777,985,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-09,Lisboa,1567,1987,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-09,Porto,1042,1321,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-09,Coimbra,952,1207,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-10,Portugal,780,988,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-10,Lisboa,1584,2006,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-10,Porto,1069,1354,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-10,Coimbra,946,1198,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-11,Portugal,783,994,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-11,Lisboa,1601,2032,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-11,Porto,1105,1402,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-11,Coimbra,970,1231,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-12,Portugal,788,1003,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-12,Lisboa,1614,2054,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-12,Porto,1107,1409,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-12,Coimbra,932,1186,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-01,Portugal,785,1009,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-01,Lisboa,1643,2113,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-01,Porto,1121,1441,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-01,Coimbra,928,1193,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-02,Portugal,785,1014,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-02,Lisboa,1658,2142,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-02,Porto,1113,1438,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-02,Coimbra,882,1139,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-03,Portugal,788,998,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-03,Lisboa,1699,2153,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-03,Porto,1146,1452,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-03,Coimbra,903,1144,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-04,Portugal,794,1003,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-04,Lisboa,1689,2133,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-04,Porto,1112,1404,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-04,Coimbra,889,1123,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-05,Portugal,800,1007,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-05,Lisboa,1724,2171,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-05,Porto,1146,1443,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-05,Coimbra,906,1141,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-06,Portugal,803,1010,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-06,Lisboa,1745,2194,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-06,Porto,1128,1418,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-06,Coimbra,894,1124,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-07,Portugal,806,1020,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-07,Lisboa,1786,2261,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-07,Porto,1129,1429,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-07,Coimbra,904,1144,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-08,Portugal,814,1033,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-08,Lisboa,1830,2322,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-08,Porto,1130,1434,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-08,Coimbra,917,1163,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-09,Portugal,816,1028,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-09,Lisboa,1856,2338,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-09,Porto,1125,1417,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-09,Coimbra,930,1172,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-10,Portugal,820,1030,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-10,Lisboa,1859,2334,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-10,Porto,1184,1487,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-10,Coimbra,921,1156,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-11,Portugal,826,1042,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-11,Lisboa,1875,2366,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-11,Porto,1245,1571,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-11,Coimbra,905,1142,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-12,Portugal,833,1051,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-12,Lisboa,1905,2403,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-12,Porto,1281,1616,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-12,Coimbra,914,1153,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-01,Portugal,841,1067,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-01,Lisboa,1952,2477,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-01,Porto,1258,1596,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-01,Coimbra,929,1179,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-02,Portugal,847,1077,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-02,Lisboa,1984,2523,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-02,Porto,1258,1600,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-02,Coimbra,924,1175,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-03,Portugal,849,1061,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-03,Lisboa,2037,2546,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-03,Porto,1253,1566,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-03,Coimbra,904,1130,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-04,Portugal,854,1057,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-04,Lisboa,2064,2556,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-04,Porto,1263,1564,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-04,Coimbra,939,1163,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-05,Portugal,857,1064,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-05,Lisboa,2108,2616,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-05,Porto,1258,1561,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-05,Coimbra,972,1206,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-06,Portugal,860,1072,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-06,Lisboa,2126,2649,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-06,Porto,1296,1615,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-06,Coimbra,1007,1255,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-07,Portugal,861,1080,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-07,Lisboa,2173,2726,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-07,Porto,1305,1637,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-07,Coimbra,1032,1295,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-08,Portugal,868,1089,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-08,Lisboa,2218,2782,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-08,Porto,1314,1648,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-08,Coimbra,1019,1278,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-09,Portugal,881,1095,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-09,Lisboa,2271,2822,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-09,Porto,1283,1594,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-09,Coimbra,1021,1269,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-10,Portugal,886,1097,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-10,Lisboa,2313,2864,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-10,Porto,1334,1652,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-10,Coimbra,1011,1252,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-11,Portugal,889,1105,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-11,Lisboa,2380,2958,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-11,Porto,1385,1721,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-11,Coimbra,1043,1296,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-12,Portugal,891,1108,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-12,Lisboa,2444,3038,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-12,Porto,1430,1778,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-12,Coimbra,1053,1309,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-01,Portugal,902,1133,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-01,Lisboa,2483,3119,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-01,Porto,1448,1819,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-01,Coimbra,1073,1348,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-02,Portugal,911,1152,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-02,Lisboa,2531,3201,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-02,Porto,1469,1858,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-02,Coimbra,1061,1342,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-03,Portugal,920,1142,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-03,Lisboa,2610,3240,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-03,Porto,1504,1867,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-03,Coimbra,1055,1310,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-04,Portugal,924,1140,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-04,Lisboa,2668,3290,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-04,Porto,1495,1844,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-04,Coimbra,1040,1283,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-05,Portugal,929,1141,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-05,Lisboa,2727,3350,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-05,Porto,1505,1849,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-05,Coimbra,1010,1241,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-06,Portugal,932,1144,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-06,Lisboa,2727,3347,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-06,Porto,1508,1851,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-06,Coimbra,1023,1256,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-07,Portugal,941,1162,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-07,Lisboa,2750,3396,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-07,Porto,1553,1918,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-07,Coimbra,1036,1279,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-08,Portugal,951,1179,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-08,Lisboa,2755,3414,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-08,Porto,1588,1968,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-08,Coimbra,1044,1294,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-09,Portugal,959,1175,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-09,Lisboa,2798,3429,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-09,Porto,1635,2004,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-09,Coimbra,1052,1289,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-10,Portugal,967,1186,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-10,Lisboa,2800,3434,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-10,Porto,1667,2045,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-10,Coimbra,1051,1289,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-11,Portugal,968,1193,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-11,Lisboa,2802,3452,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-11,Porto,1713,2111,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-11,Coimbra,1049,1292,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-12,Portugal,977,1207,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-12,Lisboa,2846,3515,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-12,Porto,1782,2201,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-12,Coimbra,1030,1272,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-01,Portugal,983,1229,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-01,Lisboa,2851,3564,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-01,Porto,1803,2254,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-01,Coimbra,1037,1296,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-02,Portugal,1000,1253,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-02,Lisboa,2906,3641,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-02,Porto,1812,2270,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-02,Coimbra,1062,1330,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-03,Portugal,1006,1238,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-03,Lisboa,2880,3545,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-03,Porto,1796,2211,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-03,Coimbra,1082,1332,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-04,Portugal,1015,1242,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-04,Lisboa,2906,3557,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-04,Porto,1815,2221,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-04,Coimbra,1097,1343,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-05,Portugal,1023,1251,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-05,Lisboa,2880,3523,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-05,Porto,1835,2244,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-05,Coimbra,1131,1383,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-06,Portugal,1030,1259,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-06,Lisboa,2938,3592,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-06,Porto,1851,2263,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-06,Coimbra,1146,1401,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-07,Portugal,1044,1293,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-07,Lisboa,2944,3647,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-07,Porto,1854,2297,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-07,Coimbra,1190,1474,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-08,Portugal,1054,1307,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-08,Lisboa,3000,3721,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-08,Porto,1912,2372,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-08,Coimbra,1188,1474,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-09,Portugal,1066,1308,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-09,Lisboa,3021,3706,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-09,Porto,1927,2364,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-09,Coimbra,1200,1472,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-10,Portugal,1069,1311,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-10,Lisboa,3000,3679,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-10,Porto,1906,2338,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-10,Coimbra,1198,1469,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-11,Portugal,1076,1322,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-11,Lisboa,2989,3671,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-11,Porto,1936,2378,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-11,Coimbra,1193,1465,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-12,Portugal,1091,1342,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-12,Lisboa,3016,3709,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-12,Porto,1910,2349,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-12,Coimbra,1169,1438,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-01,Portugal,1103,1368,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-01,Lisboa,3061,3796,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-01,Porto,1906,2364,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-01,Coimbra,1169,1450,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-02,Portugal,1111,1387,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-02,Lisboa,3121,3895,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-02,Porto,1855,2315,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-02,Coimbra,1208,1508,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-03,Portugal,1110,1366,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-03,Lisboa,3133,3855,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-03,Porto,1889,2324,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-03,Coimbra,1222,1504,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-04,Portugal,1111,1363,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-04,Lisboa,3176,3895,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-04,Porto,1958,2402,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-04,Coimbra,1209,1483,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-05,Portugal,1114,1373,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-05,Lisboa,3084,3800,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-05,Porto,1965,2421,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-05,Coimbra,1191,1467,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-06,Portugal,1119,1367,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-06,Lisboa,3010,3676,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-06,Porto,1943,2373,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-06,Coimbra,1196,1461,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-07,Portugal,1127,1394,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-07,Lisboa,3005,3718,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-07,Porto,1928,2385,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-07,Coimbra,1183,1464,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-08,Portugal,1128,1399,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-08,Lisboa,3070,3808,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-08,Porto,1927,2390,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-08,Coimbra,1167,1448,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-09,Portugal,1128,1386,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-09,Lisboa,3080,3784,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-09,Porto,1972,2423,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-09,Coimbra,1172,1440,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-10,Portugal,1131,1388,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-10,Lisboa,3037,3727,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-10,Porto,1951,2394,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-10,Coimbra,1188,1458,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-11,Portugal,1144,1408,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-11,Lisboa,3015,3711,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-11,Porto,1982,2440,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-11,Coimbra,1203,1481,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-12,Portugal,1156,1425,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-12,Lisboa,2990,3686,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-12,Porto,2023,2494,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-12,Coimbra,1205,1485,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-01,Portugal,1170,1447,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-01,Lisboa,2990,3697,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-01,Porto,2060,2547,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-01,Coimbra,1219,1507,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-02,Portugal,1174,1458,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-02,Lisboa,2952,3667,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-02,Porto,2000,2484,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-02,Coimbra,1227,1524,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-03,Portugal,1187,1454,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-03,Lisboa,3013,3691,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-03,Porto,1984,2430,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-03,Coimbra,1204,1475,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-04,Portugal,1200,1464,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-04,Lisboa,3053,3724,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-04,Porto,2015,2458,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-04,Coimbra,1179,1438,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-05,Portugal,1212,1475,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-05,Lisboa,3081,3749,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-05,Porto,2080,2531,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-05,Coimbra,1194,1453,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-06,Portugal,1215,1476,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-06,Lisboa,3092,3757,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-06,Porto,2074,2520,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-06,Coimbra,1196,1453,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-07,Portugal,1221,1489,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-07,Lisboa,3094,3773,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-07,Porto,2076,2531,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-07,Coimbra,1200,1463,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-08,Portugal,1221,1492,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-08,Lisboa,3114,3805,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-08,Porto,2081,2542,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-08,Coimbra,1200,1466,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-09,Portugal,1236,1496,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-09,Lisboa,3154,3818,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-09,Porto,2104,2547,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-09,Coimbra,1220,1477,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-10,Portugal,1251,1508,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-10,Lisboa,3145,3790,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-10,Porto,2092,2521,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-10,Coimbra,1286,1550,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-11,Portugal,1272,1526,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-11,Lisboa,3165,3798,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-11,Porto,2088,2505,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-11,Coimbra,1277,1532,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-12,Portugal,1285,1542,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-12,Lisboa,3215,3857,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-12,Porto,2116,2539,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-12,Coimbra,1222,1466,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-01,Portugal,1292,1546,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-01,Lisboa,3277,3921,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-01,Porto,2147,2569,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-01,Coimbra,1233,1475,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-02,Portugal,1314,1566,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-02,Lisboa,3363,4009,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-02,Porto,2208,2632,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-02,Coimbra,1299,1549,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-03,Portugal,1331,1548,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-03,Lisboa,3359,3906,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-03,Porto,2261,2629,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-03,Coimbra,1313,1527,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-04,Portugal,1356,1543,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-04,Lisboa,3378,3844,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-04,Porto,2307,2625,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-04,Coimbra,1323,1505,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-05,Portugal,1380,1555,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-05,Lisboa,3377,3805,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-05,Porto,2350,2648,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-05,Coimbra,1331,1500,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-06,Portugal,1407,1572,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-06,Lisboa,3429,3832,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-06,Porto,2342,2617,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-06,Coimbra,1355,1514,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-07,Portugal,1417,1584,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-07,Lisboa,3484,3895,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-07,Porto,2327,2602,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-07,Coimbra,1407,1573,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-08,Portugal,1414,1586,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-08,Lisboa,3471,3893,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-08,Porto,2336,2620,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-08,Coimbra,1390,1559,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-09,Portugal,1429,1583,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-09,Lisboa,3513,3892,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-09,Porto,2434,2697,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-09,Coimbra,1404,1555,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-10,Portugal,1420,1554,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-10,Lisboa,3536,3869,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-10,Porto,2486,2720,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-10,Coimbra,1380,1510,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-11,Portugal,1449,1582,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-11,Lisboa,3671,4007,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-11,Porto,2617,2856,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-11,Coimbra,1471,1606,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-12,Portugal,1458,1596,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-12,Lisboa,3731,4084,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-12,Porto,2646,2897,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-12,Coimbra,1503,1645,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-01,Portugal,1485,1640,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-01,Lisboa,3770,4163,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-01,Porto,2667,2945,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-01,Coimbra,1540,1700,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-02,Portugal,1478,1628,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-02,Lisboa,3756,4136,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-02,Porto,2575,2836,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-02,Coimbra,1452,1599,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-03,Portugal,1483,1605,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-03,Lisboa,3657,3958,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-03,Porto,2500,2706,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-03,Coimbra,1418,1535,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-04,Portugal,1491,1605,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-04,Lisboa,3636,3914,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-04,Porto,2390,2573,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-04,Coimbra,1269,1366,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-05,Portugal,1510,1636,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-05,Lisboa,3662,3968,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-05,Porto,2408,2609,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-05,Coimbra,1410,1528,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-06,Portugal,1518,1641,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-06,Lisboa,3708,4008,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-06,Porto,2455,2654,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-06,Coimbra,1476,1595,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-07,Portugal,1525,1654,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-07,Lisboa,3712,4027,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-07,Porto,2502,2714,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-07,Coimbra,1492,1618,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-08,Portugal,1538,1663,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-08,Lisboa,3736,4040,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-08,Porto,2537,2743,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-08,Coimbra,1474,1594,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-09,Portugal,1541,1648,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-09,Lisboa,3728,3988,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-09,Porto,2520,2695,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-09,Coimbra,1474,1577,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-10,Portugal,1536,1646,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-10,Lisboa,3699,3964,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-10,Porto,2482,2660,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-10,Coimbra,1495,1602,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-11,Portugal,1530,1645,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-11,Lisboa,3667,3942,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-11,Porto,2328,2502,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-11,Coimbra,1493,1605,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-12,Portugal,1536,1658,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-12,Lisboa,3646,3935,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-12,Porto,2344,2530,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-12,Coimbra,1470,1587,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-01,Portugal,1550,1673,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-01,Lisboa,3669,3960,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-01,Porto,2359,2546,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-01,Coimbra,1489,1607,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-02,Portugal,1560,1683,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-02,Lisboa,3672,3962,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-02,Porto,2403,2593,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-02,Coimbra,1500,1618,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-03,Portugal,1580,1672,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-03,Lisboa,3675,3889,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-03,Porto,2427,2568,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-03,Coimbra,1500,1587,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-04,Portugal,1596,1681,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-04,Lisboa,3740,3939,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-04,Porto,2459,2590,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-04,Coimbra,1500,1580,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-05,Portugal,1610,1693,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-05,Lisboa,3750,3943,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-05,Porto,2577,2709,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-05,Coimbra,1472,1548,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-06,Portugal,1618,1701,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-06,Lisboa,3782,3977,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-06,Porto,2605,2739,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-06,Coimbra,1485,1561,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-07,Portugal,1638,1733,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-07,Lisboa,3792,4012,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-07,Porto,2635,2788,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-07,Coimbra,1528,1617,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-08,Portugal,1664,1766,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-08,Lisboa,3817,4052,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-08,Porto,2599,2759,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-08,Coimbra,1542,1637,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-09,Portugal,1695,1776,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-09,Lisboa,3821,4004,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-09,Porto,2597,2722,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-09,Coimbra,1591,1667,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-10,Portugal,1721,1802,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-10,Lisboa,3876,4059,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-10,Porto,2606,2729,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-10,Coimbra,1600,1676,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-11,Portugal,1740,1825,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-11,Lisboa,3922,4114,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-11,Porto,2655,2785,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-11,Coimbra,1637,1717,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-12,Portugal,1747,1831,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-12,Lisboa,3974,4164,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-12,Porto,2665,2793,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-12,Coimbra,1631,1709,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-01,Portugal,1774,1867,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-01,Lisboa,4000,4210,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-01,Porto,2688,2829,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-01,Coimbra,1643,1729,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-02,Portugal,1810,1907,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-02,Lisboa,4050,4268,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-02,Porto,2721,2867,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-02,Coimbra,1692,1783,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-03,Portugal,1847,1919,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-03,Lisboa,4108,4268,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-03,Porto,2800,2909,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-03,Coimbra,1760,1829,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-04,Portugal,1866,1925,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-04,Lisboa,4199,4331,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-04,Porto,2809,2898,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-04,Coimbra,1817,1874,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-05,Portugal,1886,1939,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-05,Lisboa,4242,4362,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-05,Porto,2809,2888,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-05,Coimbra,1826,1877,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-06,Portugal,1911,1963,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-06,Lisboa,4266,4382,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-06,Porto,2836,2913,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-06,Coimbra,1886,1937,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-07,Portugal,1945,2005,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-07,Lisboa,4313,4445,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-07,Porto,2974,3065,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-07,Coimbra,1863,1920,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-08,Portugal,1965,2030,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-08,Lisboa,4394,4539,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-08,Porto,3082,3184,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-08,Coimbra,1885,1947,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-09,Portugal,1995,2042,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-09,Lisboa,4432,4536,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-09,Porto,3093,3165,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-09,Coimbra,1884,1928,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-10,Portugal,2025,2072,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-10,Lisboa,4444,4548,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-10,Porto,3116,3189,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-10,Coimbra,1884,1928,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-11,Portugal,2060,2114,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-11,Lisboa,4498,4616,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-11,Porto,3081,3162,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-11,Coimbra,1897,1947,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-12,Portugal,2081,2134,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-12,Lisboa,4558,4674,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-12,Porto,3118,3197,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-12,Coimbra,1900,1948,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-01,Portugal,2105,2174,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-01,Lisboa,4639,4791,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-01,Porto,3090,3191,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-01,Coimbra,1921,1984,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-02,Portugal,2122,2190,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-02,Lisboa,4640,4789,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-02,Porto,3159,3260,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-02,Coimbra,1909,1970,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-03,Portugal,2151,2176,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-03,Lisboa,4621,4674,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-03,Porto,3247,3285,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-03,Coimbra,1936,1958,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-04,Portugal,2174,2170,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-04,Lisboa,4641,4632,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-04,Porto,3294,3288,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-04,Coimbra,1950,1946,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-05,Portugal,2208,2198,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-05,Lisboa,4717,4696,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-05,Porto,3300,3286,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-05,Coimbra,1992,1983,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-06,Portugal,2228,2217,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-06,Lisboa,4800,4776,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-06,Porto,3332,3316,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-06,Coimbra,2025,2015,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-07,Portugal,2240,2241,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-07,Lisboa,4813,4815,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-07,Porto,3356,3357,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-07,Coimbra,2073,2074,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-08,Portugal,2254,2254,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-08,Lisboa,4771,4771,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-08,Porto,3333,3333,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-08,Coimbra,2100,2100,"INE, valor mediano de avaliação bancária na habitação (€/m²), indicador 0012248. Real: IPC do INE, base 2025. Consulta: 2026-10-20"

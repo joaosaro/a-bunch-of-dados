@@ -3,7 +3,7 @@ import Image from 'next/image'
 
 import { articleMetadata } from '@/lib/social/metadata'
 
-import { wagesPost, wageSources } from './article-data'
+import { wageDownloads, wagesPost, wageSources } from './article-data'
 import { WageTrendsChart } from './WageTrendsChart'
 import { WageRatiosChart } from './WageRatiosChart'
 import { WageTablesTabs } from './WageTablesTabs'
@@ -279,6 +279,16 @@ export default function SalarioMinimoMedianaMediaPage() {
               <li key={source.url}>
                 <a href={source.url} rel="noreferrer" target="_blank">
                   {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <h3>Descarregar os dados (CSV)</h3>
+          <ul>
+            {wageDownloads.map((download) => (
+              <li key={download.href}>
+                <a download href={download.href}>
+                  {download.label}
                 </a>
               </li>
             ))}

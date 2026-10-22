@@ -10,12 +10,13 @@ type HeroCounterProps = {
   value: number
   prefix?: string
   label: string
+  source?: string
 }
 
 const duration = 1400
 
 /** Contador que sobe até ao valor quando entra no ecrã. Sem animação com movimento reduzido. */
-export function HeroCounter({ value, prefix = '', label }: HeroCounterProps) {
+export function HeroCounter({ value, prefix = '', label, source }: HeroCounterProps) {
   const [shown, setShown] = useState(value)
   const ref = useRef<HTMLParagraphElement>(null)
 
@@ -58,6 +59,7 @@ export function HeroCounter({ value, prefix = '', label }: HeroCounterProps) {
           {formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:{' '}
         </span>
         {label}
+        {source ? <small className={styles.heroNumberSource}>{source}</small> : null}
       </p>
     </div>
   )

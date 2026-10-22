@@ -1,19 +1,19 @@
-ano,trimestres,transacoes,novos,existentes,valor_milhoes_eur,valor_medio_eur,quota_compradores_domicilio_estrangeiro,quota_valor_domicilio_estrangeiro
-2009,4,100092,41191,58900,12277,122659,,
-2010,4,106987,42617,64370,13360,124879,,
-2011,4,76928,26862,50065,8935,116149,,
-2012,4,62585,19375,43211,6620,105784,,
-2013,4,66058,19521,46537,7193,108884,,
-2014,4,69839,18338,51501,8299,118825,,
-2015,4,90509,19997,70512,10942,120895,,
-2016,4,107490,20186,87304,12994,120883,,
-2017,4,129834,22346,107485,16979,130776,,
-2018,4,151209,24908,126300,21108,139592,,
-2019,4,154865,24244,130621,22612,146012,0.0569,0.1038
-2020,4,137513,24444,113069,21437,155891,0.0528,0.0984
-2021,4,165682,27594,138088,28099,169599,0.0539,0.1027
-2022,4,167900,29938,137962,31783,189298,0.0639,0.1138
-2023,4,136499,28119,108380,28009,205193,0.0761,0.1273
-2024,4,156325,31880,124445,33833,216428,0.0625,0.1024
-2025,4,169812,33567,136245,41162,242399,0.0499,0.0823
-2026,2,77887,15224,62663,20618,264713,0.047,0.0772
+ano,trimestres,transacoes,novos,existentes,valor_milhoes_eur,valor_medio_eur,quota_compradores_domicilio_estrangeiro,quota_valor_domicilio_estrangeiro,fonte
+2009,4,100092,41191,58900,12277,122659,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2010,4,106987,42617,64370,13360,124879,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2011,4,76928,26862,50065,8935,116149,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2012,4,62585,19375,43211,6620,105784,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2013,4,66058,19521,46537,7193,108884,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2014,4,69839,18338,51501,8299,118825,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2015,4,90509,19997,70512,10942,120895,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2016,4,107490,20186,87304,12994,120883,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2017,4,129834,22346,107485,16979,130776,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2018,4,151209,24908,126300,21108,139592,,,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2019,4,154865,24244,130621,22612,146012,0.0569,0.1038,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2020,4,137513,24444,113069,21437,155891,0.0528,0.0984,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2021,4,165682,27594,138088,28099,169599,0.0539,0.1027,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2022,4,167900,29938,137962,31783,189298,0.0639,0.1138,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2023,4,136499,28119,108380,28009,205193,0.0761,0.1273,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2024,4,156325,31880,124445,33833,216428,0.0625,0.1024,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2025,4,169812,33567,136245,41162,242399,0.0499,0.0823,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"
+2026,2,77887,15224,62663,20618,264713,0.047,0.0772,"INE, Estatísticas de preços da habitação: transações de alojamentos familiares (número e valor, indicadores 0012785 e 0012786). Consulta: 2026-10-20"

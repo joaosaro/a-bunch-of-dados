@@ -34,7 +34,7 @@ export function AffordabilityCalculator() {
           <select onChange={(event) => setPlace(event.target.value as HousingPlace)} value={place}>
             {housingPlaces.map((option) => (
               <option key={option} value={option}>
-                {option === 'Portugal' ? 'Média do país' : option}
+                {option === 'Portugal' ? 'Todo o país' : option}
               </option>
             ))}
           </select>
@@ -90,7 +90,8 @@ export function AffordabilityCalculator() {
       ) : null}
       <p className={styles.calculatorNote}>
         É uma ordem de grandeza, não uma avaliação: usa o preço mediano do concelho inteiro e ignora
-        bairro, estado da casa, impostos, comissões e juros do crédito.
+        bairro, estado da casa, impostos, comissões e juros do crédito. Fonte: INE, valor mediano das
+        vendas de alojamentos familiares nos últimos 12 meses (€/m²). Consulta: 20 de outubro de 2026.
       </p>
     </section>
   )
