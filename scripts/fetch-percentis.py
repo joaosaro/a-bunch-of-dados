@@ -21,6 +21,11 @@ import zipfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "portugal-percentis.csv"
+# Copy offered for download on the article page.
+PUBLIC_OUT = (
+    Path(__file__).resolve().parent.parent
+    / "apps/web/public/data/percentis-salarios-rendimento/portugal-percentis.csv"
+)
 
 QP_XLSX = (
     "https://www.dgcp.mtsss.gov.pt/documents/10182/10928/"
@@ -290,6 +295,8 @@ def main():
             else:
                 real = ""
             writer.writerow([source, measure, unit, geo, year, stat, fmt(value, decimals), flag, real])
+    PUBLIC_OUT.parent.mkdir(parents=True, exist_ok=True)
+    PUBLIC_OUT.write_bytes(OUT.read_bytes())
     print(f"Wrote {len(rows)} rows to {OUT}", file=sys.stderr)
 
 

@@ -148,6 +148,15 @@ export default async function PublicacaoPage({
           </table>
         </div>
 
+        <div className={styles.articleBody}>
+          <h2>Como contámos</h2>
+          <p>
+            Contam os golos marcados no tempo regulamentar e no prolongamento, incluindo
+            autogolos. Os desempates por grandes penalidades não contam. Os golos por jogo
+            são o total de golos a dividir pelo número de jogos de cada edição.
+          </p>
+        </div>
+
         <p className={styles.sourceNote}>
           Fonte:{' '}
           <a href={featuredPost.sourceUrl} rel="noreferrer" target="_blank">

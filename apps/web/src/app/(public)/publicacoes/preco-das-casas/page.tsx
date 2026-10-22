@@ -63,6 +63,7 @@ export default function PrecoDasCasasPage() {
         <HeroCounter
           label="o preço das casas em Portugal face ao mínimo de 2013, já descontada a inflação."
           prefix="×"
+          source="Índice de preços da habitação, 1.º trim. 2026 face ao 2.º trim. 2013, deflacionado com o IPC. Fontes: BIS; INE."
           value={keyFigures.realMultipleSinceTrough}
         />
 

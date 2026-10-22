@@ -275,8 +275,8 @@ ganho médio podem ser apresentados em conjunto segundo a base adotada aqui.
 
 ## Fontes
 
-- [DGCP/MTSSS, *Quadros de Pessoal 2014–2024*](https://www.gep.mtsss.gov.pt/documents/10182/10928/serieqp_2014_2024.pdf/cf5306a5-4dbf-4eb6-b6c2-548326d670e6)
-- [DGCP/MTSSS, *Quadros de Pessoal 2002–2014*](https://www.gep.mtsss.gov.pt/documents/10182/10928/seriesqp_2002_2014.pdf/6c4c40c4-45ad-40c7-b4f9-7b541c69c14f)
+- [DGCP/MTSSS, *Quadros de Pessoal 2014–2024*](https://www.dgcp.mtsss.gov.pt/documents/10182/10928/serieqp_2014_2024.pdf/cf5306a5-4dbf-4eb6-b6c2-548326d670e6)
+- [DGCP/MTSSS, *Quadros de Pessoal 2002–2014*](https://www.dgcp.mtsss.gov.pt/documents/10182/10928/seriesqp_2002_2014.pdf/6c4c40c4-45ad-40c7-b4f9-7b541c69c14f)
 - [DataLABOR, metadados do ganho médio mensal](https://datalabor.pt/data/kbA_a88JIzm?vizmode=meta)
 - [DataLABOR, metadados do ganho mediano mensal](https://datalabor.pt/data/WgOvMY06m?vizmode=meta)
 - [Pordata, evolução do salário mínimo nacional](https://www.pordata.pt/portugal/evolucao%2Bdo%2Bsalario%2Bminimo%2Bnacional-74-7895)

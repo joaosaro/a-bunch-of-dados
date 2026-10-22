@@ -246,12 +246,12 @@ export const wageData: readonly WageDatum[] = [
 
 export const wageSources = [
   {
-    label: "DGCP/MTSSS, Quadros de Pessoal 2014–2024",
-    url: "https://www.gep.mtsss.gov.pt/documents/10182/10928/serieqp_2014_2024.pdf/cf5306a5-4dbf-4eb6-b6c2-548326d670e6",
+    label: "DGCP/MTSSS, Quadros de Pessoal 2014–2024 (ganho médio e mediano; SMN desde 2014, nota do quadro 21)",
+    url: "https://www.dgcp.mtsss.gov.pt/documents/10182/10928/serieqp_2014_2024.pdf/cf5306a5-4dbf-4eb6-b6c2-548326d670e6",
   },
   {
     label: "DGCP/MTSSS, Quadros de Pessoal 2002–2014",
-    url: "https://www.gep.mtsss.gov.pt/documents/10182/10928/seriesqp_2002_2014.pdf/6c4c40c4-45ad-40c7-b4f9-7b541c69c14f",
+    url: "https://www.dgcp.mtsss.gov.pt/documents/10182/10928/seriesqp_2002_2014.pdf/6c4c40c4-45ad-40c7-b4f9-7b541c69c14f",
   },
   {
     label: "DataLABOR, metadados do ganho médio mensal",
@@ -262,11 +262,19 @@ export const wageSources = [
     url: "https://datalabor.pt/data/WgOvMY06m?vizmode=meta",
   },
   {
-    label: "Pordata, evolução do salário mínimo nacional",
+    label: "Pordata, evolução do salário mínimo nacional (valores até 2013)",
     url: "https://www.pordata.pt/portugal/evolucao%2Bdo%2Bsalario%2Bminimo%2Bnacional-74-7895",
   },
   {
     label: "INE, série mensal do IPC, base 2025",
     url: "https://www.ine.pt/xurl/indx/0014640/PT",
   },
+  {
+    label: "INE, Desporto em Números 2025, figura 10: remuneração bruta mensal média provisória de 2025 (Segurança Social e CGA)",
+    url: "https://www.ine.pt/ine_novidades/Desporto_Numeros_2025/20/",
+  },
+] as const;
+
+export const wageDownloads = [
+  { label: "SMN, ganho mediano e ganho médio, 2000–2024", href: "/data/salario-minimo-mediana-media/smn-ganho-mediano-medio-2000-2024.csv" },
 ] as const;
