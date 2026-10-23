@@ -8,6 +8,8 @@ import {
   withGroupsAverage,
 } from '@/lib/charts/create-group-inflation-chart'
 
+import { ReadingProgress } from '@/components/article/ReadingProgress'
+import { ReadingTime } from '@/components/article/ReadingTime'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import { percentilesPost, percentileSources } from './article-data'
@@ -45,10 +47,12 @@ export default function PercentisSalariosRendimentoPage() {
   return (
     <main className={styles.page}>
       <article className={`${styles.simplePage} ${styles.wageArticle}`}>
+        <ReadingProgress />
         <Link href="/">Voltar ao início</Link>
         <p className={styles.meta}>
           <span>{percentilesPost.category}</span>
           <span>{percentilesPost.date}</span>
+          <ReadingTime />
         </p>
         <h1>{percentilesPost.title}</h1>
         <p>{percentilesPost.summary}</p>
