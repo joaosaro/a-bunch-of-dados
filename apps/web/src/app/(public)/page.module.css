@@ -1595,6 +1595,286 @@
   margin: 14px 0 0;
 }
 
+.budgetField {
+  align-items: center;
+  background: #f5f2eb;
+  border-radius: 8px;
+  display: grid;
+  gap: 8px 14px;
+  grid-template-columns: auto 8rem auto;
+  justify-content: start;
+  margin: 14px 0;
+  padding: 12px 14px;
+}
+
+.budgetField label {
+  font-weight: 800;
+}
+
+.budgetField input[type="number"] {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  min-height: 40px;
+  padding: 6px 8px;
+  text-align: right;
+  width: 100%;
+}
+
+.budgetField input:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.basketFields {
+  display: grid;
+  gap: 4px 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+}
+
+.basketFields label {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 4px 12px;
+  grid-template-areas:
+    "name value"
+    "slider slider";
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 8px 0;
+}
+
+.basketFieldName {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: 700;
+  gap: 2px;
+  grid-area: name;
+}
+
+.basketFields small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.basketFields input[type="range"] {
+  accent-color: var(--teal);
+  grid-area: slider;
+  min-height: 32px;
+  width: 100%;
+}
+
+.basketFields output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  grid-area: value;
+  text-align: right;
+}
+
+.basketFields .basketFieldChanged {
+  color: var(--coral);
+}
+
+.basketFields input:focus-visible,
+.textButton:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.textButton {
+  background: none;
+  border: 0;
+  color: var(--teal);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.explorerControls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.breadcrumbs {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.inlineSelect {
+  align-items: center;
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 700;
+  gap: 8px;
+}
+
+.inlineSelect input,
+.inlineSelect select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  min-height: 40px;
+  padding: 6px 8px;
+}
+
+.inlineSelect input:focus-visible,
+.inlineSelect select:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.chartLegendRow {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  gap: 6px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 12px 18px 0;
+}
+
+.chartLegendRow li {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.chartLegendRow span {
+  border-radius: 3px;
+  display: inline-block;
+  height: 12px;
+  width: 12px;
+}
+
+.priceHeadline {
+  background: #f5f2eb;
+  border-radius: 8px;
+  line-height: 1.5;
+  margin: 14px 18px 4px;
+  padding: 12px 14px;
+}
+
+.rentCompareCards {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 16px 18px 4px;
+}
+
+.rentCompareStock,
+.rentCompareNew {
+  background: #f5f2eb;
+  border-radius: 8px;
+  border-top: 5px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+}
+
+.rentCompareStock {
+  border-top-color: #466eb6;
+}
+
+.rentCompareNew {
+  border-top-color: var(--coral);
+}
+
+.rentCompareStock span,
+.rentCompareNew span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.rentCompareStock strong,
+.rentCompareNew strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.rentCompareNote {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin: 8px 18px 0;
+}
+
+.rentCompareStock small,
+.rentCompareNew small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.waffleLegend {
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.5;
+  margin: 0;
+  padding: 12px 18px;
+}
+
+.textButton:disabled {
+  color: var(--muted);
+  cursor: default;
+  text-decoration: none;
+}
+
+.historyControls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.historyControls h3 {
+  margin: 0;
+}
+
+.historyAbove {
+  color: #b5452f;
+  font-weight: 700;
+}
+
+.historyBelow {
+  color: #3a5fa3;
+  font-weight: 700;
+}
+
+.dataTable tbody .historyTotal th,
+.dataTable tbody .historyTotal td {
+  background: #f5f2eb;
+  font-weight: 800;
+}
+
+.historyCode {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.explorerDrill {
+  border-top: 1px solid var(--line);
+  padding: 12px 16px;
+}
+
 .methodBox {
   border-top: 2px solid var(--ink);
   margin: 44px 0 0;
@@ -1632,8 +1912,14 @@
   }
 
   .calculatorFields,
-  .calculatorResult {
+  .calculatorResult,
+  .basketFields,
+  .rentCompareCards {
     grid-template-columns: 1fr;
+  }
+
+  .budgetField {
+    grid-template-columns: auto 7rem auto;
   }
 }
 
