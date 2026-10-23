@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ReadingProgress } from "@/components/article/ReadingProgress";
+import { ReadingTime } from "@/components/article/ReadingTime";
 import { articleMetadata } from "@/lib/social/metadata";
 
 import { TopScorersChart, TopScorersMode } from "./TopScorersChart";
@@ -64,10 +66,12 @@ export default async function MelhoresMarcadoresPage({
   return (
     <main className={styles.page}>
       <article className={styles.simplePage}>
+        <ReadingProgress />
         <Link href="/">Voltar ao início</Link>
         <p className={styles.meta}>
           <span>{topScorersPost.category}</span>
           <span>{topScorersPost.date}</span>
+          <ReadingTime />
         </p>
         <h1>{topScorersPost.title}</h1>
         <p>{topScorersPost.summary}</p>

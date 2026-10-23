@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { ReadingProgress } from '@/components/article/ReadingProgress'
+import { ReadingTime } from '@/components/article/ReadingTime'
 import { formatNumber, formatPercent } from '@/lib/charts/format'
 
 import { AffordabilityCalculator } from './AffordabilityCalculator'
@@ -26,10 +28,12 @@ export default function PrecoDasCasasPage() {
   return (
     <main className={styles.page}>
       <article className={`${styles.simplePage} ${styles.wageArticle}`}>
+        <ReadingProgress />
         <Link href="/">Voltar ao início</Link>
         <p className={styles.meta}>
           <span>{housingPost.category}</span>
           <span>{housingPost.date}</span>
+          <ReadingTime />
         </p>
         <h1>{housingPost.title}</h1>
         <p>{housingPost.summary}</p>

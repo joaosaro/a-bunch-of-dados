@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
+import { ReadingProgress } from '@/components/article/ReadingProgress'
+import { ReadingTime } from '@/components/article/ReadingTime'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import { wageDownloads, wagesPost, wageSources } from './article-data'
@@ -15,10 +17,12 @@ export default function SalarioMinimoMedianaMediaPage() {
   return (
     <main className={styles.page}>
       <article className={`${styles.simplePage} ${styles.wageArticle}`}>
+        <ReadingProgress />
         <Link href="/">Voltar ao início</Link>
         <p className={styles.meta}>
           <span>{wagesPost.category}</span>
           <span>{wagesPost.date}</span>
+          <ReadingTime />
         </p>
         <h1>{wagesPost.title}</h1>
         <p>{wagesPost.summary}</p>
