@@ -65,6 +65,8 @@ export function createBasketWafflePlotOptions(
   years: readonly number[],
   selected: readonly string[],
   { width }: ChartSize,
+  /** Título de cada ano; por omissão, os quadrados escolhidos em 100 €. */
+  yearLabel: (year: number, cells: number) => string = (year, cells) => `${year}: ${cells} em 100 €`,
 ): Plot.PlotOptions {
   const cells = prepareBasketWaffle(data, years, selected)
   const narrow = width < 560
@@ -100,7 +102,7 @@ export function createBasketWafflePlotOptions(
         fx: (year: number) => year,
         frameAnchor: 'top',
         dy: -26,
-        text: (year: number) => `${year}: ${countSelected(cells, year)} em 100 €`,
+        text: (year: number) => yearLabel(year, countSelected(cells, year)),
         fill: chartColors.text,
         fontWeight: 800,
         fontSize: 14,
@@ -123,6 +125,7 @@ export function createBasketWaffleChart(
   years: readonly number[],
   selected: readonly string[],
   size: ChartSize,
+  yearLabel?: (year: number, cells: number) => string,
 ) {
-  return createPlotChart(createBasketWafflePlotOptions(data, years, selected, size))
+  return createPlotChart(createBasketWafflePlotOptions(data, years, selected, size, yearLabel))
 }

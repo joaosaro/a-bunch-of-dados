@@ -1,10 +1,8 @@
 import { basketInflation, classChanges, classPriceChanges, weightsForYear } from '@/lib/cabaz/basket'
 import { annualChange, everydayChanges } from '@/lib/cabaz/everyday'
-import { multipliers } from '@/lib/cabaz/history'
 import { compareRents2021 } from '@/lib/cabaz/rent-2021'
-import { yearOnYear } from '@/lib/cabaz/monthly'
 
-import { classIndices, coicopWeights, ecoicopWeights, hicpWeights2025 } from './basket-data'
+import { classIndices, coicopWeights, ecoicopWeights, hicpWeights2025, totalIndices } from './basket-data'
 import { productIndices } from './everyday-prices-data'
 import {
   censusRentedAreas,
@@ -14,15 +12,13 @@ import {
   housingWeights,
   newLeaseRents,
 } from './housing-data'
-import { aggregateIndices } from './monthly-data'
 import { everydayItems } from './price-examples'
-import { priceHistory, priceHistoryYears } from './price-history-data'
 
 export const basketPost = {
   category: 'Economia',
-  title: 'Mais comida, menos carro: como mudou o cabaz que mede a inflação',
+  title: 'Mais para a comida, menos para os transportes: como mudou o cabaz da inflação',
   summary:
-    'A inflação mede-se com um cabaz de compras que o INE pesa todos os anos. Fomos buscar esses pesos desde 2002: a comida ganhou terreno, os transportes perderam um quarto e há um cabaz novo em 2026.',
+    'A inflação mede-se com um cabaz de compras que o INE pesa todos os anos. Juntámos esses pesos desde 2002: a comida andou entre 18% e 22% durante quase 20 anos e saltou para o topo com a pandemia; os transportes caíram sobretudo entre 2008 e 2014.',
   date: '24 de outubro de 2026',
   dataPeriod: '2002–2026',
   byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
@@ -41,6 +37,16 @@ export const ecoicopTo = 2026
 function requireValue<T>(value: T | undefined, label: string): T {
   if (value === undefined) throw new Error(`Valor em falta: ${label}`)
   return value
+}
+
+/** Cabaz de 1000 € em 2025 e o equivalente em 2002, descontada a inflação (IPC total). */
+const budgetToday = 1000
+export const basketBudgets: Readonly<Record<number, number>> = {
+  [firstYear]: Math.round(
+    (budgetToday * requireValue(totalIndices[firstYear], `IPC total ${firstYear}`)) /
+      requireValue(totalIndices[lastCoicopYear], `IPC total ${lastCoicopYear}`),
+  ),
+  [lastCoicopYear]: budgetToday,
 }
 
 const first = weightsForYear(coicopWeights, firstYear)
@@ -66,6 +72,16 @@ export const keyFigures = {
   transport: { from: weightOf(first, '07', 'transportes 2002'), to: weightOf(last, '07', 'transportes 2025') },
   transportPeak: requireValue(coicopWeights.find((datum) => datum.code === '07' && datum.year === 2008), 'transportes 2008'),
   transport2009: requireValue(coicopWeights.find((datum) => datum.code === '07' && datum.year === 2009), 'transportes 2009'),
+  transportLow: requireValue(
+    coicopWeights.filter((datum) => datum.code === '07').sort((a, b) => a.weight - b.weight)[0],
+    'mínimo dos transportes',
+  ),
+  foodLow: requireValue(
+    coicopWeights.filter((datum) => datum.code === '01').sort((a, b) => a.weight - b.weight)[0],
+    'mínimo da alimentação',
+  ),
+  food2020: requireValue(coicopWeights.find((datum) => datum.code === '01' && datum.year === 2020), 'alimentação 2020'),
+  food2021: requireValue(coicopWeights.find((datum) => datum.code === '01' && datum.year === 2021), 'alimentação 2021'),
   health: { from: weightOf(first, '06', 'saúde 2002'), to: weightOf(last, '06', 'saúde 2025') },
   miscellaneous: { from: weightOf(first, '12', 'diversos 2002'), to: weightOf(last, '12', 'diversos 2025') },
   clothing: { from: weightOf(first, '03', 'vestuário 2002'), to: weightOf(last, '03', 'vestuário 2025') },
@@ -77,54 +93,19 @@ export const keyFigures = {
   restaurants2020: requireValue(restaurants.find((datum) => datum.year === 2020), 'restaurantes 2020'),
   restaurants2024: requireValue(restaurants.find((datum) => datum.year === 2024), 'restaurantes 2024'),
   restaurantsHicp2025: requireValue(hicpWeights2025[10], 'IHPC restaurantes 2025'),
+  restaurants: { from: weightOf(first, '11', 'restaurantes 2002'), to: weightOf(last, '11', 'restaurantes 2025') },
   restaurantsCpi2025: weightOf(last, '11', 'restaurantes 2025'),
   food2026: weightOf(ecoicop2026, '01', 'alimentação 2026'),
   finance2026: weightOf(ecoicop2026, '12', 'seguros 2026'),
   personal2026: weightOf(ecoicop2026, '13', 'cuidados pessoais 2026'),
   officialLastYear: requireValue(priceChanges.lastYear.get('00'), 'IPC total 2025'),
   officialSinceFifteen: requireValue(priceChanges.sinceFifteen.get('00'), 'IPC total 2015–2025'),
+  dieselSinceFifteen: requireValue(annualChange(productIndices, '07221', 2015, productIndices.end) ?? undefined, 'gasóleo 2015–2025'),
   averageBasketLastYear: basketInflation(averageSpending2025, priceChanges.lastYear) ?? 0,
   averageBasketSinceFifteen: basketInflation(averageSpending2025, priceChanges.sinceFifteen) ?? 0,
   foodPricesSinceFifteen: requireValue(priceChanges.sinceFifteen.get('01'), 'preços alimentação 2015–2025'),
   clothingPricesSinceFifteen: requireValue(priceChanges.sinceFifteen.get('03'), 'preços vestuário 2015–2025'),
   restaurantPricesSinceFifteen: requireValue(priceChanges.sinceFifteen.get('11'), 'preços restaurantes 2015–2025'),
-}
-
-const latestRate = (code: string) => requireValue(yearOnYear(aggregateIndices, code).at(-1), `homóloga ${code}`)
-const totalRates = yearOnYear(aggregateIndices, '00', '2019-01')
-const latestYear = aggregateIndices.end.slice(0, 4)
-const ratesThisYear = totalRates.filter((point) => point.month.startsWith(latestYear))
-
-/** Inflação mensal (taxa homóloga) citada no texto, a partir dos agregados especiais do INE. */
-export const monthlyFigures = {
-  latestMonth: aggregateIndices.end,
-  total: latestRate('00').value,
-  core: latestRate('002').value,
-  energy: latestRate('007').value,
-  unprocessedFood: latestRate('005').value,
-  goods: latestRate('008').value,
-  services: latestRate('009').value,
-  peak: requireValue([...totalRates].sort((a, b) => b.value - a.value)[0], 'pico desde 2019'),
-  yearLow: requireValue([...ratesThisYear].sort((a, b) => a.value - b.value)[0], `mínimo de ${latestYear}`),
-  yearHigh: requireValue([...ratesThisYear].sort((a, b) => b.value - a.value)[0], `máximo de ${latestYear}`),
-}
-
-const historyMultiplier = (code: string, year: number) => {
-  const row = requireValue(priceHistory.find((datum) => datum.code === code), `histórico ${code}`)
-  const index = priceHistoryYears.indexOf(year as (typeof priceHistoryYears)[number])
-  return requireValue(multipliers(row)[index] ?? undefined, `multiplicador ${code} ${year}`)
-}
-
-/** Multiplicadores de preço até 2025 citados no texto da «máquina do tempo». */
-export const historyFigures = {
-  categories: priceHistory.length - 1,
-  totalSince1948: historyMultiplier('00', 1948),
-  totalSince1990: historyMultiplier('00', 1990),
-  clothingSince1948: historyMultiplier('03', 1948),
-  restaurantsSince1948: historyMultiplier('11', 1948),
-  communicationSince1990: historyMultiplier('08', 1990),
-  foodSince2000: historyMultiplier('01', 2000),
-  totalSince2000: historyMultiplier('00', 2000),
 }
 
 const comparisonYear = 2015
@@ -207,10 +188,10 @@ export const subgroupLabels: Record<string, string> = {
  * janeiro de 2013 e notas explicativas de 2025 (reproduzidas pelo SREA).
  */
 export const cpiBases = [
-  { base: '1983', from: 'jan. 1988', survey: 'Inquérito às Receitas e Despesas Familiares 1980/81', note: 'Só Continente, 500 produtos.' },
-  { base: '1991', from: 'jan. 1992', survey: 'Inquérito aos Orçamentos Familiares 1989/90', note: 'Primeiro IPC do país inteiro; 9 classes.' },
+  { base: '1983', from: 'jan. 1988', survey: 'Inquérito às Receitas e Despesas Familiares 1980/81', note: 'Só Continente, 500 produtos; 9 classes.' },
+  { base: '1991', from: 'jan. 1992', survey: 'Inquérito aos Orçamentos Familiares 1989/90', note: 'Primeiro IPC do país inteiro.' },
   { base: '1997', from: 'jan. 1998', survey: 'Inquérito aos Orçamentos Familiares 1994/95', note: 'Adota a COICOP: 12 classes.' },
-  { base: '2002', from: '2003', survey: 'Inquérito aos Orçamentos Familiares 2000', note: 'Desde 2004, encadeado todos os dezembros: os pesos mudam todos os anos.' },
+  { base: '2002', from: 'jan. 2003', survey: 'Inquérito aos Orçamentos Familiares 2000', note: 'Desde 2004, encadeado todos os dezembros: os pesos mudam todos os anos.' },
   { base: '2008', from: 'jan. 2009', survey: 'Inquérito às Despesas das Famílias 2005/06', note: 'Nova estrutura de despesa.' },
   { base: '2012', from: 'jan. 2013', survey: 'Inquérito às Despesas das Famílias 2010/11, Censos 2011 e Contas Nacionais', note: 'Nova estrutura de despesa.' },
   { base: '2025', from: 'jan. 2026', survey: 'Contas Nacionais e Inquérito às Despesas das Famílias 2022/23 (já usado nos pesos de 2025)', note: 'ECOICOP 2: 13 classes.' },
@@ -227,10 +208,6 @@ export const basketSources = [
   {
     label: 'INE, IPC anual por produto, da classe à subclasse, base 2025 (indicador 0014641)',
     url: 'https://www.ine.pt/xurl/indx/0014641/PT',
-  },
-  {
-    label: 'INE, IPC mensal por agregados especiais, base 2025 (indicador 0014640)',
-    url: 'https://www.ine.pt/xurl/indx/0014640/PT',
   },
   { label: 'INE, Documento metodológico do IPC 2008 (inclui a nota metodológica da base 2002)', url: 'https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf' },
   { label: 'INE, destaque do IPC de janeiro de 2009 (pesos de 2008 e 2009)', url: destaque(62096293) },
@@ -277,8 +254,6 @@ export const basketDownloads = [
   { label: 'Pesos por classe, COICOP antiga, 2002–2025 (com a fonte de cada ano)', href: '/data/cabaz-inflacao/ponderadores-classes-coicop-2002-2025.csv' },
   { label: 'Pesos ECOICOP 2, da classe à subclasse, 2015–2026', href: '/data/cabaz-inflacao/ponderadores-ecoicop2-2015-2026.csv' },
   { label: 'Índices de preços por classe, 2015, 2024 e 2025', href: '/data/cabaz-inflacao/indices-precos-classes-2015-2025.csv' },
-  { label: 'IPC mensal por agregados especiais (subjacente, energia, bens, serviços…)', href: '/data/cabaz-inflacao/ipc-mensal-agregados.csv' },
   { label: 'IPC anual por produto, da classe à subclasse, 1948–2025 (JSON)', href: '/data/cabaz-inflacao/ipc-anual-por-produto.json' },
-  { label: 'Índice de preços por categoria em 1948, 1975, 1990, 2000, 2015 e 2025', href: '/data/cabaz-inflacao/indices-precos-1948-2025.csv' },
   { label: 'Habitação: pesos no IPC, despesa das famílias com renda imputada e regime de ocupação', href: '/data/cabaz-inflacao/habitacao-cabaz-e-despesa.csv' },
 ] as const

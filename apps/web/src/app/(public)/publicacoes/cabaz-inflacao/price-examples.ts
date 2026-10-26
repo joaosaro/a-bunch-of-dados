@@ -8,7 +8,7 @@ export const everydayItems: readonly EverydayItem[] = [
   { code: '01113', label: 'Pão' },
   { code: '01122', label: 'Carne' },
   { code: '01131', label: 'Peixe' },
-  { code: '01142', label: 'Leite' },
+  { code: '01142', label: 'Leite magro' },
   { code: '01148', label: 'Ovos' },
   { code: '01151', label: 'Azeite e óleos' },
   { code: '01163', label: 'Maçãs e peras' },

@@ -5,18 +5,17 @@ import { formatPointChange, formatShare as share } from '@/lib/charts/basket-the
 import { articleMetadata } from '@/lib/social/metadata'
 import { formatNumber } from '@/lib/charts/format'
 
-import { formatMonth } from '@/lib/cabaz/monthly'
-
 import {
+  basketBudgets,
   basketDownloads,
   basketPost,
   basketSources,
   cpiBases,
   everydayFigures,
-  historyFigures,
+  firstYear,
   housingFigures,
   keyFigures,
-  monthlyFigures,
+  lastCoicopYear,
 } from './article-data'
 import { subgroupChanges } from './basket-data'
 import { BasketTablesTabs } from './BasketTablesTabs'
@@ -24,9 +23,7 @@ import { BasketWaffle } from './BasketWaffle'
 import { ClassDumbbellChart } from './ClassDumbbellChart'
 import { ClassTrendsChart } from './ClassTrendsChart'
 import { EverydayPricesChart } from './EverydayPricesChart'
-import { InflationYearChart } from './InflationYearChart'
 import { PersonalInflationCalculator } from './PersonalInflationCalculator'
-import { PriceHistoryTable } from './PriceHistoryTable'
 import { RentCompare2021 } from './RentCompare2021'
 import { RestaurantsQuiz } from './RestaurantsQuiz'
 import { SubgroupChangesChart } from './SubgroupChangesChart'
@@ -43,10 +40,9 @@ const listChanges = (rows: ReadonlyArray<{ label: string; change: number }>) => 
 }
 const twoDecimals = (value: number) => formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
-/** «122 vezes» ou «1,7 vezes»: quantas vezes o preço de 2025 é o do ano de partida. */
-const multiple = (value: number) =>
-  `${formatNumber(value, { minimumFractionDigits: value < 10 ? 1 : 0, maximumFractionDigits: value < 10 ? 1 : 0 })} vezes`
 const relative = (from: number, to: number) => pct(Math.abs(to / from - 1))
+/** Diferença em p.p. entre dois pesos (em ‰), a partir dos valores com uma casa decimal que o leitor vê. */
+const pointChange = (from: number, to: number) => formatPointChange(Math.round(to) / 10 - Math.round(from) / 10)
 
 const subgroup = (code: string) => {
   const row = subgroupChanges.find((datum) => datum.code === code)
@@ -56,16 +52,11 @@ const subgroup = (code: string) => {
 
 export const metadata = articleMetadata(basketPost)
 
-
 export default function CabazInflacaoPage() {
   const { food, transport } = keyFigures
   const cars = subgroup('0711')
   const lodging = subgroup('1120')
-  const dentist = subgroup('0622')
-  const rents = subgroup('0411')
   const fuel = subgroup('0722')
-  const bankFees = subgroup('1222')
-  const gas = subgroup('0452')
 
   return (
     <main className={styles.page}>
@@ -104,16 +95,19 @@ export default function CabazInflacaoPage() {
             <li>
               Em 2002, comida e transportes pesavam quase o mesmo no cabaz do IPC: {share(food.from)} e{' '}
               {share(transport.from)}. Em 2025, a comida vale {share(food.to)} e os transportes {share(transport.to)}: perderam{' '}
-              {relative(transport.from, transport.to)} do peso que tinham.
+              {relative(transport.from, transport.to)} do peso que tinham. Mas nada disto foi gradual: a comida ainda
+              pesava {share(keyFigures.food2020.weight)} em 2020 e saltou em 2021; a queda dos transportes concentra-se
+              entre 2008 e {keyFigures.transportLow.year}.
             </li>
             <li>
-              O peso é a fatia da despesa: sobe quando compramos mais e quando pagamos mais caro. De 2015 a 2025, os preços
+              O peso é a fatia da despesa: sobe quando a despesa nessa categoria cresce mais do que a média, seja por comprarmos mais, seja por o preço subir mais. De 2015 a 2025, os preços
               da alimentação subiram {pct(keyFigures.foodPricesSinceFifteen)}, contra {pct(keyFigures.officialSinceFifteen)}{' '}
               no cabaz todo.
             </li>
             <li>
-              Desde 2015, ganharam peso a compra de carros, o alojamento e o dentista; perderam os combustíveis, o gás e as
-              comissões bancárias. Em 2026 o cabaz mudou de classificação e passou a ter 13 classes.
+              Desde 2015, o que mais ganhou peso foi a compra de carros e o alojamento. O que mais perdeu foram os
+              combustíveis, apesar de o gasóleo ter subido mais do que o cabaz. Em 2026 o cabaz mudou de classificação e
+              passou a ter 13 classes.
             </li>
           </ul>
         </section>
@@ -124,11 +118,9 @@ export default function CabazInflacaoPage() {
             <li><a href="#cem-euros">Se o cabaz fossem 100 euros, para onde ia o dinheiro?</a></li>
             <li><a href="#classes">O que ganhou e o que perdeu lugar no cabaz?</a></li>
             <li><a href="#ano-a-ano">O cabaz mudou aos poucos ou aos saltos?</a></li>
-            <li><a href="#por-dentro">Carros, dentista ou combustível: o que mudou lá dentro?</a></li>
+            <li><a href="#por-dentro">O que mudou dentro das classes?</a></li>
             <li><a href="#casa">Porque é que a casa pesa tão pouco no cabaz?</a></li>
-            <li><a href="#este-ano">A inflação voltou a acelerar em 2026?</a></li>
             <li><a href="#explorar">O que ficou mais caro (e mais barato) desde 2015?</a></li>
-            <li><a href="#maquina-do-tempo">Quantas vezes mais caro está tudo desde 1948?</a></li>
             <li><a href="#tu">E isto mexe contigo porquê?</a></li>
             <li><a href="#metodo">Como fizemos isto</a></li>
           </ol>
@@ -136,7 +128,8 @@ export default function CabazInflacaoPage() {
 
         <div className={styles.articleBody}>
           <p>
-            Quando se diz que a inflação foi de 2,3% em 2025, a pergunta seguinte devia ser: 2,3% de quê? A resposta é
+            Quando se diz que a inflação foi de {pct(keyFigures.officialLastYear)} em 2025, a pergunta seguinte devia ser:
+            {pct(keyFigures.officialLastYear)} de quê? A resposta é
             um cabaz. O Índice de Preços no Consumidor (IPC) acompanha os preços de centenas de tipos de bens e
             serviços, da carne ao dentista, e junta-os numa média. Cada produto pesa na média o que pesa na despesa das famílias. Se a gasolina leva 3%
             do dinheiro, conta 3% na inflação.
@@ -145,14 +138,17 @@ export default function CabazInflacaoPage() {
             Esses pesos são públicos, mas andam espalhados. O INE recalcula-os todos os anos, sobretudo a partir das
             Contas Nacionais e do Inquérito às Despesas das Famílias. Fomos buscá-los aos documentos e destaques do INE
             e juntámo-los numa série desde 2002. O resultado é um retrato de como mudou o consumo em Portugal. Também
-            mostra porque é que a inflação oficial nem sempre se parece com a de cada um.
+            mostra porque é que a inflação oficial nem sempre se parece com a de cada um. E desfaz uma ideia
+            intuitiva: a de que o cabaz muda devagar, ao ritmo dos hábitos. Mudou quase sempre aos saltos.
           </p>
 
           <h2 className={styles.sectionHeading} id="cem-euros">1. Se o cabaz fossem 100 euros, para onde ia o dinheiro?</h2>
           <p>
             Imagina que o cabaz são 100 euros. Em 2002, 20 iam para comida e bebidas não alcoólicas e 19 para
             transportes: carros, combustível, manutenção, bilhetes. Em 2025, a comida leva 23 e os transportes 15.
-            Escolhe outra classe para ver as restantes.
+            Escolhe outra classe para ver as restantes, ou passa para um cabaz de{' '}
+            {formatNumber(basketBudgets[lastCoicopYear] ?? 0)} euros de hoje: em {firstYear}, o mesmo poder de compra
+            eram {formatNumber(basketBudgets[firstYear] ?? 0)} euros.
           </p>
         </div>
 
@@ -161,19 +157,16 @@ export default function CabazInflacaoPage() {
         <div className={styles.articleBody}>
           <h2 className={styles.sectionHeading} id="classes">2. O que ganhou e o que perdeu lugar no cabaz?</h2>
           <p>
-            O cabaz divide-se em 12 grandes categorias de despesa (as classes da COICOP, a classificação europeia do
-            consumo). Entre 2002 e 2025, a que mais ganhou peso foi a dos bens e serviços diversos: passou de{' '}
+            Até 2025, o cabaz dividiu-se em 12 grandes categorias de despesa (as classes da COICOP, a classificação europeia do consumo). Entre 2002 e 2025, a que mais ganhou peso foi a dos bens e serviços diversos: passou de{' '}
             {share(keyFigures.miscellaneous.from)} para {share(keyFigures.miscellaneous.to)} do cabaz (
-            {formatPointChange((keyFigures.miscellaneous.to - keyFigures.miscellaneous.from) / 10)}). É uma categoria-saco,
-            com cuidados pessoais, seguros, serviços financeiros, lares e creches. A alimentação vem a seguir (
-            {formatPointChange((food.to - food.from) / 10)}), e a saúde passou de {share(keyFigures.health.from)} para{' '}
+            {pointChange(keyFigures.miscellaneous.from, keyFigures.miscellaneous.to)}). É uma categoria-saco, com cuidados pessoais, seguros, serviços financeiros, lares e creches. A alimentação vem a seguir (
+            {pointChange(keyFigures.food.from, keyFigures.food.to)}), mas o ganho de ponta a ponta é recente: em 2020, a comida
+            pesava {share(keyFigures.food2020.weight)}, praticamente o mesmo que em 2002. A saúde passou de {share(keyFigures.health.from)} para{' '}
             {share(keyFigures.health.to)}.
           </p>
           <p>
-            Do outro lado estão os transportes ({formatPointChange((transport.to - transport.from) / 10)}), a mobília e o
-            equipamento da casa ({share(keyFigures.furnishing.from)} para {share(keyFigures.furnishing.to)}), o vestuário e
-            as comunicações. Atenção: entre os dois anos há 23 anos e várias revisões da estrutura de despesa, por isso a
-            comparação mostra a direção, não a décima.
+            Do outro lado estão os transportes ({pointChange(keyFigures.transport.from, keyFigures.transport.to)}), os restaurantes e hotéis (de{' '}
+            {share(keyFigures.restaurants.from)} para {share(keyFigures.restaurants.to)}), a mobília e o equipamento da casa ({share(keyFigures.furnishing.from)} para {share(keyFigures.furnishing.to)}), o vestuário e as comunicações. Atenção: entre os dois anos passaram 23 anos e houve várias revisões da estrutura de despesa, por isso a comparação mostra a direção, não a décima.
           </p>
         </div>
 
@@ -182,10 +175,17 @@ export default function CabazInflacaoPage() {
         <div className={styles.articleBody}>
           <h2 className={styles.sectionHeading} id="ano-a-ano">3. O cabaz mudou aos poucos ou aos saltos?</h2>
           <p>
-            O caminho entre 2002 e 2025 não foi uma linha reta. Os transportes chegaram a {share(keyFigures.transportPeak.weight)}{' '}
-            do cabaz em {keyFigures.transportPeak.year} e caíram para {share(keyFigures.transport2009.weight)} quando o INE mudou
-            de base em 2009, com um inquérito novo às despesas das famílias. Outros anos mostram choques que não vêm de
-            nenhuma revisão.
+            Aos saltos, com longos patamares pelo meio. Os transportes chegaram a {share(keyFigures.transportPeak.weight)}{' '}
+            do cabaz em {keyFigures.transportPeak.year}, o valor mais alto entre os anos com pesos publicados, e caíram para{' '}
+            {share(keyFigures.transport2009.weight)} quando o INE mudou de base em 2009, com um inquérito novo às despesas
+            das famílias. Depois da base de 2013 desceram ainda mais, até {share(keyFigures.transportLow.weight)} em{' '}
+            {keyFigures.transportLow.year}. Desde então recuperaram um pouco: estão em {share(transport.to)}.
+          </p>
+          <p>
+            A comida fez outro caminho. Oscilou durante quase duas décadas ({share(food.from)} em 2002, um mínimo de{' '}
+            {share(keyFigures.foodLow.weight)} em {keyFigures.foodLow.year}, {share(keyFigures.food2020.weight)} em 2020) e saltou para {share(keyFigures.food2021.weight)} em 2021. Não
+            voltou a descer, em parte porque ficou mais cara do que o resto do cabaz. O salto de 2021 não vem de nenhuma
+            revisão: vem de um ano em que as famílias mudaram de repente onde gastavam o dinheiro.
           </p>
 
           <RestaurantsQuiz
@@ -201,7 +201,7 @@ export default function CabazInflacaoPage() {
           <aside className={styles.scopeAside} aria-labelledby="bases-title">
             <h2 id="bases-title">Porque há saltos e buracos</h2>
             <p>
-              O IPC já teve sete séries. Em cada mudança de base, o INE usa um inquérito novo às despesas das famílias e
+              Desde 1988, o IPC teve sete séries com base própria. Antes houve a série de 1976, só das zonas urbanas do Continente, e os índices de seis cidades, publicados desde 1949. Em cada mudança de base, o INE usa um inquérito novo às despesas das famílias e
               os pesos podem dar saltos que não aconteceram de um ano para o outro, como em 2009 e 2013. Desde 2004, os
               pesos também mudam todos os anos, mas não encontrámos quadro publicado para 2003–2007, 2010 e 2011: aí a
               linha interrompe-se, em vez de inventarmos o caminho.
@@ -231,17 +231,19 @@ export default function CabazInflacaoPage() {
             </div>
           </aside>
 
-          <h2 className={styles.sectionHeading} id="por-dentro">4. Carros, dentista ou combustível: o que mudou lá dentro?</h2>
+          <h2 className={styles.sectionHeading} id="por-dentro">4. O que mudou dentro das classes?</h2>
           <p>
-            Com a nova série do INE, que vai de 2015 a 2026 e desce até ao produto, dá para abrir as classes. Os
-            subgrupos que mais ganharam peso não são os do supermercado. A compra de automóveis passou de {cars.from} para{' '}
-            {cars.to} do cabaz, o alojamento (hotéis e afins) de {lodging.from} para {lodging.to} e o dentista de{' '}
-            {dentist.from} para {dentist.to}. As rendas de casa subiram de {rents.from} para {rents.to}.
+            Com a nova série do INE, que vai de 2015 a 2026 e desce até ao produto, dá para abrir as classes. Os maiores
+            ganhos não estão no supermercado: a compra de automóveis passou de {cars.from} para {cars.to} do cabaz e o
+            alojamento (hotéis e afins) de {lodging.from} para {lodging.to}. No gráfico estão os oito subgrupos que mais
+            ganharam e os oito que mais perderam.
           </p>
           <p>
-            Os que mais perderam: combustíveis ({fuel.from} para {fuel.to}), comissões bancárias ({bankFees.from} para{' '}
-            {bankFees.to}) e gás ({gas.from} para {gas.to}). Como sempre, cada número mistura quantidade e preço: o
-            combustível pesa menos quando fica mais barato, mesmo que se ande o mesmo de carro.
+            O caso mais revelador está do outro lado. Os combustíveis foram o subgrupo que mais peso perdeu: passaram de{' '}
+            {fuel.from} para {fuel.to}. E, no entanto, o gasóleo ficou {pct(keyFigures.dieselSinceFifteen)} mais caro
+            entre 2015 e 2025, mais do que o cabaz todo ({pct(keyFigures.officialSinceFifteen)}). O preço subiu, mas a
+            despesa em combustível cresceu menos do que o resto da despesa, e a fatia encolheu. Ficar mais caro não chega
+            para pesar mais na inflação.
           </p>
         </div>
 
@@ -262,7 +264,7 @@ export default function CabazInflacaoPage() {
             Em janeiro de 2026 o cabaz mudou de classificação. A ECOICOP 2 passa a ter 13 classes: a antiga classe dos
             bens diversos divide-se em seguros e serviços financeiros ({share(keyFigures.finance2026)} do cabaz) e
             cuidados pessoais, proteção social e outros ({share(keyFigures.personal2026)}). Os computadores e
-            outro equipamento de informação juntam-se aos telemóveis na classe da informação e comunicação. A comida continua no topo, com{' '}
+            outro equipamento de informação juntam-se aos telemóveis na classe da informação e comunicação. Algumas classes também mudam de nome: os restaurantes e hotéis passam a restaurantes e serviços de alojamento. A comida continua no topo, com{' '}
             {share(keyFigures.food2026)}.
           </p>
 
@@ -284,8 +286,7 @@ export default function CabazInflacaoPage() {
               consumo, por isso o preço das casas não entra no cabaz.
             </li>
             <li>
-              <strong>A prestação e os juros do crédito.</strong> Os preços do IPC «excluem juros e outros custos
-              associados à aquisição a crédito», escreve o INE. Uma subida da Euribor não mexe na inflação oficial.
+              <strong>A prestação e os juros do crédito.</strong> O preço que o IPC regista «exclui juros e outros custos associados à compra a crédito», diz o glossário do INE. Uma subida da Euribor não mexe na inflação oficial.
             </li>
           </ul>
           <p>
@@ -298,7 +299,7 @@ export default function CabazInflacaoPage() {
             Quanto pesaria a casa própria? O Inquérito às Despesas das Famílias mede também a renda imputada. Em{' '}
             {housingFigures.comparisonYear}, a habitação valia {share(housingFigures.householdTotal)} da despesa das
             famílias; só a renda imputada valia {share(housingFigures.householdImputed)}. No cabaz do IPC desse ano, a
-            habitação pesava {share(housingFigures.cpiHousing2015)}.
+            habitação pesava {share(housingFigures.cpiHousing2015)}. Juntar a renda imputada aumenta a despesa total, por isso as outras fatias encolhem em relação ao IPC.
           </p>
         </div>
 
@@ -308,10 +309,10 @@ export default function CabazInflacaoPage() {
           <p>
             Há outra razão: os pesos são a média de todas as famílias. As rendas contam com o que pagam os inquilinos e
             com zero para quem vive em casa própria. Em {housingFigures.tenureLatest.year},{' '}
-            {pctOne(housingFigures.tenureLatest.tenant)} da população vivia em casa arrendada (
+            {pctOne(housingFigures.tenureLatest.tenant)} da população vivia em casa arrendada ou cedida (
             {pctOne(housingFigures.tenureLatest.tenantMarket)} a preço de mercado) e {pctOne(housingFigures.tenureLatest.owner)} em
             casa própria, {pctOne(housingFigures.tenureLatest.ownerWithLoan)} com crédito à habitação. Para quem arrenda,
-            a renda pesa muito mais no orçamento do que no cabaz médio; na calculadora da secção 9 podes subir a
+            a renda pesa muito mais no orçamento do que no cabaz médio; na calculadora da secção 7 podes subir a
             habitação e ver o efeito.
           </p>
         </div>
@@ -320,7 +321,7 @@ export default function CabazInflacaoPage() {
 
         <div className={styles.articleBody}>
           <p>
-            O resultado é que a subida do preço das casas quase não chega à inflação oficial. Chegam as rendas, cujo peso
+            O resultado é que a subida do preço das casas não entra diretamente na inflação oficial. Entram as rendas, cujo peso
             no cabaz passou de {share(housingFigures.cpiRents2015)} em {housingFigures.comparisonYear} para{' '}
             {share(housingFigures.cpiRents2026)} em 2026, e a energia da casa.
           </p>
@@ -343,35 +344,7 @@ export default function CabazInflacaoPage() {
             {pct(housingFigures.rentsSince2021.stock)}.
           </p>
 
-          <h2 className={styles.sectionHeading} id="este-ano">6. A inflação voltou a acelerar em 2026?</h2>
-          <p>
-            Os pesos dizem o que conta; os preços dizem quanto sobe. Em {formatMonth(monthlyFigures.latestMonth, true)}, a
-            inflação homóloga, ou seja, a subida dos preços face ao mesmo mês do ano anterior, foi de{' '}
-            {pct(monthlyFigures.total)}. Desde janeiro, andou entre {pct(monthlyFigures.yearLow.value)} (
-            {formatMonth(monthlyFigures.yearLow.month, true)}) e {pct(monthlyFigures.yearHigh.value)} (
-            {formatMonth(monthlyFigures.yearHigh.month, true)}). O máximo desde 2019 foi de {pct(monthlyFigures.peak.value)}, em{' '}
-            {formatMonth(monthlyFigures.peak.month, true)}.
-          </p>
-          <p>
-            O total esconde ritmos muito diferentes. A inflação subjacente é o indicador que os economistas usam para
-            ver a tendência de fundo: o INE calcula-a como o IPC total sem os produtos energéticos e sem os produtos
-            alimentares não transformados, os preços que mais saltam de mês para mês. A energia junta a eletricidade, o
-            gás e outros combustíveis da casa com os combustíveis do carro. Os alimentos não transformados são a parte
-            fresca do cabaz: carne, peixe, fruta e legumes. Tudo o resto conta na subjacente, incluindo o pão, o leite,
-            os enchidos e as conservas, as rendas, os restaurantes, as telecomunicações, a roupa e os carros.
-          </p>
-          <p>
-            Em {formatMonth(monthlyFigures.latestMonth, true)}, a subjacente estava em {pct(monthlyFigures.core)}. A energia, em{' '}
-            {pct(monthlyFigures.energy)}; os alimentos não transformados, em {pct(monthlyFigures.unprocessedFood)}. Os
-            serviços subiam {pct(monthlyFigures.services)} e os bens {pct(monthlyFigures.goods)}. Escolhe um agregado para o
-            comparar com o total.
-          </p>
-        </div>
-
-        <InflationYearChart />
-
-        <div className={styles.articleBody}>
-          <h2 className={styles.sectionHeading} id="explorar">7. O que ficou mais caro (e mais barato) desde 2015?</h2>
+          <h2 className={styles.sectionHeading} id="explorar">6. O que ficou mais caro (e mais barato) desde 2015?</h2>
           <p>
             Os pesos dizem quanto conta cada coisa; os preços, quanto sobe. Escolhemos {everydayFigures.count} coisas do
             dia a dia e fomos ver quanto variou o preço médio de cada uma. Entre {everydayFigures.from} e{' '}
@@ -380,44 +353,17 @@ export default function CabazInflacaoPage() {
             mais baratos.
           </p>
           <p>
-            Ao todo, {everydayFigures.above} das {everydayFigures.count} subiram mais do que o cabaz. Muda o ano de partida
-            para ver como o quadro se altera: desde 2022, por exemplo, o gasóleo e o azeite já descem.
+            Ao todo, {everydayFigures.above} das {everydayFigures.count} subiram mais do que o cabaz. A lista não é uma amostra do cabaz: escolhemos coisas que se compram com frequência, e muitas são alimentos. Muda o ano de partida
+            para ver como o quadro se altera: desde 2022, por exemplo, o gasóleo e os óleos vegetais já descem.
           </p>
         </div>
 
         <EverydayPricesChart />
 
         <div className={styles.articleBody}>
-          <h2 className={styles.sectionHeading} id="maquina-do-tempo">8. Quantas vezes mais caro está tudo desde 1948?</h2>
+          <h2 className={styles.sectionHeading} id="tu">7. E isto mexe contigo porquê?</h2>
           <p>
-            O INE reconstruiu para trás as séries de preços de {historyFigures.categories} categorias do cabaz, algumas
-            desde 1948. Entre 1948 e 2025, o nível médio dos preços multiplicou-se por{' '}
-            {multiple(historyFigures.totalSince1948)}: o que custava 1 passou a custar cerca de{' '}
-            {formatNumber(historyFigures.totalSince1948, { maximumFractionDigits: 0 })}. Desde 1990, multiplicou-se por{' '}
-            {multiple(historyFigures.totalSince1990)}.
-          </p>
-          <p>
-            Nem tudo subiu ao mesmo ritmo. Desde 1948, o preço do vestuário e calçado multiplicou-se por{' '}
-            {multiple(historyFigures.clothingSince1948)} e o dos restaurantes e alojamento por{' '}
-            {multiple(historyFigures.restaurantsSince1948)}. A informação e comunicação está hoje mais barata do que em
-            1990: o índice de 2025 é {multiple(historyFigures.communicationSince1990)} o de 1990. Desde 2000, a comida
-            multiplicou-se por {twoDecimals(historyFigures.foodSince2000)}, um pouco acima do cabaz todo (
-            {twoDecimals(historyFigures.totalSince2000)}). Procura um produto ou escolhe o nível de detalhe; carrega num ano para ordenar pelo que mais subiu.
-          </p>
-
-          <PriceHistoryTable />
-
-          <p className={styles.calculatorNote}>
-            Atenção: são índices, não preços em euros, e são reconstruções do INE na classificação de 2026, não os cabazes
-            de cada época. Os produtos (subclasses) só existem desde 2015; antes disso, a série mais fina é a dos subgrupos.
-          </p>
-        </div>
-
-        <div className={styles.articleBody}>
-          <h2 className={styles.sectionHeading} id="tu">9. E isto mexe contigo porquê?</h2>
-          <p>
-            Porque ninguém tem o cabaz médio. Quem não tem carro escapa ao que acontece aos combustíveis. Quem paga
-            renda sente as rendas a dobrar. E quem gasta muito em comida sentiu mais a inflação: de 2015 a 2025, a
+            Porque ninguém tem o cabaz médio. Quem não tem carro escapa ao que acontece aos combustíveis. Quem paga renda sente as rendas com um peso muito maior do que os {share(housingFigures.cpiRents2026)} do cabaz médio. E quem gasta muito em comida sentiu mais a inflação: de 2015 a 2025, a
             comida ficou {pct(keyFigures.foodPricesSinceFifteen)} mais cara e os restaurantes{' '}
             {pct(keyFigures.restaurantPricesSinceFifteen)}, enquanto o vestuário ficou{' '}
             {pct(-keyFigures.clothingPricesSinceFifteen)} mais barato. Põe as tuas despesas na calculadora.
@@ -432,7 +378,7 @@ export default function CabazInflacaoPage() {
               <li>
                 <strong>Pesos de 2002 a 2025 (COICOP de 1999, 12 classes).</strong> O INE já não tem estes pesos na base
                 de dados. Transcrevemo-los dos destaques mensais do IPC, que trazem o quadro da estrutura de ponderação,
-                e do documento metodológico de 2008 para 2002. Cada ano tem a fonte indicada no CSV. Onde dois documentos
+                e do documento metodológico de 2008 para 2002. Os pesos de 2002 estão a preços médios de 2002, como no quadro 8 do documento metodológico. Cada ano tem a fonte indicada no CSV. Onde dois documentos
                 davam o mesmo ano, confirmámos que coincidiam. Em 2002, o próprio INE publica 69,6 ou 69,7 para o
                 vestuário e 80,5 ou 80,6 para a casa, consoante o quadro; usámos o mais preciso (69,65 e 80,55).
               </li>
@@ -449,28 +395,21 @@ export default function CabazInflacaoPage() {
               <li>
                 <strong>Calculadora.</strong> Variação de preços de cada classe a partir dos índices anuais do IPC, base
                 2025 (indicador 0014641), aplicada a um cabaz fixo. Com o cabaz médio de 2025 dá{' '}
-                {pct(keyFigures.averageBasketLastYear)} em 2025 (o INE mede {pct(keyFigures.officialLastYear)}) e{' '}
+                {twoDecimals(keyFigures.averageBasketLastYear * 100)}% em 2025 (o INE mede {twoDecimals(keyFigures.officialLastYear * 100)}%) e{' '}
                 {pct(keyFigures.averageBasketSinceFifteen)} de 2015 a 2025 (o INE mede{' '}
-                {pct(keyFigures.officialSinceFifteen)}). A diferença vem de o INE mudar os pesos todos os anos e
+                {pct(keyFigures.officialSinceFifteen)}). A diferença de 2015 a 2025 vem de o INE mudar os pesos todos os anos e
                 valorizá-los a preços de dezembro do ano anterior.
               </li>
               <li>
-                <strong>Inflação mês a mês.</strong> Índices mensais do IPC, base 2025, para Portugal, por agregados
-                especiais (indicador 0014640). A taxa homóloga é o índice do mês a dividir pelo do mesmo mês do ano
-                anterior, menos 1. Sem ajustamento sazonal; o INE pode rever os meses mais recentes.
-              </li>
-              <li>
-                <strong>«O que mais subiu» e máquina do tempo.</strong> Índices anuais (médias do ano) do IPC, base 2025,
-                para cada classe, grupo, subgrupo e subclasse (indicador 0014641). A variação entre dois anos é o índice
-                do ano final a dividir pelo do ano inicial, menos 1. Mede o preço médio de uma categoria inteira (por
-                exemplo, todo o peixe fresco e congelado), não o preço de uma marca numa loja. Os nomes do gráfico são
-                simplificações; o nome oficial de cada categoria está na dica e na tabela. As séries anteriores a 2026 foram reconstruídas pelo INE na nova classificação. Os índices
-                medem preços médios a qualidade constante, não o preço de uma marca numa loja.
+                <strong>«O que ficou mais caro».</strong> Índices anuais (médias do ano) do IPC, base 2025,
+                por subclasse (indicador 0014641). A variação entre dois anos é o índice
+                do ano final a dividir pelo do ano inicial, menos 1. Medem o preço médio de uma categoria inteira, a qualidade constante (por exemplo, todo o peixe fresco e congelado), e não o preço de uma marca numa loja. Os nomes do gráfico são
+                simplificações; o nome oficial de cada categoria está na dica e na tabela. As séries anteriores a 2026 foram reconstruídas pelo INE na nova classificação.
               </li>
               <li>
                 <strong>Limites.</strong> Os pesos refletem a despesa monetária das famílias residentes: não incluem,
                 por exemplo, a renda imputada a quem vive em casa própria. Antes de 2002 não encontrámos pesos por classe
-                do IPC. Os dados foram consultados a 21 de outubro de 2026.
+                do IPC. Os dados foram consultados entre 21 e 23 de outubro de 2026.
               </li>
             </ul>
           </section>

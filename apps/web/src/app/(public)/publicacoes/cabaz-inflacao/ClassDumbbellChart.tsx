@@ -26,7 +26,7 @@ export function ClassDumbbellChart() {
 
   return (
     <ChartContainer
-      caption={`Peso de cada categoria (classe COICOP) no IPC, em % do total: círculo vazio em ${firstYear}, círculo cheio em ${lastCoicopYear}; coral se subiu, azul se desceu. O número à direita é a diferença em pontos percentuais (p.p.). COICOP de 1999. Fontes: INE, Documento metodológico IPC 2008; destaque do IPC de fevereiro de 2025. Consulta: 21 de outubro de 2026.`}
+      caption={`Peso de cada categoria (classe COICOP) no IPC, em % do total: círculo vazio em ${firstYear}, círculo cheio em ${lastCoicopYear}; coral se subiu, azul se desceu. O número à direita é a diferença em pontos percentuais (p.p.). Só compara as pontas: o caminho entre os dois anos está no gráfico da secção 3. COICOP de 1999. Fontes: INE, Documento metodológico IPC 2008; destaque do IPC de fevereiro de 2025. Consulta: 21 de outubro de 2026.`}
       description="Peso de cada categoria no cabaz do IPC, em % da despesa, ordenado pelo peso atual."
       title="Os transportes foram a categoria que mais peso perdeu"
     >

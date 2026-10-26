@@ -229,6 +229,13 @@ def main():
             if row["geocod"] == "PT" and len(row["dim_3"]) <= 2:
                 indices.append({"year": int(year), "code": "00" if row["dim_3"] == "T" else row["dim_3"], "index": float(row["valor"])})
     indices.sort(key=lambda row: (row["year"], row["code"]))
+    # Total index in the first and last years of the old COICOP series, to express a basket in euros of either year.
+    total_indices = {
+        year: float(row["valor"])
+        for year in (str(min(COICOP99)), str(max(COICOP99)))
+        for row in index["Dados"][year]
+        if row["geocod"] == "PT" and row["dim_3"] == "T"
+    }
 
     # Annual index in reference years, every level, Portugal. Names from the latest weights, else from the index.
     history_values, history_names = {}, {}
@@ -321,7 +328,9 @@ def main():
         "/** Subgroups (ECOICOP 2, 4 digits) with the largest change in weight, 2015 → 2026, ‰. */\n"
         f"export const subgroupChanges: readonly SubgroupChange[] = {ts(movers)}\n\n"
         "/** Annual IPC by ECOICOP 2 class, Portugal, 2025 = 100 (INE BD 0014641). Code 00 = total. */\n"
-        f"export const classIndices: readonly ClassIndex[] = {ts(indices)}\n",
+        f"export const classIndices: readonly ClassIndex[] = {ts(indices)}\n\n"
+        "/** Annual IPC total, Portugal, 2025 = 100 (INE BD 0014641), first and last years of the old COICOP series. */\n"
+        f"export const totalIndices: Readonly<Record<number, number>> = {ts(total_indices)}\n",
         encoding="utf-8",
     )
     print(f"{len(classes99)} COICOP rows, {len(ecoicop)} ECOICOP rows, {len(indices)} indices, {len(movers)} subgroups")

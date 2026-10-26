@@ -19,7 +19,7 @@ export function prepareBasketDumbbell(data: readonly ClassWeight[], fromYear: nu
       ...row,
       from: row.from / 10,
       to: row.to / 10,
-      change: row.change / 10,
+      change: Math.round(row.to) / 10 - Math.round(row.from) / 10,
       label: coicopShortNames[row.code as CoicopCode] ?? row.code,
     }))
     .sort((a, b) => b.to - a.to)

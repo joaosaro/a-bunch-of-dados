@@ -2155,3 +2155,9 @@ export const classIndices: readonly ClassIndex[] = [
     "index": 100.0
   }
 ]
+
+/** Annual IPC total, Portugal, 2025 = 100 (INE BD 0014641), first and last years of the old COICOP series. */
+export const totalIndices: Readonly<Record<number, number>> = {
+  "2002": 64.305,
+  "2025": 100.0
+}
