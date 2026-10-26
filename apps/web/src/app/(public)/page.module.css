@@ -1595,14 +1595,46 @@
   margin: 14px 0 0;
 }
 
+.shareCalculator {
+  align-items: start;
+  display: grid;
+  gap: 18px 28px;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  margin-top: 14px;
+}
+
+/* O bolo acompanha a lista enquanto se percorrem as classes. */
+.shareDonut {
+  position: sticky;
+  top: 16px;
+}
+
+.shareDonutLegend,
+.articleBody .shareDonutLegend {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  font-size: 0.8rem;
+  gap: 8px;
+  line-height: 1.4;
+  margin: 6px 0 0;
+}
+
+.shareDonutScale {
+  background: linear-gradient(90deg, #466eb6, #ece7dd 50%, #d75f4b);
+  border-radius: 3px;
+  flex: none;
+  height: 10px;
+  width: 56px;
+}
+
 .budgetField {
   align-items: center;
   background: #f5f2eb;
   border-radius: 8px;
-  display: grid;
-  gap: 8px 14px;
-  grid-template-columns: auto 8rem auto;
-  justify-content: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
   margin: 14px 0;
   padding: 12px 14px;
 }
@@ -1613,6 +1645,7 @@
 
 .budgetField input[type="number"] {
   border: 1px solid var(--line);
+  flex: 0 0 8rem;
   border-radius: 6px;
   font: inherit;
   font-variant-numeric: tabular-nums;
@@ -1626,6 +1659,28 @@
 .budgetField input:focus-visible {
   outline: 3px solid var(--teal);
   outline-offset: 2px;
+}
+
+.budgetField small {
+  color: var(--muted);
+  flex-basis: 100%;
+  font-size: 0.8rem;
+}
+
+.basketFields output small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.basketFields .basketFieldExamples {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.shareCalculator .basketFields {
+  grid-template-columns: 1fr;
+  margin-top: 0;
 }
 
 .basketFields {
@@ -1869,8 +1924,12 @@
     grid-template-columns: 1fr;
   }
 
-  .budgetField {
-    grid-template-columns: auto 7rem auto;
+  .shareCalculator {
+    grid-template-columns: 1fr;
+  }
+
+  .shareDonut {
+    position: static;
   }
 }
 

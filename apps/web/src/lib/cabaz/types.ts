@@ -71,3 +71,20 @@ export const ecoicopShortNames: Record<EcoicopCode, string> = {
   '12': 'Seguros e serviços financeiros',
   '13': 'Cuidados pessoais e diversos',
 }
+
+/** Exemplos do que conta em cada classe (ECOICOP 2), para as menos óbvias não ficarem ambíguas. */
+export const ecoicopExamples: Record<EcoicopCode, string> = {
+  '01': 'supermercado: pão, fruta, carne, leite, café em casa',
+  '02': 'vinho, cerveja, tabaco',
+  '03': 'roupa, sapatos, arranjos de costura',
+  '04': 'renda, eletricidade, gás, água, lixo, condomínio (a prestação da casa não conta)',
+  '05': 'móveis, eletrodomésticos, detergentes, empregada doméstica',
+  '06': 'medicamentos, consultas, dentista, óculos',
+  '07': 'compra de carro, combustível, oficina, passes, comboio, avião',
+  '08': 'telemóvel, internet, televisão por cabo, computador',
+  '09': 'livros, ginásio, animais e veterinário, férias organizadas',
+  '10': 'propinas, escola, universidade',
+  '11': 'restaurantes, cafés, cantinas, hotéis',
+  '12': 'seguros da casa, do carro e de saúde, comissões bancárias',
+  '13': 'cabeleireiro, higiene pessoal, creche, lar',
+}

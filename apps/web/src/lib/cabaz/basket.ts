@@ -98,3 +98,29 @@ export function basketInflation(spending: Readonly<Record<string, number>>, pric
 
   return total > 0 ? weighted / total : null
 }
+
+/** Fatias de um cabaz (0–1, somam 1) na proporção dos pesos. */
+export function sharesFromWeights(weights: Readonly<Record<string, number>>): Record<string, number> {
+  const total = Object.values(weights).reduce((sum, weight) => sum + weight, 0)
+  return Object.fromEntries(Object.entries(weights).map(([code, weight]) => [code, total > 0 ? weight / total : 0]))
+}
+
+/**
+ * Muda a fatia de uma classe (0–1) e reparte o resto pelas outras na proporção em que já estavam, para o total
+ * continuar a dar 1. Se as outras estiverem todas a zero, o resto segue a proporção de `fallback`.
+ */
+export function setShare(
+  shares: Readonly<Record<string, number>>,
+  code: string,
+  next: number,
+  fallback: Readonly<Record<string, number>>,
+): Record<string, number> {
+  const share = Math.min(1, Math.max(0, next))
+  const others = Object.keys(shares).filter((key) => key !== code)
+  const from = others.some((key) => (shares[key] ?? 0) > 0) ? shares : fallback
+  const othersTotal = others.reduce((sum, key) => sum + (from[key] ?? 0), 0)
+
+  return Object.fromEntries(
+    Object.keys(shares).map((key) => [key, key === code ? share : othersTotal > 0 ? ((from[key] ?? 0) / othersTotal) * (1 - share) : 0]),
+  )
+}

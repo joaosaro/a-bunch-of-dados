@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { allocateCells, basketForBudget, basketInflation, classChanges, classPriceChanges } from './basket'
+import { allocateCells, basketForBudget, basketInflation, classChanges, classPriceChanges, setShare, sharesFromWeights } from './basket'
 import type { ClassIndex, ClassWeight } from './types'
 
 const weights: ClassWeight[] = [
@@ -86,4 +86,23 @@ test('splits a budget into whole euros that add up to the budget', () => {
     const basket = basketForBudget(weights, budget)
     assert.equal(Object.values(basket).reduce((sum, value) => sum + value, 0), budget)
   }
+})
+
+test('turns weights into shares that add up to one', () => {
+  assert.deepEqual(sharesFromWeights({ '01': 250, '07': 750 }), { '01': 0.25, '07': 0.75 })
+})
+
+test('moves one share and rescales the others in proportion', () => {
+  const shares = setShare({ '01': 0.2, '04': 0.1, '07': 0.7 }, '04', 0.5, {})
+
+  assert.ok(Math.abs((shares['04'] ?? 0) - 0.5) < 1e-12)
+  assert.ok(Math.abs((shares['01'] ?? 0) - 0.5 * (0.2 / 0.9)) < 1e-12)
+  assert.ok(Math.abs(Object.values(shares).reduce((sum, value) => sum + value, 0) - 1) < 1e-12)
+})
+
+test('refills the other shares from the fallback when they are all zero', () => {
+  const shares = setShare({ '01': 0, '04': 1, '07': 0 }, '04', 0.6, { '01': 1, '04': 1, '07': 3 })
+
+  assert.ok(Math.abs((shares['01'] ?? 0) - 0.1) < 1e-12)
+  assert.ok(Math.abs((shares['07'] ?? 0) - 0.3) < 1e-12)
 })
