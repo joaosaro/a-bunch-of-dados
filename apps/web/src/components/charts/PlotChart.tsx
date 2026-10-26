@@ -56,7 +56,9 @@ export function PlotChart({
 
     const observer = new ResizeObserver(scheduleDraw)
     observer.observe(container)
-    scheduleDraw()
+    // Desenha já, no mesmo passo em que a limpeza anterior esvaziou o contentor: sem isto, um gráfico que muda
+    // a cada movimento (um controlo deslizante) piscava durante um frame.
+    draw()
 
     return () => {
       cancelAnimationFrame(frame)

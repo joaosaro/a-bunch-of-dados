@@ -1,0 +1,205 @@
+ano,codigo,classe,peso_permilagem,fonte,url
+2002,01,Produtos alimentares e bebidas não alcoólicas,200.8,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,02,Bebidas alcoólicas e tabaco,30.2,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,03,Vestuário e calçado,69.7,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,04,"Habitação, água, eletricidade, gás e outros combustíveis",100.3,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",80.6,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,06,Saúde,56.4,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,07,Transportes,191.3,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,08,Comunicações,34.4,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,09,"Lazer, recreação e cultura",50.1,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,10,Educação,15.0,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,11,Restaurantes e hotéis,107.9,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2002,12,Bens e serviços diversos,63.4,"INE, Documento metodológico IPC 2008, anexo base 2002, Quadro 7",https://www.ine.pt/publicacoes/DOCMET_PDF_246_1_0.pdf
+2008,01,Produtos alimentares e bebidas não alcoólicas,191.4,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,02,Bebidas alcoólicas e tabaco,29.5,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,03,Vestuário e calçado,65.9,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,04,"Habitação, água, eletricidade, gás e outros combustíveis",105.8,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",76.0,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,06,Saúde,55.1,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,07,Transportes,206.0,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,08,Comunicações,28.2,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,09,"Lazer, recreação e cultura",46.9,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,10,Educação,18.2,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,11,Restaurantes e hotéis,112.7,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2008,12,Bens e serviços diversos,64.3,"INE, destaque IPC janeiro 2009, pesos anteriores (série 2002 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,01,Produtos alimentares e bebidas não alcoólicas,189.4,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,02,Bebidas alcoólicas e tabaco,30.5,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,03,Vestuário e calçado,51.9,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,04,"Habitação, água, eletricidade, gás e outros combustíveis",107.5,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",61.3,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,06,Saúde,84.0,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,07,Transportes,160.6,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,08,Comunicações,32.8,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,09,"Lazer, recreação e cultura",67.3,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,10,Educação,23.0,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,11,Restaurantes e hotéis,108.0,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2009,12,Bens e serviços diversos,83.7,"INE, destaque IPC janeiro 2009",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=62096293&att_display=n&att_download=y
+2012,01,Produtos alimentares e bebidas não alcoólicas,178.5,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,02,Bebidas alcoólicas e tabaco,33.5,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,03,Vestuário e calçado,45.3,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,04,"Habitação, água, eletricidade, gás e outros combustíveis",120.5,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",60.4,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,06,Saúde,81.7,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,07,Transportes,175.9,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,08,Comunicações,31.0,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,09,"Lazer, recreação e cultura",61.9,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,10,Educação,23.2,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,11,Restaurantes e hotéis,106.1,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2012,12,Bens e serviços diversos,81.9,"INE, destaque IPC janeiro 2013, pesos anteriores (série 2008 = 100)",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,01,Produtos alimentares e bebidas não alcoólicas,196.1,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,02,Bebidas alcoólicas e tabaco,35.8,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,03,Vestuário e calçado,66.6,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,04,"Habitação, água, eletricidade, gás e outros combustíveis",92.9,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",63.8,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,06,Saúde,70.2,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,07,Transportes,143.4,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,08,Comunicações,36.9,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,09,"Lazer, recreação e cultura",78.6,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,10,Educação,15.6,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,11,Restaurantes e hotéis,94.9,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2013,12,Bens e serviços diversos,105.2,"INE, destaque IPC janeiro 2013",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=153438747&att_display=n&att_download=y
+2014,01,Produtos alimentares e bebidas não alcoólicas,211.8,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,02,Bebidas alcoólicas e tabaco,37.9,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,03,Vestuário e calçado,69.4,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,04,"Habitação, água, eletricidade, gás e outros combustíveis",91.3,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",64.0,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,06,Saúde,72.0,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,07,Transportes,126.5,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,08,Comunicações,36.3,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,09,"Lazer, recreação e cultura",79.4,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,10,Educação,15.7,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,11,Restaurantes e hotéis,90.8,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2014,12,Bens e serviços diversos,105.0,"INE, destaque IPC janeiro 2014",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=212754432&att_display=n&att_download=y
+2015,01,Produtos alimentares e bebidas não alcoólicas,215.7,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,02,Bebidas alcoólicas e tabaco,41.4,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,03,Vestuário e calçado,70.9,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,04,"Habitação, água, eletricidade, gás e outros combustíveis",96.5,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",65.0,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,06,Saúde,61.0,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,07,Transportes,134.3,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,08,Comunicações,36.9,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,09,"Lazer, recreação e cultura",76.9,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,10,Educação,17.8,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,11,Restaurantes e hotéis,82.7,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2015,12,Bens e serviços diversos,100.9,"INE, destaque IPC janeiro 2015",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=225821228&att_display=n&att_download=y
+2016,01,Produtos alimentares e bebidas não alcoólicas,207.9,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,02,Bebidas alcoólicas e tabaco,40.2,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,03,Vestuário e calçado,69.0,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,04,"Habitação, água, eletricidade, gás e outros combustíveis",102.7,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",62.4,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,06,Saúde,63.4,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,07,Transportes,139.6,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,08,Comunicações,36.8,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,09,"Lazer, recreação e cultura",72.2,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,10,Educação,16.7,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,11,Restaurantes e hotéis,85.5,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2016,12,Bens e serviços diversos,103.6,"INE, destaque IPC janeiro 2016",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=252527047&att_display=n&att_download=y
+2017,01,Produtos alimentares e bebidas não alcoólicas,203.9,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,02,Bebidas alcoólicas e tabaco,38.6,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,03,Vestuário e calçado,73.6,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,04,"Habitação, água, eletricidade, gás e outros combustíveis",99.8,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",61.7,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,06,Saúde,59.0,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,07,Transportes,153.5,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,08,Comunicações,34.3,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,09,"Lazer, recreação e cultura",71.8,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,10,Educação,15.9,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,11,Restaurantes e hotéis,88.2,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2017,12,Bens e serviços diversos,99.8,"INE, destaque IPC janeiro 2017",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=284381453&att_display=n&att_download=y
+2018,01,Produtos alimentares e bebidas não alcoólicas,204.6,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,02,Bebidas alcoólicas e tabaco,36.5,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,03,Vestuário e calçado,74.0,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,04,"Habitação, água, eletricidade, gás e outros combustíveis",97.9,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",60.8,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,06,Saúde,62.6,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,07,Transportes,157.7,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,08,Comunicações,31.3,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,09,"Lazer, recreação e cultura",74.2,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,10,Educação,15.2,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,11,Restaurantes e hotéis,86.7,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2018,12,Bens e serviços diversos,98.6,"INE, destaque IPC janeiro 2018",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=318438899&att_display=n&att_download=y
+2019,01,Produtos alimentares e bebidas não alcoólicas,202.1,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,02,Bebidas alcoólicas e tabaco,38.0,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,03,Vestuário e calçado,71.9,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,04,"Habitação, água, eletricidade, gás e outros combustíveis",98.5,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",61.0,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,06,Saúde,63.6,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,07,Transportes,158.0,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,08,Comunicações,30.1,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,09,"Lazer, recreação e cultura",76.4,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,10,Educação,15.2,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,11,Restaurantes e hotéis,85.1,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2019,12,Bens e serviços diversos,100.2,"INE, destaque IPC janeiro 2019",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=358281104&att_display=n&att_download=y
+2020,01,Produtos alimentares e bebidas não alcoólicas,199.3,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,02,Bebidas alcoólicas e tabaco,37.2,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,03,Vestuário e calçado,70.8,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,04,"Habitação, água, eletricidade, gás e outros combustíveis",91.9,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",58.6,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,06,Saúde,67.4,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,07,Transportes,162.7,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,08,Comunicações,29.4,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,09,"Lazer, recreação e cultura",67.9,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,10,Educação,20.0,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,11,Restaurantes e hotéis,90.6,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2020,12,Bens e serviços diversos,104.2,"INE, destaque IPC fevereiro 2020",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=422952463&att_display=n&att_download=y
+2021,01,Produtos alimentares e bebidas não alcoólicas,224.4,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,02,Bebidas alcoólicas e tabaco,42.4,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,03,Vestuário e calçado,52.8,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,04,"Habitação, água, eletricidade, gás e outros combustíveis",103.3,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",71.3,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,06,Saúde,71.0,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,07,Transportes,144.0,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,08,Comunicações,31.6,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,09,"Lazer, recreação e cultura",66.6,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,10,Educação,21.2,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,11,Restaurantes e hotéis,60.9,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2021,12,Bens e serviços diversos,110.5,"INE, destaque IPC novembro 2021",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=534973368&att_display=n&att_download=y
+2022,01,Produtos alimentares e bebidas não alcoólicas,219.5,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,02,Bebidas alcoólicas e tabaco,38.3,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,03,Vestuário e calçado,54.1,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,04,"Habitação, água, eletricidade, gás e outros combustíveis",96.5,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",72.4,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,06,Saúde,68.7,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,07,Transportes,151.3,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,08,Comunicações,30.9,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,09,"Lazer, recreação e cultura",61.9,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,10,Educação,19.7,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,11,Restaurantes e hotéis,81.6,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2022,12,Bens e serviços diversos,105.0,"INE, destaque IPC dezembro 2022",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=593306191&att_display=n&att_download=y
+2023,01,Produtos alimentares e bebidas não alcoólicas,219.3,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,02,Bebidas alcoólicas e tabaco,35.9,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,03,Vestuário e calçado,58.6,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,04,"Habitação, água, eletricidade, gás e outros combustíveis",103.3,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",74.7,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,06,Saúde,67.7,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,07,Transportes,144.4,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,08,Comunicações,30.8,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,09,"Lazer, recreação e cultura",63.2,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,10,Educação,18.5,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,11,Restaurantes e hotéis,77.2,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2023,12,Bens e serviços diversos,106.2,"INE, destaque IPC setembro 2023",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=630907862&att_display=n&att_download=y
+2024,01,Produtos alimentares e bebidas não alcoólicas,221.2,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,02,Bebidas alcoólicas e tabaco,35.7,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,03,Vestuário e calçado,64.1,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,04,"Habitação, água, eletricidade, gás e outros combustíveis",87.4,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",65.8,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,06,Saúde,68.3,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,07,Transportes,148.1,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,08,Comunicações,28.7,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,09,"Lazer, recreação e cultura",60.5,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,10,Educação,18.9,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,11,Restaurantes e hotéis,103.6,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2024,12,Bens e serviços diversos,97.8,"INE, destaque IPC janeiro 2024",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=651417467&att_display=n&att_download=y
+2025,01,Produtos alimentares e bebidas não alcoólicas,225.2,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,02,Bebidas alcoólicas e tabaco,34.6,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,03,Vestuário e calçado,60.1,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,04,"Habitação, água, eletricidade, gás e outros combustíveis",101.8,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,05,"Acessórios para o lar, equipamento doméstico e manutenção corrente da habitação",56.7,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,06,Saúde,71.9,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,07,Transportes,149.8,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,08,Comunicações,27.8,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,09,"Lazer, recreação e cultura",63.4,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,10,Educação,17.0,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,11,Restaurantes e hotéis,92.9,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y
+2025,12,Bens e serviços diversos,99.0,"INE, destaque IPC fevereiro 2025",https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=716869690&att_display=n&att_download=y

@@ -9,6 +9,7 @@ import styles from '../../page.module.css'
 type HeroCounterProps = {
   value: number
   prefix?: string
+  suffix?: string
   label: string
   source?: string
 }
@@ -16,7 +17,7 @@ type HeroCounterProps = {
 const duration = 1400
 
 /** Contador que sobe até ao valor quando entra no ecrã. Sem animação com movimento reduzido. */
-export function HeroCounter({ value, prefix = '', label, source }: HeroCounterProps) {
+export function HeroCounter({ value, prefix = '', suffix = '', label, source }: HeroCounterProps) {
   const [shown, setShown] = useState(value)
   const ref = useRef<HTMLParagraphElement>(null)
 
@@ -52,11 +53,13 @@ export function HeroCounter({ value, prefix = '', label, source }: HeroCounterPr
       <p aria-hidden="true" className={styles.heroNumberValue} ref={ref}>
         {prefix}
         {formatNumber(shown, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+        {suffix}
       </p>
       <p className={styles.heroNumberLabel}>
         <span className={styles.srOnly}>
           {prefix}
-          {formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:{' '}
+          {formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+          {suffix}:{' '}
         </span>
         {label}
         {source ? <small className={styles.heroNumberSource}>{source}</small> : null}

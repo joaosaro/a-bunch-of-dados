@@ -1,10 +1,14 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
-import { categories, collections, housingPost, recentPosts } from './content'
+import { categories, collections, highlightPost, recentPosts } from './content'
 import styles from './page.module.css'
 
 type RecentPost = (typeof recentPosts)[number]
+
+/** O destaque pode ser uma foto com crédito ou uma ilustração própria, sem crédito. */
+const highlightImage: { alt: string; src: string; credit?: string; creditUrl?: string; photoUrl?: string } =
+  highlightPost.image
 
 function hasPostImage(
   post: RecentPost,
@@ -95,46 +99,48 @@ export default function HomePage() {
         </div>
         <article className={styles.featured}>
           <div className={styles.featuredVisual}>
-            <Link className={styles.featuredImageLink} href={housingPost.slug}>
+            <Link className={styles.featuredImageLink} href={highlightPost.slug}>
               <Image
-                alt={housingPost.image.alt}
+                alt={highlightPost.image.alt}
                 className={styles.featuredImage}
                 height={1365}
                 priority
-                src={housingPost.image.src}
+                src={highlightPost.image.src}
                 width={2048}
               />
             </Link>
-            <p className={styles.photoCredit}>
-              Foto de{' '}
-              <a href={housingPost.image.creditUrl} rel="noreferrer" target="_blank">
-                {housingPost.image.credit}
-              </a>{' '}
-              na{' '}
-              <a href={housingPost.image.photoUrl} rel="noreferrer" target="_blank">
-                Unsplash
-              </a>
-            </p>
+            {highlightImage.credit ? (
+              <p className={styles.photoCredit}>
+                Foto de{' '}
+                <a href={highlightImage.creditUrl} rel="noreferrer" target="_blank">
+                  {highlightImage.credit}
+                </a>{' '}
+                na{' '}
+                <a href={highlightImage.photoUrl} rel="noreferrer" target="_blank">
+                  Unsplash
+                </a>
+              </p>
+            ) : null}
           </div>
           <div className={styles.featuredContent}>
             <p className={styles.meta}>
-              <span>{housingPost.category}</span>
-              <span>{housingPost.date}</span>
+              <span>{highlightPost.category}</span>
+              <span>{highlightPost.date}</span>
             </p>
             <p className={styles.eyebrow}>Em destaque</p>
             <h2>
-              <Link className={styles.featuredTitleLink} href={housingPost.slug}>
-                {housingPost.title}
+              <Link className={styles.featuredTitleLink} href={highlightPost.slug}>
+                {highlightPost.title}
               </Link>
             </h2>
-            <p>{housingPost.summary}</p>
+            <p>{highlightPost.summary}</p>
             <dl className={styles.facts}>
               <div>
                 <dt>Período</dt>
-                <dd>{housingPost.dataPeriod}</dd>
+                <dd>{highlightPost.dataPeriod}</dd>
               </div>
             </dl>
-            <Link className={styles.primaryAction} href={housingPost.slug}>
+            <Link className={styles.primaryAction} href={highlightPost.slug}>
               Ler artigo
             </Link>
           </div>

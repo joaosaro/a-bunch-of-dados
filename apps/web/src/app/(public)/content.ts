@@ -1,14 +1,18 @@
+import { basketPost } from './publicacoes/cabaz-inflacao/article-data'
 import { featuredPost } from './publicacoes/golos-mundiais/article-data'
 import { topScorersPost } from './publicacoes/melhores-marcadores-mundiais/article-data'
 import { housingPost } from './publicacoes/preco-das-casas/article-data'
 import { wagesPost } from './publicacoes/salario-minimo-mediana-media/article-data'
 import { percentilesPost } from './publicacoes/percentis-salarios-rendimento/article-data'
 
-export { featuredPost, housingPost, percentilesPost, topScorersPost, wagesPost }
+export { basketPost, featuredPost, housingPost, percentilesPost, topScorersPost, wagesPost }
 
-export const allPosts = [housingPost, wagesPost, percentilesPost, topScorersPost, featuredPost]
+/** Artigo em destaque na primeira página. */
+export const highlightPost = basketPost
 
-export const recentPosts = [percentilesPost, wagesPost, topScorersPost, featuredPost]
+export const allPosts = [basketPost, housingPost, wagesPost, percentilesPost, topScorersPost, featuredPost]
+
+export const recentPosts = [housingPost, percentilesPost, wagesPost, topScorersPost]
 
 export const categories = [
   { name: 'Economia', slug: 'economia' },
