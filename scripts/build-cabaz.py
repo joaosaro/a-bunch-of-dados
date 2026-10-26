@@ -38,7 +38,13 @@ INE_CENSUS_AVG_RENT = {"2021": "0012522", "2011": "0006995", "2001": "0000777"}
 INE_CENSUS_RENT_BY_EPOCH = "0012508"
 INE_CENSUS_RENTED_AREA = "0012526"  # Censos 2021: casas arrendadas por área útil (e renda, grupo socioeconómico)
 INE_MONTHLY_URL = "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd={code}&Dim1=T&Dim2=PT&lang=PT"
-HISTORY_YEARS = ["1948", "1975", "1990", "2000", "2015", "2025"]  # anos da «máquina do tempo»
+# Concelhos comparados com o país: o INE usa códigos diferentes nos Censos 2021 e nas rendas dos novos contratos
+# (NUTS 2024), por isso cada um tem os dois.
+LOCAL_RENTS = [
+    {"name": "Lisboa", "census": "1106", "newRents": "1A01106"},
+    {"name": "Porto", "census": "1312", "newRents": "11A1312"},
+]
+HISTORY_YEARS =["1948", "1975", "1990", "2000", "2015", "2025"]  # anos da «máquina do tempo»
 AGGREGATES_FROM = "2018-01"  # um ano antes do primeiro mês mostrado, para a variação homóloga
 MONTHLY_TS_OUT = TS_OUT.parent / "monthly-data.ts"
 HOUSING_TS_OUT = TS_OUT.parent / "housing-data.ts"
@@ -112,8 +118,11 @@ HICP_2025 = [211.4, 33.0, 60.4, 91.4, 53.4, 65.5, 148.8, 25.0, 47.2, 15.3, 157.7
 SUBGROUP_LIMIT = 8
 
 
-def fetch_ine(code, cache, url=INE):
-    path = cache / f"ine_{code[-5:]}.json" if cache else None
+def fetch_ine(code, cache, url=INE, geo=None):
+    """Com `geo`, pede só essa localização (Dim2) e guarda-a num ficheiro de cache próprio."""
+    if geo:
+        url = url.replace("Dim2=PT", f"Dim2={geo}")
+    path = cache / f"ine_{code[-5:]}{f'_{geo}' if geo else ''}.json" if cache else None
     if path and path.exists():
         return json.loads(path.read_text(encoding="utf-8"))[0]
     request = urllib.request.Request(url.format(code=code), headers={"User-Agent": "Mozilla/5.0"})
@@ -425,31 +434,50 @@ def main():
         row = {"year": int(year), **{name: tenure.get(("A", "TOTAL", "TOTAL", code, "PC", "PT", year)) for code, name in tenure_codes.items()}}
         if row["tenant"] is not None:
             tenure_rows.append(row)
+    def new_rents_of(raw, geo):
+        return sorted(
+            ({"year": int(year), "median": float(row["valor"])} for year, rows in raw["Dados"].items() for row in rows if row["geocod"] == geo and row.get("valor")),
+            key=lambda row: row["year"],
+        )
+
+    def census_epochs_of(raw, geo):
+        return [
+            {"epoch": r["dim_4_t"], "bracket": r["dim_3_t"], "count": int(r["valor"]) if r.get("valor") else 0}
+            for rows in raw["Dados"].values()
+            for r in rows
+            if r["geocod"] == geo and r["dim_4_t"] != "Total" and r["dim_3_t"] != "Total"
+        ]
+
+    def census_areas_of(raw, geo):
+        return [
+            {"bracket": r["dim_3_t"], "count": int(r["valor"]) if r.get("valor") else 0}
+            for rows in raw["Dados"].values()
+            for r in rows
+            if r["geocod"] == geo and r["dim_4_t"] == "Total" and r["dim_5_t"] == "Total" and r["dim_3_t"] != "Total"
+        ]
+
     new_rents_raw = fetch_ine(INE_NEW_RENTS, cache, INE_MONTHLY_URL)
-    new_rents = sorted(
-        ({"year": int(year), "median": float(row["valor"])} for year, rows in new_rents_raw["Dados"].items() for row in rows if row["geocod"] == "PT" and row.get("valor")),
-        key=lambda row: row["year"],
-    )
+    new_rents = new_rents_of(new_rents_raw, "PT")
     census_avg = []
     for year, code in INE_CENSUS_AVG_RENT.items():
         raw = fetch_ine(code, cache, INE_MONTHLY_URL)
         value = next(float(r["valor"]) for rows in raw["Dados"].values() for r in rows if r["geocod"] == "PT" and r.get("valor"))
         census_avg.append({"year": int(year), "average": value})
     census_avg.sort(key=lambda row: row["year"])
-    epochs_raw = fetch_ine(INE_CENSUS_RENT_BY_EPOCH, cache, INE_MONTHLY_URL)
-    census_epochs = [
-        {"epoch": r["dim_4_t"], "bracket": r["dim_3_t"], "count": int(r["valor"]) if r.get("valor") else 0}
-        for rows in epochs_raw["Dados"].values()
-        for r in rows
-        if r["geocod"] == "PT" and r["dim_4_t"] != "Total" and r["dim_3_t"] != "Total"
+    census_epochs = census_epochs_of(fetch_ine(INE_CENSUS_RENT_BY_EPOCH, cache, INE_MONTHLY_URL), "PT")
+    census_areas = census_areas_of(fetch_ine(INE_CENSUS_RENTED_AREA, cache, INE_MONTHLY_URL), "PT")
+    local_rents = [
+        {
+            "name": place["name"],
+            "newLease": new_rents_of(fetch_ine(INE_NEW_RENTS, cache, INE_MONTHLY_URL, place["newRents"]), place["newRents"]),
+            "rentsByEpoch": census_epochs_of(fetch_ine(INE_CENSUS_RENT_BY_EPOCH, cache, INE_MONTHLY_URL, place["census"]), place["census"]),
+            "rentedAreas": census_areas_of(fetch_ine(INE_CENSUS_RENTED_AREA, cache, INE_MONTHLY_URL, place["census"]), place["census"]),
+        }
+        for place in LOCAL_RENTS
     ]
-    area_raw = fetch_ine(INE_CENSUS_RENTED_AREA, cache, INE_MONTHLY_URL)
-    census_areas = [
-        {"bracket": r["dim_3_t"], "count": int(r["valor"]) if r.get("valor") else 0}
-        for rows in area_raw["Dados"].values()
-        for r in rows
-        if r["geocod"] == "PT" and r["dim_4_t"] == "Total" and r["dim_5_t"] == "Total" and r["dim_3_t"] != "Total"
-    ]
+    for place in local_rents:
+        if not all(place.values()):
+            raise SystemExit(f"{place['name']}: falta uma das séries de rendas")
     with open(CSV_DIR / "habitacao-cabaz-e-despesa.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle, lineterminator="\n")
         writer.writerow(["fonte", "ano", "componente", "valor", "unidade"])
@@ -471,6 +499,14 @@ def main():
             writer.writerow(["INE Censos 2021 (0012526)", 2021, f"área {row['bracket']}", row["count"], "n.º de alojamentos arrendados"])
         for row in census_epochs:
             writer.writerow(["INE Censos 2021 (0012508)", 2021, f"{row['epoch']} | {row['bracket']}", row["count"], "n.º de alojamentos"])
+        for place in local_rents:
+            where = f"concelho de {place['name']}"
+            for row in place["newLease"]:
+                writer.writerow([f"INE rendas de novos contratos (0014698), {where}", row["year"], "medianNewLeaseRent", row["median"], "€/m²"])
+            for row in place["rentedAreas"]:
+                writer.writerow([f"INE Censos 2021 (0012526), {where}", 2021, f"área {row['bracket']}", row["count"], "n.º de alojamentos arrendados"])
+            for row in place["rentsByEpoch"]:
+                writer.writerow([f"INE Censos 2021 (0012508), {where}", 2021, f"{row['epoch']} | {row['bracket']}", row["count"], "n.º de alojamentos"])
     HOUSING_TS_OUT.write_text(
         "// Generated by scripts/build-cabaz.py. Do not edit by hand.\n"
         f"// Eurostat hbs_str_t211 updated {hbs_updated}; ilc_lvho02 updated {tenure_updated}.\n"
@@ -488,7 +524,9 @@ def main():
         "/** Censos 2021: alojamentos arrendados por época de celebração do contrato e escalão de renda mensal (INE 0012508). */\n"
         f"export const censusRentsByEpoch = {json.dumps(census_epochs, ensure_ascii=False)} as const\n\n"
         "/** Censos 2021: alojamentos arrendados por escalão de área útil (INE 0012526), pela ordem do INE. */\n"
-        f"export const censusRentedAreas = {json.dumps(census_areas, ensure_ascii=False)} as const\n",
+        f"export const censusRentedAreas = {json.dumps(census_areas, ensure_ascii=False)} as const\n\n"
+        "/** Concelhos de Lisboa e Porto: rendas dos novos contratos (€/m²) e as duas tabelas dos Censos 2021, como as do país. */\n"
+        f"export const localRents = {json.dumps(local_rents, ensure_ascii=False)} as const\n",
         encoding="utf-8",
     )
     print(f"housing: {len(housing_groups)} IPC rows, HBS {[r['year'] for r in hbs_rows]}, tenure {[r['year'] for r in tenure_rows]}")

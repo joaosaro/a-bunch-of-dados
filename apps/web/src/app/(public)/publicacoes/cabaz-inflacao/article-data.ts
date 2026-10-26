@@ -1,6 +1,6 @@
 import { basketInflation, classChanges, classPriceChanges, weightsForYear } from '@/lib/cabaz/basket'
 import { annualChange, everydayChanges } from '@/lib/cabaz/everyday'
-import { compareRents2021 } from '@/lib/cabaz/rent-2021'
+import { compareRents2021, rollRentComparison, type BracketCount, type RentComparison } from '@/lib/cabaz/rent-2021'
 
 import { classIndices, coicopWeights, ecoicopWeights, hicpWeights2025, totalIndices } from './basket-data'
 import { productIndices } from './everyday-prices-data'
@@ -10,6 +10,7 @@ import {
   householdHousingSpending,
   housingTenure,
   housingWeights,
+  localRents,
   newLeaseRents,
 } from './housing-data'
 import { everydayItems } from './price-examples'
@@ -37,6 +38,29 @@ export const ecoicopTo = 2026
 function requireValue<T>(value: T | undefined, label: string): T {
   if (value === undefined) throw new Error(`Valor em falta: ${label}`)
   return value
+}
+
+/** Último ano com rendas de novos contratos e índice de rendas do IPC. */
+export const rentLatestYear = Math.min(requireValue(newLeaseRents.at(-1), 'rendas novas, último ano').year, productIndices.end)
+/** Variação do índice de rendas do IPC (só existe para o país) desde os Censos 2021. */
+const cpiRentsSince2021 = requireValue(annualChange(productIndices, '04110', 2021, rentLatestYear) ?? undefined, 'rendas IPC desde 2021')
+
+/** Renda de quem já arrendava e de um contrato novo num local: em 2021 (Censos) e no último ano (estimativa). */
+function rentPlace(
+  name: string,
+  rents: readonly BracketCount[],
+  areas: readonly BracketCount[],
+  newLease: ReadonlyArray<{ year: number; median: number }>,
+) {
+  const perM2 = (year: number) => requireValue(newLease.find((row) => row.year === year), `rendas novas ${name}, ${year}`).median
+  const comparison = requireValue(compareRents2021(rents, areas, perM2(2021)) ?? undefined, `rendas ${name}, 2021`)
+  return {
+    name,
+    years: {
+      2021: { perM2: perM2(2021), comparison },
+      [rentLatestYear]: { perM2: perM2(rentLatestYear), comparison: rollRentComparison(comparison, perM2(rentLatestYear), cpiRentsSince2021) },
+    } as Record<number, { perM2: number; comparison: RentComparison }>,
+  }
 }
 
 /** Cabaz de 1000 € em 2025 e o equivalente em 2002, descontada a inflação (IPC total). */
@@ -131,17 +155,16 @@ export const housingFigures = {
   cpiRents2026: housingAt('041', 2026),
   /** Censos 2021: uma linha por época do contrato e, no fim, todos. */
   newLease2021: requireValue(newLeaseRents.find((row) => row.year === 2021), 'rendas novas, 2021'),
-  /** 2021, o único ano com as duas medidas: stock dos Censos e novos contratos, em €/mês. */
-  rentComparison: compareRents2021(
-    censusRentsByEpoch,
-    censusRentedAreas,
-    requireValue(newLeaseRents.find((row) => row.year === 2021), 'rendas novas, 2021').median,
-  ),
+  /** Stock dos Censos e novos contratos, em €/mês, no país, em Lisboa e no Porto: 2021 e o último ano (estimado). */
+  rentPlaces: [
+    rentPlace('Portugal', censusRentsByEpoch, censusRentedAreas, newLeaseRents),
+    ...localRents.map((place) => rentPlace(place.name, place.rentsByEpoch, place.rentedAreas, place.newLease)),
+  ],
   newLeaseLast: requireValue(newLeaseRents.at(-1), 'rendas novas, último ano'),
   /** Desde 2021: rendas dos novos contratos (€/m²) e índice de rendas do IPC, até ao último ano. */
   rentsSince2021: {
     newLease: requireValue(newLeaseRents.at(-1), 'rendas novas').median / requireValue(newLeaseRents.find((row) => row.year === 2021), 'rendas novas, 2021').median - 1,
-    stock: requireValue(annualChange(productIndices, '04110', 2021, newLeaseRents.at(-1)?.year ?? 2025) ?? undefined, 'rendas IPC desde 2021'),
+    stock: cpiRentsSince2021,
   },
   cpiEnergy2026: housingAt('045', 2026),
   cpiWater2026: housingAt('044', 2026),

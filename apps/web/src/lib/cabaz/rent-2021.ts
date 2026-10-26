@@ -48,3 +48,17 @@ export function compareRents2021(rents: readonly BracketCount[], areas: readonly
     newLease: { low: perM2 * area.low, high: perM2 * area.high },
   }
 }
+
+/**
+ * Leva a comparação de 2021 a um ano mais recente. Os contratos em vigor só se conhecem nos Censos, por isso são
+ * estimados com a variação do índice de rendas do IPC (`stockChange`, ex.: 0,21 = +21%); o contrato novo usa a
+ * mediana €/m² desse ano, com a mesma área dos Censos.
+ */
+export function rollRentComparison(comparison: RentComparison, perM2: number, stockChange: number): RentComparison {
+  const { stock, area } = comparison
+  return {
+    stock: { low: stock.low * (1 + stockChange), high: stock.high * (1 + stockChange) },
+    area,
+    newLease: { low: perM2 * area.low, high: perM2 * area.high },
+  }
+}
