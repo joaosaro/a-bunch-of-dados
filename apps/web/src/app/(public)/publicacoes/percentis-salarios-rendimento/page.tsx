@@ -8,6 +8,8 @@ import {
   withGroupsAverage,
 } from '@/lib/charts/create-group-inflation-chart'
 
+import { ReadingProgress } from '@/components/article/ReadingProgress'
+import { ReadingTime } from '@/components/article/ReadingTime'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import { percentilesPost, percentileSources } from './article-data'
@@ -45,10 +47,12 @@ export default function PercentisSalariosRendimentoPage() {
   return (
     <main className={styles.page}>
       <article className={`${styles.simplePage} ${styles.wageArticle}`}>
+        <ReadingProgress />
         <Link href="/">Voltar ao início</Link>
         <p className={styles.meta}>
           <span>{percentilesPost.category}</span>
           <span>{percentilesPost.date}</span>
+          <ReadingTime />
         </p>
         <h1>{percentilesPost.title}</h1>
         <p>{percentilesPost.summary}</p>
@@ -470,6 +474,10 @@ export default function PercentisSalariosRendimentoPage() {
               </tbody>
             </table>
           </div>
+          <p className={styles.sourceNote}>
+            Fonte: Inquérito às Despesas das Famílias 2015 (INE), publicado pelo Eurostat por quinto de
+            rendimento por adulto equivalente (<code>hbs_str_t223</code>). Consulta: 20 de outubro de 2026.
+          </p>
 
           <GroupInflationChart />
 
@@ -514,6 +522,12 @@ export default function PercentisSalariosRendimentoPage() {
               </tbody>
             </table>
           </div>
+          <p className={styles.sourceNote}>
+            Cálculos próprios a partir do EU-SILC (Eurostat, <code>ilc_di01</code>), do IHPC (Eurostat,{' '}
+            <code>prc_hicp_aind</code>) e dos pesos do Inquérito às Despesas das Famílias (Eurostat,{' '}
+            <code>hbs_str_t223</code>). Inflação por grupo: estimativa, não é estatística oficial. Consulta: 20 de
+            outubro de 2026.
+          </p>
           <p>
             Com a mesma inflação para todos, seja o IHPC ou a média dos grupos, o P10 cresceu
             cerca de 42 p.p. mais do que o P90. Com a inflação de cada grupo, a distância
@@ -656,7 +670,10 @@ export default function PercentisSalariosRendimentoPage() {
             <strong>Salários.</strong> P10 a P90 do ganho mensal, quadro 33 da série
             retrospetiva 2014–2024 dos <em>Quadros de Pessoal</em> (DGCP/MTSSS). Os valores
             reais usam o IPC total de outubro, no continente (INE), o mês de referência dos
-            ganhos: valor nominal × IPC de outubro de 2024 / IPC de outubro do ano.
+            ganhos: valor nominal × IPC de outubro de 2024 / IPC de outubro do ano. O número de
+            trabalhadores abrangidos vem do mesmo quadro 33. A percentagem com remuneração base igual
+            ao salário mínimo (20,4% em 2024) vem do quadro 21, que também indica o SMN em vigor em
+            outubro. A média do ganho por decil antes de 2014 vem da série retrospetiva 2002–2014.
           </p>
           <p>
             <strong>Famílias.</strong> P10 a P90 do rendimento monetário
@@ -689,6 +706,20 @@ export default function PercentisSalariosRendimentoPage() {
               </li>
             ))}
           </ul>
+          <h3>Descarregar os dados (CSV)</h3>
+          <ul>
+            <li>
+              <a download href="/data/percentis-salarios-rendimento/portugal-percentis.csv">
+                Percentis, rácios e inflação por grupo, 2000–2025
+              </a>
+            </li>
+          </ul>
+          <p>
+            Uma linha por valor, em termos nominais, com a coluna <code>real_2024</code> quando se aplica. A coluna{' '}
+            <code>source</code> indica a origem: <code>qp</code>, Quadros de Pessoal; <code>silc</code>, EU-SILC;{' '}
+            <code>ses</code>, Inquérito à Estrutura dos Ganhos; <code>oecd</code>, OCDE (só comparação, não usada no texto); <code>bdp</code>, Banco de
+            Portugal; <code>hbs_hicp</code>, inflação por grupo estimada por nós.
+          </p>
           <p>Dados consultados e cálculos verificados em 20 de outubro de 2026.</p>
         </section>
       </article>

@@ -17,7 +17,7 @@ export function WageRatiosChart() {
 
   return (
     <ChartContainer
-      caption="Cada barra soma 100%: a parte colorida é a relação observada e a parte clara é a distância até 100%. As duas linhas mostram a evolução anual desde 2002."
+      caption="Cada barra soma 100%: a parte colorida é a relação observada e a parte clara é a distância até 100%. As duas linhas mostram a evolução anual desde 2002. Cálculos a partir dos ganhos dos Quadros de Pessoal (DGCP/MTSSS) e do SMN (Pordata; Quadros de Pessoal, quadro 21). Consulta: 21 de setembro de 2026."
       description="Barras verticais por ano, separadas em três linhas: SMN face à mediana, mediana face à média e SMN face à média."
       title="Quanto representa cada patamar ao longo do tempo?"
     >

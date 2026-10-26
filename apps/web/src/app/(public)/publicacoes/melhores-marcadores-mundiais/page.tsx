@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { ReadingProgress } from "@/components/article/ReadingProgress";
+import { ReadingTime } from "@/components/article/ReadingTime";
 import { articleMetadata } from "@/lib/social/metadata";
 
 import { TopScorersChart, TopScorersMode } from "./TopScorersChart";
@@ -8,19 +10,9 @@ import { featuredPost } from "../../content";
 import { topScorersPost, worldCupTopScorers } from "./article-data";
 import styles from "../../page.module.css";
 
-const editions = [...new Set(worldCupTopScorers.map((item) => item.edition))];
-const topScorersByEdition = editions.map((edition) => {
-  const scorer = worldCupTopScorers.find((item) => item.edition === edition);
-
-  if (!scorer) {
-    throw new Error(`Missing top scorer for ${edition}`);
-  }
-
-  return scorer;
-});
-const maxGoals = Math.max(...topScorersByEdition.map((item) => item.goals));
+const maxGoals = Math.max(...worldCupTopScorers.map((item) => item.goals));
 const maxRate = Math.max(
-  ...topScorersByEdition.map((item) => item.goalsPerMatch),
+  ...worldCupTopScorers.map((item) => item.goalsPerMatch),
 );
 
 const drawnFlagClassByNation: Record<string, string> = {
@@ -74,10 +66,12 @@ export default async function MelhoresMarcadoresPage({
   return (
     <main className={styles.page}>
       <article className={styles.simplePage}>
+        <ReadingProgress />
         <Link href="/">Voltar ao início</Link>
         <p className={styles.meta}>
           <span>{topScorersPost.category}</span>
           <span>{topScorersPost.date}</span>
+          <ReadingTime />
         </p>
         <h1>{topScorersPost.title}</h1>
         <p>{topScorersPost.summary}</p>
@@ -133,7 +127,10 @@ export default async function MelhoresMarcadoresPage({
 
         <div className={styles.tableWrap}>
           <table className={styles.dataTable}>
-            <caption>Melhores marcadores por edição do Mundial</caption>
+            <caption>
+              Melhores marcadores por edição do Mundial (em caso de empate, todos os
+              jogadores empatados)
+            </caption>
             <thead>
               <tr>
                 <th>Edição</th>
@@ -144,7 +141,7 @@ export default async function MelhoresMarcadoresPage({
               </tr>
             </thead>
             <tbody>
-              {topScorersByEdition.map((scorer) => {
+              {worldCupTopScorers.map((scorer) => {
                 const hasBestSingleEditionScorer = scorer.goals === maxGoals;
 
                 return (
@@ -154,7 +151,7 @@ export default async function MelhoresMarcadoresPage({
                         ? styles.bestScorerRow
                         : undefined
                     }
-                    key={scorer.edition}
+                    key={`${scorer.edition}-${scorer.player}`}
                   >
                     <td>{scorer.edition}</td>
                     <td>
@@ -184,6 +181,24 @@ export default async function MelhoresMarcadoresPage({
               })}
             </tbody>
           </table>
+        </div>
+
+        <div className={styles.articleBody}>
+          <h2>Como contámos</h2>
+          <p>
+            Melhor marcador é quem marcou mais golos na edição, sem desempates.
+            Quando há empate, a tabela mostra todos os jogadores empatados, como
+            os seis de 1962. A FIFA usa outros critérios para a Bota de Ouro, como
+            as assistências, por isso pode distinguir só um jogador. No gráfico,
+            cada edição tem um único ponto: nos anos com empate, é o do primeiro
+            jogador da tabela. Os jogos e os golos por jogo desses anos dependem
+            dessa escolha.
+          </p>
+          <p>
+            Em alguns Mundiais antigos, as fontes não coincidem no número de golos
+            de cada jogador, sobretudo por golos que uns registos contam como
+            autogolos e outros não. Usamos os valores do zerozero.pt.
+          </p>
         </div>
 
         <p className={styles.sourceNote}>

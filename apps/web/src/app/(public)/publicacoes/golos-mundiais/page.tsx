@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
+import { ReadingProgress } from '@/components/article/ReadingProgress'
+import { ReadingTime } from '@/components/article/ReadingTime'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import { ChartMode, WorldCupGoalsChart } from './WorldCupGoalsChart'
@@ -47,10 +49,12 @@ export default async function PublicacaoPage({
   return (
     <main className={styles.page}>
       <article className={styles.simplePage}>
+        <ReadingProgress />
         <Link href="/">Voltar ao início</Link>
         <p className={styles.meta}>
           <span>{featuredPost.category}</span>
           <span>{featuredPost.date}</span>
+          <ReadingTime />
         </p>
         <h1>{featuredPost.title}</h1>
         <p>{featuredPost.summary}</p>
@@ -146,6 +150,15 @@ export default async function PublicacaoPage({
               </tr>
             </tfoot>
           </table>
+        </div>
+
+        <div className={styles.articleBody}>
+          <h2>Como contámos</h2>
+          <p>
+            Contam os golos marcados no tempo regulamentar e no prolongamento, incluindo
+            autogolos. Os desempates por grandes penalidades não contam. Os golos por jogo
+            são o total de golos a dividir pelo número de jogos de cada edição.
+          </p>
         </div>
 
         <p className={styles.sourceNote}>

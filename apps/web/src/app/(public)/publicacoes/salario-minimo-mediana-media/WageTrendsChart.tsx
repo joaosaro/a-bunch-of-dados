@@ -37,7 +37,7 @@ export function WageTrendsChart({ basis }: { basis: WageBasis }) {
 
   return (
     <ChartContainer
-      caption="Ganhos mensais brutos para trabalhadores por conta de outrem a tempo completo no continente. O SMN, a cinzento, serve apenas de referência. Fontes: Quadros de Pessoal, DGCP/MTSSS; Pordata; INE."
+      caption={`Ganho mensal bruto de outubro, trabalhadores por conta de outrem a tempo completo, continente: Quadros de Pessoal (DGCP/MTSSS). O SMN, a cinzento, serve apenas de referência: Pordata até 2013 e nota do quadro 21 dos Quadros de Pessoal desde 2014.${isReal ? ' Real: euros de outubro de 2024, deflacionados com o IPC de outubro do continente (INE).' : ''} Consulta: 21 de setembro de 2026.`}
       controls={
         <div className={styles.chartControls}>
           <div aria-label="Periodicidade" className={styles.chartToggle} role="group">

@@ -1,154 +1,154 @@
-trimestre,indice_nominal_2010_100,indice_real_2010_100,base_de_precos
-1988-Q1,35.67,98.11,oferta
-1988-Q2,37.06,100.3,oferta
-1988-Q3,38.82,102.58,oferta
-1988-Q4,40.76,104.27,oferta
-1989-Q1,42.34,103.89,oferta
-1989-Q2,43.54,104.38,oferta
-1989-Q3,46.41,108.46,oferta
-1989-Q4,47.8,109.31,oferta
-1990-Q1,49.19,106.89,oferta
-1990-Q2,50.68,106.84,oferta
-1990-Q3,52.62,108.4,oferta
-1990-Q4,54.48,109.05,oferta
-1991-Q1,58.18,111.68,oferta
-1991-Q2,60.96,114.33,oferta
-1991-Q3,62.91,116.07,oferta
-1991-Q4,65.04,118.29,oferta
-1992-Q1,67.91,119.41,oferta
-1992-Q2,70.22,119.56,oferta
-1992-Q3,69.95,117.57,oferta
-1992-Q4,69.76,116.26,oferta
-1993-Q1,69.85,113.63,oferta
-1993-Q2,70.69,113.31,oferta
-1993-Q3,70.32,111.32,oferta
-1993-Q4,70.5,110.12,oferta
-1994-Q1,71.24,109.04,oferta
-1994-Q2,71.34,107.99,oferta
-1994-Q3,72.17,108.72,oferta
-1994-Q4,73.0,109.16,oferta
-1995-Q1,73.0,106.76,oferta
-1995-Q2,72.91,105.77,oferta
-1995-Q3,73.0,105.71,oferta
-1995-Q4,73.28,105.5,oferta
-1996-Q1,73.56,104.92,oferta
-1996-Q2,74.21,104.3,oferta
-1996-Q3,74.3,103.98,oferta
-1996-Q4,74.76,104.44,oferta
-1997-Q1,75.51,104.58,oferta
-1997-Q2,76.25,104.96,oferta
-1997-Q3,77.54,106.37,oferta
-1997-Q4,78.38,107.07,oferta
-1998-Q1,78.66,106.93,oferta
-1998-Q2,79.67,106.89,oferta
-1998-Q3,80.79,107.87,oferta
-1998-Q4,82.27,109.05,oferta
-1999-Q1,85.05,112.47,oferta
-1999-Q2,86.62,113.35,oferta
-1999-Q3,88.75,116.13,oferta
-1999-Q4,89.77,116.67,oferta
-2000-Q1,91.35,118.64,oferta
-2000-Q2,93.66,119.57,oferta
-2000-Q3,95.05,120.32,oferta
-2000-Q4,97.37,122.02,oferta
-2001-Q1,98.39,121.94,oferta
-2001-Q2,99.59,121.55,oferta
-2001-Q3,99.87,121.37,oferta
-2001-Q4,99.87,120.4,oferta
-2002-Q1,100.06,119.97,oferta
-2002-Q2,100.24,118.31,oferta
-2002-Q3,100.06,117.34,oferta
-2002-Q4,100.06,115.99,oferta
-2003-Q1,100.52,115.96,oferta
-2003-Q2,101.17,115.34,oferta
-2003-Q3,101.45,115.67,oferta
-2003-Q4,101.54,114.75,oferta
-2004-Q1,101.72,114.83,oferta
-2004-Q2,101.72,113.17,oferta
-2004-Q3,102.0,113.57,oferta
-2004-Q4,102.0,112.59,oferta
-2005-Q1,101.91,112.64,oferta
-2005-Q2,103.48,113.04,oferta
-2005-Q3,105.61,114.69,oferta
-2005-Q4,105.71,113.71,oferta
-2006-Q1,105.8,113.33,oferta
-2006-Q2,106.45,112.12,oferta
-2006-Q3,106.45,112.21,oferta
-2006-Q4,106.63,111.89,oferta
-2007-Q1,107.28,112.21,oferta
-2007-Q2,106.91,109.81,oferta
-2007-Q3,107.65,111.07,oferta
-2007-Q4,105.71,108.02,oferta
-2008-Q1,101.8,103.44,transacao
-2008-Q2,102.1,101.94,transacao
-2008-Q3,99.24,99.35,transacao
-2008-Q4,97.55,98.2,transacao
-2009-Q1,98.43,100.03,transacao
-2009-Q2,99.34,100.3,transacao
-2009-Q3,99.39,101.03,transacao
-2009-Q4,99.78,101.16,transacao
-2010-Q1,100.37,101.7,transacao
-2010-Q2,100.74,100.72,transacao
-2010-Q3,99.96,99.67,transacao
-2010-Q4,98.92,97.95,transacao
-2011-Q1,98.24,95.96,transacao
-2011-Q2,96.12,92.62,transacao
-2011-Q3,94.53,91.32,transacao
-2011-Q4,91.53,87.21,transacao
-2012-Q1,90.2,85.2,transacao
-2012-Q2,88.16,82.63,transacao
-2012-Q3,87.28,81.93,transacao
-2012-Q4,87.84,82.08,transacao
-2013-Q1,86.12,81.18,transacao
-2013-Q2,85.92,80.03,transacao
-2013-Q3,86.39,80.83,transacao
-2013-Q4,88.41,82.66,transacao
-2014-Q1,89.59,84.56,transacao
-2014-Q2,91.01,85.06,transacao
-2014-Q3,90.64,85.26,transacao
-2014-Q4,90.35,84.57,transacao
-2015-Q1,90.3,85.31,transacao
-2015-Q2,93.69,86.93,transacao
-2015-Q3,93.76,87.53,transacao
-2015-Q4,94.87,88.31,transacao
-2016-Q1,96.57,90.74,transacao
-2016-Q2,99.59,91.99,transacao
-2016-Q3,100.89,93.57,transacao
-2016-Q4,102.07,94.28,transacao
-2017-Q1,104.23,96.57,transacao
-2017-Q2,107.6,97.98,transacao
-2017-Q3,111.41,102.16,transacao
-2017-Q4,112.76,102.65,transacao
-2018-Q1,116.96,107.55,transacao
-2018-Q2,119.69,107.93,transacao
-2018-Q3,120.85,109.28,transacao
-2018-Q4,123.28,111.3,transacao
-2019-Q1,127.75,116.59,transacao
-2019-Q2,131.02,117.52,transacao
-2019-Q3,133.82,121.23,transacao
-2019-Q4,136.06,122.53,transacao
-2020-Q1,141.27,128.4,transacao
-2020-Q2,143.75,129.3,transacao
-2020-Q3,143.09,129.62,transacao
-2020-Q4,146.88,132.5,transacao
-2021-Q1,150.61,136.33,transacao
-2021-Q2,155.01,138.36,transacao
-2021-Q3,159.56,142.41,transacao
-2021-Q4,163.91,144.42,transacao
-2022-Q1,170.13,147.65,transacao
-2022-Q2,175.41,145.0,transacao
-2022-Q3,180.55,147.71,transacao
-2022-Q4,182.49,146.32,transacao
-2023-Q1,184.95,148.61,transacao
-2023-Q2,190.72,151.08,transacao
-2023-Q3,194.21,153.59,transacao
-2023-Q4,196.79,155.17,transacao
-2024-Q1,197.9,155.57,transacao
-2024-Q2,205.62,158.61,transacao
-2024-Q3,213.21,165.06,transacao
-2024-Q4,219.55,168.72,transacao
-2025-Q1,230.12,176.91,transacao
-2025-Q2,241.06,181.87,transacao
-2025-Q3,250.91,189.32,transacao
-2025-Q4,261.01,196.18,transacao
-2026-Q1,271.04,203.79,transacao
+trimestre,indice_nominal_2010_100,indice_real_2010_100,base_de_precos,fonte
+1988-Q1,35.67,98.11,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1988-Q2,37.06,100.3,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1988-Q3,38.82,102.58,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1988-Q4,40.76,104.27,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1989-Q1,42.34,103.89,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1989-Q2,43.54,104.38,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1989-Q3,46.41,108.46,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1989-Q4,47.8,109.31,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1990-Q1,49.19,106.89,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1990-Q2,50.68,106.84,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1990-Q3,52.62,108.4,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1990-Q4,54.48,109.05,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1991-Q1,58.18,111.68,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1991-Q2,60.96,114.33,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1991-Q3,62.91,116.07,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1991-Q4,65.04,118.29,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1992-Q1,67.91,119.41,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1992-Q2,70.22,119.56,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1992-Q3,69.95,117.57,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1992-Q4,69.76,116.26,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1993-Q1,69.85,113.63,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1993-Q2,70.69,113.31,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1993-Q3,70.32,111.32,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1993-Q4,70.5,110.12,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1994-Q1,71.24,109.04,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1994-Q2,71.34,107.99,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1994-Q3,72.17,108.72,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1994-Q4,73.0,109.16,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1995-Q1,73.0,106.76,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1995-Q2,72.91,105.77,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1995-Q3,73.0,105.71,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1995-Q4,73.28,105.5,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1996-Q1,73.56,104.92,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1996-Q2,74.21,104.3,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1996-Q3,74.3,103.98,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1996-Q4,74.76,104.44,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1997-Q1,75.51,104.58,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1997-Q2,76.25,104.96,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1997-Q3,77.54,106.37,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1997-Q4,78.38,107.07,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1998-Q1,78.66,106.93,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1998-Q2,79.67,106.89,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1998-Q3,80.79,107.87,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1998-Q4,82.27,109.05,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1999-Q1,85.05,112.47,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1999-Q2,86.62,113.35,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1999-Q3,88.75,116.13,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+1999-Q4,89.77,116.67,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2000-Q1,91.35,118.64,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2000-Q2,93.66,119.57,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2000-Q3,95.05,120.32,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2000-Q4,97.37,122.02,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2001-Q1,98.39,121.94,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2001-Q2,99.59,121.55,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2001-Q3,99.87,121.37,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2001-Q4,99.87,120.4,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2002-Q1,100.06,119.97,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2002-Q2,100.24,118.31,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2002-Q3,100.06,117.34,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2002-Q4,100.06,115.99,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2003-Q1,100.52,115.96,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2003-Q2,101.17,115.34,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2003-Q3,101.45,115.67,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2003-Q4,101.54,114.75,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2004-Q1,101.72,114.83,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2004-Q2,101.72,113.17,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2004-Q3,102.0,113.57,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2004-Q4,102.0,112.59,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2005-Q1,101.91,112.64,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2005-Q2,103.48,113.04,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2005-Q3,105.61,114.69,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2005-Q4,105.71,113.71,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2006-Q1,105.8,113.33,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2006-Q2,106.45,112.12,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2006-Q3,106.45,112.21,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2006-Q4,106.63,111.89,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2007-Q1,107.28,112.21,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2007-Q2,106.91,109.81,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2007-Q3,107.65,111.07,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2007-Q4,105.71,108.02,oferta,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2008-Q1,101.8,103.44,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2008-Q2,102.1,101.94,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2008-Q3,99.24,99.35,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2008-Q4,97.55,98.2,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2009-Q1,98.43,100.03,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2009-Q2,99.34,100.3,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2009-Q3,99.39,101.03,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2009-Q4,99.78,101.16,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2010-Q1,100.37,101.7,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2010-Q2,100.74,100.72,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2010-Q3,99.96,99.67,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2010-Q4,98.92,97.95,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-Q1,98.24,95.96,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-Q2,96.12,92.62,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-Q3,94.53,91.32,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2011-Q4,91.53,87.21,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-Q1,90.2,85.2,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-Q2,88.16,82.63,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-Q3,87.28,81.93,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2012-Q4,87.84,82.08,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-Q1,86.12,81.18,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-Q2,85.92,80.03,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-Q3,86.39,80.83,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2013-Q4,88.41,82.66,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-Q1,89.59,84.56,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-Q2,91.01,85.06,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-Q3,90.64,85.26,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2014-Q4,90.35,84.57,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-Q1,90.3,85.31,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-Q2,93.69,86.93,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-Q3,93.76,87.53,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2015-Q4,94.87,88.31,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-Q1,96.57,90.74,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-Q2,99.59,91.99,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-Q3,100.89,93.57,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2016-Q4,102.07,94.28,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-Q1,104.23,96.57,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-Q2,107.6,97.98,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-Q3,111.41,102.16,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2017-Q4,112.76,102.65,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-Q1,116.96,107.55,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-Q2,119.69,107.93,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-Q3,120.85,109.28,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2018-Q4,123.28,111.3,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-Q1,127.75,116.59,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-Q2,131.02,117.52,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-Q3,133.82,121.23,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2019-Q4,136.06,122.53,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-Q1,141.27,128.4,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-Q2,143.75,129.3,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-Q3,143.09,129.62,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2020-Q4,146.88,132.5,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-Q1,150.61,136.33,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-Q2,155.01,138.36,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-Q3,159.56,142.41,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2021-Q4,163.91,144.42,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-Q1,170.13,147.65,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-Q2,175.41,145.0,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-Q3,180.55,147.71,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2022-Q4,182.49,146.32,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-Q1,184.95,148.61,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-Q2,190.72,151.08,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-Q3,194.21,153.59,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2023-Q4,196.79,155.17,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-Q1,197.9,155.57,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-Q2,205.62,158.61,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-Q3,213.21,165.06,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2024-Q4,219.55,168.72,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-Q1,230.12,176.91,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-Q2,241.06,181.87,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-Q3,250.91,189.32,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2025-Q4,261.01,196.18,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"
+2026-Q1,271.04,203.79,transacao,"BIS, Selected residential property prices, Portugal (Q.PT.N.628): até 2007 Confidencial Imobiliário (preços pedidos), desde 2008 INE (preços de transação). Real: IPC do INE, base 2025. Consulta: 2026-10-20"

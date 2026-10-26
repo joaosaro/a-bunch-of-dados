@@ -124,7 +124,7 @@ export const housingSources = [
   },
   {
     label: 'DGCP/MTSSS, Quadros de Pessoal, ganho mediano mensal (para o rácio preço/salário)',
-    url: 'https://www.gep.mtsss.gov.pt/documents/10182/10928/serieqp_2014_2024.pdf/cf5306a5-4dbf-4eb6-b6c2-548326d670e6',
+    url: 'https://www.dgcp.mtsss.gov.pt/documents/10182/10928/serieqp_2014_2024.pdf/cf5306a5-4dbf-4eb6-b6c2-548326d670e6',
   },
 ] as const
 

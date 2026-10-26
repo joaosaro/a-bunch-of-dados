@@ -1589,6 +1589,14 @@
   line-height: 1.4;
 }
 
+.simplePage .heroNumberSource {
+  color: var(--muted);
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
 .articleBody .calculatorNote {
   color: var(--muted);
   font-size: 0.9rem;
@@ -2059,4 +2067,8 @@
     align-items: flex-start;
     flex-direction: column;
   }
+}
+
+.meta span:empty {
+  display: none;
 }
