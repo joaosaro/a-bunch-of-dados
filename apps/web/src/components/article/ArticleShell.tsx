@@ -8,6 +8,7 @@ import styles from '@/app/(public)/page.module.css'
 
 import { ReadingProgress } from './ReadingProgress'
 import { ReadingTime } from './ReadingTime'
+import { SectionLinks } from './SectionLinks'
 
 export type ArticleHeader = {
   category: string
@@ -25,8 +26,13 @@ export function ArticleShell({ headers, children }: { headers: Record<string, Ar
 
   return (
     <main className={styles.page}>
-      <article className={header?.narrow ? styles.simplePage : `${styles.simplePage} ${styles.wageArticle}`}>
+      {/* Keyed by segment so client navigation between articles remounts the reading tools. */}
+      <article
+        key={segment}
+        className={header?.narrow ? styles.simplePage : `${styles.simplePage} ${styles.wageArticle}`}
+      >
         <ReadingProgress />
+        <SectionLinks />
         <Link href="/">Voltar ao início</Link>
         {header ? (
           <>

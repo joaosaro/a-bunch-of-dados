@@ -645,7 +645,7 @@ export default function PercentisSalariosRendimentoPage() {
           salário base desceu de 3,4 em 2010 para 2,4 em 2025.
         </p>
 
-        <h2>Metodologia</h2>
+        <h2 id="metodologia">Metodologia</h2>
         <p>
           <strong>Salários.</strong> P10 a P90 do ganho mensal, quadro 33 da série
           retrospetiva 2014–2024 dos <em>Quadros de Pessoal</em> (DGCP/MTSSS). Os valores

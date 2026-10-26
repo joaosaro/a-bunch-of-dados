@@ -506,6 +506,11 @@
   max-width: 1050px;
 }
 
+/* Shared section links land with a little air above the heading. */
+.simplePage [id] {
+  scroll-margin-top: 24px;
+}
+
 .simplePage > a {
   color: var(--teal);
   display: inline-flex;

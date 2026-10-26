@@ -1,0 +1,53 @@
+.link {
+  color: var(--muted, #68707a);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.7em;
+  font-weight: 400;
+  margin-left: 0.4em;
+  opacity: 0.45;
+  position: relative;
+  text-decoration: none;
+}
+
+/* On pointer devices the link waits for the heading to be hovered; touch screens keep it faintly visible. */
+@media (hover: hover) {
+  .link {
+    opacity: 0;
+  }
+
+  :is(h2, h3):hover > .link {
+    opacity: 1;
+  }
+}
+
+.link:hover,
+.link:focus-visible,
+.link[data-copied] {
+  color: var(--teal, #2b756e);
+  opacity: 1;
+}
+
+.link[data-copied]::after {
+  background: var(--ink, #202124);
+  border-radius: 4px;
+  color: var(--paper, #fcfbf7);
+  content: "Copiada";
+  font-size: 0.75rem;
+  left: 100%;
+  margin-left: 6px;
+  padding: 2px 6px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.status {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

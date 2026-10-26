@@ -165,7 +165,7 @@ export default async function MelhoresMarcadoresPage({
       </div>
 
       <div className={styles.articleBody}>
-        <h2>Como contámos</h2>
+        <h2 id="como-contamos">Como contámos</h2>
         <p>
           Melhor marcador é quem marcou mais golos na edição, sem desempates.
           Quando há empate, a tabela mostra todos os jogadores empatados, como

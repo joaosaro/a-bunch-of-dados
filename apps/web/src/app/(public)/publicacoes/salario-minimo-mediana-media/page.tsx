@@ -222,7 +222,7 @@ export default function SalarioMinimoMedianaMediaPage() {
           </div>
         </div>
 
-        <h2>Metodologia</h2>
+        <h2 id="metodologia">Metodologia</h2>
         <p>
           Os ganhos médio e mediano provêm dos <em>Quadros de Pessoal</em>, produzidos
           pela DGCP/MTSSS. Usam o mesmo universo, o mesmo mês de referência e o mesmo

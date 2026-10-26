@@ -134,7 +134,7 @@ export default async function PublicacaoPage({
       </div>
 
       <div className={styles.articleBody}>
-        <h2>Como contámos</h2>
+        <h2 id="como-contamos">Como contámos</h2>
         <p>
           Contam os golos marcados no tempo regulamentar e no prolongamento, incluindo
           autogolos. Os desempates por grandes penalidades não contam. Os golos por jogo
