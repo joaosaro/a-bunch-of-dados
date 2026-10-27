@@ -13,7 +13,8 @@ export const featuredPost = {
   },
   source: 'zerozero.pt',
   sourceUrl: 'https://www.zerozero.pt/competicao/mundial',
-  slug: '/publicacoes/golos-mundiais'
+  slug: '/publicacoes/golos-mundiais',
+  narrow: true
 }
 
 export const worldCupGoals = [

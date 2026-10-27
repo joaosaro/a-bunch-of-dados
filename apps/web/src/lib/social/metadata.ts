@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 
+import { ARTICLE_TAB_LABELS, articleTabHref, type ArticleTab } from '@/lib/article/tabs'
+
 export const siteName = 'A Bunch of Dados'
 export const siteDescription = 'Uma publicação visual portuguesa para descobrir o mundo através de dados.'
 
@@ -27,4 +29,13 @@ export function shareMetadata({
 
 export function articleMetadata(post: { title: string; summary: string; slug: string }): Metadata {
   return shareMetadata({ title: post.title, description: post.summary, path: post.slug, type: 'article' })
+}
+
+export function articleTabMetadata(post: { title: string; summary: string; slug: string }, tab: ArticleTab): Metadata {
+  return shareMetadata({
+    title: `${ARTICLE_TAB_LABELS[tab]} · ${post.title}`,
+    description: post.summary,
+    path: articleTabHref(post.slug, tab),
+    type: 'article',
+  })
 }

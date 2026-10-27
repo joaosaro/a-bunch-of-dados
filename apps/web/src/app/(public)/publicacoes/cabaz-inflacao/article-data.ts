@@ -28,6 +28,7 @@ export const basketPost = {
     src: '/images/publicacoes/cabaz-inflacao/cabaz-ilustracao.svg',
   },
   slug: '/publicacoes/cabaz-inflacao',
+  tabs: ['dados', 'metodo'] as const,
 }
 
 export const firstYear = 2002

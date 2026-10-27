@@ -13,7 +13,8 @@ export const topScorersPost = {
   },
   source: 'zerozero.pt',
   sourceUrl: 'https://www.zerozero.pt/competicao/mundial',
-  slug: '/publicacoes/melhores-marcadores-mundiais'
+  slug: '/publicacoes/melhores-marcadores-mundiais',
+  narrow: true
 }
 
 export type WorldCupTopScorer = {
