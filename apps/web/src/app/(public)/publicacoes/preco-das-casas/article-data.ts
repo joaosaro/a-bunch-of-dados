@@ -21,6 +21,7 @@ export const housingPost = {
     src: '/images/publicacoes/preco-das-casas/porto-rooftops-roaming-pictures.jpg',
   },
   slug: '/publicacoes/preco-das-casas',
+  tabs: ['dados', 'metodo'] as const,
 }
 
 export const salesFromQuarter = '2016-Q1'

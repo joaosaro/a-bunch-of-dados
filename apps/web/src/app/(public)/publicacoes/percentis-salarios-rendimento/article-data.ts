@@ -10,6 +10,7 @@ export const percentilesPost = {
     src: "/images/publicacoes/percentis-salarios-rendimento/percentis-pessoas.svg",
   },
   slug: "/publicacoes/percentis-salarios-rendimento",
+  tabs: ["dados", "metodo"] as const,
 };
 
 export const percentileSources = [

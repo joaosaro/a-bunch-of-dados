@@ -14,6 +14,8 @@ const headers: Record<string, ArticleHeader> = Object.fromEntries(
       title: post.title,
       summary: post.summary,
       dataPeriod: post.dataPeriod,
+      slug: post.slug,
+      tabs: 'tabs' in post ? post.tabs : [],
       narrow: 'narrow' in post ? post.narrow : undefined,
     },
   ]),

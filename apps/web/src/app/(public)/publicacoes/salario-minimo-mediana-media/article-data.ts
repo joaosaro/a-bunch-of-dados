@@ -14,6 +14,7 @@ export const wagesPost = {
     src: "/images/publicacoes/salario-minimo-mediana-media/wage-analysis-jakub-zerdzicki.png",
   },
   slug: "/publicacoes/salario-minimo-mediana-media",
+  tabs: ["dados", "metodo"] as const,
 };
 
 export const wageData: readonly WageDatum[] = [
