@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 
 import { shareMetadata, siteDescription, siteName } from '@/lib/social/metadata'
 
+import './tokens.css'
+
 // No path: the layout's metadata is inherited by pages that should not claim the home URL.
 const siteShare = shareMetadata({ title: siteName, description: siteDescription })
 
