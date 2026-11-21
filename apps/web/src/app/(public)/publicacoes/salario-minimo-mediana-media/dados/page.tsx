@@ -11,7 +11,7 @@ export default function SalarioMinimoMedianaMediaDadosPage() {
     <>
       <WageTablesTabs />
       <DownloadList downloads={wageDownloads}>
-        <p>Dados consultados e cálculos verificados em 21 de setembro de 2026.</p>
+        <p>Dados consultados e cálculos verificados em 9 de novembro de 2026.</p>
       </DownloadList>
     </>
   )

@@ -8,8 +8,9 @@ because the INE servers can take minutes to answer.
 Inputs:
 - Price index and transactions: the CSVs of the preco-das-casas article (BIS/INE), already in the repo.
 - Wages 2000–2024: the CSV of the salario-minimo-mediana-media article (Quadros de Pessoal).
-- Wages 1988–1999: Quadros de Pessoal mean monthly earnings as published by PORDATA (table 890), transcribed
-  below because PORDATA has no stable download URL. 1990 and 2001 have no survey and are interpolated.
+- Wages 1991–1999: Quadros de Pessoal mean monthly earnings, mainland, from DataLABOR (GEP/MTSSS); 1988–1989
+  from PORDATA (table 890). Transcribed below because neither has a stable download URL. 1990 and 2001 have no
+  survey and are interpolated.
 - Mortgage rates: ECB, national retail interest rates (RIR, Dec 1995–Sep 2003) and MFI interest rate
   statistics (MIR, since Jan 2000), new business, loans to households for house purchase, Portugal.
 - Confidencial Imobiliário index: ECB residential property prices (RESR), 1988–2025, the series the BIS uses
@@ -41,6 +42,7 @@ CSV_DIR = DATA / "casa-em-anos-de-salario"
 TS_OUT = ROOT / "apps" / "web" / "src" / "app" / "(public)" / "publicacoes" / "casa-em-anos-de-salario" / "affordability-data.ts"
 
 CONSULTED = "2026-10-27"
+WAGES_CONSULTED = "2026-11-09"
 ECB = "https://data-api.ecb.europa.eu/service/data/{flow}/{key}?format=csvdata"
 ECB_RIR = ("RIR", "M.PT.A.A22.A.2251.Z01.N.Z.R")  # Loans for house purchase, new business, Dec 1995–Sep 2003
 ECB_MIR = ("MIR", "M.PT.B.A2C.A.R.A.2250.EUR.N")  # Loans for house purchase, new business, since Jan 2000
@@ -59,10 +61,11 @@ DEEDS_BRIDGE = (2004, 2008)
 INE_RENTS_ZIP = "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=817241613&att_display=n&att_download=y"
 RENT_PLACES = {"PT": "Portugal", "1A01106": "Lisboa", "11A1312": "Porto", "1920603": "Coimbra"}
 
-# PORDATA, «Ganho médio mensal dos trabalhadores por conta de outrem: total e por nível de qualificação» (890),
-# fonte GEP/MTSSS, Quadros de Pessoal. Euros. Atualizado a 2026-01-05. 1990 não tem valor (não houve recolha).
-PORDATA_MEAN = {1988: 259.5, 1989: 290.9, 1991: 405.1, 1992: 469.7, 1993: 516.9, 1994: 561.4, 1995: 584.0,
-                1996: 619.7, 1997: 638.6, 1998: 677.8, 1999: 700.2}
+# Ganho médio mensal, Quadros de Pessoal, Continente. 1991–1999: DataLABOR (GEP/MTSSS), a mesma série da DGCP
+# desde 2002, consultada a 2026-11-09. 1988–1989: PORDATA (quadro 890, atualizado a 2026-01-05), porque o DataLABOR
+# só começa em 1991; nos anos comuns, a PORDATA fica 0,1% a 0,3% abaixo. 1990 não tem valor (não houve recolha).
+EARLY_MEAN = {1988: 259.5, 1989: 290.9, 1991: 405.6, 1992: 470.9, 1993: 518.6, 1994: 563.3, 1995: 585.7,
+              1996: 621.4, 1997: 640.0, 1998: 679.9, 1999: 702.4}
 INTERPOLATED = (1990, 2001)
 # INE, remuneração bruta total mensal média por trabalhador, 2025: +5,6% nominal (destaque do 4.º trimestre de 2025).
 # Só serve para uma estimativa de 2025, marcada como tal: é outra fonte, com outro universo.
@@ -115,7 +118,7 @@ def main():
     cache = sys.argv[sys.argv.index("--cache") + 1] if "--cache" in sys.argv else None
 
     # Salários
-    wages = {year: {"mean": value, "median": None, "kind": "observado"} for year, value in PORDATA_MEAN.items()}
+    wages = {year: {"mean": value, "median": None, "kind": "observado"} for year, value in EARLY_MEAN.items()}
     for row in read_csv(DATA / "salario-minimo-mediana-media" / "smn-ganho-mediano-medio-2000-2024.csv"):
         year = int(row["ano"])
         wages[year] = {
@@ -175,9 +178,9 @@ def main():
     CSV_DIR.mkdir(parents=True, exist_ok=True)
     wage_source = (
         "Quadros de Pessoal (GEP/MTSSS, DGCP/MTSSS): ganho mensal de outubro, trabalhadores por conta de outrem a "
-        "tempo completo. 1988-1999: PORDATA, quadro 890. 2000-2024: artigo salario-minimo-mediana-media. 1990 e 2001: "
-        "interpolação geométrica. 2025: estimativa, 2024 + 5,6% (INE, remuneração bruta total mensal média). "
-        f"Consulta: {CONSULTED}"
+        "tempo completo, continente. 1988-1989: PORDATA, quadro 890. 1991-1999: DataLABOR. 2000-2024: artigo "
+        "salario-minimo-mediana-media (DGCP). 1990 e 2001: interpolação geométrica. 2025: estimativa, 2024 + 5,6% "
+        f"(INE, remuneração bruta total mensal média). Consulta: {WAGES_CONSULTED}"
     )
     with open(CSV_DIR / "salarios-1988-2025.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)

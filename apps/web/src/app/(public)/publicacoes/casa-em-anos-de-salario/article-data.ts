@@ -19,7 +19,7 @@ export const affordabilityPost = {
   category: 'Economia',
   title: 'Como é que a casa passou de 6 para quase 11 anos de salário em 12 anos?',
   summary:
-    'Juntámos preços das casas, salários e juros desde 1988 e fizemos sempre a mesma conta: quantos anos de salário custa a mesma casa. De 2013 a 2025 (estimativa), a casa ganhou peso como nunca. Mas foi sempre assim tão difícil? Desenha como achas que era, vê quanto pesava a prestação e quanto do salário leva hoje uma renda.',
+    'Juntámos preços das casas e salários desde 1988, e juros desde 1996, e fizemos sempre a mesma conta: quantos anos de salário custa a mesma casa. De 2013, o ano mais barato da série, a 2025 (estimativa), a casa ganhou peso como nunca. Mas foi sempre assim tão difícil? Desenha como achas que era, vê quanto pesava a prestação e quanto do salário leva hoje uma renda.',
   date: '27 de outubro de 2026',
   dataPeriod: '1988–2026',
   byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
@@ -209,10 +209,20 @@ export const keyFigures = {
   loan: defaultLoan,
 }
 
+/**
+ * Rácio preço/rendimento da OCDE (2015 = 100, com ajustamento sazonal), último trimestre publicado. 30 países com
+ * dados nesse trimestre, sem os agregados (OCDE, área do euro). Consultado a 9 de novembro de 2026.
+ */
+export const oecdPriceToIncome = { period: '2.º trimestre de 2026', value: 182, countries: 30, firstYear: 1995 }
+
 /** Euros e escudos: a taxa de conversão fixada em 1999. */
 export const escudosPerEuro = 200.482
 
 export const affordabilitySources = [
+  {
+    label: 'OCDE, Analytical house prices indicators: rácio preço/rendimento (2015 = 100), dados até ao 2.º trimestre de 2026',
+    url: 'https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/.Q.HPI_YDH.',
+  },
   {
     label: 'Expresso, «Portugal é o país da OCDE onde é mais difícil comprar casa» (20 de fevereiro de 2025, acesso pago)',
     url: 'https://expresso.pt/economia/economia_imobiliario/2025-02-20-portugal-e-o-pais-da-ocde-onde-e-mais-dificil-comprar-casa-be10a8dc',
@@ -242,8 +252,16 @@ export const affordabilitySources = [
     url: 'https://www.ine.pt/xurl/indx/0012522/PT',
   },
   {
-    label: 'PORDATA, ganho médio mensal dos trabalhadores por conta de outrem (quadro 890), com dados dos Quadros de Pessoal',
+    label: 'PORDATA, ganho médio mensal dos trabalhadores por conta de outrem (quadro 890), com dados dos Quadros de Pessoal (1988–1989)',
     url: 'https://www.pordata.pt/en/Portugal/Average+monthly+earnings+of+employees+total+and+by+qualification+level-890',
+  },
+  {
+    label: 'DataLABOR (GEP/MTSSS), ganho médio mensal, Quadros de Pessoal, continente (1991–1999)',
+    url: 'https://datalabor.pt/data/kbA_a88JIzm?vizmode=meta',
+  },
+  {
+    label: 'DGCP/MTSSS, Quadros de Pessoal, séries 2002–2014 (ganho médio e mediano)',
+    url: 'https://www.dgcp.mtsss.gov.pt/documents/10182/10928/seriesqp_2002_2014.pdf/6c4c40c4-45ad-40c7-b4f9-7b541c69c14f',
   },
   {
     label: 'DGCP/MTSSS, Quadros de Pessoal, séries 2014–2024 (ganho médio e mediano)',
@@ -262,8 +280,8 @@ export const affordabilitySources = [
     url: 'https://data.ecb.europa.eu/data/datasets/RESR/RESR.Q.PT._T.N._TR.TVAL.29.TB.N.IX',
   },
   {
-    label: 'OCDE, Analytical house prices indicators: rácio preço/rendimento, Portugal (para comparação)',
-    url: 'https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/PRT.A..',
+    label: 'Banco de Portugal, Acompanhamento das medidas macroprudenciais em Portugal, março de 2026 (LTV em 2025, secção 3.2)',
+    url: 'https://www.bportugal.pt/publicacao/acompanhamento-das-medidas-macroprudenciais-em-portugal-marco-2026',
   },
   {
     label: 'Banco de Portugal, relatório de acompanhamento das medidas macroprudenciais (2025)',
