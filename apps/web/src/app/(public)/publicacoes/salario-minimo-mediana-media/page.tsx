@@ -124,9 +124,9 @@ export default function SalarioMinimoMedianaMediaPage() {
         <h3>A mediana cresceu mais do que a média</h3>
         <p>
           Entre 2002 e 2024, o ganho mediano passou de 589 para 1 191 euros, uma
-          subida nominal de 102,2%. O ganho médio aumentou de 817,40 para 1 582,70
-          euros, ou 93,6%. Depois de descontada a inflação, os crescimentos foram de
-          33,3% e 27,7%, respetivamente.
+          subida nominal de 102,2%. O ganho médio aumentou de 819,70 para 1 582,70
+          euros, ou 93,1%. Depois de descontada a inflação, os crescimentos foram de
+          33,3% e 27,3%, respetivamente.
         </p>
 
         <div className={styles.statGrid} aria-label="Crescimento dos ganhos entre 2002 e 2024">
@@ -137,13 +137,13 @@ export default function SalarioMinimoMedianaMediaPage() {
           </div>
           <div>
             <span>Média</span>
-            <strong>+93,6%</strong>
-            <small>+27,7% descontando a inflação</small>
+            <strong>+93,1%</strong>
+            <small>+27,3% descontando a inflação</small>
           </div>
         </div>
 
         <p>
-          Em termos relativos, a distância também diminuiu. A média estava 38,8%
+          Em termos relativos, a distância também diminuiu. A média estava 39,2%
           acima da mediana em 2002 e 32,9% acima em 2024. Isto não significa que
           cada trabalhador tenha tido aquele aumento: entradas e saídas do mercado
           de trabalho e mudanças na composição do emprego também alteram as duas
@@ -212,12 +212,12 @@ export default function SalarioMinimoMedianaMediaPage() {
           </div>
           <div>
             <span>Mediana / média</span>
-            <strong>72,1% → 75,3%</strong>
+            <strong>71,9% → 75,3%</strong>
             <small>O centro representou uma parcela maior da média.</small>
           </div>
           <div>
             <span>SMN / média</span>
-            <strong>42,6% → 51,8%</strong>
+            <strong>42,5% → 51,8%</strong>
             <small>O piso legal aproximou-se do ganho médio.</small>
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function SalarioMinimoMedianaMediaPage() {
             </li>
           ))}
         </ul>
-        <p>Dados consultados e cálculos verificados em 21 de setembro de 2026.</p>
+        <p>Dados consultados e cálculos verificados em 9 de novembro de 2026.</p>
       </section>
     </>
   )

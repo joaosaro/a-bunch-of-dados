@@ -17,6 +17,7 @@ import {
   escudosPerEuro,
   keyFigures,
   lastFullYear,
+  oecdPriceToIncome,
   rentArea,
   // rentByPlace, (PARTE 2)
   rentShares,
@@ -97,16 +98,22 @@ export default function CasaEmAnosDeSalarioPage() {
       <div className={styles.articleBody}>
         <p>
           «Nunca foi tão difícil comprar casa em Portugal.» A frase ouve-se em jantares de família e tem números a
-          apoiá-la. Em fevereiro de 2025,{' '}
+          apoiá-la. No {oecdPriceToIncome.period},{' '}
           <a href={affordabilitySources[0].url} rel="noreferrer" target="_blank">
-            o Expresso noticiou
-          </a>
-          , com dados da OCDE, que Portugal tinha o acesso à habitação mais difícil dos 30 países com dados e o pior valor
-          desde 1995, o primeiro ano da série.
+            o indicador da OCDE
+          </a>{' '}
+          que compara os preços das casas com o rendimento das famílias estava no valor mais alto desde{' '}
+          {oecdPriceToIncome.firstYear}, o primeiro ano da série: {oecdPriceToIncome.value}, com 2015 = 100. Entre os{' '}
+          {oecdPriceToIncome.countries} países com dados, Portugal era aquele onde mais tinha subido desde 2015. Em
+          fevereiro de 2025,{' '}
+          <a href={affordabilitySources[1].url} rel="noreferrer" target="_blank">
+            o Expresso
+          </a>{' '}
+          já dava a mesma notícia, com dados do 3.º trimestre de 2024.
         </p>
         <p>
-          E antes de 1995? Fomos buscar os preços das casas, os salários e os juros do crédito desde 1988 e fizemos sempre a mesma conta: quantos anos de
-          salário custa a mesma casa. A resposta tem duas partes, e só uma delas confirma a frase.
+          E antes de {oecdPriceToIncome.firstYear}? Fomos buscar os preços das casas e os salários desde 1988, e os juros
+          do crédito desde 1996, e fizemos sempre a mesma conta: quantos anos de salário custa a mesma casa. A resposta tem duas partes, e só uma delas confirma a frase.
         </p>
         <p>
           Para não nos perdermos nos números, vamos acompanhar quatro pessoas. São personagens inventadas, mas os números delas
@@ -118,11 +125,12 @@ export default function CasaEmAnosDeSalarioPage() {
         <p>
           A conta é simples. Pegamos na casa média vendida em {anchorYear}: {euros(latest.price)}, segundo o INE. Com o
           índice de preços da habitação, que compara casas semelhantes, vemos quanto valeria essa mesma casa em cada ano.
-          Depois dividimos pelo salário médio anual desse ano, com subsídios. Assim, a mudança no tipo de casas vendidas não
-          entra na conta, e a inflação também não: preço e salário estão nos mesmos euros.
+          Depois dividimos pelo salário médio anual desse ano: o ganho mensal bruto dos trabalhadores por conta de outrem a
+          tempo completo, vezes 14 meses. Assim, a mudança no tipo de casas vendidas não entra na conta, e a inflação
+          também não: preço e salário estão nos mesmos euros.
         </p>
         <p>
-          Desde 2008, já sabes como foi. Em {trough.year}, a casa custava {years(trough.yearsOfMeanWage)} anos de salário. Em{' '}
+          Desde 2008, com dados oficiais do INE, a história é conhecida. Em {trough.year}, a casa custava {years(trough.yearsOfMeanWage)} anos de salário. Em{' '}
           {lastFullYear}, {years(latest.yearsOfMeanWage)}. E antes?
         </p>
       </div>
@@ -133,16 +141,19 @@ export default function CasaEmAnosDeSalarioPage() {
         <p>
           Se desenhaste uma linha mais baixa do que a faixa, a culpa é da frase do início. Em {peak.year}, a mesma casa custava{' '}
           {between(peakRange, years)} anos de salário médio: tanto como em {lastFullYear}, ou mais. A faixa existe porque, antes de{' '}
-          {firstIneYear}, só há preços anunciados, e os preços de escritura têm de ser estimados. Já lá vamos. Seja qual for, a casa foi ficando relativamente mais barata até{' '}
-          {trough.year}, porque os salários subiram mais depressa do que os preços nos anos 90 e os preços caíram com a
-          crise financeira e a troika.
+          {firstIneYear}, só há preços anunciados, e os preços de escritura têm de ser estimados. Já lá vamos. Seja qual for a versão, a casa foi ficando relativamente mais barata
+          até {trough.year}: nos anos 90, os salários subiram mais depressa do que os preços, e depois os preços caíram com
+          a crise financeira e a troika.
         </p>
         <p>
           O que aconteceu a seguir é que não tem paralelo. De {fastest11Observed.from} a {fastest11Observed.to}, os anos de
           salário necessários subiram {pct(fastest11Observed.change)}. Com a estimativa para {estimate.year}, a subida desde{' '}
           {fastest12.from} chega a {pct(fastest12.change)} em {fastest12.to - fastest12.from} anos: quase o dobro. Em nenhum
-          outro momento desde 1988 a casa ganhou tanto peso em tão pouco tempo. Em {lastFullYear}, o rácio era o mais alto
-          desde {sinceYears.join(' ou ')}, consoante a versão. Em {estimate.year}, com {years(estimate.yearsOfMeanWage)} anos, deve ter ficado perto do
+          outro momento desde 1988 a casa ganhou tanto peso em tão pouco tempo.
+        </p>
+        <p>
+          Em {lastFullYear}, a casa custava mais anos de salário do que em qualquer ano desde {sinceYears.join(' ou ')},
+          consoante a versão. Em {estimate.year}, com {years(estimate.yearsOfMeanWage)} anos, deve ter ficado perto do
           máximo do fim dos anos 80 medido com preços anunciados ({years(peak.yearsOfMeanWage)})
           {since2025.deeds === null ? ` e acima do estimado com escrituras (${years(keyFigures.peakDeeds.yearsOfMeanWage)})` : ''}.
         </p>
@@ -181,10 +192,11 @@ export default function CasaEmAnosDeSalarioPage() {
           {years(sara.yearsOfMeanWage)}. É mais do que a Fernanda e a Marta, mas não é inédito.
         </p>
         <p>
-          A média, porém, puxa para cima: os salários mais altos sobem-na mais do que os baixos a descem. A meio da tabela, o salário mediano (metade
-          ganha menos, metade ganha mais) só existe desde 2002. Medida com ele, a casa custava {years(latest.yearsOfMedianWage)} anos em {lastFullYear},
+          Mas o salário médio é puxado para cima por quem ganha muito, e a maioria ganha menos do que a média. A meio da
+          tabela, o salário mediano (metade ganha menos, metade ganha mais) só está disponível nesta série desde 2002.
+          Medida com ele, e mantendo o preço médio da casa, a casa custava {years(latest.yearsOfMedianWage)} anos em {lastFullYear},
           mais do que em {medianFirst.year} ({between(rangeAt(medianFirst.year, (row) => row.yearsOfMedianWage), years)}), o ano da Marta. Para quem ganha o salário do meio, esta é a casa mais cara, em anos de salário,
-          desde que há dados.
+          desde que a série começa.
         </p>
       </div>
 
@@ -219,13 +231,16 @@ export default function CasaEmAnosDeSalarioPage() {
         <p>
           Quase ninguém paga uma casa a pronto. O que pesa no mês é a prestação, e a prestação depende dos juros. Fizemos a
           conta para um crédito de {pct(keyFigures.loan.loanToValue)} do preço, o máximo que o Banco de Portugal recomenda para
-          habitação própria, a {keyFigures.loan.years} anos e à taxa média dos novos créditos de cada ano.
+          habitação própria permanente, a {keyFigures.loan.years} anos e à taxa média dos novos créditos de cada ano. Desde
+          2024, com a garantia pública, os jovens até aos 35 anos podem pedir até 100%. Em 2025, segundo o Banco de
+          Portugal, 24% do crédito concedido para habitação própria permanente ficou acima dos 90%, contra praticamente
+          nada em 2024.
         </p>
       </div>
 
       <GuessQuiz
         actual={((rangeAt(fernanda.year, shareOf).low + rangeAt(fernanda.year, shareOf).high) / 2) * 100}
-        answer={`Com juros de ${rate(fernanda.rate)}, a prestação da Fernanda seria ${between(rangeAt(fernanda.year, (row) => row.payment), integer)} euros por mês: ${between(rangeAt(fernanda.year, shareOf), pct)} do salário. Na prática, quem comprava precisava de dois salários, ou de uma casa mais pequena.`}
+        answer={`Com juros de ${rate(fernanda.rate)}, a prestação da Fernanda seria ${between(rangeAt(fernanda.year, (row) => row.payment), integer)} euros por mês: ${between(rangeAt(fernanda.year, shareOf), pct)} do salário. Na prática, quem comprava precisaria provavelmente de dois salários, ou de uma casa mais pequena. Muitos jovens tinham acesso ao crédito bonificado, com juros mais baixos do que estes.`}
         options={[
           { label: 'Um quarto', value: 25 },
           { label: 'Metade', value: 50 },
@@ -239,8 +254,8 @@ export default function CasaEmAnosDeSalarioPage() {
 
       <div className={styles.articleBody}>
         <p>
-          A casa da Fernanda era «barata» em anos de salário, mas o dinheiro era caro. Em {paymentPeak.year}, a taxa dos novos
-          créditos à habitação andava nos {rate(paymentPeak.rate)}. Na preparação para o euro, os juros caíram. Em{' '}
+          A casa da Fernanda era «barata» em anos de salário, mas o dinheiro era caro. Em {paymentPeak.year}, o primeiro ano com
+          dados de juros, a taxa dos novos créditos à habitação andava nos {rate(paymentPeak.rate)}. Na preparação para o euro, os juros caíram. Em{' '}
           {marta.year}, com juros de {rate(marta.rate)}, a prestação da Marta seria{' '}
           {between(rangeAt(marta.year, (row) => row.payment), integer)} euros: {between(rangeAt(marta.year, shareOf), pct)} do salário.
           Em 2003, nas duas versões, já pesava menos de metade do que em {paymentPeak.year}.
@@ -249,7 +264,7 @@ export default function CasaEmAnosDeSalarioPage() {
           O Rui apanhou a combinação mais favorável: casa no mínimo e juros baixos. Pagaria {euros(rui.payment)} por mês,{' '}
           {pct(rui.paymentShareOfMean)} do salário. O mínimo da série chegou em {paymentTrough.year}, com{' '}
           {pct(paymentTrough.paymentShareOfMean)}. Até 2021, os juros quase a zero esconderam a subida dos preços: a
-          prestação ficou nos {pct(rui2021.paymentShareOfMean)} do salário. Depois, a inflação fez subir os juros, e a Sara
+          prestação ficou nos {pct(rui2021.paymentShareOfMean)} do salário. Depois, o BCE subiu os juros para travar a inflação, e a Sara
           encontrou as duas coisas ao mesmo tempo: a prestação dela seria de {euros(sara.payment)}, ou{' '}
           {pct(sara.paymentShareOfMean)} do salário médio. Sobre um salário mediano, {pct(sara.paymentShareOfMedian)}.
         </p>
@@ -275,9 +290,10 @@ export default function CasaEmAnosDeSalarioPage() {
           </p>
         </aside>
         <p>
-          Nas rendas, a diferença entre os dois mundos é enorme. Os Censos contam a renda de todas as casas arrendadas. Em 2021, a média era de 334
-          euros, {pct(stock2021.share)} do salário médio. Em {stock2001.year}, {pct(stock2001.share)}. Quem assinou um
-          contrato novo em 2021, para {rentArea} m², pagou à volta de {euros(lease2021.rent)}: {pct(lease2021.share)}.
+          Nas rendas, a diferença entre os dois mundos é enorme. Os Censos contam a renda de todas as casas arrendadas. Em {stock2021.year}, a média era de{' '}
+          {euros(stock2021.rent)}, {pct(stock2021.share)} do salário médio. Em {stock2001.year}, {pct(stock2001.share)}. Um
+          contrato novo em 2021, para {rentArea} m², custava à volta de {euros(lease2021.rent)}: {pct(lease2021.share)}. O
+          INE só publica a mediana dos contratos novos, por isso comparamos a renda mediana com o salário médio.
         </p>
       </div>
 
@@ -360,10 +376,11 @@ export default function CasaEmAnosDeSalarioPage() {
             <li>
               Em anos de salário médio, a mesma casa custava {between(peakRange, years)} anos em {peak.year},{' '}
               {years(trough.yearsOfMeanWage)} em {trough.year} e {years(latest.yearsOfMeanWage)} em {lastFullYear}. Com o
-              salário mediano, nunca foi tão cara desde que há dados (2002).
+              salário mediano, nunca foi tão cara desde que a série começa (2002).
             </li>
             <li>
-              A prestação pesava mais nos anos 90, por causa dos juros: {span(rangeAt(paymentPeak.year, shareOf), (value) => pct(value))} do salário médio em{' '}
+              A prestação pesava mais na segunda metade dos anos 90, por causa dos juros (só há dados de juros desde{' '}
+              {paymentPeak.year}): {span(rangeAt(paymentPeak.year, shareOf), (value) => pct(value))} do salário médio em{' '}
               {paymentPeak.year}, contra {pct(latest.paymentShareOfMean)} em {lastFullYear}. O que não tem paralelo é a
               velocidade: de {fastest12.from} a {fastest12.to}, a casa passou a custar quase o dobro dos anos de salário.
             </li>
@@ -395,7 +412,7 @@ export default function CasaEmAnosDeSalarioPage() {
           ))}
         </ul>
         <p>
-          Dados consultados e cálculos verificados em 27 de outubro de 2026. Lê também{' '}
+          Dados consultados e cálculos verificados em 9 de novembro de 2026. Lê também{' '}
           <Link href="/publicacoes/preco-das-casas">Descontada a inflação, as casas custam 2,5 vezes o que custavam em 2013</Link> e{' '}
           <Link href="/publicacoes/salario-minimo-mediana-media">o artigo sobre a média e a mediana dos salários</Link>.
         </p>

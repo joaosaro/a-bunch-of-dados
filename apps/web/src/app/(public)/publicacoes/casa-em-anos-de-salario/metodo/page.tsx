@@ -11,6 +11,7 @@ import {
   firstIneYear,
   keyFigures,
   lastFullYear,
+  oecdPriceToIncome,
   rentArea,
 } from '../article-data'
 import styles from '../../../page.module.css'
@@ -71,14 +72,18 @@ export default function CasaEmAnosDeSalarioMetodoPage() {
           <li>
             <strong>Comparação com a OCDE.</strong> O rácio preço/rendimento da OCDE usa o rendimento disponível por pessoa e
             começa em 1995 (2015 = 100). A nossa medida, com a série do BIS, anda perto dele: dá {index2015(1995)} em 1995 e{' '}
-            {index2015(lastFullYear)} em {lastFullYear}; a da OCDE, 142 e 147.
+            {index2015(lastFullYear)} em {lastFullYear}; a da OCDE, 142 e 147. O valor citado na abertura é o do{' '}
+            {oecdPriceToIncome.period} ({oecdPriceToIncome.value}), o último publicado. A OCDE revê a série: o 3.º
+            trimestre de 2024, noticiado em fevereiro de 2025 com 157,7, vale agora 148,3.
           </li>
           <li>
             <strong>Salários.</strong> Ganho mensal bruto de outubro dos trabalhadores por conta de outrem a tempo completo,
-            dos Quadros de Pessoal: de 1988 a 1999 tal como publicado pela PORDATA (quadro 890), desde 2000 a série do
-            nosso artigo sobre a média e a mediana dos salários. Os Quadros de Pessoal não cobrem a função pública. Não
+            dos Quadros de Pessoal, no continente: de 1991 a 1999 a série do GEP/MTSSS publicada no DataLABOR, desde
+            2000 a da DGCP, usada no nosso artigo sobre a média e a mediana dos salários. Para 1988 e 1989, só
+            encontrámos os valores da PORDATA (quadro 890), que nos anos comuns ficam 0,1% a 0,3% abaixo. Os Quadros
+            de Pessoal não cobrem a função pública. Não
             houve recolha em 1990 nem em 2001: interpolámos com a média geométrica dos anos vizinhos. A PORDATA assinala
-            quebras de série em 2010 e 2014. O ganho mediano só existe desde 2002.
+            quebras de série em 2010 e 2014. Nesta série, o ganho mediano só está disponível desde 2002.
           </li>
           <li>
             <strong>Estimativa de {estimate.year}.</strong> Os Quadros de Pessoal de {estimate.year} ainda não saíram.
@@ -98,15 +103,22 @@ export default function CasaEmAnosDeSalarioMetodoPage() {
             cinco anos para compra de habitação); desde 2000, estatísticas harmonizadas (MIR). Em 2000, primeiro ano da série
             nova, esta dá em média mais 0,48 pontos percentuais do que a antiga. Antes de 1996 não encontrámos uma série pública: o Banco
             de Portugal só tem taxas de novas operações por prazo desde o fim de 1997 e, para os anos anteriores, os
-            limites legais.
+            limites legais. A primeira observação é de dezembro de 1995, por isso a prestação só é calculada desde 1996.
           </li>
           <li>
             <strong>Prestação.</strong> Prestação constante de um empréstimo de {formatNumber(loan.loanToValue * 100, { maximumFractionDigits: 0 })}%
             do preço a {loan.years} anos, à taxa média do ano, como se a taxa ficasse fixa. Os {formatNumber(loan.loanToValue * 100, { maximumFractionDigits: 0 })}%
             são o limite recomendado pelo Banco de Portugal desde 2018 para habitação própria e permanente; aplicámo-lo a
-            todos os anos para comparar sempre a mesma coisa. Nos anos 90, os prazos eram mais curtos, o que tornaria a
+            todos os anos para comparar sempre a mesma coisa. Desde o fim de 2024, com a garantia do Estado, quem tem até 35
+            anos pode financiar até 100%. Nos anos 90, os prazos eram mais curtos, o que tornaria a
             prestação ainda mais pesada. Dividimos pelo salário bruto mensal com os subsídios repartidos (×14 ÷ 12). Não é a
             «taxa de esforço» dos bancos, que usa o rendimento líquido e todos os créditos da família.
+          </li>
+          <li>
+            <strong>Crédito bonificado.</strong> A taxa usada é a que os bancos cobravam. O regime de crédito bonificado
+            à habitação permitia a muitos jovens e famílias de rendimentos mais baixos pagar menos: o Estado
+            suportava parte dos juros. Para esses compradores, a prestação dos anos 90 era mais leve do que a calculada
+            aqui. O regime fechou a novos contratos em 2002.
           </li>
           <li>
             <strong>Rendas dos contratos novos.</strong> Renda mediana por m² dos contratos de arrendamento declarados nos
@@ -137,7 +149,7 @@ export default function CasaEmAnosDeSalarioMetodoPage() {
             <strong>Limites.</strong> Nenhuma série tem ajustamento sazonal. Os anos de salário em {estimate.year} (
             {decimal(estimate.yearsOfMeanWage)}) dependem de uma estimativa do salário. Antes de {firstIneYear}, cada valor
             tem duas versões (preços anunciados e estimativa de escrituras), e a verdade pode estar fora da faixa. As personagens do artigo são fictícias: os números delas são os da média de cada ano.
-            Dados consultados a 27 de outubro de 2026.
+            Dados consultados a 9 de novembro de 2026.
           </li>
         </ul>
       </section>
