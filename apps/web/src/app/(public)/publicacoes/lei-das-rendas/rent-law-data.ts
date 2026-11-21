@@ -1,7 +1,7 @@
 // Gerado por scripts/build-lei-das-rendas.py a partir do PGDL, do INE (0014641), do Portal da Habitação e da AR.
 // Consulta: 2026-11-14. Não editar à mão.
 
-export type RealRentYear = { year: number; cpi: number; rentCpi: number; realRent: number; comparable: boolean }
+export type RealRentYear = { year: number; cpi: number; rentCpi: number; realRent: number }
 export type CristasArticle = {
   host: string
   article: string
@@ -36,555 +36,309 @@ export const realRentBase = 2000
 
 export const realRent: readonly RealRentYear[] = [
   {
-    "year": 1948,
-    "cpi": 0.8165,
-    "rentCpi": 0.6219,
-    "realRent": 88.29,
-    "comparable": false
-  },
-  {
-    "year": 1949,
-    "cpi": 0.8439,
-    "rentCpi": 0.6638,
-    "realRent": 91.18,
-    "comparable": false
-  },
-  {
-    "year": 1950,
-    "cpi": 0.8516,
-    "rentCpi": 0.6425,
-    "realRent": 87.45,
-    "comparable": false
-  },
-  {
-    "year": 1951,
-    "cpi": 0.8498,
-    "rentCpi": 0.6272,
-    "realRent": 85.55,
-    "comparable": false
-  },
-  {
-    "year": 1952,
-    "cpi": 0.8494,
-    "rentCpi": 0.641,
-    "realRent": 87.47,
-    "comparable": false
-  },
-  {
-    "year": 1953,
-    "cpi": 0.8638,
-    "rentCpi": 0.6477,
-    "realRent": 86.92,
-    "comparable": false
-  },
-  {
-    "year": 1954,
-    "cpi": 0.8473,
-    "rentCpi": 0.6249,
-    "realRent": 85.49,
-    "comparable": false
-  },
-  {
-    "year": 1955,
-    "cpi": 0.8495,
-    "rentCpi": 0.6383,
-    "realRent": 87.1,
-    "comparable": false
-  },
-  {
-    "year": 1956,
-    "cpi": 0.8743,
-    "rentCpi": 0.6647,
-    "realRent": 88.13,
-    "comparable": false
-  },
-  {
-    "year": 1957,
-    "cpi": 0.8842,
-    "rentCpi": 0.6702,
-    "realRent": 87.86,
-    "comparable": false
-  },
-  {
-    "year": 1958,
-    "cpi": 0.9035,
-    "rentCpi": 0.6773,
-    "realRent": 86.89,
-    "comparable": false
-  },
-  {
-    "year": 1959,
-    "cpi": 0.9163,
-    "rentCpi": 0.6924,
-    "realRent": 87.59,
-    "comparable": false
-  },
-  {
-    "year": 1960,
-    "cpi": 0.9399,
-    "rentCpi": 0.7277,
-    "realRent": 89.74,
-    "comparable": false
-  },
-  {
-    "year": 1961,
-    "cpi": 0.9445,
-    "rentCpi": 0.7756,
-    "realRent": 95.19,
-    "comparable": false
-  },
-  {
-    "year": 1962,
-    "cpi": 0.9675,
-    "rentCpi": 0.7964,
-    "realRent": 95.41,
-    "comparable": false
-  },
-  {
-    "year": 1963,
-    "cpi": 0.9842,
-    "rentCpi": 0.7909,
-    "realRent": 93.15,
-    "comparable": false
-  },
-  {
-    "year": 1964,
-    "cpi": 1.0148,
-    "rentCpi": 0.833,
-    "realRent": 95.15,
-    "comparable": false
-  },
-  {
-    "year": 1965,
-    "cpi": 1.063,
-    "rentCpi": 0.9021,
-    "realRent": 98.37,
-    "comparable": false
-  },
-  {
-    "year": 1966,
-    "cpi": 1.133,
-    "rentCpi": 0.9953,
-    "realRent": 101.83,
-    "comparable": false
-  },
-  {
-    "year": 1967,
-    "cpi": 1.1839,
-    "rentCpi": 1.1715,
-    "realRent": 114.7,
-    "comparable": false
-  },
-  {
-    "year": 1968,
-    "cpi": 1.2525,
-    "rentCpi": 1.3166,
-    "realRent": 121.85,
-    "comparable": false
-  },
-  {
-    "year": 1969,
-    "cpi": 1.3601,
-    "rentCpi": 1.5115,
-    "realRent": 128.82,
-    "comparable": false
-  },
-  {
-    "year": 1970,
-    "cpi": 1.4191,
-    "rentCpi": 1.5828,
-    "realRent": 129.29,
-    "comparable": false
-  },
-  {
-    "year": 1971,
-    "cpi": 1.5747,
-    "rentCpi": 2.0305,
-    "realRent": 149.47,
-    "comparable": false
-  },
-  {
-    "year": 1972,
-    "cpi": 1.7499,
-    "rentCpi": 2.4663,
-    "realRent": 163.37,
-    "comparable": false
-  },
-  {
-    "year": 1973,
-    "cpi": 1.9782,
-    "rentCpi": 3.0617,
-    "realRent": 179.4,
-    "comparable": false
-  },
-  {
-    "year": 1974,
-    "cpi": 2.4963,
-    "rentCpi": 3.693,
-    "realRent": 171.48,
-    "comparable": false
-  },
-  {
-    "year": 1975,
-    "cpi": 2.927,
-    "rentCpi": 3.9339,
-    "realRent": 155.79,
-    "comparable": false
-  },
-  {
     "year": 1976,
     "cpi": 3.5094,
     "rentCpi": 4.958,
-    "realRent": 163.76,
-    "comparable": true
+    "realRent": 163.76
   },
   {
     "year": 1977,
     "cpi": 4.448,
     "rentCpi": 5.476,
-    "realRent": 142.7,
-    "comparable": true
+    "realRent": 142.7
   },
   {
     "year": 1978,
     "cpi": 5.375,
     "rentCpi": 5.87,
-    "realRent": 126.59,
-    "comparable": true
+    "realRent": 126.59
   },
   {
     "year": 1979,
     "cpi": 6.542,
     "rentCpi": 6.238,
-    "realRent": 110.53,
-    "comparable": true
+    "realRent": 110.53
   },
   {
     "year": 1980,
     "cpi": 7.593,
     "rentCpi": 6.658,
-    "realRent": 101.64,
-    "comparable": true
+    "realRent": 101.64
   },
   {
     "year": 1981,
     "cpi": 9.052,
     "rentCpi": 7.106,
-    "realRent": 90.99,
-    "comparable": true
+    "realRent": 90.99
   },
   {
     "year": 1982,
     "cpi": 10.995,
     "rentCpi": 7.584,
-    "realRent": 79.95,
-    "comparable": true
+    "realRent": 79.95
   },
   {
     "year": 1983,
     "cpi": 13.634,
     "rentCpi": 8.094,
-    "realRent": 68.81,
-    "comparable": true
+    "realRent": 68.81
   },
   {
     "year": 1984,
     "cpi": 17.518,
     "rentCpi": 9.632,
-    "realRent": 63.73,
-    "comparable": true
+    "realRent": 63.73
   },
   {
     "year": 1985,
     "cpi": 20.942,
     "rentCpi": 11.178,
-    "realRent": 61.87,
-    "comparable": true
+    "realRent": 61.87
   },
   {
     "year": 1986,
     "cpi": 23.573,
     "rentCpi": 13.898,
-    "realRent": 68.34,
-    "comparable": true
+    "realRent": 68.34
   },
   {
     "year": 1987,
     "cpi": 25.87,
     "rentCpi": 16.019,
-    "realRent": 71.78,
-    "comparable": true
+    "realRent": 71.78
   },
   {
     "year": 1988,
     "cpi": 28.443,
     "rentCpi": 18.827,
-    "realRent": 76.73,
-    "comparable": true
+    "realRent": 76.73
   },
   {
     "year": 1989,
     "cpi": 31.995,
     "rentCpi": 21.474,
-    "realRent": 77.8,
-    "comparable": true
+    "realRent": 77.8
   },
   {
     "year": 1990,
     "cpi": 36.342,
     "rentCpi": 25.279,
-    "realRent": 80.63,
-    "comparable": true
+    "realRent": 80.63
   },
   {
     "year": 1991,
     "cpi": 40.627,
     "rentCpi": 31.339,
-    "realRent": 89.41,
-    "comparable": true
+    "realRent": 89.41
   },
   {
     "year": 1992,
     "cpi": 44.51,
     "rentCpi": 36.466,
-    "realRent": 94.97,
-    "comparable": true
+    "realRent": 94.97
   },
   {
     "year": 1993,
     "cpi": 47.53,
     "rentCpi": 39.919,
-    "realRent": 97.35,
-    "comparable": true
+    "realRent": 97.35
   },
   {
     "year": 1994,
     "cpi": 50.106,
     "rentCpi": 42.9,
-    "realRent": 99.24,
-    "comparable": true
+    "realRent": 99.24
   },
   {
     "year": 1995,
     "cpi": 52.222,
     "rentCpi": 45.064,
-    "realRent": 100.03,
-    "comparable": true
+    "realRent": 100.03
   },
   {
     "year": 1996,
     "cpi": 53.825,
     "rentCpi": 46.394,
-    "realRent": 99.91,
-    "comparable": true
+    "realRent": 99.91
   },
   {
     "year": 1997,
     "cpi": 55.083,
     "rentCpi": 48.177,
-    "realRent": 101.38,
-    "comparable": true
+    "realRent": 101.38
   },
   {
     "year": 1998,
     "cpi": 56.5,
     "rentCpi": 49.408,
-    "realRent": 101.36,
-    "comparable": true
+    "realRent": 101.36
   },
   {
     "year": 1999,
     "cpi": 57.822,
     "rentCpi": 50.101,
-    "realRent": 100.44,
-    "comparable": true
+    "realRent": 100.44
   },
   {
     "year": 2000,
     "cpi": 59.472,
     "rentCpi": 51.307,
-    "realRent": 100.0,
-    "comparable": true
+    "realRent": 100.0
   },
   {
     "year": 2001,
     "cpi": 62.071,
     "rentCpi": 52.704,
-    "realRent": 98.42,
-    "comparable": true
+    "realRent": 98.42
   },
   {
     "year": 2002,
     "cpi": 64.305,
     "rentCpi": 54.449,
-    "realRent": 98.15,
-    "comparable": true
+    "realRent": 98.15
   },
   {
     "year": 2003,
     "cpi": 66.376,
     "rentCpi": 55.75,
-    "realRent": 97.36,
-    "comparable": true
+    "realRent": 97.36
   },
   {
     "year": 2004,
     "cpi": 67.946,
     "rentCpi": 57.213,
-    "realRent": 97.6,
-    "comparable": true
+    "realRent": 97.6
   },
   {
     "year": 2005,
     "cpi": 69.493,
     "rentCpi": 58.583,
-    "realRent": 97.72,
-    "comparable": true
+    "realRent": 97.72
   },
   {
     "year": 2006,
     "cpi": 71.652,
     "rentCpi": 60.071,
-    "realRent": 97.18,
-    "comparable": true
+    "realRent": 97.18
   },
   {
     "year": 2007,
     "cpi": 73.411,
     "rentCpi": 61.684,
-    "realRent": 97.4,
-    "comparable": true
+    "realRent": 97.4
   },
   {
     "year": 2008,
     "cpi": 75.311,
     "rentCpi": 63.553,
-    "realRent": 97.82,
-    "comparable": true
+    "realRent": 97.82
   },
   {
     "year": 2009,
     "cpi": 74.682,
     "rentCpi": 65.264,
-    "realRent": 101.3,
-    "comparable": true
+    "realRent": 101.3
   },
   {
     "year": 2010,
     "cpi": 75.729,
     "rentCpi": 66.629,
-    "realRent": 101.99,
-    "comparable": true
+    "realRent": 101.99
   },
   {
     "year": 2011,
     "cpi": 78.495,
     "rentCpi": 67.253,
-    "realRent": 99.31,
-    "comparable": true
+    "realRent": 99.31
   },
   {
     "year": 2012,
     "cpi": 80.672,
     "rentCpi": 68.601,
-    "realRent": 98.57,
-    "comparable": true
+    "realRent": 98.57
   },
   {
     "year": 2013,
     "cpi": 80.894,
     "rentCpi": 69.456,
-    "realRent": 99.52,
-    "comparable": true
+    "realRent": 99.52
   },
   {
     "year": 2014,
     "cpi": 80.669,
     "rentCpi": 72.53,
-    "realRent": 104.22,
-    "comparable": true
+    "realRent": 104.22
   },
   {
     "year": 2015,
     "cpi": 81.062,
     "rentCpi": 73.33,
-    "realRent": 104.86,
-    "comparable": true
+    "realRent": 104.86
   },
   {
     "year": 2016,
     "cpi": 81.555,
     "rentCpi": 74.58,
-    "realRent": 106.0,
-    "comparable": true
+    "realRent": 106.0
   },
   {
     "year": 2017,
     "cpi": 82.671,
     "rentCpi": 75.322,
-    "realRent": 105.61,
-    "comparable": true
+    "realRent": 105.61
   },
   {
     "year": 2018,
     "cpi": 83.492,
     "rentCpi": 76.745,
-    "realRent": 106.55,
-    "comparable": true
+    "realRent": 106.55
   },
   {
     "year": 2019,
     "cpi": 83.775,
     "rentCpi": 79.174,
-    "realRent": 109.55,
-    "comparable": true
+    "realRent": 109.55
   },
   {
     "year": 2020,
     "cpi": 83.764,
     "rentCpi": 81.221,
-    "realRent": 112.39,
-    "comparable": true
+    "realRent": 112.39
   },
   {
     "year": 2021,
     "cpi": 84.825,
     "rentCpi": 82.686,
-    "realRent": 112.99,
-    "comparable": true
+    "realRent": 112.99
   },
   {
     "year": 2022,
     "cpi": 91.469,
     "rentCpi": 84.906,
-    "realRent": 107.6,
-    "comparable": true
+    "realRent": 107.6
   },
   {
     "year": 2023,
     "cpi": 95.412,
     "rentCpi": 88.768,
-    "realRent": 107.84,
-    "comparable": true
+    "realRent": 107.84
   },
   {
     "year": 2024,
     "cpi": 97.717,
     "rentCpi": 94.964,
-    "realRent": 112.65,
-    "comparable": true
+    "realRent": 112.65
   },
   {
     "year": 2025,
     "cpi": 100.0,
     "rentCpi": 100.0,
-    "realRent": 115.91,
-    "comparable": true
+    "realRent": 115.91
   }
 ]
 
-/** Primeiro ano da base de 1976: as quedas contam-se daqui. Antes, base de 1948, de cobertura não documentada. */
-export const comparableFrom = 1976
+/** Primeiro ano da série, o da base de 1976. Antes, o INE usa a base de 1948, de cobertura que não documenta: fica de fora. */
+export const realRentFrom = 1976
 
 /** Anos em que o IPC das rendas sobe exatamente a mesma taxa (sinal de valores estimados pelo INE). `from` é o ano base. */
 export const rentFlatRun = {

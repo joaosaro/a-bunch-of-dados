@@ -10,6 +10,7 @@ import {
   mechanisms,
   realRent,
   realRentBase,
+  realRentFrom,
   rentFlatRun,
   transitionDeadlines,
 } from '../../app/(public)/publicacoes/lei-das-rendas/rent-law-data'
@@ -18,6 +19,7 @@ import {
   changeBetween,
   changedAgainAfter,
   deadlineChanges,
+  describeStage,
   describeTransitionAt,
   diplomasBetween,
   endOfMonth,
@@ -31,6 +33,7 @@ import {
   monthsBetween,
   mostChanged,
   rankByVersions,
+  ruleAtStage,
   summarizeSurvival,
   tally,
   transitionStateAt,
@@ -108,12 +111,14 @@ test('measures the real rent series', () => {
 })
 
 test('the real rent series matches the CSV and the article figures', () => {
-  const rows = csv('renda-real-1948-2025.csv')
+  const rows = csv('renda-real-1976-2025.csv')
   assert.equal(rows.length, realRent.length)
+  // A série começa na base de 1976: os anos da base de 1948, de cobertura não documentada, ficam de fora.
+  assert.equal(realRent[0]!.year, realRentFrom)
+  assert.equal(realRentFrom, 1976)
   assert.equal(realRent.find((row) => row.year === realRentBase)?.realRent, 100)
-  const peak = extreme(realRent, 'max')
-  assert.equal(peak.year, 1973)
-  const trough = extreme(realRent, 'min', 1976)
+  assert.equal(Math.round(realRent[0]!.realRent), 164)
+  const trough = extreme(realRent, 'min')
   assert.equal(trough.year, 1985)
   assert.ok(Math.abs(changeBetween(realRent, 1976, 1985) - -62.2) < 0.2)
 })
@@ -190,6 +195,10 @@ test('describes each month of the transition slider', () => {
     'Março de 2013: a D. Amélia responde à carta da senhoria. Com a Lei n.º 31/2012, o contrato passa ao regime novo em março de 2018, daqui a 59 meses.',
   )
   assert.equal(
+    describeTransitionAt(transitionDeadlines, '2015-05-31'),
+    'Maio de 2015: está em vigor a Lei n.º 31/2012. O contrato passa ao regime novo em março de 2018: faltam 33 meses.',
+  )
+  assert.equal(
     describeTransitionAt(transitionDeadlines, '2017-06-30'),
     'Junho de 2017: sai a Lei n.º 43/2017, quando faltavam 8 meses para o fim do prazo. Novo prazo: março de 2021.',
   )
@@ -220,4 +229,43 @@ test('writes small numbers in words', () => {
   assert.equal(formatCountWord(27), '27')
   assert.equal(formatOrdinalWord(3, { feminine: true }), 'terceira')
   assert.equal(formatOrdinalWord(4, { feminine: true }), 'quarta')
+})
+
+test('places each rule on the Cristas scale at each stage', () => {
+  const byId = (id: string) => mechanisms.find((mechanism) => mechanism.id === id)!
+  // A mora: 2 meses em 2012, de volta aos 3 meses em 2017, 2 meses outra vez com a proposta.
+  assert.deepEqual(
+    (['antes', 'cristas', 'hoje', 'proposta'] as const).map((stage) => ruleAtStage(byId('mora'), stage).share),
+    [0, 2, 0, 2],
+  )
+  assert.deepEqual(ruleAtStage(byId('mora'), 'antes'), { stage: 'antes', share: 0, previousShare: null, text: 'Mais de 3 meses', changed: false })
+  assert.equal(ruleAtStage(byId('mora'), 'proposta').previousShare, 0)
+  // Uma regra que ficou como em 2012: hoje mostra o texto de 2012 e não conta como mudança.
+  const purga = ruleAtStage(byId('purga'), 'hoje')
+  assert.equal(purga.text, byId('purga').cristas)
+  assert.equal(purga.changed, false)
+  assert.equal(purga.share, 2)
+  // Se a proposta não mexe, a regra fica onde está hoje, com o texto de hoje.
+  const silencio = ruleAtStage(byId('silencio'), 'proposta')
+  assert.equal(silencio.share, ruleAtStage(byId('silencio'), 'hoje').share)
+  assert.equal(silencio.text, byId('silencio').after)
+  assert.equal(silencio.changed, false)
+  assert.equal(ruleAtStage(byId('despejo'), 'proposta').share, 3)
+  assert.equal(ruleAtStage(byId('denuncia'), 'proposta').share, 1)
+  // Nenhum texto fica com o marcador «Sem alteração».
+  for (const mechanism of mechanisms) {
+    for (const stage of ['antes', 'cristas', 'hoje', 'proposta'] as const) {
+      assert.doesNotMatch(ruleAtStage(mechanism, stage).text, /^sem alteração$/i, `${mechanism.id} em ${stage}`)
+    }
+  }
+})
+
+test('describes each stage of the rule comparison', () => {
+  assert.equal(describeStage(mechanisms, 'antes'), 'Antes da Lei Cristas: as catorze regras como estavam no NRAU de 2006.')
+  assert.equal(describeStage(mechanisms, 'cristas'), 'Em 2012, a Lei Cristas mudou as catorze regras.')
+  assert.equal(describeStage(mechanisms, 'hoje'), 'Hoje, quatro estão como em 2012, três caíram em parte e sete caíram.')
+  assert.equal(
+    describeStage(mechanisms, 'proposta'),
+    'Com a proposta do Governo, três voltariam a ser como em 2012, quatro ficariam entre a regra de hoje e a de 2012, três iriam além de 2012 e quatro ficariam como estão.',
+  )
 })

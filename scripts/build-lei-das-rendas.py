@@ -15,7 +15,8 @@ Inputs:
   The law republishes the Civil Code lease chapter and the NRAU in their 2012 wording (annexes I and II). The 2012
   text of each article comes from there: the PGDL lost the 2012 version of several articles.
 - INE, IPC base 2025, annual, indicator 0014641: total (T) and «04.1 Rendas efetivamente pagas pela habitação» (041),
-  1948–2025. The INE chains several bases (1948, 1976, 1983, 1991, 1997, 2002, 2008, 2012, 2025).
+  1976–2025. The INE chains several bases (1948, 1976, 1983, 1991, 1997, 2002, 2008, 2012, 2025); before 1976 it uses
+  the 1948 base, whose coverage the file does not document, so those years are left out.
 - Rent update coefficients, 1982–2027: Portal da Habitação (IHRU), «Coeficientes de atualização de rendas»,
   transcribed below with the diploma that set each one (the page is HTML, not an API).
 - The mechanism table, the regimes for a new contract and the transition deadlines: read article by article from the
@@ -47,9 +48,9 @@ INE = "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014641&Dim1
 BASE_YEAR = 2025  # base dos índices do INE
 # Ano em que a renda real vale 100 (escolha do editor, 2026-11-21): a média de 2000 deixa ler subidas e descidas desde aí.
 REAL_BASE_YEAR = 2000
-# Primeiro ano da base de 1976. Antes, o INE usa a base de 1948 (= 100), de cobertura que o ficheiro não documenta:
-# esses anos são só tendência e as quedas contam-se a partir daqui.
-COMPARABLE_FROM = 1976
+# Primeiro ano da série: o da base de 1976. Antes, o INE usa a base de 1948 (= 100), de cobertura que o ficheiro não
+# documenta: esses anos ficam de fora (decisão do editor, 2026-11-21).
+SERIES_FROM = 1976
 CRISTAS = "Lei n.º 31/2012, de 14/08"
 SIMILAR = 0.9  # texto atual com pelo menos 90% das palavras do de 2012, pela mesma ordem = «igual ou quase»
 MUCH_CHANGED_BELOW = 0.5  # abaixo disto, «muito alterado»; entre isto e SIMILAR, «alterado»
@@ -663,7 +664,7 @@ def main():
     articles = corpus["articles"]
 
     total, rents = ine_annual("T", cache), ine_annual("041", cache)
-    years = sorted(set(total) & set(rents))
+    years = sorted(year for year in set(total) & set(rents) if year >= SERIES_FROM)
     base = rents[REAL_BASE_YEAR] / total[REAL_BASE_YEAR]
     real = [
         {
@@ -671,17 +672,16 @@ def main():
             "cpi": total[year],
             "rentCpi": rents[year],
             "realRent": round(rents[year] / total[year] / base * 100, 2),
-            "comparable": year >= COMPARABLE_FROM,
         }
         for year in years
     ]
     ine_source = f"INE, IPC base 2025, indicador 0014641 (Portugal; T e 04.1). Consulta: {CONSULTED}"
     write_csv(
         f"renda-real-{years[0]}-{years[-1]}.csv",
-        f"ano,ipc_total_{BASE_YEAR}_100,ipc_rendas_{BASE_YEAR}_100,renda_real_{REAL_BASE_YEAR}_100,base_desde_1976,fonte".split(","),
-        [[r["year"], r["cpi"], r["rentCpi"], r["realRent"], "sim" if r["comparable"] else "não (base de 1948, cobertura não documentada)", ine_source] for r in real],
+        f"ano,ipc_total_{BASE_YEAR}_100,ipc_rendas_{BASE_YEAR}_100,renda_real_{REAL_BASE_YEAR}_100,fonte".split(","),
+        [[r["year"], r["cpi"], r["rentCpi"], r["realRent"], ine_source] for r in real],
     )
-    flat = constant_growth_run(rents)
+    flat = constant_growth_run({year: rents[year] for year in years})
     print(f"Rendas com a mesma subida anual: {flat}", file=sys.stderr)
 
     coef_source = f"Portal da Habitação (IHRU), Coeficientes de atualização de rendas. Consulta: {CONSULTED}"
@@ -750,7 +750,7 @@ def main():
         f"""// Gerado por scripts/build-lei-das-rendas.py a partir do PGDL, do INE (0014641), do Portal da Habitação e da AR.
 // Consulta: {CONSULTED}. Não editar à mão.
 
-export type RealRentYear = {{ year: number; cpi: number; rentCpi: number; realRent: number; comparable: boolean }}
+export type RealRentYear = {{ year: number; cpi: number; rentCpi: number; realRent: number }}
 export type CristasArticle = {{
   host: string
   article: string
@@ -785,8 +785,8 @@ export const realRentBase = {REAL_BASE_YEAR}
 
 export const realRent: readonly RealRentYear[] = {ts(real)}
 
-/** Primeiro ano da base de 1976: as quedas contam-se daqui. Antes, base de 1948, de cobertura não documentada. */
-export const comparableFrom = {COMPARABLE_FROM}
+/** Primeiro ano da série, o da base de 1976. Antes, o INE usa a base de 1948, de cobertura que não documenta: fica de fora. */
+export const realRentFrom = {SERIES_FROM}
 
 /** Anos em que o IPC das rendas sobe exatamente a mesma taxa (sinal de valores estimados pelo INE). `from` é o ano base. */
 export const rentFlatRun = {ts(flat)} as const

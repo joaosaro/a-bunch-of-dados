@@ -15,13 +15,13 @@ import {
 
 import {
   churnFrom,
-  comparableFrom,
   cristasArticles,
   cristasMethod,
   cristasRevocations,
   diplomaVersions,
   mechanisms,
   realRent,
+  realRentFrom,
   rentFlatRun,
   transitionDeadlines,
 } from './rent-law-data'
@@ -82,17 +82,16 @@ export const reverted = mechanisms.filter((mechanism) => mechanism.status !== 'e
 export const revertedTouched = reverted.filter((mechanism) => mechanism.pl103Status !== 'não mexe')
 
 const rentAt = (year: number) => requireValue(realRent.find((row) => row.year === year), `renda real ${year}`)
-const trough = extreme(realRent, 'min', comparableFrom)
+const trough = extreme(realRent, 'min')
 
 export const rentFigures = {
-  peak: extreme(realRent, 'max'),
   trough,
   first: realRent[0]!,
   last: realRent.at(-1)!,
   at: rentAt,
   change: (from: number, to: number) => changeBetween(realRent, from, to),
-  /** Anos da queda (desde 1976) com inflação acima de 20%. */
-  highInflationYears: yearsWithGrowthAbove(realRent, 20, comparableFrom, trough.year),
+  /** Anos da queda (desde o início da série) com inflação acima de 20%. */
+  highInflationYears: yearsWithGrowthAbove(realRent, 20, realRentFrom, trough.year),
   flatRun: rentFlatRun,
 }
 
@@ -126,9 +125,6 @@ export const postponements = monthsBeforeDeadline(transitionDeadlines)
 
 /** Leis marcadas no gráfico da renda real. `key`: as que ficam em ecrãs estreitos. */
 export const lawMarks = [
-  { year: 1948, label: 'Lei 2030', short: '1948', key: true },
-  { year: 1966, label: 'Código Civil', short: '1966' },
-  { year: 1974, label: 'DL 445/74', short: '1974', key: true },
   { year: 1985, label: 'Lei 46/85', short: '1985', key: true },
   { year: 1990, label: 'RAU', short: '1990' },
   { year: 2006, label: 'NRAU', short: '2006' },
@@ -248,7 +244,10 @@ export const rentLawDownloads = [
   { label: 'Lei Cristas: os 64 artigos e o estado de cada um hoje', href: '/data/lei-das-rendas/lei-cristas-artigos.csv' },
   { label: 'Lei Cristas: 14 regras, de 2006 à proposta de 2026', href: '/data/lei-das-rendas/lei-cristas-mecanismos.csv' },
   { label: 'Versões de artigos escritas por cada diploma, 1990–2023', href: '/data/lei-das-rendas/versoes-de-artigos-por-diploma.csv' },
-  { label: 'Renda real (IPC das rendas e IPC total), 1948–2025', href: '/data/lei-das-rendas/renda-real-1948-2025.csv' },
+  {
+    label: `Renda real (IPC das rendas e IPC total), ${realRentFrom}–${realRent.at(-1)!.year}`,
+    href: `/data/lei-das-rendas/renda-real-${realRentFrom}-${realRent.at(-1)!.year}.csv`,
+  },
   { label: 'Coeficientes de atualização das rendas, 1982–2027', href: '/data/lei-das-rendas/coeficientes-atualizacao-rendas-1982-2027.csv' },
   { label: 'Diplomas da linha do tempo, 1948–2026', href: '/data/lei-das-rendas/diplomas-1948-2026.csv' },
   { label: 'Lei Cristas: os 15 artigos revogados em 2012', href: '/data/lei-das-rendas/lei-cristas-revogacoes.csv' },

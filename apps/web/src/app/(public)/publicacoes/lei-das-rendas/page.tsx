@@ -30,10 +30,10 @@ import {
 import { CristasSurvivalChart } from './CristasSurvivalChart'
 import { LawChurnChart } from './LawChurnChart'
 import local from './LeiRendas.module.css'
-import { MechanismCards } from './MechanismCards'
 import { NewContractRules } from './NewContractRules'
 import { RealRentChart } from './RealRentChart'
-import { comparableFrom, mechanisms, realRentBase } from './rent-law-data'
+import { mechanisms, realRentFrom } from './rent-law-data'
+import { RuleSwingChart } from './RuleSwingChart'
 import { TransitionDeadlineChart } from './TransitionDeadlineChart'
 import styles from '../../page.module.css'
 
@@ -47,8 +47,8 @@ const articleNumber = (article: string) => article.replace('Artigo ', '')
 export const metadata = articleMetadata(rentLawPost)
 
 export default function LeiDasRendasPage() {
-  const { peak, trough, last, at } = rentFigures
-  const fall = rentFigures.change(comparableFrom, trough.year)
+  const { trough, last, at } = rentFigures
+  const fall = rentFigures.change(realRentFrom, trough.year)
   const cristasRise = rentFigures.change(2012, 2019)
   const [months2017, months2020, months2022] = postponements.map((step) => step.months ?? 0)
   const first2014 = changersOf(lei79)
@@ -191,7 +191,7 @@ export default function LeiDasRendasPage() {
         </p>
       </div>
 
-      <MechanismCards />
+      <RuleSwingChart />
 
       <div className={styles.articleBody}>
         <p>
@@ -253,7 +253,7 @@ export default function LeiDasRendasPage() {
 
       <GuessQuiz
         actual={1}
-        answer={`Foi a seguir ao 25 de Abril. Entre ${comparableFrom} e ${trough.year}, com as rendas antigas congeladas e a inflação acima de 20% em ${words(rentFigures.highInflationYears.length)} desses anos, as rendas das casas arrendadas caíram ${pct(fall)} em termos reais. Entre 2012 e 2019, com a Lei Cristas em vigor, subiram ${pct(cristasRise)}.`}
+        answer={`Foi a seguir ao 25 de Abril. Entre ${realRentFrom} e ${trough.year}, com as rendas antigas congeladas e a inflação acima de 20% em ${words(rentFigures.highInflationYears.length)} desses anos, as rendas das casas arrendadas caíram ${pct(fall)} em termos reais. Entre 2012 e 2019, com a Lei Cristas em vigor, subiram ${pct(cristasRise)}.`}
         options={[
           { label: 'Depois do 25 de Abril (1976–1985)', value: 1 },
           { label: 'Na crise e na troika (2008–2014)', value: 2 },
@@ -266,18 +266,16 @@ export default function LeiDasRendasPage() {
 
       <div className={styles.articleBody}>
         <p>
-          A linha mede a renda das casas já arrendadas, contratos antigos incluídos, comparada com os outros preços. Antes de{' '}
-          {comparableFrom}, o índice tem outra base, de cobertura que o INE não documenta. Por isso tratamos esses anos como
-          tendência: mostra rendas a subirem mais do que os preços até ao pico de {peak.year}, ano em que a renda real estava
-          em {integer(peak.realRent)} ({realRentBase} = 100). Depois do congelamento, a queda é clara mesmo contando só a partir de{' '}
-          {comparableFrom}: de {integer(at(comparableFrom).realRent)} em {comparableFrom} para {integer(trough.realRent)} em{' '}
-          {trough.year}.
+          A linha mede a renda das casas já arrendadas, contratos antigos incluídos, comparada com os outros preços. Começa em{' '}
+          {realRentFrom}: antes, o índice do INE tem outra base, de cobertura que não documenta, e deixámo-lo de fora. Depois do
+          congelamento de 1974, a queda é clara: de {integer(at(realRentFrom).realRent)} em {realRentFrom} para{' '}
+          {integer(trough.realRent)} em {trough.year}.
         </p>
         <p>
           Com a Lei n.º 46/85 e o Regime do Arrendamento Urbano de 1990 (RAU), as rendas recuperaram até meados dos anos 90.
           Depois andaram devagar: com o NRAU, de {integer(at(2006).realRent)} em 2006 para {integer(at(2011).realRent)} em
           2011; com a Lei Cristas em vigor, mais {pct(cristasRise)} entre 2012 e 2019. O índice não mostra se foi por causa das
-          leis. Em {last.year} estavam em {integer(last.realRent)}, abaixo do nível de {comparableFrom}. Quem procura casa hoje
+          leis. Em {last.year} estavam em {integer(last.realRent)}, abaixo do nível de {realRentFrom}. Quem procura casa hoje
           enfrenta outra realidade, a das rendas dos contratos novos, que já mostrámos{' '}
           <Link href="/publicacoes/casa-em-anos-de-salario">noutro artigo</Link>.
         </p>

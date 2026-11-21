@@ -3,7 +3,7 @@ import { formatNumber } from '@/lib/charts/format'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
 import { churn, lei79, mechanismStatus, rentFigures, rentLawPost, sensitivity, survival } from '../article-data'
-import { comparableFrom, cristasArticles, cristasMethod, mechanisms, realRentBase } from '../rent-law-data'
+import { cristasArticles, cristasMethod, mechanisms, realRentBase, realRentFrom } from '../rent-law-data'
 import styles from '../../../page.module.css'
 
 const integer = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
@@ -90,8 +90,8 @@ export default function LeiDasRendasMetodoPage() {
             índice de preços no consumidor total, os dois do INE em base 2025 (indicador 0014641), e pusemos {realRentBase} = 100. O
             índice das rendas acompanha o preço das casas já arrendadas, com contratos antigos e novos; não é a renda de quem
             procura casa. O INE encadeia várias bases (1948, 1976, 1983, 1991, 1997, 2002, 2008, 2012 e 2025). Antes de{' '}
-            {comparableFrom}, a base é a de 1948, e o ficheiro do INE não documenta a sua cobertura. Por isso tratamos os anos
-            anteriores como tendência e calculamos as quedas a partir de {comparableFrom}. De {flat.from} a {flat.to}, o índice
+            {realRentFrom}, a base é a de 1948, e o ficheiro do INE não documenta a sua cobertura. Por isso a série começa em{' '}
+            {realRentFrom}. De {flat.from} a {flat.to}, o índice
             das rendas sobe exatamente {formatNumber(flat.rate, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% por
             ano, o que sugere valores estimados pelo INE.
           </li>

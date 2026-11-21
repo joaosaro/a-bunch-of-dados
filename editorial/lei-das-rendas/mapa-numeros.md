@@ -62,8 +62,9 @@ página ainda não mostra.
 | Onde | Como aparece | ID | Na página | Nota |
 |---|---|---|---|---|
 | Texto | 14 regras; quatro; sete; três | N23, N24, N25, N26 | dados | por extenso no início da frase |
-| V2 | «n de 14 regras» | N23 | dados | |
-| V2, cartões | antes / 2012 / depois / proposta | N29–N33, N28 | dados (`mechanisms`) | |
+| V2, frases | catorze; quatro, três, sete (hoje) | N23, N24–N26 | dados (`describeStage`) | |
+| V2, frase da proposta | três, quatro, três, quatro (nas 14 regras) | — | dados (`describeStage`) | **sem ID:** N28 conta só as 10 que caíram; falta linha no dossier |
+| V2, linhas | antes / 2012 / depois / proposta; posição no trilho | N29–N33, N28 | dados (`mechanisms`, `ruleAtStage`) | |
 | Texto | 2019; 1 ano; 5 de 2006 | N29 | JSX | ler de `mechanisms` |
 | Texto | mínimo de 3 anos | N30 | JSX | idem |
 | Texto | 2019; 3 anos de contrato | N33 | JSX | idem |
@@ -101,10 +102,9 @@ página ainda não mostra.
 | Quiz 2, resposta | 62% | N45 | dados | arredondado de −62,2% |
 | Quiz 2, resposta | 11% | N49 | dados | arredondado de +11,1% |
 | V4, título | 1976; 1985; 62%; 2025 | N43–N45, N50 | dados | |
-| V4, descrição | 1973: 179; 1985: 62; 62%; 2025: 116 | N42, N44, N45, N50 | dados | arredondados; 2000 = 100 |
-| V4, legenda | 2000 = 100; base de 1948 antes de 1976 | ressalva do IPC | dados (`realRentBase`, `comparableFrom`) | |
+| V4, descrição | 1976: 164; 1985: 62; 62%; 2025: 116 | N43, N44, N45, N50 | dados | arredondados; 2000 = 100 |
+| V4, legenda | 2000 = 100; a série começa em 1976 (base de 1948 fica de fora) | ressalva do IPC | dados (`realRentBase`, `realRentFrom`) | |
 | V4, legenda | de 1979 a 1983; 6,7% | N85 | JSX → dados | `rentFlatRun` |
-| Texto | 1973; 179 (2000 = 100) | N42 | dados (`realRentBase`) | arredondado de 179,4 |
 | Texto | 164 em 1976; 62 em 1985 | N43, N44 | dados | arredondados de 163,8 e 61,9 |
 | Texto | «até meados dos anos 90» | N78 | texto | 100 em 1995 (2000 = 100) |
 | Texto | 97 em 2006; 99 em 2011 | N47, N48 | dados | arredondados de 97,2 e 99,3 |
@@ -145,7 +145,7 @@ página ainda não mostra.
 |---|---|---|---|---|
 | Dados, tabela 1 | 64 | N1 | dados | |
 | Dados, tabela 2 | 14 regras | N23 | JSX («Catorze») | passar a dados |
-| Dados, tabela 5 | base de 1948; coluna «Base desde 1976» | ressalva do IPC | JSX | |
+| Dados, tabela 5 | desde 1976; base de 1948 fica de fora | ressalva do IPC | dados (`realRent`) | |
 | Dados, tabela 6 | até 1991; renda livre a partir de 1986 | `coeficientes-…csv` | JSX | |
 | Dados, tabela 7 | 15 artigos revogados | N3, N4 | nova | `lei-cristas-revogacoes.csv` |
 | Dados, texto | 14 de novembro de 2026 | `CONSULTED` | JSX | |
@@ -161,7 +161,7 @@ página ainda não mostra.
 | Método | 12 de agosto de 2026 | N65 | texto | |
 | Método | desde 1990; 1974, 1985; 2006 | N21 | dados (`churnFrom`) | |
 | Método | bases 1948, 1976, 1983, 1991, 1997, 2002, 2008, 2012, 2025 | ressalva do IPC, F11 | texto | |
-| Método | antes de 1976, base de 1948 sem cobertura documentada | ressalva do IPC | dados (`continentFrom`) | |
+| Método | antes de 1976, base de 1948 sem cobertura documentada; a série começa em 1976 | ressalva do IPC | dados (`realRentFrom`) | |
 | Método | de 1979 a 1983; 6,7% | N85 | JSX → dados | `rentFlatRun` |
 | Método | março de 2013; 65 anos; 5 / 8 / 10 anos | fio B, N34–N36 | texto | |
 | Método | suspensão «no ano de 2022 ou, se posterior, após publicação» | N83 | texto | citação |

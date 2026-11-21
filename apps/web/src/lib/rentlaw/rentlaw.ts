@@ -2,7 +2,7 @@
  * Regras e contas da série «Lei das rendas». Sem React: servem o artigo, os gráficos e os testes.
  */
 
-import { formatDate } from '../charts/format'
+import { formatCountWord, formatDate } from '../charts/format'
 
 export type ArticleStatus = 'igual' | 'alterado' | 'muito alterado' | 'revogado'
 
@@ -166,6 +166,144 @@ export function tally<T extends string>(values: readonly T[]): Record<T, number>
   )
 }
 
+/** Os quatro momentos de cada regra: o NRAU de 2006, a Lei Cristas, hoje e a proposta do Governo. */
+export type LawStage = 'antes' | 'cristas' | 'hoje' | 'proposta'
+
+export const lawStages: readonly LawStage[] = ['antes', 'cristas', 'hoje', 'proposta']
+
+/**
+ * Quanto da mudança feita pela Lei Cristas se aplica numa regra: 0 nada, 1 uma parte, 2 tudo, 3 mais do que isso. É
+ * uma ordem, não uma medida: «uma parte» quer dizer que a regra ficou entre as duas versões, não a meio caminho exato.
+ */
+export type CristasShare = 0 | 1 | 2 | 3
+
+export const cristasShares: readonly CristasShare[] = [0, 1, 2, 3]
+
+export const cristasShareLabels: Record<CristasShare, string> = { 0: 'Nada', 1: 'Uma parte', 2: 'Tudo', 3: 'Vai além' }
+
+export type StagedMechanism = {
+  before: string
+  cristas: string
+  after: string
+  status: MechanismStatus
+  pl103: string
+  pl103Status: ProposalStatus
+}
+
+export type RuleAtStage = {
+  stage: LawStage
+  share: CristasShare
+  /** Onde estava a regra no momento anterior; `null` no primeiro. */
+  previousShare: CristasShare | null
+  /** O texto da regra nesse momento. */
+  text: string
+  /** Se o texto da regra mudou face ao momento anterior. */
+  changed: boolean
+}
+
+const shareToday: Record<MechanismStatus, CristasShare> = { revertido: 0, 'revertido em parte': 1, 'em vigor': 2 }
+
+// Nos dados, «Sem alteração» quer dizer que a regra ficou como no momento anterior.
+const isUnchanged = (text: string) => /^sem alteração$/i.test(text.trim())
+
+function shareAt(mechanism: StagedMechanism, stage: LawStage): CristasShare {
+  switch (stage) {
+    case 'antes':
+      return 0
+    case 'cristas':
+      return 2
+    case 'hoje':
+      return shareToday[mechanism.status]
+    case 'proposta':
+      switch (mechanism.pl103Status) {
+        case 'repõe 2012':
+          return 2
+        case 'repõe em parte':
+          return 1
+        case 'vai além':
+          return 3
+        case 'não mexe':
+          return shareToday[mechanism.status]
+      }
+  }
+}
+
+function textAt(mechanism: StagedMechanism, stage: LawStage): string {
+  switch (stage) {
+    case 'antes':
+      return mechanism.before
+    case 'cristas':
+      return mechanism.cristas
+    case 'hoje':
+      return isUnchanged(mechanism.after) ? mechanism.cristas : mechanism.after
+    case 'proposta':
+      return isUnchanged(mechanism.pl103) ? textAt(mechanism, 'hoje') : mechanism.pl103
+  }
+}
+
+function changedAt(mechanism: StagedMechanism, stage: LawStage): boolean {
+  switch (stage) {
+    case 'antes':
+      return false
+    case 'cristas':
+      return mechanism.cristas !== mechanism.before
+    case 'hoje':
+      return !isUnchanged(mechanism.after)
+    case 'proposta':
+      return mechanism.pl103Status !== 'não mexe'
+  }
+}
+
+/** Uma regra num dos quatro momentos: onde está, onde estava antes, o que diz e se mudou. */
+export function ruleAtStage(mechanism: StagedMechanism, stage: LawStage): RuleAtStage {
+  const index = lawStages.indexOf(stage)
+  return {
+    stage,
+    share: shareAt(mechanism, stage),
+    previousShare: index > 0 ? shareAt(mechanism, lawStages[index - 1]!) : null,
+    text: textAt(mechanism, stage),
+    changed: changedAt(mechanism, stage),
+  }
+}
+
+const listPt = (items: readonly string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`)
+
+/** A frase que resume um momento, com as contagens tiradas das regras. */
+export function describeStage(mechanisms: readonly StagedMechanism[], stage: LawStage): string {
+  const count = (value: number, capitalize = false) => formatCountWord(value, { feminine: true, capitalize })
+  const parts = (pieces: ReadonlyArray<[number, string]>) =>
+    listPt(pieces.filter(([value]) => value > 0).map(([value, text]) => `${count(value)} ${text}`))
+  const total = mechanisms.length
+
+  switch (stage) {
+    case 'antes':
+      return `Antes da Lei Cristas: as ${count(total)} regras como estavam no NRAU de 2006.`
+    case 'cristas': {
+      const changed = mechanisms.filter((mechanism) => changedAt(mechanism, 'cristas')).length
+      return changed === total
+        ? `Em 2012, a Lei Cristas mudou as ${count(total)} regras.`
+        : `Em 2012, a Lei Cristas mudou ${count(changed)} das ${count(total)} regras.`
+    }
+    case 'hoje': {
+      const status = tally(mechanisms.map((mechanism) => mechanism.status))
+      return `Hoje, ${parts([
+        [status['em vigor'] ?? 0, 'estão como em 2012'],
+        [status['revertido em parte'] ?? 0, 'caíram em parte'],
+        [status.revertido ?? 0, 'caíram'],
+      ])}.`
+    }
+    case 'proposta': {
+      const status = tally(mechanisms.map((mechanism) => mechanism.pl103Status))
+      return `Com a proposta do Governo, ${parts([
+        [status['repõe 2012'] ?? 0, 'voltariam a ser como em 2012'],
+        [status['repõe em parte'] ?? 0, 'ficariam entre a regra de hoje e a de 2012'],
+        [status['vai além'] ?? 0, 'iriam além de 2012'],
+        [status['não mexe'] ?? 0, 'ficariam como estão'],
+      ])}.`
+    }
+  }
+}
+
 export type DeadlineStep = { date: string; deadline: string | null; kind: 'prazo' | 'suspenso' | 'nunca' }
 
 /**
@@ -242,7 +380,8 @@ export function describeTransitionAt(steps: readonly NamedDeadlineStep[], asOf: 
   const step = steps[state.index]!
   const before = state.index > 0 ? monthsBeforeDeadline(steps)[state.index - 1]!.months : null
   const deadline = step.deadline ? monthLong(step.deadline) : null
-  if (state.index === 0)
+  // A carta é só no primeiro mês; nos seguintes, a frase é a de qualquer lei em vigor.
+  if (state.index === 0 && state.changedThisMonth)
     return `${month}: a D. Amélia responde à carta da senhoria. Com a ${step.diploma}, o contrato passa ao regime novo em ${deadline}${state.monthsLeft !== null ? `, daqui a ${plural(state.monthsLeft, 'mês', 'meses')}` : ''}.`
   if (step.kind === 'prazo')
     return state.changedThisMonth && before !== null

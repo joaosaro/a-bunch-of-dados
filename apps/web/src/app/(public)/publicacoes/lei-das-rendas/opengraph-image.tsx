@@ -4,16 +4,13 @@ import { formatNumber } from '@/lib/charts/format'
 import type { ShareChartSpec } from '@/lib/social/share-chart'
 
 import { rentLawPost } from './article-data'
-import { comparableFrom, realRent, realRentBase } from './rent-law-data'
-
-// Só desde 1976, o primeiro ano da base atual: o cartão não tem como marcar a base anterior.
-const shown = realRent.filter((row) => row.year >= comparableFrom)
+import { realRent, realRentBase } from './rent-law-data'
 
 const chart: ShareChartSpec = {
   kind: 'lines',
-  caption: `Renda real das casas arrendadas (${realRentBase} = 100), ${comparableFrom}–${shown.at(-1)!.year}`,
+  caption: `Renda real das casas arrendadas (${realRentBase} = 100), ${realRent[0]!.year}–${realRent.at(-1)!.year}`,
   formatValue: (value) => formatNumber(value, { maximumFractionDigits: 0 }),
-  series: [{ label: 'Renda real', color: shareColors.teal, values: shown.map((row) => ({ x: row.year, y: row.realRent })) }],
+  series: [{ label: 'Renda real', color: shareColors.teal, values: realRent.map((row) => ({ x: row.year, y: row.realRent })) }],
 }
 
 export const alt = shareImageAlt(rentLawPost, chart)

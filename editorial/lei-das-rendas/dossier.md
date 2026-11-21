@@ -108,8 +108,8 @@ Fontes: ver a secção 9 (F1…F26). CSV em `apps/web/public/data/lei-das-rendas
 ### Renda real e coeficientes
 | ID | Valor | Unidade | O que mede | Período | Base | Fonte | Consulta | Estado |
 |---|---|---|---|---|---|---|---|---|
-| N41 | 88 | índice | Renda real (IPC rendas ÷ IPC total) | 1948 | 2000 = 100; anual; base anterior a 1976 | F11; `renda-real-1948-2025.csv` | 2026-11-14 (redescarregado 2026-11-21, sem alterações) | definitivo |
-| N42 | 179 | índice | Renda real, máximo da série | 1973 | idem | idem | idem | definitivo |
+| N41 | ~~88~~ | índice | ~~Renda real (IPC rendas ÷ IPC total)~~ — **sai** (decisão do editor, 2026-11-21): base de 1948, de cobertura não documentada | 1948 | 2000 = 100; anual; base anterior a 1976 | F11 | 2026-11-14 | retirado |
+| N42 | ~~179~~ | índice | ~~Renda real, máximo da série~~ — **sai** (decisão do editor, 2026-11-21): 1973 é da base de 1948, de cobertura não documentada | 1973 | idem | idem | idem | retirado |
 | N43 | 164 | índice | Renda real, 1.º ano da base de 1976 | 1976 | 2000 = 100 | idem | idem | definitivo |
 | N44 | 62 | índice | Renda real, mínimo desde 1976 | 1985 | idem | idem | idem | definitivo |
 | N45 | −62% | variação | Renda real 1976 → 1985. N45 = N44 / N43 − 1 | 1976–1985 | real | idem | idem | definitivo |
@@ -154,7 +154,7 @@ Fontes: ver a secção 9 (F1…F26). CSV em `apps/web/public/data/lei-das-rendas
 | N74 | 7; 7 / 7 / 3 / 6 | regras | Regras de um contrato novo comparadas; quantas eram diferentes das de hoje num contrato de 2006 / 2013 / 2019 / com a proposta | 2006–2026 | — | `newContractRules` em `rent-law-data.ts`; F1, F4, F9 | 2026-11-21 | definitivo (proposta: provisório) |
 | N75 | 5 e 4 | alterações | Os artigos mais mudados desde 2012: NRAU 35.º (5 vezes) e 36.º (4 vezes), os das rendas antigas; nenhum outro passa de 3 | 2013–2026 | — | `lei-cristas-artigos.csv` | 2026-11-21 | definitivo |
 | N76 | — | facto | A Lei 31/2012 foi feita por Assunção Cristas «enquanto ministra do Ambiente e Ordenamento do Território no governo de Pedro Passos Coelho», depois do «programa de ajustamento negociado com a troika» (F16); referendada pelo primeiro-ministro Pedro Passos Coelho (F6) | 2012 | — | F16, F6 | 2026-11-21 | definitivo |
-| N77 | +6,5% | variação | Renda real 2008 → 2014 (subiu; serve para o quiz: a única queda entre as opções é 1976–1985) | 2008–2014 | real | F11; `renda-real-1948-2025.csv` | 2026-11-21 | definitivo |
+| N77 | +6,5% | variação | Renda real 2008 → 2014 (subiu; serve para o quiz: a única queda entre as opções é 1976–1985) | 2008–2014 | real | F11; `renda-real-1976-2025.csv` | 2026-11-21 | definitivo |
 | N78 | 100; 97–102 | índice | Renda real em 1995 (fim da recuperação depois de 1985) e intervalo de 2000 a 2013 | 1995; 2000–2013 | 2000 = 100 | idem | 2026-11-21 | definitivo |
 | N80 | 1985; 1982 | regra | Lei 46/85: atualização anual de **todas** as rendas de habitação por coeficiente e correção extraordinária das rendas fixadas até 31/12/1979 (F13, pp. 48, 54, 100). A renda condicionada já tinha coeficientes anuais desde 1982 (1,15 em 1982; F12) | 1982–1985 | — | F13; F12; `coeficientes-atualizacao-rendas-1982-2027.csv` | 2026-11-21 | definitivo |
 | N81 | < 65 anos; 5 anos | regra | PL 103/XVII: num contrato anterior a 1990, se o contrato passar por morte para cônjuge ou unido de facto com menos de 65 anos, transita para o NRAU e, sem acordo, vale como contrato com prazo certo de 5 anos (salvo incapacidade ≥ 60%) | proposta 2026 | — | F9 (notas de 14/11, texto da proposta); F23 (Imojuris, 21/08/2026: «na falta de acordo», «salvo se o transmissário for portador de deficiência» ≥ 60%) | 2026-11-14 / 2026-11-21 | provisório (proposta; não reconferido no texto a 21/11) |
@@ -181,6 +181,7 @@ N54 e N55 não são usados (os coeficientes de 2024–2027 estão juntos em N53)
 - **Coincidência de números:** 21/43 aparece com dois sentidos. São os artigos do Código Civil e do NRAU entre os 64 (N1)
   e também os artigos sem e com versão de 2012 na PGDL (N57, N58). Não confundir.
 - **Base da renda real: 2000 = 100** (decisão do editor, 2026-11-21; antes era 2025 = 100). Os índices do INE continuam em base 2025; só a razão rendas ÷ total foi rebaseada. As variações (N45, N49, N77), o pico, o mínimo e a comparação 2025 vs 1976 não mudam.
+- **A série da renda real começa em 1976** (decisão do editor, 2026-11-21): antes, o INE usa a base de 1948, de cobertura que o ficheiro não documenta, e esses anos saem do gráfico, do texto, dos Dados e do CSV (agora `renda-real-1976-2025.csv`, sem a coluna `base_desde_1976`). Os valores de 1976 a 2025 não mudam.
 - **O IPC antes de 1976 tem outra base** (1948 = 100), de cobertura que o ficheiro do INE não documenta. O INE encadeia
   as bases 1948, 1976, 1983, 1991, 1997, 2002, 2008 e 2012 (ficheiro da série longa; F11) e a de 2025. Usa-se a série
   «Portugal» (o INE tem também uma série «Continente», quase igual: menos de 0,5% de diferença em 1976 e em 1985). A atribuição ao Banco
@@ -246,7 +247,7 @@ N54 e N55 não são usados (os coeficientes de 2024–2027 estão juntos em N53)
 | V1 | Quase metade dos 64 artigos mantém o texto; a outra metade mudou, quase toda depois de 2017 | `lei-cristas-artigos.csv` | Gráfico de unidades, um quadrado por artigo; não usar só a cor para o estado; dizer que a semelhança é mecânica | sim — contraria E1 |
 | V2 | Regra a regra: 10 das 14 caíram no todo ou em parte; o que faz a proposta | `lei-cristas-mecanismos.csv` | Mostrar 2006 / 2012 / hoje / proposta lado a lado; marcar a proposta como não estando em vigor | sim (pergunta antes da lista) |
 | V3 | O prazo de transição foi empurrado três vezes, sempre meses antes do fim, e abandonado | `transitionDeadlines` | Caso fictício, a assinalar; a suspensão de 2022 não tem data de fim | não |
-| V4 | Rendas reais: queda de 1976 a 1985, subida lenta depois, 2025 abaixo de 1976 | `renda-real-1948-2025.csv` | Marcar a mudança de base em 1976; não somar com rendas de novos contratos; eixo com o índice e 2000 = 100 | sim — período da maior queda |
+| V4 | Rendas reais: queda de 1976 a 1985, subida lenta depois, 2025 abaixo de 1976 | `renda-real-1976-2025.csv` | Começar em 1976 (sem a base de 1948); não somar com rendas de novos contratos; eixo com o índice e 2000 = 100 | sim — período da maior queda |
 | V5 | O regime mudou muitas vezes: duas leis de raiz, a Lei Cristas, e uma chuva de leis pequenas em 2017–2023 | `versoes-de-artigos-por-diploma.csv` | Barras em zero; dizer que antes de 1990 as leis eram avulsas e não entram | não |
 | V6 | As regras de um contrato novo dependem do ano em que se assina | `newContractRules` | Texto, não números; proposta assinalada como não estando em vigor | não |
 

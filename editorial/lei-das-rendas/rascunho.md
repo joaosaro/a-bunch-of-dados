@@ -146,12 +146,26 @@ Escolhemos as 14 regras da Lei Cristas que, a nosso ver, mais mudam a vida de qu
 arrendar [N23]. Quatro estão como em 2012 [N24]. Sete caíram [N25] e três caíram em parte [N26]. Antes de veres a lista,
 pensa na Sónia: com a Lei Cristas, que regras mudavam para ela e para a D. Amélia?
 
-[V2: MechanismCards — cartões filtráveis, um por regra (Todas / Ficou como em 2012 / Caiu / A proposta volta a mexer),
-com contagem «n de 14 regras». Pergunta: o que caiu, regra a regra? Título: «A Lei Cristas, regra a regra». Introdução:
-«O que dizia a lei antes (NRAU de 2006), o que a Lei Cristas mudou em 2012, o que lhe aconteceu depois e o que faria a
-proposta do Governo que está no Parlamento.» Cada cartão: antes (2006), Lei Cristas (2012), depois, proposta do Governo
-(com o que faz: repõe a regra de 2012 / volta a mexer, a meio caminho / não mexe / vai além de 2012), artigo. Estado
-sempre escrito, não só pela cor. Dados: `lei-cristas-mecanismos.csv`. [N23–N33, N28]]
+[V2: RuleSwingChart — pêndulo regra a regra. Pergunta: o que caiu, regra a regra? Título: «A Lei Cristas, regra a
+regra». Introdução: «O que dizia a lei antes (NRAU de 2006), o que a Lei Cristas mudou em 2012, o que lhe aconteceu
+depois e o que faria a proposta do Governo que está no Parlamento. Escolhe um momento e vê as regras mexer.» Quatro
+botões (2006 / 2012 / Hoje / Proposta; abre em Hoje). Cada linha é uma regra num trilho com quatro posições — quanto da
+mudança de 2012 se aplica: Nada / Uma parte / Tudo / Vai além — tiradas de `status` (hoje) e `pl103Status` (proposta);
+se a proposta não mexe, a regra fica onde está hoje. Ponto: onde está a regra; círculo vazio: onde estava no passo
+anterior. Ao lado, o texto da regra nesse momento; em Hoje, o estado (Ficou como em 2012 / Caiu em parte / Caiu); na
+Proposta, o que faz (Repõe a regra de 2012 / Volta a mexer, a meio caminho / Não mexe / Vai além de 2012). Regras sem
+mudança no passo recuam e dizem «Sem mudança neste passo». Cada linha abre-se com as quatro versões e o artigo.
+Frase por momento, em `aria-live` (`describeStage`): «Antes da Lei Cristas: as catorze regras como estavam no NRAU de
+2006.» / «Em 2012, a Lei Cristas mudou as catorze regras.» / «Hoje, quatro estão como em 2012, três caíram em parte e
+sete caíram.» / «Com a proposta do Governo, três voltariam a ser como em 2012, quatro ficariam entre a regra de hoje e a
+de 2012, três iriam além de 2012 e quatro ficariam como estão.» Legenda: «Cada linha é uma regra. O ponto mostra quanto
+da mudança feita pela Lei Cristas se aplica nesse momento: nada, uma parte, tudo, ou mais do que isso. O círculo vazio
+mostra onde a regra estava no passo anterior. A classificação é nossa, regra a regra, e dá a ordem, não a distância:
+«uma parte» quer dizer que a regra ficou entre a versão de 2012 e a anterior. Toca numa regra para ler as quatro versões
+e o artigo da lei; a tabela completa está no separador Dados. A proposta do Governo ainda pode mudar no Parlamento.
+Fontes: Código Civil e NRAU, nas versões de cada data; Lei n.º 31/2012 e as leis que a alteraram, indicadas em cada
+regra; Proposta de Lei n.º 103/XVII.» Dados: `lei-cristas-mecanismos.csv`. [N23–N33, N28; contagem da proposta nas 14
+regras: por confirmar no dossier]]
 
 As nuances estão nos números. O prazo mínimo dos contratos, que a Lei Cristas eliminou, voltou em 2019, mas com 1 ano e
 não com os 5 de 2006 [N29]. As renovações voltaram a ter um mínimo de 3 anos [N30]. O senhorio continua a poder recusar a
@@ -217,19 +231,18 @@ inquilinos?» Opções: «Depois do 25 de Abril (1976–1985)» / «Na crise e n
 acima de 20% em seis desses anos, as rendas das casas arrendadas caíram 62% em termos reais. Entre 2012 e 2019, com a
 Lei Cristas em vigor, subiram 11%.» [N45, N51, N49, N77]]
 
-[V4: RealRentChart — linha da renda real 1948–2025, com as leis marcadas e a linha a tracejado antes de 1976. Pergunta:
+[V4: RealRentChart — linha da renda real 1976–2025, com as leis marcadas (só as de 1976 em diante). Pergunta:
 como andaram as rendas, descontada a inflação? Título: «Entre 1976 e 1985, as rendas perderam 62% do valor real. Em 2025
-ainda estavam abaixo do nível de 1976». Descrição: «Em 1973, a renda real estava em 179 (2000 = 100). Em 1985, em 62:
+ainda estavam abaixo do nível de 1976». Descrição: «Em 1976, a renda real estava em 164 (2000 = 100). Em 1985, em 62:
 menos 62% do que em 1976. Em 2025, em 116.» Legenda: «Renda real = índice de preços das rendas efetivamente pagas pela
 habitação ÷ índice de preços no consumidor total, 2000 = 100. Mede quanto subiu o preço de arrendar as casas já
-arrendadas (contratos antigos e novos) face aos outros preços; não é a renda de quem procura casa hoje. Antes de 1976, o
-INE usa outra base (1948 = 100), de cobertura que não documenta: a linha fica a tracejado. De 1979 a 1983 as rendas sobem
-exatamente 6,7% por ano, o que sugere valores estimados.» Fonte: INE, IPC base 2025 (indicador 0014641). [N41–N50, N85]]
+arrendadas (contratos antigos e novos) face aos outros preços; não é a renda de quem procura casa hoje. A série começa em
+1976: antes, o INE usa outra base (1948 = 100), de cobertura que não documenta, e deixámo-la de fora. De 1979 a 1983 as rendas sobem
+exatamente 6,7% por ano, o que sugere valores estimados.» Fonte: INE, IPC base 2025 (indicador 0014641). [N43–N50, N85]]
 
-A linha mede a renda das casas já arrendadas, contratos antigos incluídos, comparada com os outros preços. Antes de
-1976, o índice tem outra base, de cobertura que o INE não documenta. Por isso tratamos esses anos como tendência: mostra rendas a
-subirem mais do que os preços até ao pico de 1973, ano em que a renda real estava em 179 (2000 = 100) [N42]. Depois do
-congelamento, a queda é clara mesmo contando só a partir de 1976: de 164 em 1976 para 62 em 1985 [N43, N44].
+A linha mede a renda das casas já arrendadas, contratos antigos incluídos, comparada com os outros preços. Começa em
+1976: antes, o índice do INE tem outra base, de cobertura que não documenta, e deixámo-lo de fora. Depois do congelamento de
+1974, a queda é clara: de 164 em 1976 para 62 em 1985 [N43, N44].
 
 Com a Lei n.º 46/85 e o Regime do Arrendamento Urbano de 1990 (RAU), as rendas recuperaram até meados dos anos 90 [N78].
 Depois andaram devagar: com o NRAU, de 97 em 2006 para 99 em 2011 [N47, N48]; com a Lei Cristas em vigor, mais 11% entre
@@ -330,7 +343,7 @@ Tabelas com separadores (sete; a sétima é nova):
 4. **Versões por diploma** — «Versões de artigos escritas por cada diploma no Código Civil (arts. 1022.º–1120.º), no RAU
    e no NRAU, desde 1990, retificações incluídas.»
 5. **Renda real** — «IPC total, IPC das rendas efetivamente pagas pela habitação e renda real (rendas ÷ total), 2000 =
-   100; os índices do INE em base 2025. Antes de 1976, uma base anterior (1948 = 100), de cobertura que o INE não documenta.» Coluna «Base desde 1976».
+   100; os índices do INE em base 2025, desde 1976. Antes, o INE usa outra base (1948 = 100), de cobertura que não documenta.»
 6. **Coeficientes** — «Coeficientes anuais de atualização das rendas e diploma que os fixou. Até 1991, valores separados
    para renda condicionada e não habitacional e, a partir de 1986, também para renda livre.»
 7. **Revogados em 2012 (nova)** — «Os 15 artigos inteiros que a Lei n.º 31/2012 revogou (art. 13.º) e se uma lei
@@ -393,8 +406,7 @@ site, em data/lei-das-rendas/artigos.json. Leis e dados consultados a 14 de nove
   consumidor total, os dois do INE em base 2025 (indicador 0014641), e pusemos 2000 = 100. O índice das rendas acompanha
   o preço das casas já arrendadas, com contratos antigos e novos; não é a renda de quem procura casa. O INE encadeia
   várias bases (1948, 1976, 1983, 1991, 1997, 2002, 2008, 2012 e 2025). Antes de 1976, a base é a de 1948, e o ficheiro
-  do INE não documenta a sua cobertura. Por isso tratamos os anos anteriores como tendência e calculamos as quedas a
-  partir de 1976. De 1979 a 1983, o índice das rendas sobe exatamente 6,7% por ano, o que sugere valores estimados pelo
+  do INE não documenta a sua cobertura. Por isso a série começa em 1976. De 1979 a 1983, o índice das rendas sobe exatamente 6,7% por ano, o que sugere valores estimados pelo
   INE [N85].
 - **O prazo da D. Amélia.** A D. Amélia é inventada. Supusemos que respondeu à carta da senhoria em março de 2013 e que
   invocou rendimentos do agregado abaixo de cinco retribuições mínimas anuais, com menos de 65 anos (NRAU, art. 35.º). Os

@@ -50,7 +50,7 @@ export function createTransitionDeadlinePlotOptions(
   return {
     width,
     height: allRows.length * (narrow ? 52 : 48) + 60,
-    marginLeft: narrow ? 72 : 96,
+    marginLeft: narrow ? 88 : 96,
     marginRight: narrow ? 26 : 28,
     marginTop: 24,
     marginBottom: 36,

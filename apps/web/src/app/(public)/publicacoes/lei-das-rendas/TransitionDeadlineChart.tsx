@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useId, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
@@ -22,15 +22,65 @@ const monthLabel = (month: number) => formatDate(isoDate(monthEndAfter(start, mo
 const monthName = (month: number) => formatDate(isoDate(monthEndAfter(start, month)), { month: 'long' })
 // Posição de cada marca no trilho, compensando a largura do botão do slider (16 px).
 const tickLeft = (stop: number) => `calc(8px + (100% - 16px) * ${stop / lastMonth})`
+// Cronologia automática: um mês a cada 60 ms; em cada lei, uma pausa para dar tempo de ler a frase.
+const monthDelay = 60
+const lawDelay = 2200
+const firstDelay = 1200
 
 export function TransitionDeadlineChart() {
   const id = useId()
   const [month, setMonth] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  // Se o leitor já mexeu, a cronologia não arranca sozinha.
+  const touched = useRef(false)
+  const sliderRef = useRef<HTMLDivElement>(null)
   const asOf = monthEndAfter(start, month)
   const status = useMemo(() => describeTransitionAt(transitionDeadlines, asOf), [asOf])
   const inForce = transitionDeadlines[transitionStateAt(transitionDeadlines, asOf)?.index ?? 0]!
   const previousStop = [...lawStops].reverse().find((stop) => stop < month)
   const nextStop = lawStops.find((stop) => stop > month)
+
+  useEffect(() => {
+    if (!playing) return
+    const delay = month === 0 ? firstDelay : lawStops.includes(month) ? lawDelay : monthDelay
+    const timer = setTimeout(() => {
+      const next = Math.min(month + 1, lastMonth)
+      setMonth(next)
+      if (next >= lastMonth) setPlaying(false)
+    }, delay)
+    return () => clearTimeout(timer)
+  }, [playing, month])
+
+  // Da primeira vez que o slider aparece inteiro no ecrã, a cronologia corre sozinha (exceto com movimento reduzido).
+  useEffect(() => {
+    const node = sliderRef.current
+    if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return
+        observer.disconnect()
+        if (touched.current) return
+        touched.current = true
+        setPlaying(true)
+      },
+      { threshold: 1 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  // Qualquer gesto do leitor para a cronologia.
+  const goTo = (next: number) => {
+    touched.current = true
+    setPlaying(false)
+    setMonth(next)
+  }
+  const togglePlay = () => {
+    touched.current = true
+    if (playing) return setPlaying(false)
+    if (month >= lastMonth) setMonth(0)
+    setPlaying(true)
+  }
 
   const options = useCallback(
     ({ width, compact }: { width: number; compact: boolean }) =>
@@ -39,7 +89,11 @@ export function TransitionDeadlineChart() {
   )
 
   const controls = (
-    <div className={local.timeSlider}>
+    <div className={local.timeSlider} ref={sliderRef}>
+      <button aria-controls={`${id}-month`} className={local.timeSliderPlay} onClick={togglePlay} type="button">
+        <span aria-hidden="true">{playing ? '❚❚' : month >= lastMonth ? '↺' : '▶'}</span>{' '}
+        {playing ? 'Pausa' : month >= lastMonth ? 'Ver outra vez' : 'Ver a cronologia'}
+      </button>
       <label className={local.timeSliderNow} htmlFor={`${id}-month`}>
         <strong>{asOf.slice(0, 4)}</strong>
         <span>
@@ -54,7 +108,7 @@ export function TransitionDeadlineChart() {
         id={`${id}-month`}
         max={lastMonth}
         min={0}
-        onChange={(event) => setMonth(Number(event.target.value))}
+        onChange={(event) => goTo(Number(event.target.value))}
         step={1}
         type="range"
         value={month}
@@ -67,14 +121,14 @@ export function TransitionDeadlineChart() {
         ))}
       </div>
       <div aria-label="Saltar de lei em lei" className={styles.chartToggle} role="group">
-        <button disabled={previousStop === undefined} onClick={() => setMonth(previousStop ?? 0)} type="button">
+        <button disabled={previousStop === undefined} onClick={() => goTo(previousStop ?? 0)} type="button">
           ‹ Lei anterior
         </button>
-        <button disabled={nextStop === undefined} onClick={() => setMonth(nextStop ?? lastMonth)} type="button">
+        <button disabled={nextStop === undefined} onClick={() => goTo(nextStop ?? lastMonth)} type="button">
           Lei seguinte ›
         </button>
       </div>
-      <p aria-live="polite" className={local.timeSliderStatus} id={`${id}-status`}>
+      <p aria-live={playing ? 'off' : 'polite'} className={local.timeSliderStatus} id={`${id}-status`}>
         {status}
       </p>
     </div>
@@ -82,7 +136,7 @@ export function TransitionDeadlineChart() {
 
   return (
     <ChartContainer
-      caption="Exemplo de uma inquilina fictícia (a D. Amélia) com contrato anterior a 1990 e rendimentos abaixo de cinco salários mínimos anuais, que respondeu à carta da senhoria em março de 2013. Arrasta a data ou salta de lei em lei. Linha vertical: a data escolhida. Ponto preto: data da lei. Barra: até quando ia o período de transição com essa lei. Traço e círculo vazio grande: o tempo que faltava para o prazo em vigor. Círculo vazio pequeno: o prazo que estava em vigor quando a lei saiu. Fontes: NRAU, art. 35.º, nas versões das Leis n.º 31/2012, 43/2017 e 2/2020; Lei n.º 12/2022, art. 228.º; Lei n.º 56/2023, art. 36.º (normas citadas no Acórdão do Tribunal Constitucional n.º 499/2026). Consulta: 14 de novembro de 2026."
+      caption="Exemplo de uma inquilina fictícia (a D. Amélia) com contrato anterior a 1990 e rendimentos abaixo de cinco salários mínimos anuais, que respondeu à carta da senhoria em março de 2013. Carrega em «Ver a cronologia», arrasta a data ou salta de lei em lei. Linha vertical: a data escolhida. Ponto preto: data da lei. Barra: até quando ia o período de transição com essa lei. Traço e círculo vazio grande: o tempo que faltava para o prazo em vigor. Círculo vazio pequeno: o prazo que estava em vigor quando a lei saiu. Fontes: NRAU, art. 35.º, nas versões das Leis n.º 31/2012, 43/2017 e 2/2020; Lei n.º 12/2022, art. 228.º; Lei n.º 56/2023, art. 36.º (normas citadas no Acórdão do Tribunal Constitucional n.º 499/2026). Consulta: 14 de novembro de 2026."
       description="Arrasta a data e vê o prazo fugir: cada vez que se aproximava, saía uma lei que o empurrava. A última acabou com ele."
       title={`O prazo que nunca chegou: ${formatCountWord(deadlineSteps.postponed, { feminine: true })} leis adiaram a passagem das rendas antigas ao regime novo${deadlineSteps.ended ? ` e a ${formatOrdinalWord(deadlineSteps.postponed + 1, { feminine: true })} acabou com ela` : ''}`}
     >
