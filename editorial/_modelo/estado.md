@@ -1,0 +1,20 @@
+# Estado: <título provisório>
+
+- **Slug:** <slug>
+- **Etapa atual:** 0. Pauta
+- **Ramo:** joaosaro/<slug>
+- **Atualizado em:** <data>
+
+## Decisões do editor
+<!-- Uma linha por decisão, com data. Ex.: 2026-11-21 — ângulo B (casa em anos de salário). -->
+
+## Pendente
+<!-- O que falta fazer ou decidir para avançar. -->
+
+## Histórico
+| Data | Etapa | Nota |
+|---|---|---|
+| <data> | 0. Pauta | Pasta criada |
+
+## Verificação final
+<!-- Preenchido na etapa 5: testes, lint, typecheck, build, revisão visual, números vs dossier, requisitos de publicação. -->
