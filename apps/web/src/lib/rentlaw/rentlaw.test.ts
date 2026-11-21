@@ -9,6 +9,7 @@ import {
   diplomaVersions,
   mechanisms,
   realRent,
+  realRentBase,
   rentFlatRun,
   transitionDeadlines,
 } from '../../app/(public)/publicacoes/lei-das-rendas/rent-law-data'
@@ -17,18 +18,22 @@ import {
   changeBetween,
   changedAgainAfter,
   deadlineChanges,
+  describeTransitionAt,
   diplomasBetween,
+  endOfMonth,
   extreme,
   isEvictionProcedure,
   isRectification,
   lastYearAtOrAbove,
   layoutUnits,
   monthsBeforeDeadline,
+  monthEndAfter,
   monthsBetween,
   mostChanged,
   rankByVersions,
   summarizeSurvival,
   tally,
+  transitionStateAt,
   yearsWithGrowthAbove,
 } from './rentlaw'
 
@@ -105,7 +110,7 @@ test('measures the real rent series', () => {
 test('the real rent series matches the CSV and the article figures', () => {
   const rows = csv('renda-real-1948-2025.csv')
   assert.equal(rows.length, realRent.length)
-  assert.equal(realRent.at(-1)?.realRent, 100)
+  assert.equal(realRent.find((row) => row.year === realRentBase)?.realRent, 100)
   const peak = extreme(realRent, 'max')
   assert.equal(peak.year, 1973)
   const trough = extreme(realRent, 'min', 1976)
@@ -163,6 +168,38 @@ test('ranks diplomas and counts rectifications', () => {
 test('inflation above 20% and the run of identical rent increases', () => {
   assert.deepEqual(yearsWithGrowthAbove(realRent, 20, 1977, 1985), [1977, 1978, 1979, 1982, 1983, 1984])
   assert.deepEqual(rentFlatRun, { from: 1979, to: 1983, rate: 6.7 })
+})
+
+test('steps through the transition month by month', () => {
+  assert.equal(endOfMonth('2017-06-14'), '2017-06-30')
+  assert.equal(endOfMonth('2024-02-01'), '2024-02-29')
+  assert.equal(monthEndAfter('2013-03-01', 0), '2013-03-31')
+  assert.equal(monthEndAfter('2013-03-01', 10), '2014-01-31')
+  // Antes da carta da D. Amélia não há prazo.
+  assert.equal(transitionStateAt(transitionDeadlines, '2013-02-28'), null)
+  assert.deepEqual(transitionStateAt(transitionDeadlines, '2013-03-31'), { index: 0, monthsLeft: 59, changedThisMonth: true })
+  assert.deepEqual(transitionStateAt(transitionDeadlines, '2017-05-31'), { index: 0, monthsLeft: 9, changedThisMonth: false })
+  assert.deepEqual(transitionStateAt(transitionDeadlines, '2017-06-30'), { index: 1, monthsLeft: 44, changedThisMonth: true })
+  assert.deepEqual(transitionStateAt(transitionDeadlines, '2022-12-31'), { index: 3, monthsLeft: null, changedThisMonth: false })
+  assert.deepEqual(transitionStateAt(transitionDeadlines, '2026-11-30'), { index: 4, monthsLeft: null, changedThisMonth: false })
+})
+
+test('describes each month of the transition slider', () => {
+  assert.equal(
+    describeTransitionAt(transitionDeadlines, '2013-03-31'),
+    'Março de 2013: a D. Amélia responde à carta da senhoria. Com a Lei n.º 31/2012, o contrato passa ao regime novo em março de 2018, daqui a 59 meses.',
+  )
+  assert.equal(
+    describeTransitionAt(transitionDeadlines, '2017-06-30'),
+    'Junho de 2017: sai a Lei n.º 43/2017, quando faltavam 8 meses para o fim do prazo. Novo prazo: março de 2021.',
+  )
+  assert.equal(
+    describeTransitionAt(transitionDeadlines, '2019-01-31'),
+    'Janeiro de 2019: está em vigor a Lei n.º 43/2017. O contrato passa ao regime novo em março de 2021: faltam 25 meses.',
+  )
+  assert.match(describeTransitionAt(transitionDeadlines, '2022-06-30'), /suspende a contagem, quando faltavam 8 meses/)
+  assert.match(describeTransitionAt(transitionDeadlines, '2023-10-31'), /decide que estes contratos não transitam/)
+  assert.match(describeTransitionAt(transitionDeadlines, '2026-11-30'), /^Novembro de 2026: já não há prazo/)
 })
 
 test('three laws postponed the transition and a fourth ended it', () => {

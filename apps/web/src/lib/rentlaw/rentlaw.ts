@@ -2,6 +2,8 @@
  * Regras e contas da série «Lei das rendas». Sem React: servem o artigo, os gráficos e os testes.
  */
 
+import { formatDate } from '../charts/format'
+
 export type ArticleStatus = 'igual' | 'alterado' | 'muito alterado' | 'revogado'
 
 export const articleStatuses: readonly ArticleStatus[] = ['igual', 'alterado', 'muito alterado', 'revogado']
@@ -182,6 +184,77 @@ export function monthsBeforeDeadline(steps: readonly DeadlineStep[]): ReadonlyAr
 export function deadlineChanges(steps: readonly DeadlineStep[]): { postponed: number; ended: boolean } {
   const later = steps.slice(1)
   return { postponed: later.filter((step) => step.kind !== 'nunca').length, ended: later.some((step) => step.kind === 'nunca') }
+}
+
+/** Último dia do mês de uma data ISO, em ISO. */
+export function endOfMonth(value: string): string {
+  const [year, month] = value.split('-').map(Number) as [number, number]
+  const last = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  return `${year}-${String(month).padStart(2, '0')}-${String(last).padStart(2, '0')}`
+}
+
+/** O último dia do mês que fica `months` meses depois do mês de `from`. */
+export function monthEndAfter(from: string, months: number): string {
+  const [year, month] = from.split('-').map(Number) as [number, number]
+  const index = year * 12 + (month - 1) + months
+  return endOfMonth(`${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, '0')}-01`)
+}
+
+export type TransitionState = {
+  /** Posição, em `steps`, da última lei publicada até `asOf`. */
+  index: number
+  /** Meses que faltam, a `asOf`, para o fim do prazo em vigor (nulo se suspenso ou sem prazo). */
+  monthsLeft: number | null
+  /** Se a lei em vigor saiu no mês de `asOf`. */
+  changedThisMonth: boolean
+}
+
+/** O que estava em vigor numa data: a última lei já publicada e quantos meses faltavam para o prazo que ela fixou. */
+export function transitionStateAt(steps: readonly DeadlineStep[], asOf: string): TransitionState | null {
+  let index = -1
+  steps.forEach((step, position) => {
+    if (step.date <= asOf) index = position
+  })
+  if (index < 0) return null
+  const step = steps[index]!
+  const deadline = step.kind === 'prazo' ? step.deadline : null
+  return {
+    index,
+    monthsLeft: deadline ? monthsBetween(asOf, deadline) : null,
+    changedThisMonth: step.date.slice(0, 7) === asOf.slice(0, 7),
+  }
+}
+
+export type NamedDeadlineStep = DeadlineStep & { diploma: string; label: string }
+
+const monthLong = (value: string) => formatDate(isoDate(value), { month: 'long', year: 'numeric' })
+const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
+
+/**
+ * Uma frase para cada mês do slider da transição dos contratos antigos: que lei estava em vigor, até quando ia o
+ * prazo e quanto faltava. Quando sai uma lei nesse mês, diz quanto faltava para o prazo anterior.
+ */
+export function describeTransitionAt(steps: readonly NamedDeadlineStep[], asOf: string): string {
+  const state = transitionStateAt(steps, asOf)
+  const month = capitalize(monthLong(asOf))
+  if (!state) return `${month}: ainda não há prazo.`
+  const step = steps[state.index]!
+  const before = state.index > 0 ? monthsBeforeDeadline(steps)[state.index - 1]!.months : null
+  const deadline = step.deadline ? monthLong(step.deadline) : null
+  if (state.index === 0)
+    return `${month}: a D. Amélia responde à carta da senhoria. Com a ${step.diploma}, o contrato passa ao regime novo em ${deadline}${state.monthsLeft !== null ? `, daqui a ${plural(state.monthsLeft, 'mês', 'meses')}` : ''}.`
+  if (step.kind === 'prazo')
+    return state.changedThisMonth && before !== null
+      ? `${month}: sai a ${step.diploma}, quando faltavam ${plural(before, 'mês', 'meses')} para o fim do prazo. Novo prazo: ${deadline}.`
+      : `${month}: está em vigor a ${step.diploma}. O contrato passa ao regime novo em ${deadline}: faltam ${plural(state.monthsLeft ?? 0, 'mês', 'meses')}.`
+  if (step.kind === 'suspenso')
+    return state.changedThisMonth && before !== null
+      ? `${month}: a ${step.diploma} suspende a contagem, quando faltavam ${plural(before, 'mês', 'meses')} para o fim do prazo.`
+      : `${month}: a contagem está suspensa desde a ${step.diploma}.`
+  return state.changedThisMonth
+    ? `${month}: a ${step.diploma} decide que estes contratos não transitam. O prazo acaba sem nunca ter chegado.`
+    : `${month}: já não há prazo. Desde a ${step.diploma}, o contrato da D. Amélia não passa ao regime novo.`
 }
 
 /** Meses inteiros de `from` até `to` (datas ISO). */

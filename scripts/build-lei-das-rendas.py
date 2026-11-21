@@ -44,7 +44,9 @@ TS_OUT = ROOT / "apps" / "web" / "src" / "app" / "(public)" / "publicacoes" / "l
 
 CONSULTED = "2026-11-14"
 INE = "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014641&Dim1=T&Dim2=PT&Dim3={code}&lang=PT"
-BASE_YEAR = 2025
+BASE_YEAR = 2025  # base dos índices do INE
+# Ano em que a renda real vale 100 (escolha do editor, 2026-11-21): a média de 2000 deixa ler subidas e descidas desde aí.
+REAL_BASE_YEAR = 2000
 # Primeiro ano da base de 1976. Antes, o INE usa a base de 1948 (= 100), de cobertura que o ficheiro não documenta:
 # esses anos são só tendência e as quedas contam-se a partir daqui.
 COMPARABLE_FROM = 1976
@@ -662,7 +664,7 @@ def main():
 
     total, rents = ine_annual("T", cache), ine_annual("041", cache)
     years = sorted(set(total) & set(rents))
-    base = rents[BASE_YEAR] / total[BASE_YEAR]
+    base = rents[REAL_BASE_YEAR] / total[REAL_BASE_YEAR]
     real = [
         {
             "year": year,
@@ -676,7 +678,7 @@ def main():
     ine_source = f"INE, IPC base 2025, indicador 0014641 (Portugal; T e 04.1). Consulta: {CONSULTED}"
     write_csv(
         f"renda-real-{years[0]}-{years[-1]}.csv",
-        ["ano", "ipc_total_2025_100", "ipc_rendas_2025_100", "renda_real_2025_100", "base_desde_1976", "fonte"],
+        f"ano,ipc_total_{BASE_YEAR}_100,ipc_rendas_{BASE_YEAR}_100,renda_real_{REAL_BASE_YEAR}_100,base_desde_1976,fonte".split(","),
         [[r["year"], r["cpi"], r["rentCpi"], r["realRent"], "sim" if r["comparable"] else "não (base de 1948, cobertura não documentada)", ine_source] for r in real],
     )
     flat = constant_growth_run(rents)
@@ -778,7 +780,9 @@ export type Coefficient = {{ year: number; free: number | null; conditioned: num
 export type Deadline = {{ date: string; diploma: string; label: string; deadline: string | null; kind: 'prazo' | 'suspenso' | 'nunca' }}
 export type CristasRevocation = {{ host: string; article: string; heading: string; stillRevoked: boolean; lastChangedBy: string | null }}
 
-/** IPC total e das rendas (2025 = 100) e renda real = rendas ÷ total, também 2025 = 100. INE 0014641. */
+/** IPC total e das rendas ({BASE_YEAR} = 100, como o INE) e renda real = rendas ÷ total, com {REAL_BASE_YEAR} = 100. INE 0014641. */
+export const realRentBase = {REAL_BASE_YEAR}
+
 export const realRent: readonly RealRentYear[] = {ts(real)}
 
 /** Primeiro ano da base de 1976: as quedas contam-se daqui. Antes, base de 1948, de cobertura não documentada. */

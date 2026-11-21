@@ -41,7 +41,7 @@ export const rentLawPost = {
   category: 'Economia',
   title: 'Quase metade dos artigos da Lei Cristas mantém o texto de 2012. O núcleo caiu.',
   summary: `Fomos buscar todas as versões dos artigos da lei das rendas no Código Civil, no RAU e no NRAU, desde 1966. Dos ${survival.total} artigos que a Lei Cristas escreveu em 2012, ${survival.surviving} mantêm quase todo o texto, depois de oito anos de governos PS. Mas caíram o fim do prazo mínimo, as renovações sem mínimo, o despejo com dois meses de rendas em atraso e a passagem das rendas antigas ao regime novo. A proposta do Governo que está no Parlamento volta a mexer em quase tudo o que caiu.`,
-  date: '14 de novembro de 2026',
+  date: '21 de novembro de 2026',
   dataPeriod: '1948–2026',
   byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
   image: {

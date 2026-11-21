@@ -76,6 +76,7 @@ página ainda não mostra.
 | Texto | março de 2013; agregado abaixo de cinco salários mínimos anuais; cinco anos | fio B, N34 | texto | caso fictício |
 | V3, título | três leis adiaram; a quarta acabou | N40 | JSX → dados | contar em `transitionDeadlines` |
 | V3, barras | 01/03/2018, 01/03/2021, 01/03/2023 | N34–N36, fio B | dados | |
+| V3, slider | ano, mês e lei em vigor; «faltam n meses» em cada mês; «faltavam 8 / 11 / 8 meses» nos meses das leis | N34–N40, N83 | dados | `transitionStateAt`, `describeTransitionAt`, testados |
 | Texto | 8 anos, quando faltavam 8 meses | N35, N37 | dados (meses) / JSX (anos) | |
 | Texto | 10 anos, quando faltavam 11 meses | N36, N38 | dados / JSX | |
 | Texto | suspensão quando faltavam 8 meses | N39, N83 | dados | |
@@ -100,15 +101,15 @@ página ainda não mostra.
 | Quiz 2, resposta | 62% | N45 | dados | arredondado de −62,2% |
 | Quiz 2, resposta | 11% | N49 | dados | arredondado de +11,1% |
 | V4, título | 1976; 1985; 62%; 2025 | N43–N45, N50 | dados | |
-| V4, descrição | 1973: 155; 1985: 53; 62%; 2025: 100 | N42, N44, N45, N50 | dados | arredondados |
-| V4, legenda | 2025 = 100; base de 1948 antes de 1976 | ressalva do IPC | dados (`continentFrom`) | |
+| V4, descrição | 1973: 179; 1985: 62; 62%; 2025: 116 | N42, N44, N45, N50 | dados | arredondados; 2000 = 100 |
+| V4, legenda | 2000 = 100; base de 1948 antes de 1976 | ressalva do IPC | dados (`realRentBase`, `comparableFrom`) | |
 | V4, legenda | de 1979 a 1983; 6,7% | N85 | JSX → dados | `rentFlatRun` |
-| Texto | 1973; 155 | N42 | dados | arredondado de 154,8 |
-| Texto | 141 em 1976; 53 em 1985 | N43, N44 | dados | arredondados de 141,3 e 53,4 |
-| Texto | «até meados dos anos 90» | N78 | texto | 86 em 1995 |
-| Texto | 84 em 2006; 86 em 2011 | N47, N48 | dados | arredondados de 83,8 e 85,7 |
+| Texto | 1973; 179 (2000 = 100) | N42 | dados (`realRentBase`) | arredondado de 179,4 |
+| Texto | 164 em 1976; 62 em 1985 | N43, N44 | dados | arredondados de 163,8 e 61,9 |
+| Texto | «até meados dos anos 90» | N78 | texto | 100 em 1995 (2000 = 100) |
+| Texto | 97 em 2006; 99 em 2011 | N47, N48 | dados | arredondados de 97,2 e 99,3 |
 | Texto | 11% entre 2012 e 2019 | N49 | dados | |
-| Texto | 100 em 2025; abaixo de 1976 | N50, N43 | dados | |
+| Texto | 116 em 2025; abaixo de 1976 | N50, N43 | dados | |
 | V5, descrição | 1990–2023; 25 diplomas, retificações incluídas; 657 versões; terceira | N21, N18 | dados / JSX («terceira») | |
 | Texto | 79 versões | N18 | dados | |
 | Texto | onze diplomas (dois deles retificações) entre 2017 e 2023; só 2021 sem nenhum | N22 | novo | contar em `diplomaVersions` |

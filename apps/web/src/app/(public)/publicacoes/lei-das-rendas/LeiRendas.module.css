@@ -216,3 +216,115 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* O prazo que nunca chegou: slider temporal, por baixo do gráfico */
+.timeSlider {
+  border-top: 1px solid var(--chart-grid);
+  display: grid;
+  gap: 8px 16px;
+  grid-template-areas:
+    "now buttons"
+    "input input"
+    "ticks ticks"
+    "status status";
+  grid-template-columns: 1fr auto;
+  margin-top: 8px;
+  padding: 14px 16px 4px;
+}
+
+.timeSliderNow {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  grid-area: now;
+}
+
+.timeSliderNow strong {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.timeSliderNow span {
+  font-weight: 700;
+}
+
+.timeSliderInput {
+  accent-color: var(--teal);
+  grid-area: input;
+  margin: 0;
+  min-height: 44px;
+  width: 100%;
+}
+
+.timeSliderTicks {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  grid-area: ticks;
+  height: 1.4em;
+  margin-top: -10px;
+  position: relative;
+}
+
+.timeSliderTicks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.timeSliderTicks span::before {
+  background: currentColor;
+  content: "";
+  height: 6px;
+  left: 50%;
+  position: absolute;
+  top: -7px;
+  width: 1px;
+}
+
+.timeSliderTickPast {
+  color: var(--ink, #202124);
+  font-weight: 700;
+}
+
+.timeSlider [role="group"] {
+  align-self: center;
+  grid-area: buttons;
+  justify-self: end;
+}
+
+.timeSlider [role="group"] button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.timeSliderStatus {
+  grid-area: status;
+  line-height: 1.45;
+  margin: 0;
+  min-height: 2.9em;
+}
+
+@media (max-width: 560px) {
+  .timeSlider {
+    grid-template-areas:
+      "now"
+      "input"
+      "ticks"
+      "buttons"
+      "status";
+    grid-template-columns: 1fr;
+  }
+
+  .timeSlider [role="group"] {
+    justify-self: stretch;
+  }
+
+  /* 2022 e 2023 ficam muito perto: em ecrãs estreitos, as marcas ficam sem ano. */
+  .timeSliderTicks span {
+    font-size: 0;
+  }
+}

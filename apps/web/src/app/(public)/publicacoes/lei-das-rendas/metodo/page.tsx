@@ -3,7 +3,7 @@ import { formatNumber } from '@/lib/charts/format'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
 import { churn, lei79, mechanismStatus, rentFigures, rentLawPost, sensitivity, survival } from '../article-data'
-import { comparableFrom, cristasArticles, cristasMethod, mechanisms } from '../rent-law-data'
+import { comparableFrom, cristasArticles, cristasMethod, mechanisms, realRentBase } from '../rent-law-data'
 import styles from '../../../page.module.css'
 
 const integer = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
@@ -87,7 +87,7 @@ export default function LeiDasRendasMetodoPage() {
           </li>
           <li>
             <strong>Renda real.</strong> Dividimos o índice de preços das «rendas efetivamente pagas pela habitação» pelo
-            índice de preços no consumidor total, os dois do INE em base 2025 (indicador 0014641), e pusemos 2025 = 100. O
+            índice de preços no consumidor total, os dois do INE em base 2025 (indicador 0014641), e pusemos {realRentBase} = 100. O
             índice das rendas acompanha o preço das casas já arrendadas, com contratos antigos e novos; não é a renda de quem
             procura casa. O INE encadeia várias bases (1948, 1976, 1983, 1991, 1997, 2002, 2008, 2012 e 2025). Antes de{' '}
             {comparableFrom}, a base é a de 1948, e o ficheiro do INE não documenta a sua cobertura. Por isso tratamos os anos

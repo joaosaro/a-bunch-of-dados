@@ -12,6 +12,9 @@ As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a pági
 - 2026-11-21 — Ângulo A, «O que sobrou da Lei Cristas?» (confirmado à posteriori). Tribunais e despejos ficam para a parte 2; rendas antigas para a parte 3.
 - 2026-11-21 — O artigo é o destaque da primeira página (`highlightPost = rentLawPost`).
 - 2026-11-21 — Achados do dossier v1 aprovados (Paragem 2). E2 fica, com a prova fraca assinalada.
+- 2026-11-21 — Data de publicação do artigo: 21 de novembro de 2026.
+- 2026-11-21 — Renda real com 2000 = 100 (antes 2025 = 100).
+- 2026-11-21 — Secção 3 com slider temporal por baixo do gráfico, a dizer o ano e a lei em vigor.
 
 ## Pendente
 - **Decisão do editor por tomar:** se as notas antigas em `docs/lei-das-rendas-investigacao.md` saem do repositório (o dossier substitui-as).
@@ -39,6 +42,8 @@ As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a pági
 | 2026-11-21 | 3. Revisão | Fechada ao fim de 2 voltas com «Publicar com correções», correções aplicadas |
 | 2026-11-21 | 4. Implementação | Página, Método, Dados e gráficos com o texto do rascunho v3. Contagens a partir dos dados (`article-data.ts`, `lib/rentlaw`: `isEvictionProcedure`, `changedAgainAfter`, `mostChanged`, `diplomasBetween`, `rankByVersions`, `yearsWithGrowthAbove`, `deadlineChanges`; `formatCountWord`/`formatOrdinalWord` em `lib/charts/format`). `continentFrom` → `comparableFrom`. Dados: tabela «Revogados em 2012», coluna «Fonte» na linha do tempo, legendas calculadas, download novo. Fontes F19–F26 na página |
 | 2026-11-21 | 5. Verificação | Ver secção abaixo |
+| 2026-11-21 | 1 e 4 | Pedido do editor: renda real passa a 2000 = 100 (`REAL_BASE_YEAR` no script, `realRentBase` exportado; coluna `renda_real_2000_100`). Variações, pico, mínimo e comparação com 1976 iguais; níveis novos: 1973 = 179, 1976 = 164, 1985 = 62, 1995 = 100, 2025 = 116. Eixo do gráfico calculado a partir do máximo; etiquetas das leis sem colisão a 360 px. Dossier, rascunho e mapa atualizados |
+| 2026-11-21 | 4. Implementação | Pedido do editor: V3 passa a slider temporal por baixo do gráfico (ano, mês e lei em vigor; botões lei anterior/seguinte; frase por mês em `aria-live`). Lógica em `lib/rentlaw` (`transitionStateAt`, `describeTransitionAt`, `monthEndAfter`) com testes; criador do gráfico com `asOf`. Sem factos novos (N34–N40); rascunho e mapa atualizados. Pré-visualização em SVG a 720 e 360 px |
 | 2026-11-21 | 2. Rascunho | `rascunho.md` reconstituído a partir da página, com 12 correções (secção 5 do dossier) e notas; `mapa-numeros.md` com cada número → ID e o que ainda está escrito à mão no JSX. Dossier: N40 corrigido; N73–N79 e F22 acrescentados (1083.º, regras do Tiago, artigos mais mudados, Cristas/troika, renda 2008–2014 e 1995, retificação 59-A/2012) |
 
 ## Verificação final
@@ -51,6 +56,6 @@ As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a pági
 
 **Decisões para o editor na Paragem 3:**
 - Parâmetros legais no texto (prazos de 1, 3 e 5 anos, mora de 2 e 3 meses, 120 dias, idades) ficaram escritos no JSX, com ID no mapa (N29–N33, N68, N81, N82, N87). As contagens e séries vêm todas dos dados. Se quiseres a regra dos números também para os parâmetros legais, é preciso uma tabela estruturada no script.
-- `date` do artigo continua «14 de novembro de 2026»: pôr a data de publicação.
+- ~~`date` do artigo~~ — feito: 21 de novembro de 2026 (decisão do editor, 2026-11-21).
 - Reconfirmar antes de publicar: estado da PL 103/XVII (N65) e, se o texto da proposta abrir na AR, N81, N82 e a ausência de exceções ao fim do limite de 2%.
 - Notas antigas em `docs/lei-das-rendas-investigacao.md`: manter ou apagar.

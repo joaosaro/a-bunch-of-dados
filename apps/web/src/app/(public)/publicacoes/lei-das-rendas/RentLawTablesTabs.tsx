@@ -14,6 +14,7 @@ import {
   diplomaVersions,
   mechanisms,
   realRent,
+  realRentBase,
 } from './rent-law-data'
 import styles from '../../page.module.css'
 
@@ -75,7 +76,7 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: st
       }
     case 'rent':
       return {
-        caption: `IPC total, IPC das rendas efetivamente pagas pela habitação e renda real (rendas ÷ total), 2025 = 100. Antes de ${comparableFrom}, uma base anterior (1948 = 100), de cobertura que o INE não documenta`,
+        caption: `IPC total e IPC das rendas efetivamente pagas pela habitação (INE, 2025 = 100) e renda real (rendas ÷ total, ${realRentBase} = 100). Antes de ${comparableFrom}, uma base anterior (1948 = 100), de cobertura que o INE não documenta`,
         head: ['Ano', 'IPC total', 'IPC rendas', 'Renda real', 'Base desde 1976'],
         rows: [...realRent].reverse().map((row) => [String(row.year), decimal(row.cpi, 3), decimal(row.rentCpi, 3), decimal(row.realRent), row.comparable ? 'Sim' : 'Não']),
       }

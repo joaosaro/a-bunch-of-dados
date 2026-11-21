@@ -13,7 +13,7 @@ const index = (value: number) => formatNumber(value, { maximumFractionDigits: 0 
 const toDate = (year: number) => new Date(Date.UTC(year, 6, 1))
 
 /**
- * Renda real (IPC das rendas ÷ IPC total, 2025 = 100), com as leis marcadas no tempo. Antes de `comparableFrom` o
+ * Renda real (IPC das rendas ÷ IPC total, `baseYear` = 100), com as leis marcadas no tempo. Antes de `comparableFrom` o
  * índice tem outra base (1948 = 100), de cobertura que o INE não documenta: fica a tracejado e a cinzento.
  */
 export function createRealRentPlotOptions(
@@ -21,18 +21,25 @@ export function createRealRentPlotOptions(
   laws: readonly LawMark[],
   comparableFrom: number,
   { width, compact }: ChartSize,
+  baseYear: number,
 ): Plot.PlotOptions {
   const narrow = width < 560
   const points: Point[] = series.map((row) => ({ ...row, date: toDate(row.year) }))
   const before = points.filter((point) => point.year <= comparableFrom)
   const after = points.filter((point) => point.year >= comparableFrom)
   const shown = laws.filter((law) => !narrow || law.key)
-  const yMax = 200
-  // Etiquetas das leis em três filas acima dos dados (o máximo da série fica abaixo de 160). A fila de cima fica para
-  // a lei logo a seguir ao pico, para não tocar na etiqueta do pico.
-  const lawLabels = shown.map((law, position) => ({ ...law, date: toDate(law.year), y: yMax - ((position + 1) % 3) * 12 - 4 }))
-  const [firstLabel, ...otherLabels] = lawLabels
   const peak = points.reduce((best, point) => (point.realRent > best.realRent ? point : best))
+  // Espaço acima do máximo da série para as três filas de etiquetas das leis e para a etiqueta do pico. A fila de cima
+  // fica para a lei logo a seguir ao pico (a que lhe fica mais perto), em qualquer largura.
+  const yMax = Math.ceil(peak.realRent / 20) * 20 + 60
+  const yTicks = [0, 50, 100, 150, 200, 250].filter((tick) => tick <= yMax - 40)
+  const afterPeak = Math.max(0, shown.findIndex((law) => law.year > peak.year))
+  const lawLabels = shown.map((law, position) => ({
+    ...law,
+    date: toDate(law.year),
+    y: yMax - ((((position - afterPeak) % 3) + 3) % 3) * 12 - 4,
+  }))
+  const [firstLabel, ...otherLabels] = lawLabels
   const trough = after.reduce((best, point) => (point.realRent < best.realRent ? point : best))
   const last = points.at(-1)!
   const labelled = [
@@ -77,7 +84,7 @@ export function createRealRentPlotOptions(
     Plot.text([{ date: toDate(series[0]!.year), value: 100 }], {
       x: 'date',
       y: 'value',
-      text: () => 'Nível de 2025',
+      text: () => `Nível de ${baseYear}`,
       dy: -8,
       textAnchor: 'start',
       fill: chartColors.muted,
@@ -95,7 +102,7 @@ export function createRealRentPlotOptions(
           title: (point: Point) =>
             [
               String(point.year),
-              `Renda real: ${index(point.realRent)} (2025 = 100)`,
+              `Renda real: ${index(point.realRent)} (${baseYear} = 100)`,
               ...(point.comparable ? [] : ['Base de 1948, de cobertura não documentada']),
             ].join('\n'),
         }),
@@ -109,7 +116,7 @@ export function createRealRentPlotOptions(
     ...chartMargins(width),
     marginRight: narrow ? 24 : 40,
     x: { label: null, ticks: narrow ? 5 : 10, tickFormat: (value: Date) => String(value.getUTCFullYear()) },
-    y: { domain: [0, yMax], label: 'Renda real, 2025 = 100', ticks: [0, 50, 100, 150] },
+    y: { domain: [0, yMax], label: `Renda real, ${baseYear} = 100`, ticks: yTicks },
     marks,
   }
 }

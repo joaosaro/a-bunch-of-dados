@@ -169,15 +169,23 @@ Em março de 2013, a D. Amélia respondeu à carta da Sónia a dizer que o rendi
 de cinco salários mínimos anuais. Com isso, segundo a Lei Cristas, ficava cinco anos com a renda limitada e só depois o
 contrato passava ao regime novo [N34]. Quando é que isso aconteceu?
 
-[V3: TransitionDeadlineChart — linha do tempo, um diploma por linha, com a data da lei e a barra até ao fim do prazo.
-Pergunta: quando é que o contrato da D. Amélia passou ao regime novo? Título: «O prazo que nunca chegou: três leis
-adiaram a passagem das rendas antigas ao regime novo e a quarta acabou com ela». Descrição: «Cada vez que o prazo se
+[V3: TransitionDeadlineChart — slider temporal (pedido do editor, 2026-11-21). Gráfico em cima, com uma linha por lei; por
+baixo, um slider mês a mês de março de 2013 a hoje, que começa na carta da D. Amélia. Ao arrastar, aparecem as leis já
+publicadas, uma linha vertical marca a data e um traço mostra os meses que faltam para o prazo em vigor. Por baixo do
+gráfico: o ano em grande, o mês e a lei em vigor («2017 · junho · em vigor: Lei n.º 43/2017»), uma marca no trilho por
+lei e os botões «‹ Lei anterior» e «Lei seguinte ›». Uma frase em `aria-live` descreve cada mês, por exemplo «Junho de
+2017: sai a Lei n.º 43/2017, quando faltavam 8 meses para o fim do prazo. Novo prazo: março de 2021.» ou «Abril de 2020:
+está em vigor a Lei n.º 2/2020. O contrato passa ao regime novo em março de 2023: faltam 34 meses.» Pergunta: quando é
+que o contrato da D. Amélia passou ao regime novo? Título: «O prazo que nunca chegou: três leis adiaram a passagem das
+rendas antigas ao regime novo e a quarta acabou com ela». Descrição: «Arrasta a data e vê o prazo fugir: cada vez que se
 aproximava, saía uma lei que o empurrava. A última acabou com ele.» Legenda: «Exemplo de uma inquilina fictícia (a D.
 Amélia) com contrato anterior a 1990 e rendimentos abaixo de cinco salários mínimos anuais, que respondeu à carta da
-senhoria em março de 2013. Ponto preto: data da lei. Barra: até quando ia o período de transição com essa lei. Círculo
-vazio: o prazo que estava em vigor quando a lei saiu.» Fontes: NRAU, art. 35.º, nas versões das Leis n.º 31/2012,
-43/2017 e 2/2020; Lei n.º 12/2022, art. 228.º; Lei n.º 56/2023, art. 36.º (normas citadas no Acórdão do Tribunal
-Constitucional n.º 499/2026). [N34–N40, N83]]
+senhoria em março de 2013. Arrasta a data ou salta de lei em lei. Linha vertical: a data escolhida. Ponto preto: data
+da lei. Barra: até quando ia o período de transição com essa lei. Traço e círculo vazio grande: o tempo que faltava para
+o prazo em vigor. Círculo vazio pequeno: o prazo que estava em vigor quando a lei saiu.» Fontes: NRAU, art. 35.º, nas
+versões das Leis n.º 31/2012, 43/2017 e 2/2020; Lei n.º 12/2022, art. 228.º; Lei n.º 56/2023, art. 36.º (normas citadas
+no Acórdão do Tribunal Constitucional n.º 499/2026). [N34–N40, N83; os meses que faltam em cada mês do slider são
+calculados a partir das mesmas datas (`describeTransitionAt`)]]
 
 Nunca. No caso dela, a Lei n.º 43/2017 alargou o período para 8 anos, quando faltavam 8 meses para os 5 acabarem
 [N35, N37]. A Lei do Orçamento para 2020 alargou-o para 10 anos, quando faltavam 11 meses para os 8 acabarem [N36, N38].
@@ -211,21 +219,21 @@ Lei Cristas em vigor, subiram 11%.» [N45, N51, N49, N77]]
 
 [V4: RealRentChart — linha da renda real 1948–2025, com as leis marcadas e a linha a tracejado antes de 1976. Pergunta:
 como andaram as rendas, descontada a inflação? Título: «Entre 1976 e 1985, as rendas perderam 62% do valor real. Em 2025
-ainda estavam abaixo do nível de 1976». Descrição: «Em 1973, a renda real estava em 155 (2025 = 100). Em 1985, em 53:
-menos 62% do que em 1976. Em 2025, em 100.» Legenda: «Renda real = índice de preços das rendas efetivamente pagas pela
-habitação ÷ índice de preços no consumidor total, 2025 = 100. Mede quanto subiu o preço de arrendar as casas já
+ainda estavam abaixo do nível de 1976». Descrição: «Em 1973, a renda real estava em 179 (2000 = 100). Em 1985, em 62:
+menos 62% do que em 1976. Em 2025, em 116.» Legenda: «Renda real = índice de preços das rendas efetivamente pagas pela
+habitação ÷ índice de preços no consumidor total, 2000 = 100. Mede quanto subiu o preço de arrendar as casas já
 arrendadas (contratos antigos e novos) face aos outros preços; não é a renda de quem procura casa hoje. Antes de 1976, o
 INE usa outra base (1948 = 100), de cobertura que não documenta: a linha fica a tracejado. De 1979 a 1983 as rendas sobem
 exatamente 6,7% por ano, o que sugere valores estimados.» Fonte: INE, IPC base 2025 (indicador 0014641). [N41–N50, N85]]
 
 A linha mede a renda das casas já arrendadas, contratos antigos incluídos, comparada com os outros preços. Antes de
 1976, o índice tem outra base, de cobertura que o INE não documenta. Por isso tratamos esses anos como tendência: mostra rendas a
-subirem mais do que os preços até ao pico de 1973, ano em que a renda real estava em 155 (2025 = 100) [N42]. Depois do
-congelamento, a queda é clara mesmo contando só a partir de 1976: de 141 em 1976 para 53 em 1985 [N43, N44].
+subirem mais do que os preços até ao pico de 1973, ano em que a renda real estava em 179 (2000 = 100) [N42]. Depois do
+congelamento, a queda é clara mesmo contando só a partir de 1976: de 164 em 1976 para 62 em 1985 [N43, N44].
 
 Com a Lei n.º 46/85 e o Regime do Arrendamento Urbano de 1990 (RAU), as rendas recuperaram até meados dos anos 90 [N78].
-Depois andaram devagar: com o NRAU, de 84 em 2006 para 86 em 2011 [N47, N48]; com a Lei Cristas em vigor, mais 11% entre
-2012 e 2019 [N49]. O índice não mostra se foi por causa das leis. Em 2025 estavam em 100, abaixo do nível de 1976 [N50,
+Depois andaram devagar: com o NRAU, de 97 em 2006 para 99 em 2011 [N47, N48]; com a Lei Cristas em vigor, mais 11% entre
+2012 e 2019 [N49]. O índice não mostra se foi por causa das leis. Em 2025 estavam em 116, abaixo do nível de 1976 [N50,
 N43]. Quem procura casa hoje enfrenta outra realidade, a das rendas dos contratos novos, que já mostrámos noutro artigo.
 
 Entre leis grandes e pequenas, o regime mudou muitas vezes desde que a D. Amélia assinou o contrato.
@@ -321,8 +329,8 @@ Tabelas com separadores (sete; a sétima é nova):
 3. **Linha do tempo** — «Os diplomas da linha do tempo, de 1948 a 2026.» (Com a coluna «Fonte», própria de cada linha.)
 4. **Versões por diploma** — «Versões de artigos escritas por cada diploma no Código Civil (arts. 1022.º–1120.º), no RAU
    e no NRAU, desde 1990, retificações incluídas.»
-5. **Renda real** — «IPC total, IPC das rendas efetivamente pagas pela habitação e renda real (rendas ÷ total), 2025 =
-   100. Antes de 1976, uma base anterior (1948 = 100), de cobertura que o INE não documenta.» Coluna «Base desde 1976».
+5. **Renda real** — «IPC total, IPC das rendas efetivamente pagas pela habitação e renda real (rendas ÷ total), 2000 =
+   100; os índices do INE em base 2025. Antes de 1976, uma base anterior (1948 = 100), de cobertura que o INE não documenta.» Coluna «Base desde 1976».
 6. **Coeficientes** — «Coeficientes anuais de atualização das rendas e diploma que os fixou. Até 1991, valores separados
    para renda condicionada e não habitacional e, a partir de 1986, também para renda livre.»
 7. **Revogados em 2012 (nova)** — «Os 15 artigos inteiros que a Lei n.º 31/2012 revogou (art. 13.º) e se uma lei
@@ -382,7 +390,7 @@ site, em data/lei-das-rendas/artigos.json. Leis e dados consultados a 14 de nove
   artigo. Para a Lei n.º 31/2012, corrigimos as falhas da PGDL com o texto oficial: as versões que a PGDL atribui à Lei
   n.º 79/2014 mas que são iguais ao texto de 2012 contam para a Lei Cristas.
 - **Renda real.** Dividimos o índice de preços das «rendas efetivamente pagas pela habitação» pelo índice de preços no
-  consumidor total, os dois do INE em base 2025 (indicador 0014641), e pusemos 2025 = 100. O índice das rendas acompanha
+  consumidor total, os dois do INE em base 2025 (indicador 0014641), e pusemos 2000 = 100. O índice das rendas acompanha
   o preço das casas já arrendadas, com contratos antigos e novos; não é a renda de quem procura casa. O INE encadeia
   várias bases (1948, 1976, 1983, 1991, 1997, 2002, 2008, 2012 e 2025). Antes de 1976, a base é a de 1948, e o ficheiro
   do INE não documenta a sua cobertura. Por isso tratamos os anos anteriores como tendência e calculamos as quedas a

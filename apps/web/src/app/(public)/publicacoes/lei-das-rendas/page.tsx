@@ -33,7 +33,7 @@ import local from './LeiRendas.module.css'
 import { MechanismCards } from './MechanismCards'
 import { NewContractRules } from './NewContractRules'
 import { RealRentChart } from './RealRentChart'
-import { comparableFrom, mechanisms } from './rent-law-data'
+import { comparableFrom, mechanisms, realRentBase } from './rent-law-data'
 import { TransitionDeadlineChart } from './TransitionDeadlineChart'
 import styles from '../../page.module.css'
 
@@ -269,7 +269,7 @@ export default function LeiDasRendasPage() {
           A linha mede a renda das casas já arrendadas, contratos antigos incluídos, comparada com os outros preços. Antes de{' '}
           {comparableFrom}, o índice tem outra base, de cobertura que o INE não documenta. Por isso tratamos esses anos como
           tendência: mostra rendas a subirem mais do que os preços até ao pico de {peak.year}, ano em que a renda real estava
-          em {integer(peak.realRent)} (2025 = 100). Depois do congelamento, a queda é clara mesmo contando só a partir de{' '}
+          em {integer(peak.realRent)} ({realRentBase} = 100). Depois do congelamento, a queda é clara mesmo contando só a partir de{' '}
           {comparableFrom}: de {integer(at(comparableFrom).realRent)} em {comparableFrom} para {integer(trough.realRent)} em{' '}
           {trough.year}.
         </p>
