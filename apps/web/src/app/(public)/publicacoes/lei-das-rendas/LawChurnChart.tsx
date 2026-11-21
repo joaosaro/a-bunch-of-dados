@@ -5,7 +5,7 @@ import { useCallback } from 'react'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { createLawChurnPlotOptions } from '@/lib/charts/create-law-churn-chart'
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber, formatOrdinalWord } from '@/lib/charts/format'
 
 import { churn, cristas } from './article-data'
 import { diplomaVersions } from './rent-law-data'
@@ -30,7 +30,7 @@ export function LawChurnChart() {
   return (
     <ChartContainer
       caption={`Versões de artigos escritas por cada diploma no Código Civil (arts. 1022.º a 1120.º), no RAU e no NRAU: textos novos, reescritos e revogados. Diplomas do mesmo ano empilhados. O texto original do Código Civil de 1966 é o ponto de partida e não conta. Antes de ${churn.from}, as grandes leis das rendas eram diplomas avulsos, fora destes três textos, por isso a contagem começa no RAU. Fonte: versões dos artigos na Procuradoria-Geral Distrital de Lisboa; cálculos nossos. Consulta: 14 de novembro de 2026.`}
-      description={`De ${churn.from} a ${last.year}, ${integer(churn.diplomas)} diplomas escreveram ${integer(churn.versions)} versões de artigos. A Lei Cristas foi a terceira maior mexida.`}
+      description={`De ${churn.from} a ${last.year}, ${integer(churn.diplomas)} diplomas, retificações incluídas, escreveram ${integer(churn.versions)} versões de artigos. A Lei Cristas foi a ${formatOrdinalWord(churn.cristasRank, { feminine: true })} maior mexida.`}
       title="Duas leis reescreveram o regime de raiz. A Lei Cristas foi a maior revisão desde então"
     >
       <PlotChart

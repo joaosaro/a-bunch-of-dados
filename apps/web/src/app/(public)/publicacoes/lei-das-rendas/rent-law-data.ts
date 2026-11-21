@@ -1,7 +1,7 @@
 // Gerado por scripts/build-lei-das-rendas.py a partir do PGDL, do INE (0014641), do Portal da Habitação e da AR.
 // Consulta: 2026-11-14. Não editar à mão.
 
-export type RealRentYear = { year: number; cpi: number; rentCpi: number; realRent: number; continent: boolean }
+export type RealRentYear = { year: number; cpi: number; rentCpi: number; realRent: number; comparable: boolean }
 export type CristasArticle = {
   host: string
   article: string
@@ -26,9 +26,10 @@ export type Mechanism = {
   pl103: string
   pl103Status: 'repõe 2012' | 'repõe em parte' | 'não mexe' | 'vai além'
 }
-export type Diploma = { date: string; diploma: string; name: string; summary: string }
+export type Diploma = { date: string; diploma: string; name: string; summary: string; source: string }
 export type Coefficient = { year: number; free: number | null; conditioned: number | null; nonHousing: number | null; diploma: string }
 export type Deadline = { date: string; diploma: string; label: string; deadline: string | null; kind: 'prazo' | 'suspenso' | 'nunca' }
+export type CristasRevocation = { host: string; article: string; heading: string; stillRevoked: boolean; lastChangedBy: string | null }
 
 /** IPC total e das rendas (2025 = 100) e renda real = rendas ÷ total, também 2025 = 100. INE 0014641. */
 export const realRent: readonly RealRentYear[] = [
@@ -37,550 +38,558 @@ export const realRent: readonly RealRentYear[] = [
     "cpi": 0.8165,
     "rentCpi": 0.6219,
     "realRent": 76.17,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1949,
     "cpi": 0.8439,
     "rentCpi": 0.6638,
     "realRent": 78.66,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1950,
     "cpi": 0.8516,
     "rentCpi": 0.6425,
     "realRent": 75.45,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1951,
     "cpi": 0.8498,
     "rentCpi": 0.6272,
     "realRent": 73.81,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1952,
     "cpi": 0.8494,
     "rentCpi": 0.641,
     "realRent": 75.47,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1953,
     "cpi": 0.8638,
     "rentCpi": 0.6477,
     "realRent": 74.98,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1954,
     "cpi": 0.8473,
     "rentCpi": 0.6249,
     "realRent": 73.75,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1955,
     "cpi": 0.8495,
     "rentCpi": 0.6383,
     "realRent": 75.14,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1956,
     "cpi": 0.8743,
     "rentCpi": 0.6647,
     "realRent": 76.03,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1957,
     "cpi": 0.8842,
     "rentCpi": 0.6702,
     "realRent": 75.8,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1958,
     "cpi": 0.9035,
     "rentCpi": 0.6773,
     "realRent": 74.96,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1959,
     "cpi": 0.9163,
     "rentCpi": 0.6924,
     "realRent": 75.56,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1960,
     "cpi": 0.9399,
     "rentCpi": 0.7277,
     "realRent": 77.42,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1961,
     "cpi": 0.9445,
     "rentCpi": 0.7756,
     "realRent": 82.12,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1962,
     "cpi": 0.9675,
     "rentCpi": 0.7964,
     "realRent": 82.32,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1963,
     "cpi": 0.9842,
     "rentCpi": 0.7909,
     "realRent": 80.36,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1964,
     "cpi": 1.0148,
     "rentCpi": 0.833,
     "realRent": 82.09,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1965,
     "cpi": 1.063,
     "rentCpi": 0.9021,
     "realRent": 84.86,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1966,
     "cpi": 1.133,
     "rentCpi": 0.9953,
     "realRent": 87.85,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1967,
     "cpi": 1.1839,
     "rentCpi": 1.1715,
     "realRent": 98.95,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1968,
     "cpi": 1.2525,
     "rentCpi": 1.3166,
     "realRent": 105.12,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1969,
     "cpi": 1.3601,
     "rentCpi": 1.5115,
     "realRent": 111.13,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1970,
     "cpi": 1.4191,
     "rentCpi": 1.5828,
     "realRent": 111.54,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1971,
     "cpi": 1.5747,
     "rentCpi": 2.0305,
     "realRent": 128.95,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1972,
     "cpi": 1.7499,
     "rentCpi": 2.4663,
     "realRent": 140.94,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1973,
     "cpi": 1.9782,
     "rentCpi": 3.0617,
     "realRent": 154.77,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1974,
     "cpi": 2.4963,
     "rentCpi": 3.693,
     "realRent": 147.94,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1975,
     "cpi": 2.927,
     "rentCpi": 3.9339,
     "realRent": 134.4,
-    "continent": false
+    "comparable": false
   },
   {
     "year": 1976,
     "cpi": 3.5094,
     "rentCpi": 4.958,
     "realRent": 141.28,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1977,
     "cpi": 4.448,
     "rentCpi": 5.476,
     "realRent": 123.11,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1978,
     "cpi": 5.375,
     "rentCpi": 5.87,
     "realRent": 109.21,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1979,
     "cpi": 6.542,
     "rentCpi": 6.238,
     "realRent": 95.35,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1980,
     "cpi": 7.593,
     "rentCpi": 6.658,
     "realRent": 87.69,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1981,
     "cpi": 9.052,
     "rentCpi": 7.106,
     "realRent": 78.5,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1982,
     "cpi": 10.995,
     "rentCpi": 7.584,
     "realRent": 68.98,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1983,
     "cpi": 13.634,
     "rentCpi": 8.094,
     "realRent": 59.37,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1984,
     "cpi": 17.518,
     "rentCpi": 9.632,
     "realRent": 54.98,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1985,
     "cpi": 20.942,
     "rentCpi": 11.178,
     "realRent": 53.38,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1986,
     "cpi": 23.573,
     "rentCpi": 13.898,
     "realRent": 58.96,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1987,
     "cpi": 25.87,
     "rentCpi": 16.019,
     "realRent": 61.92,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1988,
     "cpi": 28.443,
     "rentCpi": 18.827,
     "realRent": 66.19,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1989,
     "cpi": 31.995,
     "rentCpi": 21.474,
     "realRent": 67.12,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1990,
     "cpi": 36.342,
     "rentCpi": 25.279,
     "realRent": 69.56,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1991,
     "cpi": 40.627,
     "rentCpi": 31.339,
     "realRent": 77.14,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1992,
     "cpi": 44.51,
     "rentCpi": 36.466,
     "realRent": 81.93,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1993,
     "cpi": 47.53,
     "rentCpi": 39.919,
     "realRent": 83.99,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1994,
     "cpi": 50.106,
     "rentCpi": 42.9,
     "realRent": 85.62,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1995,
     "cpi": 52.222,
     "rentCpi": 45.064,
     "realRent": 86.29,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1996,
     "cpi": 53.825,
     "rentCpi": 46.394,
     "realRent": 86.19,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1997,
     "cpi": 55.083,
     "rentCpi": 48.177,
     "realRent": 87.46,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1998,
     "cpi": 56.5,
     "rentCpi": 49.408,
     "realRent": 87.45,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 1999,
     "cpi": 57.822,
     "rentCpi": 50.101,
     "realRent": 86.65,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2000,
     "cpi": 59.472,
     "rentCpi": 51.307,
     "realRent": 86.27,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2001,
     "cpi": 62.071,
     "rentCpi": 52.704,
     "realRent": 84.91,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2002,
     "cpi": 64.305,
     "rentCpi": 54.449,
     "realRent": 84.67,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2003,
     "cpi": 66.376,
     "rentCpi": 55.75,
     "realRent": 83.99,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2004,
     "cpi": 67.946,
     "rentCpi": 57.213,
     "realRent": 84.2,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2005,
     "cpi": 69.493,
     "rentCpi": 58.583,
     "realRent": 84.3,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2006,
     "cpi": 71.652,
     "rentCpi": 60.071,
     "realRent": 83.84,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2007,
     "cpi": 73.411,
     "rentCpi": 61.684,
     "realRent": 84.03,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2008,
     "cpi": 75.311,
     "rentCpi": 63.553,
     "realRent": 84.39,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2009,
     "cpi": 74.682,
     "rentCpi": 65.264,
     "realRent": 87.39,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2010,
     "cpi": 75.729,
     "rentCpi": 66.629,
     "realRent": 87.98,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2011,
     "cpi": 78.495,
     "rentCpi": 67.253,
     "realRent": 85.68,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2012,
     "cpi": 80.672,
     "rentCpi": 68.601,
     "realRent": 85.04,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2013,
     "cpi": 80.894,
     "rentCpi": 69.456,
     "realRent": 85.86,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2014,
     "cpi": 80.669,
     "rentCpi": 72.53,
     "realRent": 89.91,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2015,
     "cpi": 81.062,
     "rentCpi": 73.33,
     "realRent": 90.46,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2016,
     "cpi": 81.555,
     "rentCpi": 74.58,
     "realRent": 91.45,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2017,
     "cpi": 82.671,
     "rentCpi": 75.322,
     "realRent": 91.11,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2018,
     "cpi": 83.492,
     "rentCpi": 76.745,
     "realRent": 91.92,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2019,
     "cpi": 83.775,
     "rentCpi": 79.174,
     "realRent": 94.51,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2020,
     "cpi": 83.764,
     "rentCpi": 81.221,
     "realRent": 96.96,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2021,
     "cpi": 84.825,
     "rentCpi": 82.686,
     "realRent": 97.48,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2022,
     "cpi": 91.469,
     "rentCpi": 84.906,
     "realRent": 92.82,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2023,
     "cpi": 95.412,
     "rentCpi": 88.768,
     "realRent": 93.04,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2024,
     "cpi": 97.717,
     "rentCpi": 94.964,
     "realRent": 97.18,
-    "continent": true
+    "comparable": true
   },
   {
     "year": 2025,
     "cpi": 100.0,
     "rentCpi": 100.0,
     "realRent": 100.0,
-    "continent": true
+    "comparable": true
   }
 ]
 
-export const continentFrom = 1976
+/** Primeiro ano da base de 1976: as quedas contam-se daqui. Antes, base de 1948, de cobertura não documentada. */
+export const comparableFrom = 1976
+
+/** Anos em que o IPC das rendas sobe exatamente a mesma taxa (sinal de valores estimados pelo INE). `from` é o ano base. */
+export const rentFlatRun = {
+  "from": 1979,
+  "to": 1983,
+  "rate": 6.7
+} as const
 
 /** Artigos a que a Lei 31/2012 deu texto (sem as revogações): texto oficial de 2012 contra o de hoje. */
 export const cristasArticles: readonly CristasArticle[] = [
@@ -1290,6 +1299,149 @@ export const cristasArticles: readonly CristasArticle[] = [
   }
 ]
 
+/** Artigos inteiros revogados pela Lei 31/2012 (art. 13.º) e se uma lei posterior os repôs. */
+export const cristasRevocations: readonly CristasRevocation[] = [
+  {
+    "host": "Código Civil",
+    "article": "Artigo 1104.º",
+    "heading": "Confirmação da denúncia",
+    "stillRevoked": false,
+    "lastChangedBy": "Lei n.º 13/2019, de 12/02"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 38.º",
+    "heading": "Atualização faseada do valor da renda",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 39.º",
+    "heading": "Atualização em dois anos",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 40.º",
+    "heading": "Atualização em cinco anos",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 41.º",
+    "heading": "Atualização em 10 anos",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 42.º",
+    "heading": "Comunicação do senhorio ao serviço de finanças",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 43.º",
+    "heading": "Aplicação da nova renda",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 44.º",
+    "heading": "Comprovação da alegação",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 45.º",
+    "heading": "Regime especial de faseamento",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 46.º",
+    "heading": "Subsídio de renda",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 47.º",
+    "heading": "Alteração de circunstâncias",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 48.º",
+    "heading": "Direito a obras",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 49.º",
+    "heading": "Comissão arbitral municipal",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 55.º",
+    "heading": "Resposta do arrendatário",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  },
+  {
+    "host": "NRAU",
+    "article": "Artigo 56.º",
+    "heading": "Atualização imediata da renda",
+    "stillRevoked": true,
+    "lastChangedBy": "Lei n.º 31/2012, de 14/08"
+  }
+]
+
+/** Números do método: artigos descarregados, limiares da comparação de textos e testes de robustez. */
+export const cristasMethod = {
+  "articlesDownloaded": 437,
+  "similar": 0.9,
+  "muchChangedBelow": 0.5,
+  "changedBelow": 0.97,
+  "officialVsPgdl": {
+    "articles": 43,
+    "min": 0.935,
+    "median": 1.0
+  },
+  "singleThreshold": {
+    "same": 31,
+    "firstChangers": [
+      {
+        "diploma": "Lei n.º 79/2014, de 19/12",
+        "count": 15
+      },
+      {
+        "diploma": "Lei n.º 56/2023, de 06/10",
+        "count": 14
+      },
+      {
+        "diploma": "Lei n.º 13/2019, de 12/02",
+        "count": 12
+      },
+      {
+        "diploma": "Lei n.º 43/2017, de 14/06",
+        "count": 2
+      }
+    ]
+  }
+} as const
+
 /** Quantas versões de artigos escreveu cada diploma no Código Civil (1022.º–1120.º), RAU, NRAU, Lei 56/2023 e DL 157/2006. */
 export const diplomaVersions: readonly DiplomaVersions[] = [
   {
@@ -1568,7 +1720,7 @@ export const mechanisms: readonly Mechanism[] = [
   },
   {
     "id": "despejo",
-    "name": "Despejo sem passar pelo tribunal",
+    "name": "Despejo no balcão, sem ação em tribunal",
     "article": "NRAU, arts. 15.º a 15.º-S",
     "before": "Ação judicial ou execução",
     "cristas": "Procedimento especial de despejo no Balcão Nacional do Arrendamento",
@@ -1645,97 +1797,113 @@ export const diplomas: readonly Diploma[] = [
     "date": "1948-06-22",
     "diploma": "Lei n.º 2030",
     "name": "Lei 2030",
-    "summary": "Descongela as rendas, exceto em Lisboa e no Porto, onde o senhorio continua sem poder pedir a avaliação fiscal para as atualizar (art. 47.º, n.º 2)."
+    "summary": "Descongela as rendas, exceto em Lisboa e no Porto, onde o senhorio continua sem poder pedir a avaliação fiscal para as atualizar (art. 47.º, n.º 2).",
+    "source": "C. Nunes Silva, Análise Social 127 (1994), p. 671; F. Pereira Coelho, Arrendamento. Direito substantivo e processual (reed. RED, 2016), p. 48, nota 68"
   },
   {
     "date": "1966-11-25",
     "diploma": "DL n.º 47344/66",
     "name": "Código Civil",
-    "summary": "Renovação obrigatória: o senhorio não pode denunciar o contrato no fim do prazo (art. 1095.º); mantém o regime de Lisboa e Porto."
+    "summary": "Renovação obrigatória: o senhorio não pode denunciar o contrato no fim do prazo (art. 1095.º); mantém o regime de Lisboa e Porto.",
+    "source": "PGDL, versões dos artigos (Código Civil, art. 1095.º, versão original); F. Pereira Coelho, Arrendamento. Direito substantivo e processual (reed. RED, 2016), p. 48, nota 68 (art. 10.º da lei preambular)"
   },
   {
     "date": "1974-09-12",
     "diploma": "DL n.º 445/74",
     "name": "Lei do Arrendamento de 1974",
-    "summary": "Estende a todo o país a proibição de atualizar rendas por avaliação fiscal; obriga a arrendar casas devolutas em 120 dias (art. 5.º)."
+    "summary": "Estende a todo o país a proibição de atualizar rendas por avaliação fiscal; obriga a arrendar casas devolutas em 120 dias (art. 5.º).",
+    "source": "F. Pereira Coelho, Arrendamento. Direito substantivo e processual (reed. RED, 2016), p. 48, nota 68, e p. 62; Provedor de Justiça, O arrendamento urbano e as situações de degradação do património habitacional edificado, §171"
   },
   {
     "date": "1985-09-20",
     "diploma": "Lei n.º 46/85",
     "name": "Lei das Rendas de 1985",
-    "summary": "Atualização anual de todas as rendas de habitação por coeficiente; correção extraordinária das rendas anteriores a 1980."
+    "summary": "Atualização anual de todas as rendas de habitação por coeficiente; correção extraordinária das rendas anteriores a 1980.",
+    "source": "F. Pereira Coelho, Arrendamento. Direito substantivo e processual (reed. RED, 2016), pp. 48, 54 e 100 (Lei n.º 46/85, arts. 6.º e 11.º: última renda fixada até 31/12/1979)"
   },
   {
     "date": "1990-10-15",
     "diploma": "DL n.º 321-B/90",
     "name": "RAU",
-    "summary": "Contratos de duração efetiva (mínimo 5 anos) para os novos contratos; os antigos mantêm a renovação obrigatória."
+    "summary": "Contratos de duração efetiva (mínimo 5 anos) para os novos contratos; os antigos mantêm a renovação obrigatória.",
+    "source": "PGDL, versões dos artigos (RAU, versão original, art. 98.º)"
   },
   {
     "date": "2006-02-27",
     "diploma": "Lei n.º 6/2006",
     "name": "NRAU",
-    "summary": "Prazo mínimo de 5 anos, renovações de 3 anos; atualização faseada das rendas antigas, quase sem uso."
+    "summary": "Prazo mínimo de 5 anos, renovações de 3 anos; atualização faseada das rendas antigas, até 4% do valor patrimonial.",
+    "source": "PGDL, versões dos artigos (Código Civil, arts. 1095.º e 1096.º; NRAU, arts. 30.º a 49.º, versão original)"
   },
   {
     "date": "2012-08-14",
     "diploma": "Lei n.º 31/2012",
     "name": "Lei Cristas",
-    "summary": "Fim do prazo mínimo; despejo extrajudicial no Balcão Nacional do Arrendamento; transição das rendas antigas para o NRAU."
+    "summary": "Fim do prazo mínimo; despejo extrajudicial no Balcão Nacional do Arrendamento; transição das rendas antigas para o NRAU.",
+    "source": "Lei n.º 31/2012, Diário da República, 1.ª série, n.º 157, de 14 de agosto de 2012; PGDL, versões dos artigos"
   },
   {
     "date": "2014-12-19",
     "diploma": "Lei n.º 79/2014",
     "name": "1.ª revisão",
-    "summary": "Revê o procedimento de despejo e a transição dos contratos antigos (mesma maioria PSD/CDS)."
+    "summary": "Revê o procedimento de despejo e a transição dos contratos antigos (proposta do mesmo Governo PSD/CDS).",
+    "source": "PGDL, versões dos artigos; Observador, «O que muda na lei das rendas» (2 de outubro de 2014): proposta aprovada em Conselho de Ministros"
   },
   {
     "date": "2017-06-14",
     "diploma": "Lei n.º 43/2017",
     "name": "Lei 43/2017",
-    "summary": "Mora para despejo volta a 3 meses; período de transição dos contratos antigos passa de 5 para 8 anos (10 para quem tem 65 ou mais)."
+    "summary": "Mora para despejo volta a 3 meses; período de transição dos contratos antigos passa de 5 para 8 anos (10 para quem tem 65 ou mais).",
+    "source": "PGDL, versões dos artigos; normas transcritas no Acórdão do TC n.º 499/2026, §14"
   },
   {
     "date": "2019-02-12",
     "diploma": "Lei n.º 13/2019",
     "name": "Lei 13/2019",
-    "summary": "Prazo mínimo de 1 ano, renovações de 3 anos; a primeira oposição do senhorio só produz efeitos ao fim de 3 anos."
+    "summary": "Prazo mínimo de 1 ano, renovações de 3 anos; a primeira oposição do senhorio só produz efeitos ao fim de 3 anos.",
+    "source": "PGDL, versões dos artigos (Código Civil, arts. 1095.º a 1097.º)"
   },
   {
     "date": "2020-03-31",
     "diploma": "Lei n.º 2/2020",
     "name": "OE 2020",
-    "summary": "Período de transição dos contratos antigos de inquilinos com baixos rendimentos passa para 10 anos."
+    "summary": "Período de transição dos contratos antigos de inquilinos com baixos rendimentos passa para 10 anos.",
+    "source": "PGDL, versões dos artigos; normas transcritas no Acórdão do TC n.º 499/2026, §14"
   },
   {
     "date": "2022-06-27",
     "diploma": "Lei n.º 12/2022",
     "name": "OE 2022",
-    "summary": "Suspende em 2022 os prazos de transição dos contratos antigos (art. 228.º)."
+    "summary": "Suspende em 2022 os prazos de transição dos contratos antigos (art. 228.º).",
+    "source": "normas transcritas no Acórdão do TC n.º 499/2026, §14"
   },
   {
     "date": "2022-12-30",
     "diploma": "Lei n.º 24-D/2022",
     "name": "OE 2023",
-    "summary": "Rendas antecipadas até 2 meses e caução até 2 rendas (art. 1076.º do Código Civil)."
+    "summary": "Rendas antecipadas até 2 meses e caução até 2 rendas (art. 1076.º do Código Civil).",
+    "source": "PGDL, versões dos artigos (Código Civil, art. 1076.º)"
   },
   {
     "date": "2023-10-06",
     "diploma": "Lei n.º 56/2023",
     "name": "Mais Habitação",
-    "summary": "Contratos antigos protegidos deixam de transitar; renda inicial dos novos contratos limitada a +2%; arrendamento forçado de devolutos."
+    "summary": "Contratos antigos protegidos deixam de transitar; renda inicial limitada a +2% nas casas com contratos de outubro de 2018 a outubro de 2023; arrendamento forçado de devolutos.",
+    "source": "PGDL, versões dos artigos (Lei n.º 56/2023, arts. 24.º, 34.º e 35.º)"
   },
   {
     "date": "2024-07-02",
     "diploma": "DL n.º 43/2024",
     "name": "Revogação do arrendamento forçado",
-    "summary": "Revoga o art. 108.º-C do RJUE (arrendamento forçado de casas devolutas)."
+    "summary": "Revoga o art. 108.º-C do RJUE (arrendamento forçado de casas devolutas).",
+    "source": "Decreto-Lei n.º 43/2024, de 2 de julho"
   },
   {
     "date": "2026-08-12",
     "diploma": "Proposta de Lei n.º 103/XVII",
     "name": "Proposta do Governo (em comissão)",
-    "summary": "Acaba com o limite de 2%, com os mínimos das renovações e com a regra dos 3 anos; contratos antigos transitam, com exceções."
+    "summary": "Propõe acabar com o limite de 2%, com os mínimos das renovações e com a regra dos 3 anos; contratos antigos transitam, com exceções.",
+    "source": "Assembleia da República, Proposta de Lei n.º 103/XVII e anteprojeto de decreto-lei"
   }
 ]
 

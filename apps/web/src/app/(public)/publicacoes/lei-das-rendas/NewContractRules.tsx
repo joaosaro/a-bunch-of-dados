@@ -45,9 +45,10 @@ export function NewContractRules() {
         })}
       </dl>
       <p className={local.contractNote}>
-        Regras supletivas para um contrato novo de habitação permanente com prazo, no momento em que é assinado: o que se
-        aplica quando o contrato não diz outra coisa. Contratos antigos e mudanças a meio do contrato seguem regras de
-        transição próprias. A proposta do Governo ainda pode mudar no Parlamento. Fontes: Código Civil, arts. 1076.º, 1083.º,
+        Regras para um contrato novo de habitação permanente com prazo, no momento em que é assinado. Algumas a lei impõe
+        (as rendas em atraso que permitem pôr fim ao contrato, o despejo, a caução, o limite à renda inicial); outras só se
+        aplicam quando o contrato não diz outra coisa (a renovação, por exemplo). Contratos antigos e mudanças a meio do
+        contrato seguem regras de transição próprias. A proposta do Governo ainda pode mudar no Parlamento. Fontes: Código Civil, arts. 1076.º, 1083.º,
         1095.º a 1097.º, nas versões de cada data; NRAU, arts. 15.º e seguintes; Lei n.º 56/2023, art. 34.º; Proposta de Lei
         n.º 103/XVII.
       </p>

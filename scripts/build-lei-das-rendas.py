@@ -20,6 +20,8 @@ Inputs:
   transcribed below with the diploma that set each one (the page is HTML, not an API).
 - The mechanism table, the regimes for a new contract and the transition deadlines: read article by article from the
   versions in artigos.json and from the text of Proposta de Lei 103/XVII (AR); each row cites its article.
+- The timeline of diplomas: each row cites its own source. Before 1990, secondary sources that quote the articles
+  (F. Pereira Coelho, 2016; C. Nunes Silva, Análise Social, 1994; Provedor de Justiça).
 
 Outputs:
 - apps/web/public/data/lei-das-rendas/*.csv
@@ -43,10 +45,12 @@ TS_OUT = ROOT / "apps" / "web" / "src" / "app" / "(public)" / "publicacoes" / "l
 CONSULTED = "2026-11-14"
 INE = "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014641&Dim1=T&Dim2=PT&Dim3={code}&lang=PT"
 BASE_YEAR = 2025
-# Primeiro ano com um IPC representativo do continente (antes, outra base, de cobertura mais restrita).
-CONTINENT_FROM = 1976
+# Primeiro ano da base de 1976. Antes, o INE usa a base de 1948 (= 100), de cobertura que o ficheiro não documenta:
+# esses anos são só tendência e as quedas contam-se a partir daqui.
+COMPARABLE_FROM = 1976
 CRISTAS = "Lei n.º 31/2012, de 14/08"
 SIMILAR = 0.9  # texto atual com pelo menos 90% das palavras do de 2012, pela mesma ordem = «igual ou quase»
+MUCH_CHANGED_BELOW = 0.5  # abaixo disto, «muito alterado»; entre isto e SIMILAR, «alterado»
 
 # Portal da Habitação (IHRU), «Coeficientes de atualização de rendas», consulta 2026-11-14. Até 1991, três colunas:
 # habitação em renda livre, habitação em renda condicionada, não habitacional. 1982–1985 não têm renda livre.
@@ -99,24 +103,45 @@ COEFFICIENTS = [
     (2027, 1.0256, None, None, "Aviso n.º 24199/2026/2"),
 ]
 
-# Diplomas na linha do tempo do artigo. A data é a da publicação no Diário da República.
+# Diplomas na linha do tempo do artigo. A data é a da publicação no Diário da República (para a proposta de lei, a da
+# entrada no Parlamento). Cada linha tem a sua fonte: antes de 1990 são fontes académicas e institucionais que citam
+# os artigos (não lemos esses diplomas no Diário da República).
+PEREIRA_COELHO = "F. Pereira Coelho, Arrendamento. Direito substantivo e processual (reed. RED, 2016)"
+PGDL = "PGDL, versões dos artigos"
+TC_499 = "normas transcritas no Acórdão do TC n.º 499/2026, §14"
 DIPLOMAS = [
-    ("1948-06-22", "Lei n.º 2030", "Lei 2030", "Descongela as rendas, exceto em Lisboa e no Porto, onde o senhorio continua sem poder pedir a avaliação fiscal para as atualizar (art. 47.º, n.º 2)."),
-    ("1966-11-25", "DL n.º 47344/66", "Código Civil", "Renovação obrigatória: o senhorio não pode denunciar o contrato no fim do prazo (art. 1095.º); mantém o regime de Lisboa e Porto."),
-    ("1974-09-12", "DL n.º 445/74", "Lei do Arrendamento de 1974", "Estende a todo o país a proibição de atualizar rendas por avaliação fiscal; obriga a arrendar casas devolutas em 120 dias (art. 5.º)."),
-    ("1985-09-20", "Lei n.º 46/85", "Lei das Rendas de 1985", "Atualização anual de todas as rendas de habitação por coeficiente; correção extraordinária das rendas anteriores a 1980."),
-    ("1990-10-15", "DL n.º 321-B/90", "RAU", "Contratos de duração efetiva (mínimo 5 anos) para os novos contratos; os antigos mantêm a renovação obrigatória."),
-    ("2006-02-27", "Lei n.º 6/2006", "NRAU", "Prazo mínimo de 5 anos, renovações de 3 anos; atualização faseada das rendas antigas, quase sem uso."),
-    ("2012-08-14", "Lei n.º 31/2012", "Lei Cristas", "Fim do prazo mínimo; despejo extrajudicial no Balcão Nacional do Arrendamento; transição das rendas antigas para o NRAU."),
-    ("2014-12-19", "Lei n.º 79/2014", "1.ª revisão", "Revê o procedimento de despejo e a transição dos contratos antigos (mesma maioria PSD/CDS)."),
-    ("2017-06-14", "Lei n.º 43/2017", "Lei 43/2017", "Mora para despejo volta a 3 meses; período de transição dos contratos antigos passa de 5 para 8 anos (10 para quem tem 65 ou mais)."),
-    ("2019-02-12", "Lei n.º 13/2019", "Lei 13/2019", "Prazo mínimo de 1 ano, renovações de 3 anos; a primeira oposição do senhorio só produz efeitos ao fim de 3 anos."),
-    ("2020-03-31", "Lei n.º 2/2020", "OE 2020", "Período de transição dos contratos antigos de inquilinos com baixos rendimentos passa para 10 anos."),
-    ("2022-06-27", "Lei n.º 12/2022", "OE 2022", "Suspende em 2022 os prazos de transição dos contratos antigos (art. 228.º)."),
-    ("2022-12-30", "Lei n.º 24-D/2022", "OE 2023", "Rendas antecipadas até 2 meses e caução até 2 rendas (art. 1076.º do Código Civil)."),
-    ("2023-10-06", "Lei n.º 56/2023", "Mais Habitação", "Contratos antigos protegidos deixam de transitar; renda inicial dos novos contratos limitada a +2%; arrendamento forçado de devolutos."),
-    ("2024-07-02", "DL n.º 43/2024", "Revogação do arrendamento forçado", "Revoga o art. 108.º-C do RJUE (arrendamento forçado de casas devolutas)."),
-    ("2026-08-12", "Proposta de Lei n.º 103/XVII", "Proposta do Governo (em comissão)", "Acaba com o limite de 2%, com os mínimos das renovações e com a regra dos 3 anos; contratos antigos transitam, com exceções."),
+    ("1948-06-22", "Lei n.º 2030", "Lei 2030", "Descongela as rendas, exceto em Lisboa e no Porto, onde o senhorio continua sem poder pedir a avaliação fiscal para as atualizar (art. 47.º, n.º 2).",
+     f"C. Nunes Silva, Análise Social 127 (1994), p. 671; {PEREIRA_COELHO}, p. 48, nota 68"),
+    ("1966-11-25", "DL n.º 47344/66", "Código Civil", "Renovação obrigatória: o senhorio não pode denunciar o contrato no fim do prazo (art. 1095.º); mantém o regime de Lisboa e Porto.",
+     f"{PGDL} (Código Civil, art. 1095.º, versão original); {PEREIRA_COELHO}, p. 48, nota 68 (art. 10.º da lei preambular)"),
+    ("1974-09-12", "DL n.º 445/74", "Lei do Arrendamento de 1974", "Estende a todo o país a proibição de atualizar rendas por avaliação fiscal; obriga a arrendar casas devolutas em 120 dias (art. 5.º).",
+     f"{PEREIRA_COELHO}, p. 48, nota 68, e p. 62; Provedor de Justiça, O arrendamento urbano e as situações de degradação do património habitacional edificado, §171"),
+    ("1985-09-20", "Lei n.º 46/85", "Lei das Rendas de 1985", "Atualização anual de todas as rendas de habitação por coeficiente; correção extraordinária das rendas anteriores a 1980.",
+     f"{PEREIRA_COELHO}, pp. 48, 54 e 100 (Lei n.º 46/85, arts. 6.º e 11.º: última renda fixada até 31/12/1979)"),
+    ("1990-10-15", "DL n.º 321-B/90", "RAU", "Contratos de duração efetiva (mínimo 5 anos) para os novos contratos; os antigos mantêm a renovação obrigatória.",
+     f"{PGDL} (RAU, versão original, art. 98.º)"),
+    ("2006-02-27", "Lei n.º 6/2006", "NRAU", "Prazo mínimo de 5 anos, renovações de 3 anos; atualização faseada das rendas antigas, até 4% do valor patrimonial.",
+     f"{PGDL} (Código Civil, arts. 1095.º e 1096.º; NRAU, arts. 30.º a 49.º, versão original)"),
+    ("2012-08-14", "Lei n.º 31/2012", "Lei Cristas", "Fim do prazo mínimo; despejo extrajudicial no Balcão Nacional do Arrendamento; transição das rendas antigas para o NRAU.",
+     f"Lei n.º 31/2012, Diário da República, 1.ª série, n.º 157, de 14 de agosto de 2012; {PGDL}"),
+    ("2014-12-19", "Lei n.º 79/2014", "1.ª revisão", "Revê o procedimento de despejo e a transição dos contratos antigos (proposta do mesmo Governo PSD/CDS).",
+     f"{PGDL}; Observador, «O que muda na lei das rendas» (2 de outubro de 2014): proposta aprovada em Conselho de Ministros"),
+    ("2017-06-14", "Lei n.º 43/2017", "Lei 43/2017", "Mora para despejo volta a 3 meses; período de transição dos contratos antigos passa de 5 para 8 anos (10 para quem tem 65 ou mais).",
+     f"{PGDL}; {TC_499}"),
+    ("2019-02-12", "Lei n.º 13/2019", "Lei 13/2019", "Prazo mínimo de 1 ano, renovações de 3 anos; a primeira oposição do senhorio só produz efeitos ao fim de 3 anos.",
+     f"{PGDL} (Código Civil, arts. 1095.º a 1097.º)"),
+    ("2020-03-31", "Lei n.º 2/2020", "OE 2020", "Período de transição dos contratos antigos de inquilinos com baixos rendimentos passa para 10 anos.",
+     f"{PGDL}; {TC_499}"),
+    ("2022-06-27", "Lei n.º 12/2022", "OE 2022", "Suspende em 2022 os prazos de transição dos contratos antigos (art. 228.º).",
+     TC_499),
+    ("2022-12-30", "Lei n.º 24-D/2022", "OE 2023", "Rendas antecipadas até 2 meses e caução até 2 rendas (art. 1076.º do Código Civil).",
+     f"{PGDL} (Código Civil, art. 1076.º)"),
+    ("2023-10-06", "Lei n.º 56/2023", "Mais Habitação", "Contratos antigos protegidos deixam de transitar; renda inicial limitada a +2% nas casas com contratos de outubro de 2018 a outubro de 2023; arrendamento forçado de devolutos.",
+     f"{PGDL} (Lei n.º 56/2023, arts. 24.º, 34.º e 35.º)"),
+    ("2024-07-02", "DL n.º 43/2024", "Revogação do arrendamento forçado", "Revoga o art. 108.º-C do RJUE (arrendamento forçado de casas devolutas).",
+     "Decreto-Lei n.º 43/2024, de 2 de julho"),
+    ("2026-08-12", "Proposta de Lei n.º 103/XVII", "Proposta do Governo (em comissão)", "Propõe acabar com o limite de 2%, com os mínimos das renovações e com a regra dos 3 anos; contratos antigos transitam, com exceções.",
+     "Assembleia da República, Proposta de Lei n.º 103/XVII e anteprojeto de decreto-lei"),
 ]
 
 # Lei Cristas, mecanismo a mecanismo. Estados: «em vigor» (está como em 2012), «revertido», «revertido em parte».
@@ -220,7 +245,7 @@ MECHANISMS = [
     },
     {
         "id": "despejo",
-        "name": "Despejo sem passar pelo tribunal",
+        "name": "Despejo no balcão, sem ação em tribunal",
         "article": "NRAU, arts. 15.º a 15.º-S",
         "before": "Ação judicial ou execução",
         "cristas": "Procedimento especial de despejo no Balcão Nacional do Arrendamento",
@@ -337,6 +362,21 @@ def fetch(url, cache, name):
 def ine_annual(code, cache):
     data = json.loads(fetch(INE.format(code=code), cache, f"ine-0014641-{code}.json"))[0]["Dados"]
     return {int(year): float(rows[0]["valor"]) for year, rows in data.items() if rows and rows[0].get("valor")}
+
+
+def constant_growth_run(series, min_steps=3):
+    """The longest run of years in which the index rises by exactly the same rate (to 0.1 percentage points): a sign
+    that the INE estimated those years. Returns the base year, the last year and the rate in %."""
+    years = sorted(series)
+    rates = {year: round((series[year] / series[prev] - 1) * 100, 1) for prev, year in zip(years, years[1:])}
+    best, start = None, years[1]
+    for prev, year in zip(years[1:], years[2:]):
+        if rates[year] != rates[prev]:
+            start = year
+        steps = year - start + 1
+        if steps >= min_steps and (best is None or steps > best["to"] - best["from"]):
+            best = {"from": start - 1, "to": year, "rate": rates[year]}
+    return best
 
 
 def norm(text):
@@ -473,7 +513,7 @@ def cristas_survival(articles):
             status = "revogado"
         elif ratio >= SIMILAR or not changers:
             status = "igual"
-        elif ratio >= 0.5:
+        elif ratio >= MUCH_CHANGED_BELOW:
             status = "alterado"
         else:
             status = "muito alterado"
@@ -492,6 +532,58 @@ def cristas_survival(articles):
         )
     order = {"igual": 0, "alterado": 1, "muito alterado": 2, "revogado": 3}
     rows.sort(key=lambda row: (order[row["status"]], row["host"], article_sort_key(row["article"])))
+    return rows
+
+
+def official_vs_pgdl(articles):
+    """In the articles where PGDL keeps the 2012 version, how close it is to the official text (PDF): the noise that
+    CHANGED_BELOW has to absorb in the other articles."""
+    ratios = []
+    for host, (number, suffix), _, text2012 in cristas_texts():
+        article = find_article(articles, host, number, suffix)
+        pgdl2012 = next((v["text"] for v in article["versions"] if v["diploma"] == CRISTAS), None)
+        if pgdl2012 is not None:
+            ratios.append(similarity(words(text2012), words(pgdl2012)))
+    ratios.sort()
+    middle = len(ratios) // 2
+    median = ratios[middle] if len(ratios) % 2 else (ratios[middle - 1] + ratios[middle]) / 2
+    return {"articles": len(ratios), "min": round(ratios[0], 3), "median": round(median, 3)}
+
+
+def single_threshold(articles):
+    """Sensitivity: the same CHANGED_BELOW threshold for every article, whether or not PGDL keeps the 2012 version."""
+    same, first = 0, {}
+    for host, (number, suffix), _, text2012 in cristas_texts():
+        article = find_article(articles, host, number, suffix)
+        pgdl2012 = next((v["text"] for v in article["versions"] if v["diploma"] == CRISTAS), None)
+        written = words(pgdl2012 if pgdl2012 is not None else text2012)
+        later = [v for v in article["versions"] if v["diploma"] and (year_of(v["diploma"]) or 0) >= 2013]
+        changers = [v["diploma"] for v in later if similarity(written, words(v["text"])) < CHANGED_BELOW]
+        current = article["versions"][-1]["text"]
+        if not is_revoked(current) and (similarity(written, words(current)) >= SIMILAR or not changers):
+            same += 1
+        if changers:
+            first[changers[0]] = first.get(changers[0], 0) + 1
+    return {"same": same, "firstChangers": [{"diploma": d, "count": n} for d, n in sorted(first.items(), key=lambda x: -x[1])]}
+
+
+def cristas_revocations(articles):
+    """Whole articles that Lei 31/2012 revoked (its art. 13.º), and whether a later law brought them back."""
+    rows = []
+    for article in articles:
+        if not any(v["diploma"] == CRISTAS and is_revoked(v["text"]) for v in article["versions"]):
+            continue
+        current = article["versions"][-1]
+        rows.append(
+            {
+                "host": article["host"].split(" (")[0],
+                "article": f"Artigo {article['number']}.º" + (f"-{article['suffix']}" if article["suffix"] else ""),
+                "heading": article["heading"],
+                "stillRevoked": is_revoked(current["text"]),
+                "lastChangedBy": current["diploma"],
+            }
+        )
+    rows.sort(key=lambda row: (row["host"], article_sort_key(row["article"])))
     return rows
 
 
@@ -577,16 +669,18 @@ def main():
             "cpi": total[year],
             "rentCpi": rents[year],
             "realRent": round(rents[year] / total[year] / base * 100, 2),
-            "continent": year >= CONTINENT_FROM,
+            "comparable": year >= COMPARABLE_FROM,
         }
         for year in years
     ]
     ine_source = f"INE, IPC base 2025, indicador 0014641 (Portugal; T e 04.1). Consulta: {CONSULTED}"
     write_csv(
         f"renda-real-{years[0]}-{years[-1]}.csv",
-        ["ano", "ipc_total_2025_100", "ipc_rendas_2025_100", "renda_real_2025_100", "ipc_do_continente", "fonte"],
-        [[r["year"], r["cpi"], r["rentCpi"], r["realRent"], "sim" if r["continent"] else "não (base anterior a 1976)", ine_source] for r in real],
+        ["ano", "ipc_total_2025_100", "ipc_rendas_2025_100", "renda_real_2025_100", "base_desde_1976", "fonte"],
+        [[r["year"], r["cpi"], r["rentCpi"], r["realRent"], "sim" if r["comparable"] else "não (base de 1948, cobertura não documentada)", ine_source] for r in real],
     )
+    flat = constant_growth_run(rents)
+    print(f"Rendas com a mesma subida anual: {flat}", file=sys.stderr)
 
     coef_source = f"Portal da Habitação (IHRU), Coeficientes de atualização de rendas. Consulta: {CONSULTED}"
     write_csv(
@@ -604,6 +698,23 @@ def main():
         [[r["host"], r["article"], r["heading"], r["status"], r["similarity"], r["firstChangedBy"] or "", r["lastChangedBy"] or "", r["changes"], "sim" if r["pgdlHas2012"] else "não", cristas_source] for r in survival],
     )
 
+    revocations = cristas_revocations(articles)
+    revocation_source = f"Lei n.º 31/2012, art. 13.º ({DR_URL}). Versão atual: PGDL. Consulta: {CONSULTED}"
+    write_csv(
+        "lei-cristas-revogacoes.csv",
+        ["diploma", "artigo", "epigrafe", "continua_revogado", "versao_atual", "fonte"],
+        [[r["host"], r["article"], r["heading"], "sim" if r["stillRevoked"] else "não", r["lastChangedBy"] or "", revocation_source] for r in revocations],
+    )
+    method = {
+        "articlesDownloaded": len(articles),
+        "similar": SIMILAR,
+        "muchChangedBelow": MUCH_CHANGED_BELOW,
+        "changedBelow": CHANGED_BELOW,
+        "officialVsPgdl": official_vs_pgdl(articles),
+        "singleThreshold": single_threshold(articles),
+    }
+    print(f"Revogados pela Lei 31/2012: {len(revocations)}; método: {method}", file=sys.stderr)
+
     churn = versions_by_diploma(articles, survival)
     write_csv(
         "versoes-de-artigos-por-diploma.csv",
@@ -620,7 +731,7 @@ def main():
     write_csv(
         "diplomas-1948-2026.csv",
         ["data", "diploma", "nome", "o_que_mudou", "fonte"],
-        [[*row, law_source] for row in DIPLOMAS],
+        [[*row[:4], f"{row[4]}. Consulta: {CONSULTED}"] for row in DIPLOMAS],
     )
 
     if any(len(values) != len(REGIMES) for _, values in NEW_CONTRACT_RULES):
@@ -637,7 +748,7 @@ def main():
         f"""// Gerado por scripts/build-lei-das-rendas.py a partir do PGDL, do INE (0014641), do Portal da Habitação e da AR.
 // Consulta: {CONSULTED}. Não editar à mão.
 
-export type RealRentYear = {{ year: number; cpi: number; rentCpi: number; realRent: number; continent: boolean }}
+export type RealRentYear = {{ year: number; cpi: number; rentCpi: number; realRent: number; comparable: boolean }}
 export type CristasArticle = {{
   host: string
   article: string
@@ -662,24 +773,35 @@ export type Mechanism = {{
   pl103: string
   pl103Status: 'repõe 2012' | 'repõe em parte' | 'não mexe' | 'vai além'
 }}
-export type Diploma = {{ date: string; diploma: string; name: string; summary: string }}
+export type Diploma = {{ date: string; diploma: string; name: string; summary: string; source: string }}
 export type Coefficient = {{ year: number; free: number | null; conditioned: number | null; nonHousing: number | null; diploma: string }}
 export type Deadline = {{ date: string; diploma: string; label: string; deadline: string | null; kind: 'prazo' | 'suspenso' | 'nunca' }}
+export type CristasRevocation = {{ host: string; article: string; heading: string; stillRevoked: boolean; lastChangedBy: string | null }}
 
 /** IPC total e das rendas (2025 = 100) e renda real = rendas ÷ total, também 2025 = 100. INE 0014641. */
 export const realRent: readonly RealRentYear[] = {ts(real)}
 
-export const continentFrom = {CONTINENT_FROM}
+/** Primeiro ano da base de 1976: as quedas contam-se daqui. Antes, base de 1948, de cobertura não documentada. */
+export const comparableFrom = {COMPARABLE_FROM}
+
+/** Anos em que o IPC das rendas sobe exatamente a mesma taxa (sinal de valores estimados pelo INE). `from` é o ano base. */
+export const rentFlatRun = {ts(flat)} as const
 
 /** Artigos a que a Lei 31/2012 deu texto (sem as revogações): texto oficial de 2012 contra o de hoje. */
 export const cristasArticles: readonly CristasArticle[] = {ts(survival)}
+
+/** Artigos inteiros revogados pela Lei 31/2012 (art. 13.º) e se uma lei posterior os repôs. */
+export const cristasRevocations: readonly CristasRevocation[] = {ts(revocations)}
+
+/** Números do método: artigos descarregados, limiares da comparação de textos e testes de robustez. */
+export const cristasMethod = {ts(method)} as const
 
 /** Quantas versões de artigos escreveu cada diploma no Código Civil (1022.º–1120.º), RAU, NRAU, Lei 56/2023 e DL 157/2006. */
 export const diplomaVersions: readonly DiplomaVersions[] = {ts(churn)}
 
 export const mechanisms: readonly Mechanism[] = {ts(MECHANISMS)}
 
-export const diplomas: readonly Diploma[] = {ts([dict(zip(("date", "diploma", "name", "summary"), row)) for row in DIPLOMAS])}
+export const diplomas: readonly Diploma[] = {ts([dict(zip(("date", "diploma", "name", "summary", "source"), row)) for row in DIPLOMAS])}
 
 export const regimes = {ts([{"id": i, "label": l, "inForce": d} for i, l, d in REGIMES])} as const
 

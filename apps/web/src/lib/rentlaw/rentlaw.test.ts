@@ -4,19 +4,32 @@ import test from 'node:test'
 
 import {
   cristasArticles,
+  cristasMethod,
+  cristasRevocations,
+  diplomaVersions,
   mechanisms,
   realRent,
+  rentFlatRun,
   transitionDeadlines,
 } from '../../app/(public)/publicacoes/lei-das-rendas/rent-law-data'
+import { formatCountWord, formatOrdinalWord } from '../charts/format'
 import {
   changeBetween,
+  changedAgainAfter,
+  deadlineChanges,
+  diplomasBetween,
   extreme,
+  isEvictionProcedure,
+  isRectification,
   lastYearAtOrAbove,
   layoutUnits,
   monthsBeforeDeadline,
   monthsBetween,
+  mostChanged,
+  rankByVersions,
   summarizeSurvival,
   tally,
+  yearsWithGrowthAbove,
 } from './rentlaw'
 
 const csv = (name: string) =>
@@ -112,4 +125,62 @@ test('counts months between dates and before each deadline', () => {
   const steps = monthsBeforeDeadline(transitionDeadlines)
   assert.equal(steps.length, transitionDeadlines.length - 1)
   assert.ok(steps.slice(0, 3).every((step) => step.months !== null && step.months > 0))
+})
+
+test('counts the article figures the text quotes', () => {
+  assert.equal(cristasArticles.filter(isEvictionProcedure).length, 19)
+  assert.deepEqual(changedAgainAfter(cristasArticles, 'Lei n.º 79/2014, de 19/12'), { first: 18, again: 11 })
+  assert.deepEqual(
+    mostChanged(cristasArticles, 2).map((article) => [article.article, article.changes]),
+    [
+      ['Artigo 35.º', 5],
+      ['Artigo 36.º', 4],
+    ],
+  )
+})
+
+test('the 2012 revocations match the CSV', () => {
+  const rows = csv('lei-cristas-revogacoes.csv')
+  assert.equal(rows.length, cristasRevocations.length)
+  assert.equal(cristasRevocations.length, 15)
+  assert.equal(cristasRevocations.filter((row) => row.stillRevoked).length, 14)
+  assert.deepEqual(
+    cristasRevocations.filter((row) => !row.stillRevoked).map((row) => row.article),
+    ['Artigo 1104.º'],
+  )
+})
+
+test('ranks diplomas and counts rectifications', () => {
+  assert.equal(rankByVersions(diplomaVersions, 'Lei n.º 31/2012, de 14/08'), 3)
+  assert.deepEqual(diplomasBetween(diplomaVersions, 2017, 2023), { total: 11, rectifications: 2, emptyYears: [2021] })
+  const all = diplomasBetween(diplomaVersions, 1990, 2023)
+  assert.equal(all.total, 25)
+  assert.equal(all.rectifications, 4)
+  assert.ok(isRectification('Rect. n.º 24/2006, de 17/04'))
+  assert.ok(!isRectification('Lei n.º 13/2019, de 12/02'))
+})
+
+test('inflation above 20% and the run of identical rent increases', () => {
+  assert.deepEqual(yearsWithGrowthAbove(realRent, 20, 1977, 1985), [1977, 1978, 1979, 1982, 1983, 1984])
+  assert.deepEqual(rentFlatRun, { from: 1979, to: 1983, rate: 6.7 })
+})
+
+test('three laws postponed the transition and a fourth ended it', () => {
+  assert.deepEqual(deadlineChanges(transitionDeadlines), { postponed: 3, ended: true })
+})
+
+test('the method figures come from the build script', () => {
+  assert.equal(cristasMethod.articlesDownloaded, 437)
+  assert.deepEqual(cristasMethod.officialVsPgdl, { articles: 43, min: 0.935, median: 1 })
+  assert.equal(cristasMethod.singleThreshold.same, 31)
+  assert.equal(cristasMethod.singleThreshold.firstChangers.find((row) => row.diploma === 'Lei n.º 79/2014, de 19/12')?.count, 15)
+})
+
+test('writes small numbers in words', () => {
+  assert.equal(formatCountWord(4, { capitalize: true }), 'Quatro')
+  assert.equal(formatCountWord(2, { feminine: true }), 'duas')
+  assert.equal(formatCountWord(11), 'onze')
+  assert.equal(formatCountWord(27), '27')
+  assert.equal(formatOrdinalWord(3, { feminine: true }), 'terceira')
+  assert.equal(formatOrdinalWord(4, { feminine: true }), 'quarta')
 })

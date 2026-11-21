@@ -1,42 +1,78 @@
-import { changeBetween, extreme, monthsBeforeDeadline, summarizeSurvival, tally } from '@/lib/rentlaw/rentlaw'
+import {
+  changeBetween,
+  changedAgainAfter,
+  deadlineChanges,
+  diplomasBetween,
+  extreme,
+  isEvictionProcedure,
+  monthsBeforeDeadline,
+  mostChanged,
+  rankByVersions,
+  summarizeSurvival,
+  tally,
+  yearsWithGrowthAbove,
+} from '@/lib/rentlaw/rentlaw'
 
 import {
   churnFrom,
-  continentFrom,
+  comparableFrom,
   cristasArticles,
+  cristasMethod,
+  cristasRevocations,
   diplomaVersions,
   mechanisms,
   realRent,
+  rentFlatRun,
   transitionDeadlines,
 } from './rent-law-data'
-
-export const rentLawPost = {
-  category: 'Economia',
-  title: 'Quase metade dos artigos da Lei Cristas ainda está em vigor. O núcleo caiu.',
-  summary:
-    'Lemos todas as versões de cada artigo da lei das rendas desde 1966. Dos 64 artigos que a Lei Cristas escreveu em 2012, 31 mantêm quase todo o texto, depois de oito anos de governos PS. Caíram os prazos, as renovações, a mora de dois meses e a passagem das rendas antigas ao regime novo. A proposta do Governo que está no Parlamento volta a mexer em quase tudo o que caiu.',
-  date: '14 de novembro de 2026',
-  dataPeriod: '1948–2026',
-  byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
-  image: {
-    alt: 'Ilustração de uma página de lei com 64 parágrafos: 30 continuam a teal, os outros foram riscados a coral',
-    src: '/images/publicacoes/lei-das-rendas/lei-cristas.svg',
-  },
-  slug: '/publicacoes/lei-das-rendas',
-  tabs: ['dados', 'metodo'] as const,
-}
 
 function requireValue<T>(value: T | undefined | null, label: string): T {
   if (value === undefined || value === null) throw new Error(`Valor em falta: ${label}`)
   return value
 }
 
-/** Data de referência do artigo (estado da lei e da proposta no Parlamento). */
-export const today = '2026-11-14'
 export const cristas = 'Lei n.º 31/2012, de 14/08'
+export const lei79 = 'Lei n.º 79/2014, de 19/12'
 
 export const survival = summarizeSurvival(cristasArticles)
+const rewritten = survival.byStatus.alterado + survival.byStatus['muito alterado']
+
+export const rentLawPost = {
+  category: 'Economia',
+  title: 'Quase metade dos artigos da Lei Cristas mantém o texto de 2012. O núcleo caiu.',
+  summary: `Fomos buscar todas as versões dos artigos da lei das rendas no Código Civil, no RAU e no NRAU, desde 1966. Dos ${survival.total} artigos que a Lei Cristas escreveu em 2012, ${survival.surviving} mantêm quase todo o texto, depois de oito anos de governos PS. Mas caíram o fim do prazo mínimo, as renovações sem mínimo, o despejo com dois meses de rendas em atraso e a passagem das rendas antigas ao regime novo. A proposta do Governo que está no Parlamento volta a mexer em quase tudo o que caiu.`,
+  date: '14 de novembro de 2026',
+  dataPeriod: '1948–2026',
+  byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
+  image: {
+    alt: `Ilustração de uma página de lei com ${survival.total} parágrafos: ${survival.surviving} continuam a verde-azulado, ${rewritten} foram reescritos (a coral) e ${survival.byStatus.revogado} revogados (a cinzento)`,
+    src: '/images/publicacoes/lei-das-rendas/lei-cristas.svg',
+  },
+  slug: '/publicacoes/lei-das-rendas',
+  tabs: ['dados', 'metodo'] as const,
+}
+
+/** Data de referência do artigo (estado da lei e da proposta no Parlamento). */
+export const today = '2026-11-14'
+
 export const changersOf = (diploma: string) => survival.firstChangers.find((row) => row.diploma === diploma)?.count ?? 0
+
+/** Os 19 artigos do procedimento especial de despejo, entre os que a Lei Cristas escreveu. */
+export const evictionArticles = cristasArticles.filter(isEvictionProcedure).length
+/** Artigos inteiros revogados pela Lei 31/2012 e quantos continuam revogados. */
+export const revocations = {
+  total: cristasRevocations.length,
+  stillRevoked: cristasRevocations.filter((row) => row.stillRevoked).length,
+}
+/** Dos artigos mudados primeiro pela Lei 79/2014, quantos voltaram a ser mudados depois. */
+export const changedAgain79 = changedAgainAfter(cristasArticles, lei79)
+/** Os artigos mais vezes mudados desde 2012 (os das rendas antigas). */
+export const mostChangedArticles = mostChanged(cristasArticles, 2)
+/** O art. 1083.º: quase todo o texto igual, regra da mora mudada. */
+export const article1083 = requireValue(
+  cristasArticles.find((row) => row.host === 'Código Civil' && row.article === 'Artigo 1083.º'),
+  'art. 1083.º',
+)
 
 export const mechanismStatus = tally(mechanisms.map((mechanism) => mechanism.status))
 export const proposalStatus = tally(mechanisms.map((mechanism) => mechanism.pl103Status))
@@ -46,21 +82,44 @@ export const reverted = mechanisms.filter((mechanism) => mechanism.status !== 'e
 export const revertedTouched = reverted.filter((mechanism) => mechanism.pl103Status !== 'não mexe')
 
 const rentAt = (year: number) => requireValue(realRent.find((row) => row.year === year), `renda real ${year}`)
+const trough = extreme(realRent, 'min', comparableFrom)
 
 export const rentFigures = {
   peak: extreme(realRent, 'max'),
-  trough: extreme(realRent, 'min', continentFrom),
+  trough,
   first: realRent[0]!,
   last: realRent.at(-1)!,
   at: rentAt,
   change: (from: number, to: number) => changeBetween(realRent, from, to),
+  /** Anos da queda (desde 1976) com inflação acima de 20%. */
+  highInflationYears: yearsWithGrowthAbove(realRent, 20, comparableFrom, trough.year),
+  flatRun: rentFlatRun,
 }
+
+/** Período das leis pequenas dos anos dos governos de António Costa, no gráfico das versões. */
+export const recentChurnYears = { from: 2017, to: 2023 } as const
 
 export const churn = {
   from: churnFrom,
   diplomas: diplomaVersions.length,
   versions: diplomaVersions.reduce((sum, row) => sum + row.total, 0),
+  rectifications: diplomasBetween(diplomaVersions, churnFrom, diplomaVersions.at(-1)!.year).rectifications,
+  recent: diplomasBetween(diplomaVersions, recentChurnYears.from, recentChurnYears.to),
+  cristasRank: rankByVersions(diplomaVersions, cristas),
   of: (diploma: string) => requireValue(diplomaVersions.find((row) => row.diploma === diploma), diploma),
+}
+
+/** Quantas leis adiaram a passagem das rendas antigas e se uma acabou com ela. */
+export const deadlineSteps = deadlineChanges(transitionDeadlines)
+
+/** Sensibilidade da comparação de textos: o mesmo limiar de 97% para todos os artigos. */
+const singleChanged = cristasMethod.singleThreshold.firstChangers.reduce((sum, row) => sum + row.count, 0)
+const single79 = cristasMethod.singleThreshold.firstChangers.find((row) => row.diploma === lei79)?.count ?? 0
+export const sensitivity = {
+  same: cristasMethod.singleThreshold.same,
+  changed: singleChanged,
+  lei79: single79,
+  recent: singleChanged - single79,
 }
 
 export const postponements = monthsBeforeDeadline(transitionDeadlines)
@@ -147,6 +206,42 @@ export const rentLawSources = [
     label: 'Lisboa para Pessoas (Lusa), «Nova lei do arrendamento: o que pode mudar?» (7 de outubro de 2026), votação na generalidade',
     url: 'https://lisboaparapessoas.pt/2026/10/07/nova-lei-arrendamento-habitacao/',
   },
+  {
+    label: 'Observador, «O que muda na lei das rendas» (2 de outubro de 2014): a revisão de 2014 é uma proposta do Governo aprovada em Conselho de Ministros',
+    url: 'https://observador.pt/2014/10/02/o-que-muda-na-lei-das-rendas/',
+  },
+  {
+    label: 'Governo de Portugal, tomada de posse do XXI Governo Constitucional (26 de novembro de 2015)',
+    url: 'https://portugal.gov.pt/gc21/comunicacao/intervencoes/20151126-pm-posse',
+  },
+  {
+    label: 'Governo de Portugal, tomada de posse do XXIV Governo Constitucional (2 de abril de 2024)',
+    url: 'https://portugal.gov.pt/en/gc24/communication/news/luis-montenegros-government-took-office',
+  },
+  {
+    label: 'Renascença, Francisco Sarsfield Cabral, «O colapso do arrendamento» (9 de agosto de 2016)',
+    url: 'https://rr.pt/artigo/francisco-sarsfield-cabral/2016/08/09/o-colapso-do-arrendamento/60940/',
+  },
+  {
+    label: 'Diário da República, Declaração de Retificação n.º 59-A/2012, de 12 de outubro (retifica a Lei n.º 31/2012)',
+    url: 'https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/59-a-2012-406279',
+  },
+  {
+    label: 'Imojuris (Vida Imobiliária), «Revisão do regime do arrendamento urbano já deu entrada no parlamento» (21 de agosto de 2026)',
+    url: 'https://imojuris.vidaimobiliaria.com/actualidade/noticias/Revisao-do-regime-do-arrendamento-urbano-ja-deu-en/',
+  },
+  {
+    label: 'DECO Proteste, «Arrendamento: revisão da lei prevê fim do limite às rendas e agiliza despejos» (1 de outubro de 2026)',
+    url: 'https://www.deco.proteste.pt/dinheiro/arrendamento/noticias/arrendamento-revisao-lei-preve-fim-limite-rendas-agiliza-despejos',
+  },
+  {
+    label: 'DECO Proteste, «Arrendamento: o que pode mudar nas rendas e nos despejos» (1 de outubro de 2026)',
+    url: 'https://www.deco.proteste.pt/dinheiro/arrendamento/noticias/que-pode-mudar-com-revisao-lei-arrendamento',
+  },
+  {
+    label: 'KPMG, «Alterações propostas ao regime do arrendamento urbano»',
+    url: 'https://kpmg.com/pt/pt/insights/law-updates/alteracoes-propostas-ao-regime-do-arrendamento-urbano.html',
+  },
 ] as const
 
 export const rentLawDownloads = [
@@ -156,4 +251,5 @@ export const rentLawDownloads = [
   { label: 'Renda real (IPC das rendas e IPC total), 1948–2025', href: '/data/lei-das-rendas/renda-real-1948-2025.csv' },
   { label: 'Coeficientes de atualização das rendas, 1982–2027', href: '/data/lei-das-rendas/coeficientes-atualizacao-rendas-1982-2027.csv' },
   { label: 'Diplomas da linha do tempo, 1948–2026', href: '/data/lei-das-rendas/diplomas-1948-2026.csv' },
+  { label: 'Lei Cristas: os 15 artigos revogados em 2012', href: '/data/lei-das-rendas/lei-cristas-revogacoes.csv' },
 ] as const

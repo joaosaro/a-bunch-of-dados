@@ -48,6 +48,68 @@ export function summarizeSurvival(articles: readonly SurvivalInput[]): SurvivalS
   }
 }
 
+export type ArticleRef = { host: string; article: string }
+
+/** Artigos do procedimento especial de despejo que a Lei 31/2012 acrescentou ao NRAU (15.º-A a 15.º-S). */
+export function isEvictionProcedure({ host, article }: ArticleRef): boolean {
+  return host === 'NRAU' && /^Artigo 15\.º-[A-Z]+$/.test(article)
+}
+
+export type ChangeHistory = ArticleRef & { firstChangedBy: string | null; lastChangedBy: string | null; changes: number }
+
+/** Dos artigos que `diploma` mudou primeiro, quantos voltaram a ser mudados depois por outra lei. */
+export function changedAgainAfter(articles: readonly ChangeHistory[], diploma: string): { first: number; again: number } {
+  const first = articles.filter((article) => article.firstChangedBy === diploma)
+  return { first: first.length, again: first.filter((article) => article.lastChangedBy !== diploma).length }
+}
+
+/** Os artigos mais vezes mudados, do mais para o menos; inclui todos os que empatam com o último. */
+export function mostChanged<T extends ChangeHistory>(articles: readonly T[], limit: number): T[] {
+  const sorted = [...articles].sort((a, b) => b.changes - a.changes)
+  const cut = sorted[limit - 1]?.changes ?? 0
+  return sorted.filter((article, index) => index < limit || article.changes === cut).filter((article) => article.changes > 0)
+}
+
+export type DiplomaCount = { diploma: string; year: number; total: number }
+
+// Como a PGDL os escreve: «Retificação n.º 7/2019», «Rect. n.º 24/2006», «Declaração de 30/11 de 1990».
+const rectification = /^(Retifica|Rectifica|Rect\.|Declaração)/
+
+/** Retificações e declarações: corrigem o texto de outro diploma, não são leis novas. */
+export function isRectification(diploma: string): boolean {
+  return rectification.test(diploma)
+}
+
+/** Diplomas entre dois anos (inclusive): quantos, quantos são retificações e que anos ficaram sem nenhum. */
+export function diplomasBetween(rows: readonly DiplomaCount[], from: number, to: number) {
+  const inRange = rows.filter((row) => row.year >= from && row.year <= to)
+  const years = new Set(inRange.map((row) => row.year))
+  const emptyYears: number[] = []
+  for (let year = from; year <= to; year += 1) if (!years.has(year)) emptyYears.push(year)
+  return { total: inRange.length, rectifications: inRange.filter((row) => isRectification(row.diploma)).length, emptyYears }
+}
+
+/** Posição de um diploma pelo número de versões que escreveu (1 = o que escreveu mais). */
+export function rankByVersions(rows: readonly DiplomaCount[], diploma: string): number {
+  const own = rows.find((row) => row.diploma === diploma)
+  if (!own) throw new Error(`Diploma em falta: ${diploma}`)
+  return rows.filter((row) => row.total > own.total).length + 1
+}
+
+export type IndexYear = { year: number; cpi: number }
+
+/** Anos entre `from` e `to` em que o índice subiu mais de `threshold` % face ao ano anterior. */
+export function yearsWithGrowthAbove(series: readonly IndexYear[], threshold: number, from: number, to: number): number[] {
+  const byYear = new Map(series.map((point) => [point.year, point.cpi]))
+  const years: number[] = []
+  for (let year = from; year <= to; year += 1) {
+    const current = byYear.get(year)
+    const previous = byYear.get(year - 1)
+    if (current !== undefined && previous !== undefined && (current / previous - 1) * 100 > threshold) years.push(year)
+  }
+  return years
+}
+
 export type UnitCell<T> = T & { column: number; row: number; group: number }
 
 /**
@@ -114,6 +176,12 @@ export function monthsBeforeDeadline(steps: readonly DeadlineStep[]): ReadonlyAr
     if (!previous) return { date: step.date, months: null }
     return { date: step.date, months: monthsBetween(step.date, previous) }
   })
+}
+
+/** Quantas leis empurraram o prazo (adiaram ou suspenderam) e se uma acabou com ele. O primeiro passo é o prazo original. */
+export function deadlineChanges(steps: readonly DeadlineStep[]): { postponed: number; ended: boolean } {
+  const later = steps.slice(1)
+  return { postponed: later.filter((step) => step.kind !== 'nunca').length, ended: later.some((step) => step.kind === 'nunca') }
 }
 
 /** Meses inteiros de `from` até `to` (datas ISO). */

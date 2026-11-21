@@ -4,7 +4,7 @@ import { formatNumber } from './format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
-export type RealRentYear = { year: number; realRent: number; continent: boolean }
+export type RealRentYear = { year: number; realRent: number; comparable: boolean }
 export type LawMark = { year: number; label: string; short: string; key?: boolean }
 
 type Point = RealRentYear & { date: Date }
@@ -13,19 +13,19 @@ const index = (value: number) => formatNumber(value, { maximumFractionDigits: 0 
 const toDate = (year: number) => new Date(Date.UTC(year, 6, 1))
 
 /**
- * Renda real (IPC das rendas ÷ IPC total, 2025 = 100), com as leis marcadas no tempo. Antes de `continentFrom` o
- * índice tem outra base, de cobertura mais restrita: fica a tracejado e a cinzento.
+ * Renda real (IPC das rendas ÷ IPC total, 2025 = 100), com as leis marcadas no tempo. Antes de `comparableFrom` o
+ * índice tem outra base (1948 = 100), de cobertura que o INE não documenta: fica a tracejado e a cinzento.
  */
 export function createRealRentPlotOptions(
   series: readonly RealRentYear[],
   laws: readonly LawMark[],
-  continentFrom: number,
+  comparableFrom: number,
   { width, compact }: ChartSize,
 ): Plot.PlotOptions {
   const narrow = width < 560
   const points: Point[] = series.map((row) => ({ ...row, date: toDate(row.year) }))
-  const before = points.filter((point) => point.year <= continentFrom)
-  const after = points.filter((point) => point.year >= continentFrom)
+  const before = points.filter((point) => point.year <= comparableFrom)
+  const after = points.filter((point) => point.year >= comparableFrom)
   const shown = laws.filter((law) => !narrow || law.key)
   const yMax = 200
   // Etiquetas das leis em três filas acima dos dados (o máximo da série fica abaixo de 160). A fila de cima fica para
@@ -96,7 +96,7 @@ export function createRealRentPlotOptions(
             [
               String(point.year),
               `Renda real: ${index(point.realRent)} (2025 = 100)`,
-              ...(point.continent ? [] : ['Índice anterior a 1976, de cobertura mais restrita']),
+              ...(point.comparable ? [] : ['Base de 1948, de cobertura não documentada']),
             ].join('\n'),
         }),
       ),

@@ -1,0 +1,168 @@
+# Mapa de números: lei-das-rendas (parte 1) — versão 3
+
+Cada número, data, citação e atribuição do `rascunho.md` (versão 2), com o ID do `dossier.md`. Arredondamentos
+assinalados. Na coluna «Na página», **dados** quer dizer que o valor vem de `article-data.ts`, `rent-law-data.ts` ou
+`lib/rentlaw`, e **JSX** que hoje está escrito à mão e tem de passar a vir dos dados na etapa 4. **Novo** é um valor que a
+página ainda não mostra.
+
+## Título, resumo, imagem e contador
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| Título | «Quase metade dos artigos… mantém o texto de 2012» | N17 (48,4%), N5 | texto | 31/64 |
+| Título | «O núcleo caiu» | N27, A1 | texto | 10 de 14 regras |
+| Resumo | Código Civil, RAU e NRAU, desde 1966 | N56 | texto | |
+| Resumo | 64 artigos; 31 | N1, N5 | dados | |
+| Resumo | «oito anos de governos PS» | N64 | texto | 8 anos e 4 meses |
+| Resumo | fim do prazo mínimo; renovações sem mínimo; dois meses de rendas em atraso | N29, N30, N31 | texto | |
+| Resumo | «volta a mexer em quase tudo o que caiu» | N28 | texto | 8 de 10 |
+| Período dos dados | 1948–2026 | N41, N65 | `dataPeriod` | |
+| Imagem, texto alternativo | 64 / 31 / 29 / 4 | N1, N5, N8 + N9, N10 | JSX (`image.alt`) | |
+| Legenda da imagem | 64 artigos | N1 | dados | |
+| Contador | 31 de 64 | N5, N1 | dados | |
+| Contador | «90% ou mais» | N60 | JSX | `cristasMethod.similar` |
+| Contador | dois artigos (35.º e 36.º do NRAU), cinco e quatro vezes | N75 | novo | `cristasArticles` (máximo de `changes`) |
+
+## Abertura
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| §1 | 2012; governo de Passos Coelho; troika | N76 | texto | |
+| §1 | «em 2018», «calamidade social» | N63 | texto | debate de 20/06/2018 |
+| §1 | «Entre 2015 e 2024 houve oito anos de governos PS» | N64 | texto | |
+| §1 | Observador, 2024; «ao longo dos Governos socialistas» | E1, F16 | texto | citação só da parte final |
+| §2 | Código Civil de 1966; «agosto de 2026» | N56, N65 | texto | |
+| Personagens | 1978; 60 anos em 2012 | fio B (D. Amélia) | texto | fictícia |
+
+## 1. O que sobrou
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| Texto | 64 artigos | N1 | dados | |
+| Texto | 19 do procedimento de despejo | N2 | JSX | contar em `cristasArticles` (15.º-x do NRAU) |
+| Texto | revogou 15 | N3 | JSX | `cristasRevocations.length` |
+| Texto | «terceira maior revisão desde 1990», medida pelo número de artigos | N18, N19, N20 | JSX | ordem em `diplomaVersions` |
+| Texto | «Catorze anos depois» | 2012 → 2026 | texto | |
+| Quiz 1, pergunta | 64; 90% | N1, N60 | dados / JSX | |
+| Quiz 1, opções | 10 / 20 / 30 / 40 | — | texto | opções, não factos |
+| Quiz 1, resposta | 31; 19; 12; 10% | N5, N6, N7, N60 | dados | |
+| V1, título | 31 dos 64; 90% | N5, N1, N60 | dados | |
+| V1, descrição | 64; 19; 12; 10% | N1, N6, N7 | dados | |
+| V1, legenda | 15 revogações | N3 | JSX | |
+| V1, legenda | art. 1083.º, 93%; de 2 para 3 meses | N73, N31 | JSX | |
+| V1, rótulos | 31 / 23 / 6 / 4 | N5, N8, N9, N10 | dados | |
+| Texto | «Quase metade» | N17 | texto | |
+| Texto | 45; 18 | N11, N12 | dados | |
+| Texto | Lei 79/2014, proposta do mesmo Governo PSD/CDS, dezembro de 2014 | N67 | texto | |
+| Texto | onze desses 18; 2017 a 2023; entre eles o 35.º e o 36.º do NRAU | N84, N75 | novo | `changedAgainAfter`, `mostChanged` |
+| Texto | 27; 14; 9; 4 | N16, N13, N14, N15 | dados | |
+| Texto | purga (uma vez, um mês); atrasos repetidos; habitação própria | N24 | texto | |
+| Texto | procedimento especial de despejo, criado para despejar sem ação em tribunal | N86 | texto | |
+| Texto | 2023; quatro artigos revogados | N10 | JSX | `survival.byStatus.revogado` |
+| Texto | 14 artigos do regime de 2006 | N4 | JSX | `cristasRevocations` ainda revogados |
+
+## 2. Regra a regra
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| Texto | 14 regras; quatro; sete; três | N23, N24, N25, N26 | dados | por extenso no início da frase |
+| V2 | «n de 14 regras» | N23 | dados | |
+| V2, cartões | antes / 2012 / depois / proposta | N29–N33, N28 | dados (`mechanisms`) | |
+| Texto | 2019; 1 ano; 5 de 2006 | N29 | JSX | ler de `mechanisms` |
+| Texto | mínimo de 3 anos | N30 | JSX | idem |
+| Texto | 2019; 3 anos de contrato | N33 | JSX | idem |
+| Texto | 2 meses em 2012; 3 meses em 2017 | N31 | JSX | idem |
+| Texto | «ao fim de cinco anos» | N34 | texto | |
+
+## 3. O prazo que nunca chegou
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| Texto | março de 2013; agregado abaixo de cinco salários mínimos anuais; cinco anos | fio B, N34 | texto | caso fictício |
+| V3, título | três leis adiaram; a quarta acabou | N40 | JSX → dados | contar em `transitionDeadlines` |
+| V3, barras | 01/03/2018, 01/03/2021, 01/03/2023 | N34–N36, fio B | dados | |
+| Texto | 8 anos, quando faltavam 8 meses | N35, N37 | dados (meses) / JSX (anos) | |
+| Texto | 10 anos, quando faltavam 11 meses | N36, N38 | dados / JSX | |
+| Texto | suspensão quando faltavam 8 meses | N39, N83 | dados | |
+| Texto | outubro de 2023, não transitam | N40 | texto | |
+| Texto | 65 anos ou mais; coeficiente anual | N25 (mecanismo «idosos») | texto | |
+| Texto | maio de 2026; 65 anos; rendimentos baixos; 10 anos de 2017; confiança | N66, N35 | texto | |
+
+## 4. E antes de 2012?
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| Texto | 1978 | fio B | texto | |
+| Texto | «Há quem atribua a Salazar» | E2, F21 | texto | |
+| Texto | 1.ª República; de dez em dez anos | N72 | texto | |
+| Texto | Lei 2030, 1948; Lisboa e Porto | E2, F14, F13 | texto | |
+| Texto | DL 445/74, setembro de 1974 | E2, F13 | texto | |
+| Texto | Lei 46/85: todos os anos, todas as rendas de habitação | N80 | texto | |
+| Texto | 120 dias | N68 | texto | |
+| Texto | 2023; julho de 2024; DL 43/2024; sem número oficial de casos | N69 | texto | |
+| Quiz 2, opções | 1976–1985 / 2008–2014 / 2012–2019 | N45, N77, N49 | texto | só 1976–1985 caiu |
+| Quiz 2, resposta | 1976; 1985 | N43, N44 | dados | |
+| Quiz 2, resposta | inflação acima de 20% em seis desses anos | N51 | novo | contar a partir de `realRent.cpi` |
+| Quiz 2, resposta | 62% | N45 | dados | arredondado de −62,2% |
+| Quiz 2, resposta | 11% | N49 | dados | arredondado de +11,1% |
+| V4, título | 1976; 1985; 62%; 2025 | N43–N45, N50 | dados | |
+| V4, descrição | 1973: 155; 1985: 53; 62%; 2025: 100 | N42, N44, N45, N50 | dados | arredondados |
+| V4, legenda | 2025 = 100; base de 1948 antes de 1976 | ressalva do IPC | dados (`continentFrom`) | |
+| V4, legenda | de 1979 a 1983; 6,7% | N85 | JSX → dados | `rentFlatRun` |
+| Texto | 1973; 155 | N42 | dados | arredondado de 154,8 |
+| Texto | 141 em 1976; 53 em 1985 | N43, N44 | dados | arredondados de 141,3 e 53,4 |
+| Texto | «até meados dos anos 90» | N78 | texto | 86 em 1995 |
+| Texto | 84 em 2006; 86 em 2011 | N47, N48 | dados | arredondados de 83,8 e 85,7 |
+| Texto | 11% entre 2012 e 2019 | N49 | dados | |
+| Texto | 100 em 2025; abaixo de 1976 | N50, N43 | dados | |
+| V5, descrição | 1990–2023; 25 diplomas, retificações incluídas; 657 versões; terceira | N21, N18 | dados / JSX («terceira») | |
+| Texto | 79 versões | N18 | dados | |
+| Texto | onze diplomas (dois deles retificações) entre 2017 e 2023; só 2021 sem nenhum | N22 | novo | contar em `diplomaVersions` |
+
+## 5. O que está no Parlamento
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| Texto | 12 de agosto de 2026; NRAU, Código Civil, Código de Processo Civil e regime das obras; 30 de setembro; votos por partido | N65 | texto | reconfirmar antes de publicar |
+| Texto | 10 regras; 8 | N27, N28 | dados | |
+| Texto | mora de 2 meses; renovações sem mínimo; regra dos 3 anos | N31, N30, N33 | JSX | ler de `mechanisms` |
+| Texto | aviso de 5 para 3 anos | N32 | JSX | idem |
+| Texto | limite de 2%; caução; contratos de outubro de 2018 a outubro de 2023 | N70, N71 | texto | sem exceções (ressalva) |
+| Texto | 74 anos; 65 anos ou mais; coeficiente | fio B, N28 | texto | |
+| Texto | menos de 65 anos; sem incapacidade ≥ 60%; sem acordo; contrato de cinco anos; mesma renda + coeficiente | N82 | texto | reconfirmar no texto da PL |
+| Texto | 65+ sem rendimentos baixos: renda anual até 1/15 do valor patrimonial da casa | N28, N87 | texto | |
+| Texto | cônjuge com menos de 65 anos; sem acordo; contrato de cinco anos; incapacidade ≥ 60% | N81 | texto | reconfirmar no texto da PL |
+
+## 6. E tu?
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| V6 | 7 regras; 7 / 7 / 3 / 6 diferentes | N74 | dados | |
+| V6, valores | prazos, avisos, mora, caução, +2% | N29–N33, N70, N71 | dados (`newContractRules`) | |
+
+## Em resumo
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| 1.º ponto | 64; 31; 90%; 45; 18; 2014; 27 | N1, N5, N60, N11, N12, N67, N16 | dados | |
+| 2.º ponto | 10 das 14; fim do prazo mínimo; renovações sem mínimo; mora de dois meses; adiada três vezes; 2023 | N27, N23, N29–N31, N40 | dados / JSX | |
+| 3.º ponto | 8 dessas 10 | N28, N27 | dados | |
+
+## Dados e Método
+| Onde | Como aparece | ID | Na página | Nota |
+|---|---|---|---|---|
+| Dados, tabela 1 | 64 | N1 | dados | |
+| Dados, tabela 2 | 14 regras | N23 | JSX («Catorze») | passar a dados |
+| Dados, tabela 5 | base de 1948; coluna «Base desde 1976» | ressalva do IPC | JSX | |
+| Dados, tabela 6 | até 1991; renda livre a partir de 1986 | `coeficientes-…csv` | JSX | |
+| Dados, tabela 7 | 15 artigos revogados | N3, N4 | nova | `lei-cristas-revogacoes.csv` |
+| Dados, texto | 14 de novembro de 2026 | `CONSULTED` | JSX | |
+| Método | 1022.º a 1120.º; 11 versões; 437 artigos | N56, N62 | JSX (437) | `cristasMethod.articlesDownloaded` |
+| Método | 21 sem versão de 2012; 16 do despejo; art. 21.º | N58 | JSX | |
+| Método | arts. 2.º, 4.º e 5.º; 64 | N1 | dados | |
+| Método | 90%; 50% a 90%; menos de 50% | N60 | JSX | `cristasMethod` |
+| Método | 43; 93,5% a 100%; mediana 100% | N57, N59 | JSX | `cristasMethod.officialVsPgdl` |
+| Método | retificação de outubro de 2012, 59-A/2012 | N79 | texto | «que atribuímos» |
+| Método | 21; 97% | N58, N60 | JSX | `cristasMethod.changedBelow` |
+| Método | sensibilidade: 31 de 64; 45 → 43; 18 → 15; 27 → 28 | N61 | novo | `cristasMethod.singleThreshold` |
+| Método | 14 regras; 4; 7; 3 | N23–N26 | dados | |
+| Método | 12 de agosto de 2026 | N65 | texto | |
+| Método | desde 1990; 1974, 1985; 2006 | N21 | dados (`churnFrom`) | |
+| Método | bases 1948, 1976, 1983, 1991, 1997, 2002, 2008, 2012, 2025 | ressalva do IPC, F11 | texto | |
+| Método | antes de 1976, base de 1948 sem cobertura documentada | ressalva do IPC | dados (`continentFrom`) | |
+| Método | de 1979 a 1983; 6,7% | N85 | JSX → dados | `rentFlatRun` |
+| Método | março de 2013; 65 anos; 5 / 8 / 10 anos | fio B, N34–N36 | texto | |
+| Método | suspensão «no ano de 2022 ou, se posterior, após publicação» | N83 | texto | citação |
+| Método | 1910–1985 | N72, F13–F15 | texto | |
+| Fontes | 14 e 21 de novembro de 2026 | `CONSULTED`; secção 9 | JSX | |
