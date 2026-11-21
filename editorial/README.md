@@ -1,0 +1,41 @@
+# Redação
+
+Trabalho editorial dos artigos do A Bunch of Dados: pautas, dossiers, rascunhos e revisões. Nada desta pasta é publicado no site.
+
+O fluxo completo, da pauta ao PR, está na skill `.claude/skills/artigo-e2e/SKILL.md`. Para começar, pede ao Claude Code um artigo novo ("quero um artigo sobre…") ou para continuar um artigo em curso.
+
+## Uma pasta por artigo
+
+```
+editorial/<slug>/
+  estado.md          ← em que etapa está, decisões, pendentes
+  pauta.md           ← pergunta do leitor e ângulos
+  dossier.md         ← investigação (formato dossier v1)
+  rascunho.md        ← texto do artigo antes de ir para o código
+  mapa-numeros.md    ← cada número do texto → ID do dossier
+  revisao-1.md       ← relatório do editor (revisao-2.md, se houver segunda volta)
+```
+
+Os dados e o código não ficam aqui: o script vai para `scripts/build-<slug>.py` e os CSV para `apps/web/public/data/<slug>/`. O dossier aponta para eles.
+
+Os modelos estão em `_modelo/`.
+
+## Etapas
+
+| Etapa | Paragem? |
+|---|---|
+| 0. Pauta | ⏸ o editor escolhe o ângulo |
+| 1. Investigação | ⏸ o editor aprova os achados |
+| 2. Rascunho | |
+| 3. Revisão (agente separado) | |
+| 4. Implementação | |
+| 5. Verificação final | |
+| 6. Publicação | ⏸ o editor diz "publica" |
+| 7. Arquivo | |
+
+## Artigos
+
+Artigos feitos com este fluxo. Os anteriores a 21 de novembro de 2026 não têm pasta aqui.
+
+| Slug | Publicado | Fontes principais | Próxima atualização dos dados |
+|---|---|---|---|

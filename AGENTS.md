@@ -8,3 +8,9 @@
 - Prioritise comprehension, restrained colour, responsive layouts, accessible names/descriptions, keyboard-safe controls, and a table or text alternative when exact values matter.
 - Avoid decorative complexity, colour-only distinctions, giant chart configurations, and competing chart libraries without a concrete need.
 
+
+# Editorial workflow
+
+- New articles follow the end-to-end workflow in `.claude/skills/artigo-e2e/SKILL.md`: brief, research, draft, independent review, implementation, final checks, publication.
+- Editorial working files (brief, dossier, draft, review reports, status) live in `editorial/<slug>/`; see `editorial/README.md`. They are never published.
+- Numbers shown on an article page come from the article's data modules and `lib/` functions, never from literals typed in JSX.

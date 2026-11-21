@@ -1,0 +1,120 @@
+---
+name: artigo-e2e
+description: Produzir um artigo do A Bunch of Dados de ponta a ponta neste repositório — da pauta ao PR — encadeando analista-dados, jornalista-redator e editor-economico, com pontos de paragem para o editor. Usar quando o utilizador pede um artigo novo, quer continuar um artigo em curso ou pergunta em que ponto está um artigo.
+---
+
+# Artigo de ponta a ponta
+
+Esta skill **só organiza o trabalho**: decide a ordem, onde ficam os ficheiros e quando parar para o editor (o João). As regras de conteúdo estão noutras skills e não se repetem aqui:
+
+| Etapa | Quem faz | O quê |
+|---|---|---|
+| Investigação | `analista-dados` | Dossier v1, dados, contas |
+| Escrita | `jornalista-redator` | Título, estrutura, fio B, escolha das visualizações, texto |
+| Revisão | `editor-economico` | Verificação de factos, raciocínio, PT-PT, legibilidade |
+| Implementação | esta skill + `AGENTS.md` | Página Next.js, gráficos, testes |
+
+Se uma destas skills não estiver disponível na sessão, para e diz ao utilizador qual falta. Não improvises a etapa dela.
+
+## Onde fica cada coisa
+
+O repositório já tem convenções; o dossier aponta para elas em vez de criar pastas paralelas.
+
+| O quê | Onde |
+|---|---|
+| Estado, pauta, dossier, rascunho, mapa de números, revisões | `editorial/<slug>/` (ver `editorial/README.md`) |
+| Código que vai buscar e calcula os dados | `scripts/build-<slug>.py` |
+| CSV para download | `apps/web/public/data/<slug>/*.csv` |
+| Dados para a página (gerados pelo script) | `apps/web/src/app/(public)/publicacoes/<slug>/*-data.ts` |
+| Lógica de domínio e testes | `apps/web/src/lib/<domínio>/` |
+| Criadores de gráficos | `apps/web/src/lib/charts/create-*.ts` |
+| Página, separadores Dados e Método, imagem social | `apps/web/src/app/(public)/publicacoes/<slug>/` |
+| Registo do artigo | `apps/web/src/app/(public)/content.ts` |
+
+O `<slug>` é curto, em português e sem acentos (ex.: `casa-em-anos-de-salario`). Escolhe-o na etapa 0 e não o mudes depois.
+
+## O ficheiro de estado
+
+Cada artigo tem `editorial/<slug>/estado.md` (modelo em `editorial/_modelo/estado.md`). É ele que permite parar e continuar noutra sessão.
+
+- **Ao começar ou retomar:** lê o `estado.md` e continua da etapa indicada. Se o utilizador disser "continua o artigo da habitação", procura em `editorial/*/estado.md`.
+- **Ao fechar cada etapa:** atualiza a etapa, as decisões tomadas e o que está pendente.
+- Decisões do editor ficam escritas no estado com a data. Não voltes a perguntar o que já está decidido.
+
+## Fluxo
+
+```
+0. Pauta          → ⏸ o editor escolhe o ângulo
+1. Investigação   → ⏸ o editor aprova os achados
+2. Rascunho
+3. Revisão        (agente separado; até 2 voltas)
+4. Implementação
+5. Verificação final
+6. Publicação     → ⏸ o editor diz "publica"
+7. Arquivo
+```
+
+Só há três paragens. Entre elas, trabalha sem pedir confirmação. Se o utilizador disser que está ausente, para nas paragens e deixa no estado o que precisa de decidir.
+
+### 0. Pauta
+1. Cria `editorial/<slug>/` a partir de `editorial/_modelo/`.
+2. Preenche `pauta.md`: o tema, a pergunta do leitor, 2–3 ângulos possíveis (cada um com a pergunta, o equívoco provável e os dados que seriam precisos) e se já existem dados no repositório que sirvam (`apps/web/public/data/`, `scripts/`).
+3. Uma pesquisa rápida para confirmar que os dados existem é permitida; a investigação a sério é na etapa 1.
+4. **⏸ Paragem 1:** apresenta os ângulos e pergunta qual seguir. Regista a escolha no estado.
+
+### 1. Investigação
+1. Usa a skill `analista-dados` com o ângulo escolhido.
+2. Adaptações a este repositório:
+   - o código vai para `scripts/build-<slug>.py`, no estilo dos existentes: só biblioteca padrão, opção `--cache DIR`, docstring com *Inputs* e *Outputs*, constante `CONSULTED` com a data de consulta;
+   - o script escreve os CSV em `apps/web/public/data/<slug>/` (cada linha com a fonte) e o `*-data.ts` da página;
+   - corre-o com `python3 -I scripts/build-<slug>.py --cache <pasta temporária>`;
+   - o dossier fica em `editorial/<slug>/dossier.md`; nas secções de dados e código aponta para os caminhos acima em vez de criar `dados/` e `codigo/`.
+3. **⏸ Paragem 2:** mostra ao editor o essencial do dossier — a pergunta, o veredito de cada equívoco, o achado principal e os secundários, e "o que os dados não permitem dizer". Pergunta se aprova ou o que quer mudar. Se o achado principal for fraco, é agora que se muda de ângulo (volta à etapa 0 ou 1).
+
+### 2. Rascunho
+1. Usa a skill `jornalista-redator` com o dossier aprovado.
+2. A entrega **não é um artifact**. Neste repositório, o redator produz em `editorial/<slug>/`:
+   - `rascunho.md` — título, subtítulo e o texto completo do artigo, com cada visualização marcada no sítio certo (`[V1: SalaryDrawIt — formato, pergunta que responde, título do gráfico]`), e o texto dos separadores Dados e Método;
+   - `mapa-numeros.md` — cada número do texto e dos gráficos com o ID do dossier.
+3. Escrever primeiro em markdown é de propósito: corrigir texto é barato, corrigir texto já dentro de componentes React não é.
+
+### 3. Revisão
+1. Corre a `editor-economico` num **agente separado** (sub-agente), que não viu a escrita. Dá-lhe apenas os caminhos de `rascunho.md`, `dossier.md` e `mapa-numeros.md`, e a instrução de escrever o relatório em `editorial/<slug>/revisao-<n>.md`.
+2. Encaminha cada correção para quem a deve fazer:
+   - número errado **no dossier** → volta à etapa 1 (corrige o script e o dossier; outros artigos podem usar os mesmos dados);
+   - número **no rascunho** diferente do dossier, ou facto fora do dossier → etapa 2;
+   - língua e legibilidade → etapa 2.
+3. Depois das correções, nova revisão (`revisao-2.md`). Se o veredito ainda for *Precisa de revisão profunda* ao fim de **2 voltas**, para e expõe o problema ao editor em vez de continuar.
+4. Com *Pronto a publicar* ou *Publicar com correções* (já aplicadas), segue.
+
+### 4. Implementação
+Segue o `AGENTS.md` e os artigos existentes como modelo (o mais completo é `casa-em-anos-de-salario`). Em resumo:
+- `article-data.ts` com o objeto do artigo: `category`, `title`, `summary`, `date`, `dataPeriod`, `byline` (`{ ai: 'Claude Code, com o modelo <modelo>', editor: 'João Saro' }`), `image`, `slug`, `tabs: ['dados', 'metodo']`, fontes e downloads;
+- lógica de domínio em `lib/<domínio>/`, com testes que batem com os CSV publicados;
+- gráficos em `lib/charts/create-*.ts` (Observable Plot; D3 só para formatos à medida), com adaptadores React finos;
+- `page.tsx` com o texto do rascunho aprovado; `dados/page.tsx` com tabelas e `DownloadList`; `metodo/page.tsx` com a caixa "Como fizemos isto"; `opengraph-image.tsx`;
+- regista o artigo em `content.ts` (`allPosts`, `recentPosts`; `highlightPost` só se o editor pedir).
+
+**Regra dos números:** os números da página vêm dos dados (`article-data.ts` e funções de `lib/`), nunca escritos à mão no JSX. Assim, se os dados mudarem, a página muda com eles.
+
+O texto da página é o do rascunho aprovado. Se precisares de mudar uma frase durante a implementação, muda primeiro o `rascunho.md`; se a mudança tocar num número ou num facto, volta à etapa 3.
+
+### 5. Verificação final
+Nada passa à publicação sem isto, e o resultado fica no estado:
+1. `npm run test --workspace @a-bunch-of-dados/web`, `npm run lint`, `npm run typecheck`, `npm run build` — todos sem erros.
+2. Abre a página com `npm run dev`: o artigo e os separadores Dados e Método carregam, todos os gráficos aparecem, e funciona em largura de telemóvel (360 px).
+3. Compara a página com o `rascunho.md` e o `mapa-numeros.md`: cada número visível bate com o dossier.
+4. Requisitos de publicação (`docs/editorial/publication-gate.md`): título, resumo, conclusão, período dos dados, uma categoria, visualização principal e pelo menos uma fonte.
+5. Cada gráfico tem nome acessível e uma tabela ou texto alternativo; nada depende só da cor.
+
+### 6. Publicação
+1. **⏸ Paragem 3:** resume ao editor o que vai ser publicado (título, resumo, visualizações, o veredito da revisão) e pergunta se pode publicar.
+2. Com o "sim": cria o ramo `joaosaro/<slug>` (se ainda não existir), faz commit com uma mensagem no estilo dos anteriores (o que o artigo mostra e uma lista das peças técnicas) e prepara o PR. Fazer push e abrir o PR só com autorização explícita do editor.
+3. Quem faz o merge é o editor. O deploy segue a configuração Vercel do projeto.
+
+### 7. Arquivo
+1. No `estado.md`: etapa `publicado`, data e ligação do PR.
+2. Acrescenta uma linha à tabela de `editorial/README.md` com o slug, a data, as fontes principais e quando sai a próxima atualização dos dados (ex.: "INE, Quadros de Pessoal — próxima publicação prevista em …").
+
+## Atualizar um artigo publicado
+Quando as fontes publicam dados novos ou revistos: atualiza `CONSULTED` e corre o script de novo, compara os CSV antigos e novos, atualiza o dossier e passa pelas etapas 3–6 só com o que mudou. Se o achado principal mudar, trata-o como um artigo novo a partir da etapa 1. A página indica a data da atualização.
