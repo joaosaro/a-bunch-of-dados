@@ -3,17 +3,18 @@ import { affordabilityPost } from './publicacoes/casa-em-anos-de-salario/article
 import { featuredPost } from './publicacoes/golos-mundiais/article-data'
 import { topScorersPost } from './publicacoes/melhores-marcadores-mundiais/article-data'
 import { housingPost } from './publicacoes/preco-das-casas/article-data'
+import { rentLawPost } from './publicacoes/lei-das-rendas/article-data'
 import { wagesPost } from './publicacoes/salario-minimo-mediana-media/article-data'
 import { percentilesPost } from './publicacoes/percentis-salarios-rendimento/article-data'
 
-export { affordabilityPost, basketPost, featuredPost, housingPost, percentilesPost, topScorersPost, wagesPost }
+export { affordabilityPost, basketPost, featuredPost, housingPost, percentilesPost, rentLawPost, topScorersPost, wagesPost }
 
 /** Artigo em destaque na primeira página. */
-export const highlightPost = affordabilityPost
+export const highlightPost = rentLawPost
 
-export const allPosts = [affordabilityPost, basketPost, housingPost, wagesPost, percentilesPost, topScorersPost, featuredPost]
+export const allPosts = [rentLawPost, affordabilityPost, basketPost, housingPost, wagesPost, percentilesPost, topScorersPost, featuredPost]
 
-export const recentPosts = [basketPost, housingPost, percentilesPost, wagesPost]
+export const recentPosts = [affordabilityPost, basketPost, housingPost, percentilesPost]
 
 export const categories = [
   { name: 'Economia', slug: 'economia' },

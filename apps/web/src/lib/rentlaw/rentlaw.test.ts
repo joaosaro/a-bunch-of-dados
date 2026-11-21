@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+
+import {
+  cristasArticles,
+  mechanisms,
+  realRent,
+  transitionDeadlines,
+} from '../../app/(public)/publicacoes/lei-das-rendas/rent-law-data'
+import {
+  changeBetween,
+  extreme,
+  lastYearAtOrAbove,
+  layoutUnits,
+  monthsBeforeDeadline,
+  monthsBetween,
+  summarizeSurvival,
+  tally,
+} from './rentlaw'
+
+const csv = (name: string) =>
+  readFileSync(new URL(`../../../public/data/lei-das-rendas/${name}`, import.meta.url), 'utf-8')
+    .trim()
+    .split('\n')
+    .slice(1)
+
+test('summarizes which Lei Cristas texts survive', () => {
+  const summary = summarizeSurvival([
+    { status: 'igual', firstChangedBy: null },
+    { status: 'igual', firstChangedBy: 'Lei B' },
+    { status: 'alterado', firstChangedBy: 'Lei A' },
+    { status: 'alterado', firstChangedBy: 'Lei B' },
+  ])
+  assert.equal(summary.total, 4)
+  assert.equal(summary.surviving, 2)
+  assert.equal(summary.changed, 3)
+  assert.equal(summary.untouched, 1)
+  assert.deepEqual(summary.firstChangers, [
+    { diploma: 'Lei B', count: 2 },
+    { diploma: 'Lei A', count: 1 },
+  ])
+})
+
+test('the generated Lei Cristas data matches the downloadable CSV', () => {
+  const rows = csv('lei-cristas-artigos.csv')
+  assert.equal(rows.length, cristasArticles.length)
+  const summary = summarizeSurvival(cristasArticles)
+  // Contagens do artigo (texto oficial de 2012 contra o de hoje, scripts/build-lei-das-rendas.py).
+  assert.equal(summary.total, 64)
+  assert.equal(summary.surviving, 31)
+  assert.equal(summary.changed, 45)
+  assert.equal(summary.byStatus.revogado, 4)
+  assert.deepEqual(
+    summary.firstChangers.map((row) => [row.diploma, row.count]),
+    [
+      ['Lei n.º 79/2014, de 19/12', 18],
+      ['Lei n.º 56/2023, de 06/10', 14],
+      ['Lei n.º 13/2019, de 12/02', 9],
+      ['Lei n.º 43/2017, de 14/06', 4],
+    ],
+  )
+})
+
+test('lays out unit charts block by block', () => {
+  const { cells, rows } = layoutUnits([[{ id: 'a' }, { id: 'b' }, { id: 'c' }], [{ id: 'd' }]], 2)
+  assert.equal(rows, 2)
+  assert.deepEqual(
+    cells.map(({ id, group, column, row }) => [id, group, column, row]),
+    [
+      ['a', 0, 0, 0],
+      ['b', 0, 1, 0],
+      ['c', 0, 0, 1],
+      ['d', 1, 0, 0],
+    ],
+  )
+})
+
+test('measures the real rent series', () => {
+  const series = [
+    { year: 2000, realRent: 80 },
+    { year: 2001, realRent: 100 },
+    { year: 2002, realRent: 60 },
+  ]
+  assert.equal(changeBetween(series, 2000, 2001), 25)
+  assert.equal(extreme(series, 'max').year, 2001)
+  assert.equal(extreme(series, 'min', 2000, 2001).year, 2000)
+  assert.equal(lastYearAtOrAbove(series, 90, 2002), 2001)
+  assert.throws(() => changeBetween(series, 1999, 2001))
+})
+
+test('the real rent series matches the CSV and the article figures', () => {
+  const rows = csv('renda-real-1948-2025.csv')
+  assert.equal(rows.length, realRent.length)
+  assert.equal(realRent.at(-1)?.realRent, 100)
+  const peak = extreme(realRent, 'max')
+  assert.equal(peak.year, 1973)
+  const trough = extreme(realRent, 'min', 1976)
+  assert.equal(trough.year, 1985)
+  assert.ok(Math.abs(changeBetween(realRent, 1976, 1985) - -62.2) < 0.2)
+})
+
+test('counts mechanisms by status', () => {
+  assert.deepEqual(tally(['a', 'b', 'a']), { a: 2, b: 1 })
+  const statuses = tally(mechanisms.map((mechanism) => mechanism.status))
+  assert.equal(statuses['em vigor'] + statuses.revertido + statuses['revertido em parte'], mechanisms.length)
+})
+
+test('counts months between dates and before each deadline', () => {
+  assert.equal(monthsBetween('2017-06-14', '2018-03-01'), 8)
+  assert.equal(monthsBetween('2020-03-31', '2021-03-01'), 11)
+  const steps = monthsBeforeDeadline(transitionDeadlines)
+  assert.equal(steps.length, transitionDeadlines.length - 1)
+  assert.ok(steps.slice(0, 3).every((step) => step.months !== null && step.months > 0))
+})

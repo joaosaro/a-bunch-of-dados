@@ -1,0 +1,218 @@
+.characters {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin: 24px 0;
+}
+
+.character {
+  background: var(--surface, #f5f2eb);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+}
+
+.character strong {
+  font-size: 1.05rem;
+}
+
+.character span {
+  color: var(--muted, #68707a);
+  line-height: 1.45;
+}
+
+/* A Lei Cristas, regra a regra */
+.mechanisms {
+  background: var(--panel, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--ink, #202124) 10%, transparent);
+  border-radius: 8px;
+  margin: 34px 0;
+  overflow: hidden;
+}
+
+.mechanismsHeader {
+  border-bottom: 1px solid var(--line, #e1ddd4);
+  padding: 18px 18px 6px;
+}
+
+.mechanismsHeader h3 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+.mechanismsHeader p {
+  color: var(--muted, #68707a);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.mechanismsCount {
+  font-size: 0.9rem;
+}
+
+.mechanismList {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mechanismCard {
+  border-bottom: 1px solid var(--line, #e1ddd4);
+  padding: 16px 18px;
+}
+
+.mechanismCard:last-child {
+  border-bottom: 0;
+}
+
+.mechanismTitle {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  justify-content: space-between;
+}
+
+.mechanismTitle h4 {
+  font-size: 1.02rem;
+  margin: 0;
+}
+
+.chip {
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.chipKept {
+  color: var(--teal-strong, #1f5a54);
+}
+
+.chipPartly {
+  color: #8a4b12;
+}
+
+.chipReverted {
+  color: #a8392a;
+}
+
+.mechanismSteps {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  margin: 12px 0 0;
+}
+
+.mechanismSteps div {
+  border-left: 3px solid var(--line, #e1ddd4);
+  padding-left: 10px;
+}
+
+.mechanismSteps .stepCristas {
+  border-left-color: var(--teal, #2b756e);
+}
+
+.mechanismSteps dt {
+  color: var(--muted, #68707a);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.mechanismSteps dd {
+  line-height: 1.45;
+  margin: 2px 0 0;
+}
+
+.proposalNote,
+.mechanismSource {
+  color: var(--muted, #68707a);
+  font-size: 0.86rem;
+}
+
+.mechanismSource {
+  margin: 10px 0 0;
+}
+
+/* E tu? */
+.contractBox {
+  background: var(--surface, #f5f2eb);
+  border-radius: 8px;
+  margin: 34px 0;
+  padding: 18px;
+}
+
+.contractBox h3 {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.15rem, 3vw, 1.45rem);
+  font-weight: 500;
+  margin: 4px 0 12px;
+}
+
+.contractSummary {
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.contractRules {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.contractRules div {
+  background: var(--panel, #ffffff);
+  border-left: 4px solid transparent;
+  border-radius: 6px;
+  display: grid;
+  gap: 4px 16px;
+  grid-template-columns: minmax(150px, 0.8fr) 2fr;
+  padding: 10px 12px;
+}
+
+.contractRules .contractChanged {
+  border-left-color: var(--coral, #d75f4b);
+}
+
+.contractRules dt {
+  font-weight: 700;
+}
+
+.contractRules dd {
+  line-height: 1.45;
+  margin: 0;
+}
+
+.contractBadge {
+  border: 1px solid var(--coral, #d75f4b);
+  border-radius: 999px;
+  color: #a8392a;
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-left: 8px;
+  padding: 0 8px;
+}
+
+.contractNote {
+  color: var(--muted, #68707a);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+
+@media (max-width: 560px) {
+  .contractRules div {
+    grid-template-columns: 1fr;
+  }
+}

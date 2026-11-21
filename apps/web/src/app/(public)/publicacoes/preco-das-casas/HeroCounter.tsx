@@ -12,12 +12,15 @@ type HeroCounterProps = {
   suffix?: string
   label: string
   source?: string
+  /** Casas decimais do número (1 por omissão). */
+  fractionDigits?: number
 }
 
 const duration = 1400
 
 /** Contador que sobe até ao valor quando entra no ecrã. Sem animação com movimento reduzido. */
-export function HeroCounter({ value, prefix = '', suffix = '', label, source }: HeroCounterProps) {
+export function HeroCounter({ value, prefix = '', suffix = '', label, source, fractionDigits = 1 }: HeroCounterProps) {
+  const digits = { minimumFractionDigits: fractionDigits, maximumFractionDigits: fractionDigits }
   const [shown, setShown] = useState(value)
   const ref = useRef<HTMLParagraphElement>(null)
 
@@ -52,13 +55,13 @@ export function HeroCounter({ value, prefix = '', suffix = '', label, source }: 
     <div className={styles.heroNumber}>
       <p aria-hidden="true" className={styles.heroNumberValue} ref={ref}>
         {prefix}
-        {formatNumber(shown, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+        {formatNumber(shown, digits)}
         {suffix}
       </p>
       <p className={styles.heroNumberLabel}>
         <span className={styles.srOnly}>
           {prefix}
-          {formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+          {formatNumber(value, digits)}
           {suffix}:{' '}
         </span>
         {label}

@@ -1,0 +1,115 @@
+import * as Plot from '@observablehq/plot'
+
+import { formatNumber } from './format'
+import { chartColors, chartMargins } from './theme'
+import type { ChartSize } from './types'
+
+export type RealRentYear = { year: number; realRent: number; continent: boolean }
+export type LawMark = { year: number; label: string; short: string; key?: boolean }
+
+type Point = RealRentYear & { date: Date }
+
+const index = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
+const toDate = (year: number) => new Date(Date.UTC(year, 6, 1))
+
+/**
+ * Renda real (IPC das rendas ÷ IPC total, 2025 = 100), com as leis marcadas no tempo. Antes de `continentFrom` o
+ * índice tem outra base, de cobertura mais restrita: fica a tracejado e a cinzento.
+ */
+export function createRealRentPlotOptions(
+  series: readonly RealRentYear[],
+  laws: readonly LawMark[],
+  continentFrom: number,
+  { width, compact }: ChartSize,
+): Plot.PlotOptions {
+  const narrow = width < 560
+  const points: Point[] = series.map((row) => ({ ...row, date: toDate(row.year) }))
+  const before = points.filter((point) => point.year <= continentFrom)
+  const after = points.filter((point) => point.year >= continentFrom)
+  const shown = laws.filter((law) => !narrow || law.key)
+  const yMax = 200
+  // Etiquetas das leis em três filas acima dos dados (o máximo da série fica abaixo de 160). A fila de cima fica para
+  // a lei logo a seguir ao pico, para não tocar na etiqueta do pico.
+  const lawLabels = shown.map((law, position) => ({ ...law, date: toDate(law.year), y: yMax - ((position + 1) % 3) * 12 - 4 }))
+  const [firstLabel, ...otherLabels] = lawLabels
+  const peak = points.reduce((best, point) => (point.realRent > best.realRent ? point : best))
+  const trough = after.reduce((best, point) => (point.realRent < best.realRent ? point : best))
+  const last = points.at(-1)!
+  const labelled = [
+    { ...peak, text: `${peak.year}: ${index(peak.realRent)}`, anchor: 'bottom' as const },
+    { ...trough, text: `${trough.year}: ${index(trough.realRent)}`, anchor: 'top' as const },
+    { ...last, text: `${last.year}: ${index(last.realRent)}`, anchor: 'bottom' as const },
+  ]
+
+  const marks: Plot.Markish[] = [
+    Plot.gridY({ stroke: chartColors.grid }),
+    Plot.ruleY([0], { stroke: chartColors.muted }),
+    Plot.ruleY([100], { stroke: chartColors.muted, strokeDasharray: '3,3' }),
+    Plot.ruleX(lawLabels, { x: 'date', y1: 0, y2: (law: (typeof lawLabels)[number]) => law.y - 10, stroke: chartColors.grid, strokeWidth: 1 }),
+    ...[
+      { labels: firstLabel ? [firstLabel] : [], anchor: 'start' as const },
+      { labels: otherLabels, anchor: 'middle' as const },
+    ].map(({ labels, anchor }) =>
+      Plot.text(labels, {
+        x: 'date',
+        y: 'y',
+        text: (law: (typeof lawLabels)[number]) => (narrow ? law.short : law.label),
+        textAnchor: anchor,
+        fill: chartColors.muted,
+        fontSize: 11,
+      }),
+    ),
+    Plot.lineY(before, { x: 'date', y: 'realRent', stroke: chartColors.muted, strokeWidth: 2, strokeDasharray: '4,3' }),
+    Plot.lineY(after, { x: 'date', y: 'realRent', stroke: chartColors.primary, strokeWidth: 2.5 }),
+    Plot.dot(labelled, { x: 'date', y: 'realRent', r: 4.5, fill: chartColors.comparison, stroke: 'var(--panel, #fff)', strokeWidth: 2 }),
+    ...labelled.map((point) =>
+      Plot.text([point], {
+        x: 'date',
+        y: 'realRent',
+        text: 'text',
+        lineAnchor: point.anchor,
+        dy: point.anchor === 'bottom' ? -10 : 10,
+        textAnchor: point === labelled[2] ? 'end' : 'middle',
+        fill: chartColors.text,
+        fontWeight: 700,
+      }),
+    ),
+    Plot.text([{ date: toDate(series[0]!.year), value: 100 }], {
+      x: 'date',
+      y: 'value',
+      text: () => 'Nível de 2025',
+      dy: -8,
+      textAnchor: 'start',
+      fill: chartColors.muted,
+      fontSize: 11,
+    }),
+  ]
+
+  if (!compact) {
+    marks.push(
+      Plot.tip(
+        points,
+        Plot.pointerX({
+          x: 'date',
+          y: 'realRent',
+          title: (point: Point) =>
+            [
+              String(point.year),
+              `Renda real: ${index(point.realRent)} (2025 = 100)`,
+              ...(point.continent ? [] : ['Índice anterior a 1976, de cobertura mais restrita']),
+            ].join('\n'),
+        }),
+      ),
+    )
+  }
+
+  return {
+    width,
+    height: compact ? 280 : narrow ? 340 : 400,
+    ...chartMargins(width),
+    marginRight: narrow ? 24 : 40,
+    x: { label: null, ticks: narrow ? 5 : 10, tickFormat: (value: Date) => String(value.getUTCFullYear()) },
+    y: { domain: [0, yMax], label: 'Renda real, 2025 = 100', ticks: [0, 50, 100, 150] },
+    marks,
+  }
+}
