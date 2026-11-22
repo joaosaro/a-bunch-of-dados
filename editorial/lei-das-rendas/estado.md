@@ -20,12 +20,15 @@ As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a pági
 - 2026-11-21 — Parâmetros legais no texto (prazos de 1, 3, 5, 8 e 10 anos, mora de 2 e 3 meses, 120 dias, idades, 60%, 1/15) ficam escritos no JSX, com ID no mapa: são regras de leis publicadas e não mudam com os dados. Exceção à regra dos números aceite pelo editor.
 - 2026-11-21 — O artigo menciona na secção 5 o acordo escrito PSD–Chega (N89), numa frase.
 - 2026-11-21 — Atrasos repetidos passam a «caiu em parte» (aviso obrigatório da Lei 13/2019): 3 / 4 / 7 hoje, 11 de 14 caíram no todo ou em parte, a proposta mexe em 9 dessas 11.
+- 2026-11-22 — Limiares do método (90%, 50%, 97%) e data de consulta («14 de novembro de 2026», em seis legendas e notas) ficam escritos no JSX, como os parâmetros legais. Exceção à regra dos números aceite pelo editor; se os dados forem atualizados, mudar a data de consulta à mão nesses sítios.
+- 2026-11-22 — A skill passa a ter modelos por etapa. Sem Fable por agora: a revisão independente (modelo diferente do que escreveu o rascunho, Opus) é feita com Sonnet, esforço alto. As etapas anteriores desta sessão correram em Opus.
 - 2026-11-22 — O artigo diz logo no início que é o primeiro de três (nota de abertura antes do primeiro parágrafo); o título não muda.
 - 2026-11-21 — Notas antigas em `docs/lei-das-rendas-investigacao.md` ficam, com aviso no topo (parte 1 no dossier; o resto serve as partes 2 e 3) e as correções do dossier assinaladas.
 
 ## Pendente
-- **F27 e F28 (acordo PSD–Chega):** só houve leitura automática; ler as duas notícias diretamente (ou o texto do acordo) antes de publicar (revisão 3, correções ao dossier, 8).
+- **Etapa 3 (revisão independente):** `revisao-4.md`, completa, com Sonnet, em agente separado — a correr.
 - **Etapa 5:** falta só `npm run build` (com o `next dev` parado). O resto foi refeito a 2026-11-22 (ver histórico).
+- **Paragem 3, a decidir:** a data do artigo está «21 de novembro de 2026» (`article-data.ts`) e a nota final diz «fontes reconferidas a 21 de novembro»; a publicação já será depois. Se passar de 21/11, voltar a ver o estado da PL 103/XVII (N65).
 
 ## Histórico
 | Data | Etapa | Nota |
@@ -60,6 +63,7 @@ As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a pági
 | 2026-11-22 | — | Reposta a secção «Verificação final», cortada por engano numa edição de 2026-11-21 (já no commit `bef7c6c`) |
 | 2026-11-22 | 2 e 4 | Pedido do editor: nota de abertura «Este é o primeiro de três artigos sobre a lei das rendas…», primeiro no rascunho e depois na página (`seriesNote`). Sem factos novos |
 | 2026-11-22 | 5. Verificação | A 360 px (Playwright, Chromium, toque emulado): V3 em todos os estados (frases certas, sem contagem na suspensão nem depois de 2023), Dados (7 tabelas), Método; sem deslocamento horizontal. Corrigido: legendas das tabelas dos Dados cortadas no telemóvel (`captionFit`, só neste artigo; o mesmo padrão existe noutros artigos), «Lei n.º 43/2017» sem quebra de linha no V3, «1 versões» → «1 versão» na descrição acessível do V5. Números do texto do artigo e do Método conferidos contra o rascunho v4: todos batem (os que não estão no rascunho são dos gráficos, vindos dos CSV). Testes 107/107, lint e typecheck ok |
+| 2026-11-22 | 1. Investigação | F27 e F28 (acordo PSD–Chega, N89) lidas diretamente pelo editor: confirmado. Fecha a correção 8 da revisão 3 |
 
 ## Verificação final
 **Desatualizada:** feita antes das mudanças de V2, V3 e V4, das correções da revisão 3 e da nota de abertura (ver histórico); repetir na etapa 5. Desde então: testes 107/107, lint e typecheck ok; artigo, Dados e Método carregam no `next dev` (HTTP 200) e o texto novo está no HTML; V2 e abertura vistos a 360 px (Playwright).

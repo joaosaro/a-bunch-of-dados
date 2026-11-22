@@ -3,7 +3,7 @@
 Cada número, data, citação e atribuição do `rascunho.md` (versão 4), com o ID do `dossier.md`. Arredondamentos
 assinalados. Na coluna «Na página», **dados** quer dizer que o valor vem de `article-data.ts`, `rent-law-data.ts` ou
 `lib/rentlaw`, e **JSX** que está escrito à mão. Desde a etapa 4 (2026-11-21), só ficam no JSX os parâmetros legais
-(decisão do editor, 2026-11-21), os limiares do método (90%, 50%, 97%), as personagens e as datas de consulta; a coluna foi
+(decisão do editor, 2026-11-21), os limiares do método (90%, 50%, 97%), as personagens e as datas de consulta (decisão do editor, 2026-11-22); a coluna foi
 refeita a 2026-11-21 procurando cada valor no código da página. **Novo** é um valor que a página ainda não mostra.
 
 ## Título, resumo, imagem e contador
