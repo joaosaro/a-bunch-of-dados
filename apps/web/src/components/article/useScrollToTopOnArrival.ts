@@ -8,8 +8,13 @@ if (typeof window !== 'undefined') {
   })
 }
 
-// A document that is still loading restores scroll itself (reload, session restore).
-const HARD_LOAD_MS = 5_000
+// A reloaded or restored document restores scroll itself while it is still loading.
+const RESTORE_WINDOW_MS = 5_000
+
+function isRestoringDocument() {
+  const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  return performance.now() < RESTORE_WINDOW_MS && entry?.type !== undefined && entry.type !== 'navigate'
+}
 
 /**
  * Next.js only resets scroll when the first element of the new page is outside the viewport. Articles start
@@ -21,7 +26,7 @@ export function useScrollToTopOnArrival(key: string | undefined) {
     const wasTraversal = traversed
     traversed = false
 
-    if (wasTraversal || window.location.hash || performance.now() < HARD_LOAD_MS) return
+    if (wasTraversal || window.location.hash || isRestoringDocument()) return
 
     window.scrollTo(0, 0)
   }, [key])
