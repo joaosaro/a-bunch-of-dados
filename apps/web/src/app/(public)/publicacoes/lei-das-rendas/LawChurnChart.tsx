@@ -34,7 +34,7 @@ export function LawChurnChart() {
       title="Duas leis reescreveram o regime de raiz. A Lei Cristas foi a maior revisão desde então"
     >
       <PlotChart
-        aria-description={diplomaVersions.map((row) => `${row.diploma}: ${integer(row.total)} versões`).join('; ')}
+        aria-description={diplomaVersions.map((row) => `${row.diploma}: ${integer(row.total)} ${row.total === 1 ? 'versão' : 'versões'}`).join('; ')}
         aria-label={`Versões de artigos da lei das rendas escritas por cada diploma, de ${churn.from} a ${last.year}`}
         minHeight={300}
         options={options}

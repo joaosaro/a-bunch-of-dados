@@ -678,3 +678,23 @@ details[open] > .swingSummary::after {
     font-size: 0;
   }
 }
+
+/* Nota de abertura: diz que este é o primeiro artigo de uma série de três. Em itálico e mais pequena, como uma nota
+   da redação, para não se confundir com o primeiro parágrafo. */
+.seriesNote {
+  color: var(--muted, #68707a);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0 0 28px;
+}
+
+/* Tabelas dos Dados: a tabela tem pelo menos 620 px e desliza na horizontal; a legenda fazia parte dela e ficava
+   cortada no telemóvel. Com a largura visível do contentor como máximo, a legenda quebra linha e lê-se toda. */
+.captionFit {
+  container-type: inline-size;
+}
+
+.captionFit caption {
+  max-width: 100cqi;
+}

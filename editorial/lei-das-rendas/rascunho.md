@@ -86,6 +86,10 @@ Fonte: Lei n.º 31/2012 no Diário da República e versões atuais do Código Ci
 
 ---
 
+[Nota de abertura, discreta, antes do primeiro parágrafo (decisão do editor, 2026-11-22): «Este é o primeiro de três
+artigos sobre a lei das rendas. Hoje: o que sobrou da Lei Cristas. Depois: os tribunais e os despejos; por fim, as rendas
+antigas.»]
+
 A lei das rendas de 2012 tem nome de ministra. Assunção Cristas preparou-a no governo de Passos Coelho, no tempo da
 troika, e durante anos foi a culpada de serviço: em 2018, António Costa acusou-a de ter causado uma «calamidade social»
 [N63, N76]. Entre 2015 e 2024 houve oito anos de governos PS [N64] e uma série de leis sobre arrendamento. A ideia que

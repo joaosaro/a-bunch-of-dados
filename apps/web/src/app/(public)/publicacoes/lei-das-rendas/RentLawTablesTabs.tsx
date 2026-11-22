@@ -15,6 +15,7 @@ import {
   realRent,
   realRentBase,
 } from './rent-law-data'
+import local from './LeiRendas.module.css'
 import styles from '../../page.module.css'
 
 type TableKey = 'articles' | 'mechanisms' | 'diplomas' | 'versions' | 'rent' | 'coefficients' | 'revocations'
@@ -123,7 +124,7 @@ export function RentLawTablesTabs() {
         })}
       </div>
       <div aria-labelledby={`${id}-tab-${active}`} className={styles.tabPanel} id={panelId} role="tabpanel">
-        <div className={`${styles.tableWrap} ${styles.scrollTable}`} tabIndex={0}>
+        <div className={`${styles.tableWrap} ${styles.scrollTable} ${local.captionFit}`} tabIndex={0}>
           <table className={styles.dataTable}>
             <caption>{table.caption}</caption>
             <thead>

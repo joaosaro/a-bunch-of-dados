@@ -95,6 +95,10 @@ export default function LeiDasRendasPage() {
       </nav>
 
       <div className={styles.articleBody}>
+        <p className={local.seriesNote}>
+          Este é o primeiro de três artigos sobre a lei das rendas. Hoje: o que sobrou da Lei Cristas. Depois: os tribunais e
+          os despejos; por fim, as rendas antigas.
+        </p>
         <p>
           A lei das rendas de 2012 tem nome de ministra. Assunção Cristas preparou-a no governo de Passos Coelho, no tempo da
           troika, e durante anos foi a culpada de serviço: em 2018, António Costa{' '}

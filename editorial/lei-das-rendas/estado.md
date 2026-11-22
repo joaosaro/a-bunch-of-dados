@@ -3,7 +3,7 @@
 - **Slug:** lei-das-rendas
 - **Etapa atual:** ⏸ Paragem 3 — o editor diz «publica»
 - **Ramo:** joaosaro/lei-das-rendas
-- **Atualizado em:** 2026-11-21
+- **Atualizado em:** 2026-11-22
 
 O artigo foi investigado e implementado antes de existir este fluxo (dados consultados a 14 de novembro de 2026).
 As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a página está no commit `035ed35`.
@@ -20,11 +20,12 @@ As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a pági
 - 2026-11-21 — Parâmetros legais no texto (prazos de 1, 3, 5, 8 e 10 anos, mora de 2 e 3 meses, 120 dias, idades, 60%, 1/15) ficam escritos no JSX, com ID no mapa: são regras de leis publicadas e não mudam com os dados. Exceção à regra dos números aceite pelo editor.
 - 2026-11-21 — O artigo menciona na secção 5 o acordo escrito PSD–Chega (N89), numa frase.
 - 2026-11-21 — Atrasos repetidos passam a «caiu em parte» (aviso obrigatório da Lei 13/2019): 3 / 4 / 7 hoje, 11 de 14 caíram no todo ou em parte, a proposta mexe em 9 dessas 11.
+- 2026-11-22 — O artigo diz logo no início que é o primeiro de três (nota de abertura antes do primeiro parágrafo); o título não muda.
 - 2026-11-21 — Notas antigas em `docs/lei-das-rendas-investigacao.md` ficam, com aviso no topo (parte 1 no dossier; o resto serve as partes 2 e 3) e as correções do dossier assinaladas.
 
 ## Pendente
 - **F27 e F28 (acordo PSD–Chega):** só houve leitura automática; ler as duas notícias diretamente (ou o texto do acordo) antes de publicar (revisão 3, correções ao dossier, 8).
-- **Etapa 5:** repetir a verificação depois das mudanças de V2, V3 e V4: `npm run build` (com o `next dev` parado), números da página contra o mapa, e artigo, Dados e Método a 360 px.
+- **Etapa 5:** falta só `npm run build` (com o `next dev` parado). O resto foi refeito a 2026-11-22 (ver histórico).
 
 ## Histórico
 | Data | Etapa | Nota |
@@ -56,3 +57,22 @@ As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a pági
 | 2026-11-21 | 3. Revisão | `revisao-3.md` (volta parcial, agente separado, só o que mudou desde `1744b38`): **Publicar com correções**, 3 bloqueantes. Bloqueantes 2 e 3 eram só do rascunho (a página já não contava meses na suspensão e o download já dizia 1976–2025). Bloqueante 1 confirmado nas versões do art. 1083.º (n.º 6 da Lei 13/2019) |
 | 2026-11-21 | 1–4. Correções | Script: atrasos repetidos «revertido em parte»; dados gerados de novo (só muda essa linha; INE da cache de 21/11). Dossier: N24 = 3, N26 = 4, N27 = 11, N28 = 9 de 11, E1, A1, A4, N88 (artigos que a PL não mexe, com páginas), N43, ressalvas, restrição do V3. Página: V2 sem «Sem mudança neste passo», legenda e introdução revistas; V3 com frases do prazo («passaria», «vale o prazo da», «faltam», suspensão sem contagem), rótulo «prazo da…», sem o círculo pequeno; V4 com descrição sem 62/62%; texto da renda real; acordo PSD–Chega (quatro compromissos); F27 e F28; tabela 5 dos Dados; Método com as quatro posições (N88) e a contagem dos meses. Rascunho v4 e mapa v4 (coluna «Na página» refeita). Testes 107/107, lint e typecheck ok |
 | 2026-11-22 | 4. Implementação | Pedido do editor: espaçamentos do V2 em telemóvel com uma regra aberta. A ≤ 640 px, a parte aberta tem um filete por cima e 14 px de margem (antes colava-se ao texto de hoje) e 12 px entre versões; o fundo de hover só com rato (`@media (hover: hover)`), para não ficar preso na linha tocada. Visto a 360 px com toque emulado (Playwright) |
+| 2026-11-22 | — | Reposta a secção «Verificação final», cortada por engano numa edição de 2026-11-21 (já no commit `bef7c6c`) |
+| 2026-11-22 | 2 e 4 | Pedido do editor: nota de abertura «Este é o primeiro de três artigos sobre a lei das rendas…», primeiro no rascunho e depois na página (`seriesNote`). Sem factos novos |
+| 2026-11-22 | 5. Verificação | A 360 px (Playwright, Chromium, toque emulado): V3 em todos os estados (frases certas, sem contagem na suspensão nem depois de 2023), Dados (7 tabelas), Método; sem deslocamento horizontal. Corrigido: legendas das tabelas dos Dados cortadas no telemóvel (`captionFit`, só neste artigo; o mesmo padrão existe noutros artigos), «Lei n.º 43/2017» sem quebra de linha no V3, «1 versões» → «1 versão» na descrição acessível do V5. Números do texto do artigo e do Método conferidos contra o rascunho v4: todos batem (os que não estão no rascunho são dos gráficos, vindos dos CSV). Testes 107/107, lint e typecheck ok |
+
+## Verificação final
+**Desatualizada:** feita antes das mudanças de V2, V3 e V4, das correções da revisão 3 e da nota de abertura (ver histórico); repetir na etapa 5. Desde então: testes 107/107, lint e typecheck ok; artigo, Dados e Método carregam no `next dev` (HTTP 200) e o texto novo está no HTML; V2 e abertura vistos a 360 px (Playwright).
+
+2026-11-21 (primeira):
+1. `npm run test` 103/103 · `npm run lint` sem erros · `npm run typecheck` sem erros · `npm run build` ok (sem `next dev` a correr); as 6 rotas do artigo geram-se.
+2. **Revisão visual e 360 px: não feita** — esta sessão não tem browser. Falta abrir o artigo, Dados e Método com `npm run dev` e ver os gráficos a 360 px.
+3. Números: 45 frases com números conferidas no HTML gerado contra o rascunho v3 e o mapa (página, Método, Dados); todas batem. Sem resíduos («teal», «1978 a 1983», «Banco de Portugal», «quatro leis adiaram», «letra a letra», «do prédio», «supletivas»).
+4. Requisitos de publicação: título, resumo, conclusão («Em resumo»), período dos dados (1948–2026), uma categoria (Economia), visualização principal (V1) e fontes — ok.
+5. Acessibilidade: cada gráfico tem `aria-label`, descrição e legenda; tabelas no separador Dados (sete, com a nova); estados escritos, não só pela cor.
+
+**Decisões para o editor na Paragem 3:**
+- ~~Parâmetros legais no JSX~~ — ficam como estão (decisão do editor, 2026-11-21).
+- ~~`date` do artigo~~ — feito: 21 de novembro de 2026 (decisão do editor, 2026-11-21).
+- ~~Reconfirmar a PL 103/XVII~~ — feito a 2026-11-21: ainda em especialidade (N65); N81, N82, N87, N88 e o fim do limite de 2% sem exceções conferidos no texto da proposta. Voltar a ver o estado se a publicação passar de 21/11.
+- ~~Notas antigas em `docs/lei-das-rendas-investigacao.md`~~ — ficam, com aviso (decisão do editor, 2026-11-21).

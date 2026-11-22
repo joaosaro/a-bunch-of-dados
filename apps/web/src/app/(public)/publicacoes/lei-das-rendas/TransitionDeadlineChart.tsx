@@ -20,6 +20,8 @@ const lastMonth = monthsBetween(start, today)
 const lawStops = transitionDeadlines.map((step) => monthsBetween(start, step.date))
 const monthLabel = (month: number) => formatDate(isoDate(monthEndAfter(start, month)), { month: 'long', year: 'numeric' })
 const monthName = (month: number) => formatDate(isoDate(monthEndAfter(start, month)), { month: 'long' })
+/** «Lei n.º 12/2022» numa só linha: espaços inquebráveis à volta de «n.º» (só na apresentação). */
+const keepLawName = (text: string) => text.replace(/ n\.º /g, '\u00a0n.º\u00a0')
 // Posição de cada marca no trilho, compensando a largura do botão do slider (16 px).
 const tickLeft = (stop: number) => `calc(8px + (100% - 16px) * ${stop / lastMonth})`
 // Cronologia automática: um mês a cada 60 ms; em cada lei, uma pausa para dar tempo de ler a frase.
@@ -35,7 +37,7 @@ export function TransitionDeadlineChart() {
   const touched = useRef(false)
   const sliderRef = useRef<HTMLDivElement>(null)
   const asOf = monthEndAfter(start, month)
-  const status = useMemo(() => describeTransitionAt(transitionDeadlines, asOf), [asOf])
+  const status = useMemo(() => keepLawName(describeTransitionAt(transitionDeadlines, asOf)), [asOf])
   const inForce = transitionDeadlines[transitionStateAt(transitionDeadlines, asOf)?.index ?? 0]!
   const previousStop = [...lawStops].reverse().find((stop) => stop < month)
   const nextStop = lawStops.find((stop) => stop > month)
@@ -99,10 +101,10 @@ export function TransitionDeadlineChart() {
         <span>
           {monthName(month)} ·{' '}
           {inForce.kind === 'nunca'
-            ? `sem prazo desde a ${inForce.diploma}`
+            ? `sem prazo desde a ${keepLawName(inForce.diploma)}`
             : inForce.kind === 'suspenso'
-              ? `prazo suspenso pela ${inForce.diploma}`
-              : `prazo da ${inForce.diploma}`}
+              ? `prazo suspenso pela ${keepLawName(inForce.diploma)}`
+              : `prazo da ${keepLawName(inForce.diploma)}`}
         </span>
       </label>
       <input
