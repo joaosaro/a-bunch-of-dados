@@ -10,6 +10,7 @@ import { ARTICLE_TAB_LABELS, articleTabHref, type ArticleTab } from '@/lib/artic
 import { ReadingProgress } from './ReadingProgress'
 import { ReadingTime } from './ReadingTime'
 import { SectionLinks } from './SectionLinks'
+import { useScrollToTopOnArrival } from './useScrollToTopOnArrival'
 
 export type ArticleHeader = {
   category: string
@@ -28,6 +29,8 @@ export function ArticleShell({ headers, children }: { headers: Record<string, Ar
   const header = segment ? headers[segment] : undefined
   const activeTab = header?.tabs.find((tab) => tab === tabSegment)
   const isStory = activeTab === undefined
+
+  useScrollToTopOnArrival(segment)
 
   return (
     <main className={styles.page}>
