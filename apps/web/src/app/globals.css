@@ -1,0 +1,20 @@
+/*
+ * Minimal document reset. Browsers give <body> an 8px margin by default, which shows up as a white
+ * band around every page. Colours come from tokens.css; the background is repeated on <html> so
+ * overscroll and short pages show paper rather than white.
+ */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--color-background);
+}
+
+body {
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
