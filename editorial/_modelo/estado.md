@@ -12,9 +12,9 @@
 <!-- O que falta fazer ou decidir para avançar. -->
 
 ## Histórico
-| Data | Etapa | Nota |
-|---|---|---|
-| <data> | 0. Pauta | Pasta criada |
+| Data | Etapa | Modelo / esforço | Nota |
+|---|---|---|---|
+| <data> | 0. Pauta | Opus / médio | Pasta criada |
 
 ## Verificação final
 <!-- Preenchido na etapa 5: testes, lint, typecheck, build, revisão visual, números vs dossier, requisitos de publicação. -->
