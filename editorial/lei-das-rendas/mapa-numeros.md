@@ -16,7 +16,7 @@ refeita a 2026-11-21 procurando cada valor no código da página. **Novo** é um
 | Resumo | «oito anos de governos PS» | N64 | texto | 8 anos e 4 meses |
 | Resumo | fim do prazo mínimo; renovações sem mínimo; dois meses de rendas em atraso | N29, N30, N31 | texto | |
 | Resumo | «volta a mexer em quase tudo o que caiu» | N28 | texto | 9 de 11 |
-| Período dos dados | 1948–2026 | N41, N65 | `dataPeriod` | |
+| Período dos dados | 1948–2026 | `diplomas-1948-2026.csv`, N65 | `dataPeriod` | |
 | Imagem, texto alternativo | 64 / 31 / 29 / 4 | N1, N5, N8 + N9, N10 | dados | |
 | Legenda da imagem | 64 artigos | N1 | dados | |
 | Contador | 31 de 64 | N5, N1 | dados | |
@@ -83,7 +83,8 @@ refeita a 2026-11-21 procurando cada valor no código da página. **Novo** é um
 | Texto | 10 anos, quando faltavam 11 meses | N36, N38 | dados (meses) / JSX (anos, parâmetro legal) | |
 | Texto | suspensão quando faltavam 8 meses | N39, N83 | dados | |
 | Texto | outubro de 2023, não transitam | N40 | texto | |
-| Texto | 65 anos ou mais; coeficiente anual | N25 (mecanismo «idosos») | texto | |
+| Texto | 65 anos ou mais; só com acordo; coeficiente anual desde 2023 | N90 | texto | revisão 4 (B3) |
+| Texto e legenda do V3 | menos de 65 anos na resposta (março de 2013) | N91 | **novo** | revisão 4 (R15) |
 | Texto | maio de 2026; 65 anos; rendimentos baixos; 10 anos de 2017; confiança | N66, N35 | texto | |
 
 ## 4. E antes de 2012?
@@ -124,8 +125,8 @@ refeita a 2026-11-21 procurando cada valor no código da página. **Novo** é um
 | Texto | mora de 2 meses; renovações sem mínimo; regra dos 3 anos | N31, N30, N33 | JSX (parâmetro legal) | ler de `mechanisms` |
 | Texto | aviso de 5 para 3 anos | N32 | JSX (parâmetro legal) | idem |
 | Texto | limite de 2%; caução; contratos de outubro de 2018 a outubro de 2023 | N70, N71 | texto | sem exceções: conferido no texto da PL a 21/11 (ressalva) |
-| Texto | 74 anos; 65 anos ou mais; coeficiente | fio B, N28 | texto | |
-| Texto | menos de 65 anos; sem incapacidade ≥ 60%; sem acordo; contrato de cinco anos; mesma renda + coeficiente | N82 | texto | conferido no texto da PL a 21/11 |
+| Texto | 74 anos; 65 anos ou mais; coeficiente | fio B, N90 | texto | revisão 4 (B3) |
+| Texto | menos de 65 anos; sem incapacidade ≥ 60%; sem acordo; contrato de cinco anos; mesma renda + coeficiente | N82, N90 | texto | conferido no texto da PL a 21/11; «sem incapacidade ≥ 60%» em N90 |
 | Texto | 65+ sem rendimentos baixos: renda anual até 1/15 do valor patrimonial da casa | N28, N87 | texto | |
 | Texto | cônjuge com menos de 65 anos; sem acordo; contrato de cinco anos; incapacidade ≥ 60% | N81 | texto | conferido no texto da PL a 21/11 |
 

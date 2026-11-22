@@ -393,7 +393,7 @@ export function describeTransitionAt(steps: readonly NamedDeadlineStep[], asOf: 
   if (step.kind === 'suspenso')
     return state.changedThisMonth && before !== null
       ? `${month}: a ${step.diploma} suspende a contagem, quando ${remaining(before)} para o fim do prazo.`
-      : `${month}: a contagem do prazo está suspensa pela ${step.diploma}, sem data para recomeçar.`
+      : `${month}: a contagem do prazo está suspensa pela ${step.diploma}, por um tempo que a lei não fixa.`
   return state.changedThisMonth
     ? `${month}: a ${step.diploma} decide que estes contratos não passam ao regime novo. O prazo acaba sem nunca ter chegado.`
     : `${month}: já não há prazo. Desde a ${step.diploma}, o contrato da D. Amélia não passa ao regime novo.`

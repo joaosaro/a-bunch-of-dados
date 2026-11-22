@@ -57,9 +57,9 @@ Quase metade dos artigos da Lei Cristas mantém o texto de 2012. O núcleo caiu.
 
 ## Subtítulo (resumo)
 Fomos buscar todas as versões dos artigos da lei das rendas no Código Civil, no RAU e no NRAU, desde 1966. Dos 64
-artigos que a Lei Cristas escreveu em 2012, 31 mantêm quase todo o texto, depois de oito anos de governos PS. Mas caíram
-o fim do prazo mínimo, as renovações sem mínimo, o despejo com dois meses de rendas em atraso e a passagem das rendas
-antigas ao regime novo. A proposta do Governo que está no Parlamento volta a mexer em quase tudo o que caiu.
+artigos que a Lei Cristas escreveu em 2012, 31 mantêm quase todo o texto, depois de uma revisão do próprio Governo PSD/CDS
+em 2014 e de oito anos de governos PS. Mas caíram regras centrais: o fim do prazo mínimo, as renovações sem mínimo, a
+mora de dois meses e a passagem das rendas antigas ao regime novo. A proposta do Governo que está no Parlamento volta a mexer em quase tudo o que caiu.
 
 - Categoria: Economia · Período dos dados: 1948–2026 · Data: (data de publicação)
 - Assinatura: Claude Code, com o modelo Opus 5.5 · edição de João Saro
@@ -74,7 +74,7 @@ antigas ao regime novo. A proposta do Governo que está no Parlamento volta a me
 **31 de 64**
 artigos a que a Lei Cristas deu texto em 2012 mantêm hoje 90% ou mais desse texto. Os outros foram reescritos ou
 revogados; os dois que mais mudaram, ambos das rendas antigas (arts. 35.º e 36.º do NRAU), mudaram cinco e quatro vezes.
-Fonte: Lei n.º 31/2012 no Diário da República e versões atuais do Código Civil e do NRAU (PGDL). Cálculos nossos.
+Fonte: Lei n.º 31/2012 no Diário da República e versões atuais do Código Civil e do NRAU, na base de legislação da Procuradoria-Geral Distrital de Lisboa (PGDL). Cálculos nossos.
 
 ## Índice
 1. O que sobrou da Lei Cristas?
@@ -96,8 +96,9 @@ troika, e durante anos foi a culpada de serviço: em 2018, António Costa acusou
 ficou está num explicador do Observador, de 2024, segundo o qual muitos dos preceitos da Lei Cristas foram revogados
 «ao longo dos Governos socialistas» [E1].
 
-Revogados, quantos? Fomos buscar todas as versões de cada artigo da lei das rendas no Código Civil, no RAU e no NRAU,
-do Código Civil de 1966 à proposta que o Governo levou ao Parlamento em agosto de 2026 [N65]. Depois comparámos o texto
+Revogados, quantos? Poucos: dos 64 artigos que a Lei Cristas escreveu, só quatro foram revogados, todos em 2023 [N10].
+Mas uma lei também muda sem revogar artigos. Fomos buscar todas as versões de cada artigo da lei das rendas no Código
+Civil, no Regime do Arrendamento Urbano de 1990 (RAU) e no Novo Regime do Arrendamento Urbano de 2006 (NRAU), do Código Civil de 1966 à proposta que o Governo levou ao Parlamento em agosto de 2026 [N65]. Depois comparámos o texto
 de 2012 com o de hoje, palavra a palavra. A resposta tem duas partes. Uma surpreende. A outra explica porque é que a
 primeira não muda tanto como parece.
 
@@ -139,10 +140,10 @@ António Costa. O Mais Habitação (Lei n.º 56/2023) foi a primeira em 14 [N13]
 Lei n.º 13/2019 em 9 [N14]; e a Lei n.º 43/2017 em 4 [N15].
 
 Ficaram de pé algumas peças importantes: a regra de que o inquilino só trava um despejo pagando o que deve uma vez em
-cada contrato, e no prazo de um mês; o despejo por atrasos repetidos; e as condições para o senhorio pedir a casa para
-si ou para os filhos [N24]. O procedimento especial de despejo, que a Lei Cristas criou para despejar sem uma ação em
+cada contrato, e no prazo de um mês; e as condições para o senhorio pedir a casa para si ou para os filhos [N24]. O procedimento especial de despejo, que a Lei Cristas criou para despejar sem uma ação em
 tribunal, no Balcão Nacional do Arrendamento, também continua, embora o Mais Habitação tenha reescrito boa parte dele em
-2023 e revogado quatro dos seus artigos [N86, N10]. E ficou o que a Lei Cristas apagou: nenhum dos 14 artigos do regime
+2023 e revogado quatro dos seus artigos: desde então, o processo vai a tribunal logo que surja uma questão que um juiz
+tenha de decidir [N86, N10]. E ficou o que a Lei Cristas apagou: nenhum dos 14 artigos do regime
 de 2006 para atualizar as rendas antigas, que ela revogou, voltou [N4].
 
 Então a frase do Observador está certa? Está, mas incompleta [E1]. Contar artigos dá a mesma importância a uma regra de
@@ -179,17 +180,18 @@ regra; Proposta de Lei n.º 103/XVII.» Dados: `lei-cristas-mecanismos.csv`. [N2
 As nuances estão nos números. O prazo mínimo dos contratos, que a Lei Cristas eliminou, voltou em 2019, mas com 1 ano e
 não com os 5 de 2006 [N29]. As renovações voltaram a ter um mínimo de 3 anos [N30]. O senhorio continua a poder recusar a
 renovação com os avisos curtos de 2012, mas desde 2019 a primeira recusa só produz efeitos ao fim de 3 anos de contrato
-[N33]. A mora, ou seja, as rendas em atraso que permitem pôr fim ao contrato, desceu para 2 meses em 2012 e voltou aos
-3 meses em 2017 [N31].
+[N33]. A mora, ou seja, as rendas em atraso que permitem pôr fim ao contrato, desceu para 2 meses em 2012 e subiu para
+3 meses em 2017; em 2006 eram mais de 3 [N31].
 
 Para a Sónia, a diferença maior está numa linha: a dos contratos anteriores a 1990. A Lei Cristas deu-lhe a
-possibilidade de propor à D. Amélia uma renda nova e, ao fim de cinco anos, levar o contrato para o regime novo [N34].
+possibilidade de propor à D. Amélia uma renda nova e, ao fim de cinco anos, levar o contrato para o regime novo, o NRAU [N34].
 Esse ponto de chegada nunca chegou.
 
 ## 3. O prazo que nunca chegou
 
 Em março de 2013, a D. Amélia respondeu à carta da Sónia a dizer que o rendimento do seu agregado familiar estava abaixo
-de cinco salários mínimos anuais. Com isso, segundo a Lei Cristas, ficava cinco anos com a renda limitada e só depois o
+de cinco salários mínimos anuais. Ainda não tinha 65 anos, e é a idade na data da resposta que conta [N91]. Com isso,
+segundo a Lei Cristas, ficava cinco anos com a renda limitada e só depois o
 contrato passava ao regime novo [N34]. Quando é que isso aconteceu?
 
 [V3: TransitionDeadlineChart — slider temporal (pedido do editor, 2026-11-21). Gráfico em cima, com uma linha por lei; por
@@ -205,7 +207,7 @@ responde à carta da senhoria. Com a Lei n.º 31/2012, o contrato passaria ao re
 meses.» / «Junho de 2017: sai a Lei n.º 43/2017, quando faltam 8 meses para o fim do prazo. Novo prazo: março de 2021.» /
 «Abril de 2020: vale o prazo da Lei n.º 2/2020. Prazo em vigor: março de 2023. Faltam 34 meses.» / «Junho de 2022: a Lei
 n.º 12/2022 suspende a contagem, quando faltam 8 meses para o fim do prazo.» / de julho de 2022 a setembro de 2023, sem
-traço nem contagem: «Janeiro de 2023: a contagem do prazo está suspensa pela Lei n.º 12/2022, sem data para recomeçar.» /
+traço nem contagem: «Janeiro de 2023: a contagem do prazo está suspensa pela Lei n.º 12/2022, por um tempo que a lei não fixa.» /
 «Outubro de 2023: a Lei n.º 56/2023 decide que estes contratos não passam ao regime novo. O prazo acaba sem nunca ter
 chegado.» / daí em diante: «Novembro de 2026: já não há prazo. Desde a Lei n.º 56/2023, o contrato da D. Amélia não passa
 ao regime novo.» Pergunta: quando é
@@ -213,7 +215,8 @@ que o contrato da D. Amélia passou ao regime novo? Título: «O prazo que nunca
 rendas antigas ao regime novo e a quarta acabou com ela». Descrição: «Arrasta a data e vê o prazo fugir: cada vez que se
 aproximava, saía uma lei que o empurrava. A última acabou com ele.» Legenda: «Exemplo de uma inquilina fictícia (a D.
 Amélia) com contrato anterior a 1990 e rendimentos abaixo de cinco salários mínimos anuais, que respondeu à carta da
-senhoria em março de 2013. Carrega em «Ver a cronologia», arrasta a data ou salta de lei em lei. Linha vertical: a data
+senhoria em março de 2013, ainda com menos de 65 anos (a idade conta na data da resposta). Contamos os meses inteiros
+entre a data escolhida e o fim do prazo. Carrega em «Ver a cronologia», arrasta a data ou salta de lei em lei. Linha vertical: a data
 escolhida. Ponto preto: data da lei. Barra: até quando ia o período de transição com essa lei. Traço: o tempo que falta,
 na data escolhida, até ao fim do prazo em vigor, marcado com um círculo vazio. Durante a suspensão e depois de 2023 não há
 prazo, nem traço.» (Sai o círculo vazio pequeno do prazo anterior, revisão 3: o fim da barra anterior já o mostra.) Fontes: NRAU, art. 35.º, nas
@@ -226,7 +229,7 @@ Nunca. No caso dela, a Lei n.º 43/2017 alargou o período para 8 anos, quando f
 O Orçamento para 2022 suspendeu a contagem quando faltavam 8 meses para o fim dos 10 [N39, N83]. E o Mais Habitação, em
 outubro de 2023, decidiu que estes contratos não transitam [N40]. Para inquilinos com 65 anos ou mais, a Lei Cristas já
 só permitia a passagem com acordo; em 2023, a renda deles passou também a só subir com o coeficiente anual de
-atualização das rendas [N25].
+atualização das rendas [N90].
 
 A história ainda não acabou nos tribunais. Em maio de 2026, o Tribunal Constitucional julgou inconstitucional uma leitura
 destas normas que permitia aumentar a renda de inquilinos com 65 anos ou mais e rendimentos baixos antes dos 10 anos
@@ -248,7 +251,8 @@ Decreto-Lei n.º 43/2024, e não encontrámos um número oficial de casos em que
 [Q2: GuessQuiz — escolha múltipla. Pergunta: «Descontada a inflação, em que período caíram mais as rendas pagas pelos
 inquilinos?» Opções: «Depois do 25 de Abril (1976–1985)» / «Na crise e na troika (2008–2014)» / «Com a Lei Cristas
 (2012–2019)». Resposta: «Foi a seguir ao 25 de Abril. Entre 1976 e 1985, com as rendas antigas congeladas e a inflação
-acima de 20% em seis desses anos, as rendas das casas arrendadas caíram 62% em termos reais. Entre 2012 e 2019, com a
+acima de 20% em seis desses anos, as rendas das casas arrendadas caíram 62% em termos reais, embora os valores de 1979 a 1983 pareçam estimados.
+Entre 2012 e 2019, com a
 Lei Cristas em vigor, subiram 11%.» [N45, N51, N49, N77]]
 
 [V4: RealRentChart — linha da renda real 1976–2025, com as leis marcadas (só as de 1976 em diante). Pergunta:
@@ -264,12 +268,13 @@ A linha mede a renda das casas já arrendadas, contratos antigos incluídos, com
 1976: antes, o índice tem outra base, cuja cobertura o INE não documenta, e deixámos esses anos de fora. Depois do congelamento de
 1974, a queda é clara: de 164 em 1976 para 62 em 1985 [N43, N44].
 
-Com a Lei n.º 46/85 e o Regime do Arrendamento Urbano de 1990 (RAU), as rendas recuperaram até meados dos anos 90 [N78].
-Depois andaram devagar: com o NRAU, de 97 em 2006 para 99 em 2011 [N47, N48]; com a Lei Cristas em vigor, mais 11% entre
-2012 e 2019 [N49]. O índice não mostra se foi por causa das leis. Em 2025 estavam em 116, abaixo do nível de 1976 [N50,
-N43]. Quem procura casa hoje enfrenta outra realidade, a das rendas dos contratos novos, que já mostrámos noutro artigo.
+No tempo da Lei n.º 46/85 e do RAU, as rendas recuperaram até meados dos anos 90 [N78]. Depois ficaram quase paradas,
+entre 97 e 102 de 2000 a 2013 [N78]; com o NRAU, de 97 em 2006 para 99 em 2011 [N47, N48]. Com a Lei Cristas em vigor,
+subiram 11% entre 2012 e 2019 [N49]. O índice não mostra se foi por causa das leis. Em 2025 estavam em 116, abaixo do nível de 1976 [N50,
+N43]. Quem procura casa hoje enfrenta outra realidade, a das rendas dos contratos novos, que já mostrámos noutro artigo [ligação: «Como é que a casa passou de 6 para quase
+11 anos de salário em 12 anos?», /publicacoes/casa-em-anos-de-salario].
 
-Entre leis grandes e pequenas, o regime mudou muitas vezes desde que a D. Amélia assinou o contrato.
+Entre leis grandes e pequenas, o regime mudou muitas vezes desde 1990.
 
 [V5: LawChurnChart — barras por ano com as versões de artigos escritas por cada diploma, de 1990 a 2023, com etiquetas no
 RAU, no NRAU, na Lei Cristas, na Lei n.º 79/2014 e no Mais Habitação. Pergunta: quantas vezes mudou a lei? Título:
@@ -305,10 +310,10 @@ para casas que tiveram contratos assinados entre outubro de 2018 e outubro de 20
 
 E a D. Amélia? Hoje tem 74 anos. Segundo o texto da proposta, um inquilino de um contrato anterior a 1990 com 65 anos ou
 mais continua a não passar ao regime novo sem dar o seu acordo, e com rendimentos baixos a renda continua a só subir com
-o coeficiente anual [N28]. Para ela, quase nada muda. Quem a proposta mais apanha são os inquilinos de contratos antigos
+o coeficiente anual [N90]. Para ela, quase nada muda. Quem a proposta mais apanha são os inquilinos de contratos antigos
 com menos de 65 anos, sem incapacidade de 60% ou mais, e rendimentos baixos: passam ao regime novo e, sem acordo, ficam
-com um contrato de cinco anos e a mesma renda, atualizada pelo coeficiente anual [N82]. Os inquilinos com 65 anos ou mais
-sem rendimentos baixos podem ver a renda anual subir até 1/15 do valor patrimonial da casa [N28, N87]. E, quando um
+com um contrato de cinco anos e a mesma renda, atualizada pelo coeficiente anual [N82, N90]. Os inquilinos com 65 anos ou mais
+sem rendimentos baixos podem ver a renda anual subir até 1/15 do valor patrimonial da casa [N87, N90]. E, quando um
 inquilino antigo morre e o contrato se transmite ao cônjuge ou unido de facto com menos de 65 anos, passa ao regime novo:
 sem acordo, vale como contrato de cinco anos, salvo se essa pessoa tiver uma incapacidade de 60% ou mais [N81].
 
@@ -328,15 +333,15 @@ seguem regras de transição próprias. A proposta do Governo ainda pode mudar n
 Proposta de Lei n.º 103/XVII.]
 
 ### Continua na parte 2
-A lei promete despejos rápidos desde 2012. Quanto tempo demoram, de facto? Na parte 2 vamos aos tribunais e ao balcão
-dos despejos, e vamos ler milhares de acórdãos para ver sobre o que litigam senhorios e inquilinos. Na parte 3, as
+Desde 2012, a lei tem um procedimento para despejar sem uma ação em tribunal. Quanto tempo demoram os despejos, de facto? Na parte 2 vamos aos tribunais e ao balcão
+dos despejos, e vamos ler acórdãos para ver sobre o que litigam senhorios e inquilinos. Na parte 3, as
 rendas antigas: quantos contratos como o da D. Amélia ainda existem e quanto pagam.
 
 ### Em resumo
 - Dos 64 artigos que a Lei Cristas escreveu em 2012, 31 mantêm 90% ou mais do texto [N1, N5]. Alguma lei voltou a mudar
-  45 deles: em 18, a primeira foi uma lei do mesmo Governo PSD/CDS, em 2014; em 27, leis dos anos dos governos de António
+  45 dos 64: em 18, a primeira foi uma lei do mesmo Governo PSD/CDS, em 2014; em 27, leis dos anos dos governos de António
   Costa [N11, N12, N16, N67].
-- Ficou o procedimento especial de despejo e caíram, no todo ou em parte, 11 das 14 regras que mais pesam: o fim do
+- Ficou o procedimento especial de despejo e caíram, no todo ou em parte, 11 das 14 regras que escolhemos como as que mais pesam: o fim do
   prazo mínimo, as renovações sem mínimo, a mora de dois meses e a passagem das rendas antigas ao regime novo, adiada três
   vezes e abandonada em 2023 [N27, N23, N40].
 - A proposta do Governo que está no Parlamento volta a mexer em 9 dessas 11 regras. Não está em vigor e ainda pode mudar
@@ -347,8 +352,8 @@ limites do índice das rendas.»
 
 ### Fontes
 A lista da secção 9 do dossier (F1–F28). Face à página atual, acrescentar: F19 (Observador, 2014: proposta do Governo
-PSD/CDS), F20 (posse dos XXI e XXIV Governos: oito anos de governos PS), F21 (Sarsfield Cabral, Renascença, 2016: quem
-atribui o congelamento a Salazar), F22 (Declaração de Retificação n.º 59-A/2012), F23–F26 (Imojuris, DECO e KPMG, resumos da proposta) e F27–F28 (RTP e Observador: acordo PSD–Chega).
+PSD/CDS), F20 (posse dos XXI e XXIV Governos: oito anos de governos PS), F21 (Sarsfield Cabral, Renascença, 2016: rendas
+congeladas em Lisboa e no Porto no Estado Novo e no país todo em 1974), F22 (Declaração de Retificação n.º 59-A/2012), F23–F26 (Imojuris, DECO e KPMG, resumos da proposta) e F27–F28 (RTP e Observador: acordo PSD–Chega).
 
 Nota final: «Leis e dados consultados a 14 de novembro de 2026; fontes reconferidas a 21 de novembro de 2026.»
 (Atualizar se a publicação for mais tarde e reconfirmar o estado da PL 103/XVII.) Segue-se o parágrafo sobre a autoria

@@ -40,7 +40,7 @@ const rewritten = survival.byStatus.alterado + survival.byStatus['muito alterado
 export const rentLawPost = {
   category: 'Economia',
   title: 'Quase metade dos artigos da Lei Cristas mantém o texto de 2012. O núcleo caiu.',
-  summary: `Fomos buscar todas as versões dos artigos da lei das rendas no Código Civil, no RAU e no NRAU, desde 1966. Dos ${survival.total} artigos que a Lei Cristas escreveu em 2012, ${survival.surviving} mantêm quase todo o texto, depois de oito anos de governos PS. Mas caíram o fim do prazo mínimo, as renovações sem mínimo, o despejo com dois meses de rendas em atraso e a passagem das rendas antigas ao regime novo. A proposta do Governo que está no Parlamento volta a mexer em quase tudo o que caiu.`,
+  summary: `Fomos buscar todas as versões dos artigos da lei das rendas no Código Civil, no RAU e no NRAU, desde 1966. Dos ${survival.total} artigos que a Lei Cristas escreveu em 2012, ${survival.surviving} mantêm quase todo o texto, depois de uma revisão do próprio Governo PSD/CDS em 2014 e de oito anos de governos PS. Mas caíram regras centrais: o fim do prazo mínimo, as renovações sem mínimo, a mora de dois meses e a passagem das rendas antigas ao regime novo. A proposta do Governo que está no Parlamento volta a mexer em quase tudo o que caiu.`,
   date: '21 de novembro de 2026',
   dataPeriod: '1948–2026',
   byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
@@ -93,6 +93,8 @@ export const rentFigures = {
   /** Anos da queda (desde o início da série) com inflação acima de 20%. */
   highInflationYears: yearsWithGrowthAbove(realRent, 20, realRentFrom, trough.year),
   flatRun: rentFlatRun,
+  /** O período em que a renda real ficou quase parada (2000 a 2013) e os seus valores mínimo e máximo. */
+  plateau: { from: 2000, to: 2013, min: extreme(realRent, 'min', 2000, 2013), max: extreme(realRent, 'max', 2000, 2013) },
 }
 
 /** Período das leis pequenas dos anos dos governos de António Costa, no gráfico das versões. */

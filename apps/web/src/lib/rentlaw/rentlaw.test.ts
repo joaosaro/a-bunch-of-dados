@@ -121,6 +121,10 @@ test('the real rent series matches the CSV and the article figures', () => {
   const trough = extreme(realRent, 'min')
   assert.equal(trough.year, 1985)
   assert.ok(Math.abs(changeBetween(realRent, 1976, 1985) - -62.2) < 0.2)
+  // De 2000 a 2013 a renda real quase não saiu de uma faixa estreita: o texto diz «entre 97 e 102».
+  const plateau = { min: extreme(realRent, 'min', 2000, 2013), max: extreme(realRent, 'max', 2000, 2013) }
+  assert.equal(Math.round(plateau.min.realRent), 97)
+  assert.equal(Math.round(plateau.max.realRent), 102)
 })
 
 test('counts mechanisms by status', () => {
@@ -213,7 +217,7 @@ test('describes each month of the transition slider', () => {
   // Durante a suspensão não há prazo, por isso não há contagem de meses.
   assert.equal(
     describeTransitionAt(transitionDeadlines, '2023-01-31'),
-    'Janeiro de 2023: a contagem do prazo está suspensa pela Lei n.º 12/2022, sem data para recomeçar.',
+    'Janeiro de 2023: a contagem do prazo está suspensa pela Lei n.º 12/2022, por um tempo que a lei não fixa.',
   )
   assert.equal(
     describeTransitionAt(transitionDeadlines, '2023-10-31'),

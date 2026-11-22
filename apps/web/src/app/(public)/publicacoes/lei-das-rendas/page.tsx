@@ -61,6 +61,7 @@ export default function LeiDasRendasPage() {
   const mostChangedNames = joinPt(mostChangedArticles.map((row) => `o ${articleNumber(row.article)}`))
   const mostChangedTimes = joinPt(mostChangedArticles.map((row) => fwords(row.changes)))
   const recent = churn.recent
+  const plateau = rentFigures.plateau
   const emptyRecent =
     recent.emptyYears.length === 1 ? `só ${recent.emptyYears[0]} ficou sem nenhum` : `${joinPt(recent.emptyYears.map(String))} ficaram sem nenhum`
 
@@ -77,7 +78,7 @@ export default function LeiDasRendasPage() {
       <HeroCounter
         fractionDigits={0}
         label={`artigos a que a Lei Cristas deu texto em 2012 mantêm hoje 90% ou mais desse texto. Os outros foram reescritos ou revogados; os ${words(mostChangedArticles.length)} que mais mudaram, ambos das rendas antigas (arts. ${mostChangedArticles.map((row) => articleNumber(row.article)).join(' e ')} do NRAU), mudaram ${mostChangedTimes} vezes.`}
-        source="Lei n.º 31/2012 no Diário da República e versões atuais do Código Civil e do NRAU (PGDL). Cálculos nossos."
+        source="Lei n.º 31/2012 no Diário da República e versões atuais do Código Civil e do NRAU, na base de legislação da Procuradoria-Geral Distrital de Lisboa (PGDL). Cálculos nossos."
         suffix={` de ${survival.total}`}
         value={survival.surviving}
       />
@@ -112,9 +113,11 @@ export default function LeiDasRendasPage() {
           , de 2024, segundo o qual muitos dos preceitos da Lei Cristas foram revogados «ao longo dos Governos socialistas».
         </p>
         <p>
-          Revogados, quantos? Fomos buscar todas as versões de cada artigo da lei das rendas no Código Civil, no RAU e no NRAU,
-          do Código Civil de 1966 à proposta que o Governo levou ao Parlamento em agosto de 2026. Depois comparámos o texto de
-          2012 com o de hoje, palavra a palavra. A resposta tem duas partes. Uma surpreende. A outra explica porque é que a
+          Revogados, quantos? Poucos: dos {integer(survival.total)} artigos que a Lei Cristas escreveu, só{' '}
+          {words(survival.byStatus.revogado)} foram revogados, todos em 2023. Mas uma lei também muda sem revogar artigos.
+          Fomos buscar todas as versões de cada artigo da lei das rendas no Código Civil, no Regime do Arrendamento Urbano de
+          1990 (RAU) e no Novo Regime do Arrendamento Urbano de 2006 (NRAU), do Código Civil de 1966 à proposta que o Governo
+          levou ao Parlamento em agosto de 2026. Depois comparámos o texto de 2012 com o de hoje, palavra a palavra. A resposta tem duas partes. Uma surpreende. A outra explica porque é que a
           primeira não muda tanto como parece.
         </p>
         <p>
@@ -174,10 +177,10 @@ export default function LeiDasRendasPage() {
         </p>
         <p>
           Ficaram de pé algumas peças importantes: a regra de que o inquilino só trava um despejo pagando o que deve uma vez em
-          cada contrato, e no prazo de um mês; o despejo por atrasos repetidos; e as condições para o senhorio pedir a casa
-          para si ou para os filhos. O procedimento especial de despejo, que a Lei Cristas criou para despejar sem uma ação em
+          cada contrato, e no prazo de um mês; e as condições para o senhorio pedir a casa para si ou para os filhos. O procedimento especial de despejo, que a Lei Cristas criou para despejar sem uma ação em
           tribunal, no Balcão Nacional do Arrendamento, também continua, embora o Mais Habitação tenha reescrito boa parte dele
-          em 2023 e revogado {words(survival.byStatus.revogado)} dos seus artigos. E ficou o que a Lei Cristas apagou: nenhum
+          em 2023 e revogado {words(survival.byStatus.revogado)} dos seus artigos: desde então, o processo vai a tribunal logo que
+          surja uma questão que um juiz tenha de decidir. E ficou o que a Lei Cristas apagou: nenhum
           dos {integer(revocations.stillRevoked)} artigos do regime de 2006 para atualizar as rendas antigas, que ela revogou,
           voltou.
         </p>
@@ -202,20 +205,20 @@ export default function LeiDasRendasPage() {
           As nuances estão nos números. O prazo mínimo dos contratos, que a Lei Cristas eliminou, voltou em 2019, mas com 1 ano
           e não com os 5 de 2006. As renovações voltaram a ter um mínimo de 3 anos. O senhorio continua a poder recusar a
           renovação com os avisos curtos de 2012, mas desde 2019 a primeira recusa só produz efeitos ao fim de 3 anos de
-          contrato. A mora, ou seja, as rendas em atraso que permitem pôr fim ao contrato, desceu para 2 meses em 2012 e voltou
-          aos 3 meses em 2017.
+          contrato. A mora, ou seja, as rendas em atraso que permitem pôr fim ao contrato, desceu para 2 meses em 2012 e subiu para 3
+          meses em 2017; em 2006 eram mais de 3.
         </p>
         <p>
           Para a Sónia, a diferença maior está numa linha: a dos contratos anteriores a 1990. A Lei Cristas deu-lhe a
-          possibilidade de propor à D. Amélia uma renda nova e, ao fim de cinco anos, levar o contrato para o regime novo. Esse
+          possibilidade de propor à D. Amélia uma renda nova e, ao fim de cinco anos, levar o contrato para o regime novo, o NRAU. Esse
           ponto de chegada nunca chegou.
         </p>
 
         <h2 className={styles.sectionHeading} id="prazo">3. O prazo que nunca chegou</h2>
         <p>
           Em março de 2013, a D. Amélia respondeu à carta da Sónia a dizer que o rendimento do seu agregado familiar estava
-          abaixo de cinco salários mínimos anuais. Com isso, segundo a Lei Cristas, ficava cinco anos com a renda limitada e só
-          depois o contrato passava ao regime novo. Quando é que isso aconteceu?
+          abaixo de cinco salários mínimos anuais. Ainda não tinha 65 anos, e é a idade na data da resposta que conta. Com isso,
+          segundo a Lei Cristas, ficava cinco anos com a renda limitada e só depois o contrato passava ao regime novo. Quando é que isso aconteceu?
         </p>
       </div>
 
@@ -257,7 +260,7 @@ export default function LeiDasRendasPage() {
 
       <GuessQuiz
         actual={1}
-        answer={`Foi a seguir ao 25 de Abril. Entre ${realRentFrom} e ${trough.year}, com as rendas antigas congeladas e a inflação acima de 20% em ${words(rentFigures.highInflationYears.length)} desses anos, as rendas das casas arrendadas caíram ${pct(fall)} em termos reais. Entre 2012 e 2019, com a Lei Cristas em vigor, subiram ${pct(cristasRise)}.`}
+        answer={`Foi a seguir ao 25 de Abril. Entre ${realRentFrom} e ${trough.year}, com as rendas antigas congeladas e a inflação acima de 20% em ${words(rentFigures.highInflationYears.length)} desses anos, as rendas das casas arrendadas caíram ${pct(fall)} em termos reais, embora os valores de ${rentFigures.flatRun.from} a ${rentFigures.flatRun.to} pareçam estimados. Entre 2012 e 2019, com a Lei Cristas em vigor, subiram ${pct(cristasRise)}.`}
         options={[
           { label: 'Depois do 25 de Abril (1976–1985)', value: 1 },
           { label: 'Na crise e na troika (2008–2014)', value: 2 },
@@ -276,14 +279,15 @@ export default function LeiDasRendasPage() {
           {integer(trough.realRent)} em {trough.year}.
         </p>
         <p>
-          Com a Lei n.º 46/85 e o Regime do Arrendamento Urbano de 1990 (RAU), as rendas recuperaram até meados dos anos 90.
-          Depois andaram devagar: com o NRAU, de {integer(at(2006).realRent)} em 2006 para {integer(at(2011).realRent)} em
-          2011; com a Lei Cristas em vigor, mais {pct(cristasRise)} entre 2012 e 2019. O índice não mostra se foi por causa das
+          No tempo da Lei n.º 46/85 e do RAU, as rendas recuperaram até meados dos anos 90. Depois ficaram quase paradas,
+          entre {integer(plateau.min.realRent)} e {integer(plateau.max.realRent)} de {plateau.from} a {plateau.to}; com o NRAU, de{' '}
+          {integer(at(2006).realRent)} em 2006 para {integer(at(2011).realRent)} em 2011. Com a Lei Cristas em vigor, subiram{' '}
+          {pct(cristasRise)} entre 2012 e 2019. O índice não mostra se foi por causa das
           leis. Em {last.year} estavam em {integer(last.realRent)}, abaixo do nível de {realRentFrom}. Quem procura casa hoje
           enfrenta outra realidade, a das rendas dos contratos novos, que já mostrámos{' '}
           <Link href="/publicacoes/casa-em-anos-de-salario">noutro artigo</Link>.
         </p>
-        <p>Entre leis grandes e pequenas, o regime mudou muitas vezes desde que a D. Amélia assinou o contrato.</p>
+        <p>Entre leis grandes e pequenas, o regime mudou muitas vezes desde {churn.from}.</p>
       </div>
 
       <LawChurnChart />
@@ -342,8 +346,8 @@ export default function LeiDasRendasPage() {
         <aside aria-labelledby="parte-dois-title" className={styles.scopeAside}>
           <h2 id="parte-dois-title">Continua na parte 2</h2>
           <p>
-            A lei promete despejos rápidos desde 2012. Quanto tempo demoram, de facto? Na parte 2 vamos aos tribunais e ao
-            balcão dos despejos, e vamos ler milhares de acórdãos para ver sobre o que litigam senhorios e inquilinos. Na parte
+            Desde 2012, a lei tem um procedimento para despejar sem uma ação em tribunal. Quanto tempo demoram os despejos, de
+            facto? Na parte 2 vamos aos tribunais e ao balcão dos despejos, e vamos ler acórdãos para ver sobre o que litigam senhorios e inquilinos. Na parte
             3, as rendas antigas: quantos contratos como o da D. Amélia ainda existem e quanto pagam.
           </p>
         </aside>
@@ -353,13 +357,13 @@ export default function LeiDasRendasPage() {
           <ul>
             <li>
               Dos {integer(survival.total)} artigos que a Lei Cristas escreveu em 2012, {integer(survival.surviving)} mantêm 90%
-              ou mais do texto. Alguma lei voltou a mudar {integer(survival.changed)} deles: em {integer(first2014)}, a primeira
+              ou mais do texto. Alguma lei voltou a mudar {integer(survival.changed)} dos {integer(survival.total)}: em {integer(first2014)}, a primeira
               foi uma lei do mesmo Governo PSD/CDS, em 2014; em {integer(fromCostaYears)}, leis dos anos dos governos de António
               Costa.
             </li>
             <li>
               Ficou o procedimento especial de despejo e caíram, no todo ou em parte, {integer(reverted.length)} das{' '}
-              {integer(mechanisms.length)} regras que mais pesam: o fim do prazo mínimo, as renovações sem mínimo, a mora de
+              {integer(mechanisms.length)} regras que escolhemos como as que mais pesam: o fim do prazo mínimo, as renovações sem mínimo, a mora de
               dois meses e a passagem das rendas antigas ao regime novo, adiada {fwords(deadlineSteps.postponed)} vezes e abandonada em 2023.
             </li>
             <li>

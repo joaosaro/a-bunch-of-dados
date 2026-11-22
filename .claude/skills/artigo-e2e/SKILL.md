@@ -58,10 +58,12 @@ Valores por defeito. O editor pode mudá-los para um artigo; regista a mudança 
 | Atualizar artigo | Sonnet; volta a Opus/Fable se o achado principal mudar | médio | Correr o script e comparar CSV |
 
 Como aplicar:
-- **Sessão principal:** etapas 0–2 em Opus com esforço alto. Não consegues mudar o modelo da tua própria sessão, por isso, ao entrar numa etapa com outro modelo recomendado (1 com Fable, 4, 5 e 6–7), diz ao editor uma única vez qual é a recomendação e como mudar (`/model`). Se ele não mudar, continua.
-- **Revisão (etapa 3):** lança sempre o sub-agente com o parâmetro de modelo explícito, escolhendo um modelo diferente do que escreveu o rascunho (está no estado), e com esforço alto. Esta skill pede-o explicitamente.
-- **Investigação com Fable:** se a sessão não estiver em Fable e a metodologia for difícil, podes fazer só o cálculo difícil num sub-agente com `model: fable` e esforço muito alto, passando-lhe os ficheiros e a pergunta concreta.
-- **Registo:** no histórico do `estado.md`, indica o modelo usado em cada etapa. Ao fim de alguns artigos, os relatórios de revisão mostram onde aparecem os erros e onde vale a pena mudar o esforço.
+- **Cada etapa no modelo da tabela, automaticamente.** Não consegues mudar o modelo nem o esforço da tua própria sessão, e não peças ao editor que o faça. Quando o modelo ou o esforço recomendados para uma etapa forem diferentes dos da sessão, faz essa etapa num **sub-agente** lançado com `model` e `effort` explícitos, tirados da tabela; esta skill pede-o, por isso podes passar os dois parâmetros. Dá-lhe os caminhos dos ficheiros, o que tem de fazer e as regras que se aplicam (o `AGENTS.md` na etapa 4; a lista da etapa 5). A sessão principal coordena: confere o resultado, encaminha o que for preciso e atualiza o estado. O mesmo vale para uma parte de uma etapa (por exemplo, gráficos D3 à medida em Opus dentro da etapa 4).
+- **Paragens com a sessão principal.** As três paragens e as conversas com o editor ficam na sessão principal, seja qual for o modelo dela.
+- **Revisão (etapa 3):** lança sempre o sub-agente com o modelo explícito, diferente do que escreveu o rascunho (está no estado), e com esforço alto.
+- **Investigação com Fable:** se a metodologia for difícil, faz o cálculo difícil num sub-agente com `model: fable` e esforço muito alto, passando-lhe os ficheiros e a pergunta concreta.
+- **Sem Fable:** se o editor disser para não usar Fable, usa Opus onde a tabela diz Fable. Na revisão, o modelo diferente de um rascunho escrito em Opus passa a ser o Sonnet, com esforço alto.
+- **Registo:** no histórico do `estado.md`, indica o modelo e o esforço usados em cada etapa (e se foi num sub-agente). Ao fim de alguns artigos, os relatórios de revisão mostram onde aparecem os erros e onde vale a pena mudar o esforço.
 
 ## Quando o editor pede o estado
 
