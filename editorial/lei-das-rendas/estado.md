@@ -1,7 +1,7 @@
 # Estado: Lei das rendas, parte 1 — o que sobrou da Lei Cristas
 
 - **Slug:** lei-das-rendas
-- **Etapa atual:** 6. Publicação — commit, push e PR (sub-agente em Haiku, esforço baixo); depois 7. Arquivo
+- **Etapa atual:** 7. Arquivo feito — PR aberto (https://github.com/joaosaro/a-bunch-of-dados/pull/14); falta o merge, que é do editor
 - **Ramo:** joaosaro/lei-das-rendas
 - **Atualizado em:** 2026-11-22
 
@@ -29,9 +29,7 @@ modelo diferente do que escreveu o rascunho). Último commit da página: `192951
 - 2026-11-21 — Notas antigas em `docs/lei-das-rendas-investigacao.md` ficam, com aviso no topo (parte 1 no dossier; o resto serve as partes 2 e 3) e as correções do dossier assinaladas.
 
 ## Pendente
-- **Etapa 6:** commit, push do ramo e PR — a correr.
-- **Etapa 7:** estado «publicado» com a ligação do PR e linha em `editorial/README.md`.
-- **Merge:** é do editor.
+- **Merge:** é do editor (https://github.com/joaosaro/a-bunch-of-dados/pull/14). O deploy segue a configuração Vercel do projeto.
 
 ## Histórico
 | Data | Etapa | Modelo / esforço | Nota |
@@ -74,7 +72,8 @@ modelo diferente do que escreveu o rascunho). Último commit da página: `192951
 | 2026-11-22 | 4. Implementação | Sonnet / alto (sub-agente) | Página com o rascunho v4: resumo (2014, «regras centrais»), PGDL por extenso, «Revogados, quantos? Poucos… só quatro» (dos dados), RAU/NRAU por extenso, nuance do despejo no balcão, mora «mais de 3» em 2006, idade na data da resposta, legenda do V3 (idade, meses inteiros), suspensão «por um tempo que a lei não fixa», quiz com valores estimados, renda «quase paradas, entre 97 e 102» (`rentFigures.plateau`, com teste), «desde 1990» (dos dados), caixa da parte 2, «Em resumo». Testes 107/107, lint e typecheck ok. Conferido pela sessão principal |
 | 2026-11-22 | 5. Verificação | Sonnet / médio (sub-agente) | Passa: testes 107/107, lint, typecheck, build (rotas e imagens sociais geradas); 200 nas três páginas, sem erros na consola; 360 px sem deslocamento horizontal, gráficos, regra aberta, cronologia lei a lei, 7 tabelas dos Dados; números do texto iguais ao rascunho v4; requisitos de publicação; acessibilidade. Notas menores: «2 artigos» no Método (o rascunho diz «dois»); rótulo «Declaração de 30/11 de 1990» na descrição do V5 (vem do CSV) |
 | 2026-11-22 | ⏸ Paragem 3 | Opus | O editor diz «publica». Data mantém-se 21/11. PL 103/XVII reconfirmada em especialidade (pesquisa de notícias a 22/11) |
-| 2026-11-22 | 6. Publicação | Haiku / baixo (sub-agente) | Commit, push e PR |
+| 2026-11-22 | 6. Publicação | Haiku / baixo (sub-agente) | Commit, push do ramo e PR: https://github.com/joaosaro/a-bunch-of-dados/pull/14 |
+| 2026-11-22 | 7. Arquivo | Haiku / baixo (sub-agente) | Estado «PR aberto» e linha em editorial/README.md |
 
 ## Verificação final
 2026-11-22 (depois das correções da revisão 4), sub-agente em Sonnet, esforço médio:

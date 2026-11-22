@@ -39,3 +39,4 @@ Artigos feitos com este fluxo. Os anteriores a 21 de novembro de 2026 não têm 
 
 | Slug | Publicado | Fontes principais | Próxima atualização dos dados |
 |---|---|---|---|
+| [lei-das-rendas](lei-das-rendas/estado.md) (parte 1 de 3) | PR aberto a 22/11/2026 ([PR](https://github.com/joaosaro/a-bunch-of-dados/pull/14)) | PGDL (versões dos artigos), Diário da República (Lei 31/2012), INE (IPC, 0014641), Portal da Habitação, Assembleia da República (PL 103/XVII) | INE, IPC: média anual de 2026 prevista para janeiro de 2027; PL 103/XVII: votação final global por marcar |
