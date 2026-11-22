@@ -70,7 +70,7 @@ export function RuleSwingChart() {
           <span className={local.swingLegendDot} /> onde está a regra
         </span>
         <span className={local.swingLegendItem}>
-          <span className={local.swingLegendRing} /> onde estava no passo anterior
+          <span className={local.swingLegendRing} /> onde estava no momento anterior
         </span>
       </p>
     </div>
@@ -78,9 +78,9 @@ export function RuleSwingChart() {
 
   return (
     <ChartContainer
-      caption="Cada linha é uma regra. O ponto mostra quanto da mudança feita pela Lei Cristas se aplica nesse momento: nada, uma parte, tudo, ou mais do que isso. O círculo vazio mostra onde a regra estava no passo anterior. A classificação é nossa, regra a regra, e dá a ordem, não a distância: «uma parte» quer dizer que a regra ficou entre a versão de 2012 e a anterior. Toca numa regra para ler as quatro versões e o artigo da lei; a tabela completa está no separador Dados. A proposta do Governo ainda pode mudar no Parlamento. Fontes: Código Civil e NRAU, nas versões de cada data; Lei n.º 31/2012 e as leis que a alteraram, indicadas em cada regra; Proposta de Lei n.º 103/XVII."
+      caption="Cada linha é uma regra. O ponto mostra quanto da mudança feita pela Lei Cristas se aplica em cada momento: nada, uma parte, tudo ou mais do que isso. O círculo vazio mostra onde a regra estava no momento anterior. A classificação é nossa, regra a regra. As quatro posições são uma ordem, não uma medida: «uma parte» quer dizer que a regra ficou entre a versão de 2012 e a anterior, ou que só mudou um dos seus elementos; «nada» quer dizer que a mudança de 2012 já não se aplica, não que a regra voltou a ser a de 2006. Toca ou clica numa regra para ler as quatro versões e o artigo da lei; a tabela completa está no separador Dados. A proposta do Governo não está em vigor e ainda pode mudar no Parlamento. Fontes: Código Civil e NRAU, nas versões de cada data; Lei n.º 31/2012 e as leis que a alteraram, indicadas em cada regra; Proposta de Lei n.º 103/XVII."
       controls={controls}
-      description="O que dizia a lei antes (NRAU de 2006), o que a Lei Cristas mudou em 2012, o que lhe aconteceu depois e o que faria a proposta do Governo que está no Parlamento. Escolhe um momento e vê as regras mexer."
+      description="O que dizia a lei antes (NRAU de 2006), o que a Lei Cristas mudou em 2012, o que lhe aconteceu depois e o que faria a proposta do Governo que está no Parlamento. Escolhe um momento e vê como as regras mudam."
       title="A Lei Cristas, regra a regra"
     >
       <div aria-hidden="true" className={local.swingScale}>
@@ -109,7 +109,7 @@ export function RuleSwingChart() {
               <details>
                 <summary className={local.swingSummary}>
                   <span className={local.swingName}>{mechanism.name}</span>
-                  {/* A chave muda com o momento: o traçado volta a montar-se e a animação parte do passo anterior. */}
+                  {/* A chave muda com o momento: o traçado volta a montar-se e a animação parte do momento anterior. */}
                   <span
                     aria-hidden="true"
                     className={local.swingTrack}
@@ -132,7 +132,6 @@ export function RuleSwingChart() {
                     ) : null}
                     {stage === 'proposta' ? <span className={`${local.chip} ${local.chipProposal}`}>{proposalText[mechanism.pl103Status]}</span> : null}
                     <span>{rule.text}</span>
-                    {stage !== 'antes' && !rule.changed ? <span className={local.swingSame}>Sem mudança neste passo</span> : null}
                   </span>
                 </summary>
                 <div className={local.swingDetails}>

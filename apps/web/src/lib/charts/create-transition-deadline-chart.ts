@@ -41,7 +41,6 @@ export function createTransitionDeadlinePlotOptions(
   })
   const rows = asOf ? allRows.filter((row) => row.date <= asOf) : allRows
   const withDeadline = rows.filter((row) => row.kind === 'prazo')
-  const withPrevious = rows.filter((row) => row.previous)
   const state = asOf ? transitionStateAt(steps, asOf) : null
   const current = state ? allRows[state.index]! : null
   const cursor = asOf ? isoDate(asOf) : null
@@ -97,8 +96,6 @@ export function createTransitionDeadlinePlotOptions(
           fill: 'none',
         },
       ),
-      // O prazo que estava em vigor quando cada lei chegou.
-      Plot.dot(withPrevious, { x: 'previous', y: 'row', r: 6, stroke: chartColors.comparison, strokeWidth: 2, fill: 'var(--panel, #fff)' }),
       Plot.dot(rows, { x: 'start', y: 'row', r: 5, fill: chartColors.text }),
       // A data escolhida no slider e o tempo que faltava para o prazo em vigor.
       ...(cursor

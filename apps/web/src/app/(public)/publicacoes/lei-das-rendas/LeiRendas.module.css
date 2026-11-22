@@ -146,8 +146,11 @@
   display: none;
 }
 
-.swingSummary:hover {
-  background: color-mix(in srgb, var(--surface, #f5f2eb) 70%, transparent);
+/* Só com rato: num ecrã de toque, o hover ficava preso na linha tocada e pintava só o resumo, não a parte aberta. */
+@media (hover: hover) {
+  .swingSummary:hover {
+    background: color-mix(in srgb, var(--surface, #f5f2eb) 70%, transparent);
+  }
 }
 
 .swingSummary:focus-visible {
@@ -382,8 +385,15 @@ details[open] > .swingSummary::after {
     padding-top: 12px;
   }
 
+  /* Em coluna, as versões ficam por baixo do texto de hoje: um filete separa a parte aberta do resumo da regra. */
   .swingDetails {
-    padding: 0 16px 14px;
+    border-top: 1px solid var(--chart-grid);
+    margin: 0 16px;
+    padding: 14px 0 16px;
+  }
+
+  .swingDetails .mechanismSteps {
+    gap: 12px;
   }
 }
 

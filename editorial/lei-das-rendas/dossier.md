@@ -13,12 +13,12 @@ Os governos PS desfizeram mesmo a Lei Cristas, e o que muda se a proposta do Gov
 ## 2. Equívocos
 | ID | Crença comum | Prova de que é comum | Veredito | Números | Nota |
 |---|---|---|---|---|---|
-| E1 | Os governos PS revogaram a Lei Cristas | Observador, explicador de 19/02/2024: «tendo muito dos seus preceitos sido revogado ao longo dos Governos socialistas» (F16). António Costa acusou Cristas de ter causado uma «calamidade social», no debate quinzenal de 20/06/2018 (F17) | **Incompleto** | N5, N11, N12, N16, N27 | Contando artigos, quase metade do texto de 2012 continua (31 de 64). Contando as regras que pesam, 10 de 14 caíram no todo ou em parte, todas em leis de 2017 a 2023. A primeira lei a mexer na Lei Cristas foi do mesmo Governo PSD/CDS (Lei 79/2014) |
+| E1 | Os governos PS revogaram a Lei Cristas | Observador, explicador de 19/02/2024: «tendo muito dos seus preceitos sido revogado ao longo dos Governos socialistas» (F16). António Costa acusou Cristas de ter causado uma «calamidade social», no debate quinzenal de 20/06/2018 (F17) | **Incompleto** | N5, N11, N12, N16, N27 | Contando artigos, quase metade do texto de 2012 continua (31 de 64). Contando as regras que pesam, 11 de 14 caíram no todo ou em parte, todas em leis de 2017 a 2023. A primeira lei a mexer na Lei Cristas foi do mesmo Governo PSD/CDS (Lei 79/2014) |
 | E2 | As rendas foram congeladas por Salazar | **Prova fraca.** Crónica de F. Sarsfield Cabral (Renascença, 09/08/2016): rendas «congeladas em Lisboa e Porto por Salazar e em todo o país pelo governo de Vasco Gonçalves, em 1974» (F21; excerto citado nos resultados de pesquisa, não lido na íntegra). Não se encontrou uma sondagem nem uma declaração política recente | **Incompleto** | N72, N68 | O primeiro congelamento é de 1910 (1.ª República). A Lei 2030, de 1948 (Estado Novo), descongelou as rendas fora de Lisboa e do Porto. O congelamento chegou a todo o país em 1974 (DL 445/74). Pereira Coelho, p. 100: «congeladas em Lisboa e no Porto desde 1948 e no resto do país desde 1974» (F13). Com esta prova, a página não deve dizer «é comum ouvir» |
 
 ## 3. Achados
 - **A1 (principal):** Dos 64 artigos que a Lei Cristas escreveu, 31 mantêm hoje 90% ou mais do texto de 2012. Das 14
-  regras que mais pesam para quem arrenda, porém, 10 caíram no todo ou em parte: o fim do prazo mínimo, as renovações sem
+  regras que mais pesam para quem arrenda, porém, 11 caíram no todo ou em parte: o fim do prazo mínimo, as renovações sem
   mínimo, a mora de dois meses e a passagem das rendas antigas para o regime novo. O procedimento especial de despejo
   ficou (N86). Números: N1, N5, N17,
   N23, N24, N27.
@@ -29,12 +29,12 @@ Os governos PS desfizeram mesmo a Lei Cristas, e o que muda se a proposta do Gov
   sempre meses antes do fim do prazo (8, 11 e 8 meses no caso-tipo), e abandonada em 2023. Em 2026, o Tribunal
   Constitucional julgou inconstitucional, num caso concreto, uma leitura destas normas que permitia aumentar a renda
   antes do prazo de 10 anos prometido em 2017. Números: N34, N35, N36, N37, N38, N39, N40, N66.
-- **A4:** A proposta do Governo (PL 103/XVII, que não está em vigor) volta a mexer em 8 das 10 regras que caíram: repõe
-  3 como estavam em 2012, 4 em parte e vai além de 2012 numa. Acaba também com o limite de 2% e com os limites à caução,
+- **A4:** A proposta do Governo (PL 103/XVII, que não está em vigor) volta a mexer em 9 das 11 regras que caíram: repõe
+  3 como estavam em 2012, 4 em parte e vai além de 2012 em duas. Acaba também com o limite de 2% e com os limites à caução,
   que são posteriores à Lei Cristas. Números: N28, N65, N70, N71.
 - **Contexto (renda real):** a maior queda real das rendas das casas já arrendadas foi entre 1976 e 1985 (−62%), com o
   congelamento em todo o país e a inflação acima de 20% em seis desses anos. Com a Lei Cristas, de 2012 a 2019, subiram
-  11%. Em 2025 estavam abaixo do nível de 1976. Números: N41–N51.
+  11%. Em 2025 estavam abaixo do nível de 1976. Números: N43–N51.
 - **O que os dados não permitem dizer:**
   - Que a Lei Cristas, ou as leis que a reverteram, causaram a subida ou a descida das rendas. O IPC das rendas mede casas
     já arrendadas, mistura contratos antigos e novos e não isola o efeito da lei.
@@ -47,7 +47,7 @@ Os governos PS desfizeram mesmo a Lei Cristas, e o que muda se a proposta do Gov
   - O texto final da PL 103/XVII: está em especialidade e pode mudar.
 
 ## 4. Números
-Fontes: ver a secção 9 (F1…F26). CSV em `apps/web/public/data/lei-das-rendas/`.
+Fontes: ver a secção 9 (F1…F28). CSV em `apps/web/public/data/lei-das-rendas/`.
 
 ### Lei Cristas, artigo a artigo
 | ID | Valor | Unidade | O que mede | Período | Base | Fonte | Consulta | Estado |
@@ -83,11 +83,11 @@ Fontes: ver a secção 9 (F1…F26). CSV em `apps/web/public/data/lei-das-rendas
 | ID | Valor | Unidade | O que mede | Período | Base | Fonte | Consulta | Estado |
 |---|---|---|---|---|---|---|---|---|
 | N23 | 14 | regras | Regras da Lei Cristas escolhidas (escolha nossa: duração, fim do contrato, despejo, rendas antigas, transmissão) | 2006–2026 | — | F1, F2, F9, F10; `lei-cristas-mecanismos.csv` | 2026-11-14 | definitivo |
-| N24 | 4 | regras | Estão como em 2012: purga da mora, atrasos repetidos, despejo no balcão sem ação em tribunal (N86), denúncia para habitação própria | nov. 2026 | — | idem | 2026-11-14 | definitivo |
+| N24 | 3 | regras | Estão como em 2012: purga da mora, despejo no balcão sem ação em tribunal (N86), denúncia para habitação própria. Os atrasos repetidos saíram desta lista a 2026-11-21 (revisão 3; ver N26) | nov. 2026 | — | idem | 2026-11-14 / 2026-11-21 | definitivo |
 | N25 | 7 | regras | Caíram: renovação, denúncia sem motivo, mora, obras, transmissão por morte, rendas antigas (35.º e 36.º) | 2017–2023 | — | idem | 2026-11-14 | definitivo |
-| N26 | 3 | regras | Caíram em parte: prazo mínimo, contrato sem prazo escrito, oposição à renovação | 2017–2019 | — | idem | 2026-11-14 | definitivo |
-| N27 | 10 | regras | Caíram no todo ou em parte. N27 = N25 + N26 | 2017–2023 | — | idem | 2026-11-14 | definitivo |
-| N28 | 8 de 10 | regras | Das que caíram, as que a PL 103/XVII volta a mexer: repõe 2012 em 3 (renovação, oposição, mora), repõe em parte 4 (denúncia, obras, 35.º, 36.º), vai além em 1 (morte). Não mexe: prazo mínimo, contrato sem prazo | proposta 2026 | — | F9; `lei-cristas-mecanismos.csv` | 2026-11-14 | provisório (proposta em especialidade) |
+| N26 | 4 | regras | Caíram em parte: prazo mínimo, contrato sem prazo escrito, oposição à renovação, atrasos repetidos. Nos atrasos repetidos, a Lei 13/2019 juntou ao art. 1083.º do CC o n.º 6: o senhorio só pode resolver o contrato se tiver avisado o inquilino, por carta registada, depois do 3.º atraso; a versão de 2012 não tinha aviso (PGDL, versões da Lei 31/2012 e da Lei 13/2019 do art. 1083.º). Reclassificada a 2026-11-21 (decisão do editor, revisão 3) | 2017–2019 | — | idem; F1 (`artigos.json`) | 2026-11-14 / 2026-11-21 | definitivo |
+| N27 | 11 | regras | Caíram no todo ou em parte. N27 = N25 + N26 | 2017–2023 | — | idem | 2026-11-14 | definitivo |
+| N28 | 9 de 11 | regras | Das que caíram, as que a PL 103/XVII volta a mexer: repõe 2012 em 3 (renovação, oposição, mora), repõe em parte 4 (denúncia, obras, 35.º, 36.º), vai além em 2 (morte, atrasos repetidos). Não mexe: prazo mínimo, contrato sem prazo | proposta 2026 | — | F9; `lei-cristas-mecanismos.csv` | 2026-11-14 | provisório (proposta em especialidade) |
 | N29 | 5 anos → nenhum → 1 ano | prazo | Prazo mínimo de um contrato com prazo (CC 1095.º): 2006, 2012, Lei 13/2019 | 2006–2026 | — | F1 | 2026-11-14 | definitivo |
 | N30 | 3 anos | prazo | Renovação mínima: em 2006 e de novo desde a Lei 13/2019; em 2012, pelo prazo do contrato (CC 1096.º) | 2006–2026 | — | F1 | 2026-11-14 | definitivo |
 | N31 | > 3 meses → 2 meses → 3 meses | rendas em atraso | Mora para resolver o contrato (CC 1083.º, n.º 3): 2006, 2012, Lei 43/2017; a PL repõe 2 meses | 2006–2026 | — | F1, F9 | 2026-11-14 | definitivo (PL: provisório) |
@@ -110,7 +110,7 @@ Fontes: ver a secção 9 (F1…F26). CSV em `apps/web/public/data/lei-das-rendas
 |---|---|---|---|---|---|---|---|---|
 | N41 | ~~88~~ | índice | ~~Renda real (IPC rendas ÷ IPC total)~~ — **sai** (decisão do editor, 2026-11-21): base de 1948, de cobertura não documentada | 1948 | 2000 = 100; anual; base anterior a 1976 | F11 | 2026-11-14 | retirado |
 | N42 | ~~179~~ | índice | ~~Renda real, máximo da série~~ — **sai** (decisão do editor, 2026-11-21): 1973 é da base de 1948, de cobertura não documentada | 1973 | idem | idem | idem | retirado |
-| N43 | 164 | índice | Renda real, 1.º ano da base de 1976 | 1976 | 2000 = 100 | idem | idem | definitivo |
+| N43 | 164 | índice | Renda real, 1.º ano da base de 1976 | 1976 | 2000 = 100 | F11; `renda-real-1976-2025.csv` | idem | definitivo |
 | N44 | 62 | índice | Renda real, mínimo desde 1976 | 1985 | idem | idem | idem | definitivo |
 | N45 | −62% | variação | Renda real 1976 → 1985. N45 = N44 / N43 − 1 | 1976–1985 | real | idem | idem | definitivo |
 | N46 | 81 | índice | Renda real | 1990 | 2000 = 100 | idem | idem | definitivo |
@@ -138,7 +138,7 @@ Fontes: ver a secção 9 (F1…F26). CSV em `apps/web/public/data/lei-das-rendas
 |---|---|---|---|---|---|---|---|---|
 | N63 | 20/06/2018 | data | Debate quinzenal: Costa acusa Cristas de ter causado uma «calamidade social» | 2018 | — | F17 (título e excerto; a página recusa leitura automática) | 2026-11-21 | definitivo |
 | N64 | 26/11/2015 – 02/04/2024 | datas | Governos PS de António Costa (XXI a XXIII), da posse do XXI à posse do XXIV: 8 anos e 4 meses | 2015–2024 | — | F20 | 2026-11-21 | definitivo |
-| N65 | 12/08 · 01/09 · 30/09/2026 | datas | PL 103/XVII («Autoriza o Governo a alterar o NRAU, o Código Civil, o Código de Processo Civil, o Decreto-Lei n.º 157/2006…», autorização por 180 dias): entrada, admissão, aprovação na generalidade (a favor PSD, IL, CDS-PP; abstenção CH; contra PS, L, PCP, BE, PAN, JPP). Em especialidade a 14/11/2026 | 2026 | — | F9, F18 | 2026-11-14 / 2026-11-21 | provisório (reconfirmar antes de publicar) |
+| N65 | 12/08 · 01/09 · 30/09/2026 | datas | PL 103/XVII («Autoriza o Governo a alterar o NRAU, o Código Civil, o Código de Processo Civil, o Decreto-Lei n.º 157/2006…», autorização por 180 dias): entrada, admissão, aprovação na generalidade (a favor PSD, IL, CDS-PP; abstenção CH; contra PS, L, PCP, BE, PAN, JPP). Em especialidade a 14/11/2026. Reconfirmado a 21/11/2026: a página da AR não regista nenhuma fase depois da baixa à comissão para especialidade (30/09) e não há notícia de votação final global (a mais recente encontrada é de 06/11). A abstenção do Chega veio com um acordo escrito com o PSD (N89) | 2026 | — | F9, F18, F27, F28 | 2026-11-14 / 2026-11-21 | provisório (em especialidade; pode mudar) |
 | N66 | 27/05/2026 | data | Acórdão do TC n.º 499/2026 (3.ª Secção, proc. 464/2025), fiscalização concreta: julga inconstitucionais, por violação do art. 2.º da Constituição (proteção da confiança), os arts. 228.º, n.ºs 1 e 4, da Lei 12/2022 e 36.º e 53.º, al. c), da Lei 56/2023, quando interpretados no sentido de permitirem atualizar a renda de arrendatários com 65 anos ou mais e RABC inferior a 5 RMNA antes do prazo de 10 anos da Lei 43/2017 (art. 36.º, n.º 7, al. b), e n.º 9) | 2026 | — | F10 | 2026-11-14 | definitivo |
 | N67 | 02/10/2014 · 19/12/2014 | datas | Revisão de 2014: proposta aprovada em Conselho de Ministros (ministro Jorge Moreira da Silva, Governo PSD/CDS); Lei 79/2014 publicada | 2014 | — | F19, F1 | 2026-11-21 | definitivo |
 | N68 | 120 | dias | DL 445/74, art. 5.º, n.º 1: prazo para arrendar fogos devolutos | 1974 | — | F15 (§171); F13 (p. 62) | 2026-11-14 | definitivo |
@@ -157,13 +157,15 @@ Fontes: ver a secção 9 (F1…F26). CSV em `apps/web/public/data/lei-das-rendas
 | N77 | +6,5% | variação | Renda real 2008 → 2014 (subiu; serve para o quiz: a única queda entre as opções é 1976–1985) | 2008–2014 | real | F11; `renda-real-1976-2025.csv` | 2026-11-21 | definitivo |
 | N78 | 100; 97–102 | índice | Renda real em 1995 (fim da recuperação depois de 1985) e intervalo de 2000 a 2013 | 1995; 2000–2013 | 2000 = 100 | idem | 2026-11-21 | definitivo |
 | N80 | 1985; 1982 | regra | Lei 46/85: atualização anual de **todas** as rendas de habitação por coeficiente e correção extraordinária das rendas fixadas até 31/12/1979 (F13, pp. 48, 54, 100). A renda condicionada já tinha coeficientes anuais desde 1982 (1,15 em 1982; F12) | 1982–1985 | — | F13; F12; `coeficientes-atualizacao-rendas-1982-2027.csv` | 2026-11-21 | definitivo |
-| N81 | < 65 anos; 5 anos | regra | PL 103/XVII: num contrato anterior a 1990, se o contrato passar por morte para cônjuge ou unido de facto com menos de 65 anos, transita para o NRAU e, sem acordo, vale como contrato com prazo certo de 5 anos (salvo incapacidade ≥ 60%) | proposta 2026 | — | F9 (notas de 14/11, texto da proposta); F23 (Imojuris, 21/08/2026: «na falta de acordo», «salvo se o transmissário for portador de deficiência» ≥ 60%) | 2026-11-14 / 2026-11-21 | provisório (proposta; não reconferido no texto a 21/11) |
-| N82 | 5 anos; mesma renda + coeficiente | regra | PL 103/XVII: contratos anteriores a 1990 com RABC < 5 RMNA (art. 35.º) transitam para o NRAU e, na falta de acordo, valem como contrato com prazo certo de 5 anos, com a mesma renda, atualizada pelo coeficiente anual | proposta 2026 | — | F9 (notas de 14/11); F23 (Imojuris) | 2026-11-14 | provisório (proposta; não reconferido no texto a 21/11) |
+| N81 | < 65 anos; 5 anos | regra | PL 103/XVII: num contrato anterior a 1990, se o contrato passar por morte para cônjuge ou unido de facto com menos de 65 anos, transita para o NRAU e, sem acordo, vale como contrato com prazo certo de 5 anos (salvo incapacidade ≥ 60%) | proposta 2026 | — | F9 (texto da proposta, p. 13, art. 2.º, subalínea xii: «na falta de acordo, se considera celebrado por prazo certo, pelo período de cinco anos, excetuando […] os casos em que o transmissário seja portador de deficiência com grau comprovado de incapacidade igual ou superior a 60 %»); F23 (Imojuris) | 2026-11-14 / 2026-11-21 | provisório (proposta; conferido no texto da PL a 21/11) |
+| N82 | 5 anos; mesma renda + coeficiente | regra | PL 103/XVII: contratos anteriores a 1990 com RABC < 5 RMNA (art. 35.º) transitam para o NRAU e, na falta de acordo, valem como contrato com prazo certo de 5 anos, com a mesma renda, atualizada pelo coeficiente anual | proposta 2026 | — | F9 (texto da proposta, p. 4: «falhando o acordo entre as partes, o contrato fique submetido ao NRAU e se considere celebrado com prazo certo de cinco anos»; p. 12: «com a mesma renda, a qual apenas poderá ser atualizada nos termos do artigo 24.º do NRAU, mediante a aplicação do coeficiente de atualização anual»); F23 (Imojuris) | 2026-11-14 / 2026-11-21 | provisório (proposta; conferido no texto da PL a 21/11) |
 | N83 | 2022 | regra | Lei 12/2022, art. 228.º, n.º 1: os prazos dos arts. 35.º, n.º 1, e 36.º, n.º 7, do NRAU «são suspensos no ano de 2022 ou, se posterior, após publicação, no Diário da República, do relatório referido no número seguinte»; n.º 4: durante a suspensão a renda pode ser atualizada (1/15 do VPT) | 2022 | — | F10 (transcrição no acórdão) | 2026-11-14; reconferido 2026-11-21 | definitivo |
 | N84 | 11 de 18; 7 | artigos | Dos 18 artigos mudados primeiro pela Lei 79/2014, 11 voltaram a ser mudados por leis de 2017–2023 (56/2023: 6; 13/2019: 3; 42/2017: 1; 43/2017: 1), entre eles os arts. 35.º e 36.º do NRAU; 7 ficaram com a versão de 2014 | 2014–2023 | — | `lei-cristas-artigos.csv` (`primeira_alteracao`, `ultima_alteracao`) | 2026-11-21 | definitivo |
 | N85 | 1979–1983; 6,7% | % por ano | O IPC das rendas sobe exatamente 6,7% por ano de 1979 a 1983 (quatro subidas iguais); 1978→1979: 6,3%. Única corrida de três ou mais subidas iguais na série | 1979–1983 | nominal, índice | F11; `rentFlatRun` em `rent-law-data.ts` | 2026-11-21 | definitivo |
 | N86 | — | regra | O procedimento especial de despejo (NRAU, 15.º a 15.º-S) foi criado em 2012 para despejar sem uma ação em tribunal, no Balcão Nacional do Arrendamento (hoje BAS). Na versão atual (última alteração do art. 15.º: Lei 56/2023; a PGDL não diz número a número quem escreveu o n.º 9), «os autos são distribuídos ao tribunal da situação do locado no primeiro momento processual em que se suscite uma questão sujeita a decisão judicial» (NRAU, art. 15.º, n.º 9). Com oposição do inquilino, os autos já iam a tribunal antes de 2023 (art. 15.º-H, n.º 1, pelo menos desde 2014) | 2012–2026 | — | F2, F4 (`artigos.json`) | 2026-11-21 | definitivo |
-| N87 | 1/15 por ano | limite | A renda atualizada dos contratos anteriores a 1990 tem como limite «o valor anual correspondente a 1/15 do valor do locado» (NRAU, art. 35.º, versões de 2012 a 2020); a PL 103/XVII usa o mesmo limite para os inquilinos com 65 anos ou mais sem rendimentos baixos (mecanismo «idosos», N28) | 2012–2026 | anual | F2 (`artigos.json`); F9 | 2026-11-21 | definitivo (proposta: provisório) |
+| N87 | 1/15 por ano | limite | A renda atualizada dos contratos anteriores a 1990 tem como limite «o valor anual correspondente a 1/15 do valor do locado» (NRAU, art. 35.º, versões de 2012 a 2020); a PL 103/XVII usa o mesmo limite para os inquilinos com 65 anos ou mais sem rendimentos baixos (mecanismo «idosos», N28) | 2012–2026 | anual | F2 (`artigos.json`); F9 (texto da proposta, p. 12: «fixando como limite máximo da renda anual 1/15 do valor do locado») | 2026-11-21 | definitivo (proposta: provisório, conferido no texto da PL a 21/11) |
+| N88 | 3 / 4 / 3 / 4 | regras | O que a PL 103/XVII faria nas 14 regras (N23): repõe 2012 em 3 (renovação, oposição, mora); repõe em parte 4 (denúncia, obras, 35.º, 36.º); vai além de 2012 em 3 (morte; atrasos repetidos, que caíram em parte (N26), CC 1083.º, n.º 4: mais de 3 vezes em 12 meses ou de 4 em 18, com aviso depois do 2.º, quando hoje são mais de 4 em 12, com aviso depois do 3.º; despejo no balcão, NRAU 15.º a 15.º-S: mantido e simplificado — sem oposição, deixa de remeter para a revelia do Código de Processo Civil; o juiz só se pronuncia sobre as rendas em atraso quando tiver de autorizar a entrada no domicílio; o prazo de entrega da casa passa a ser um máximo; a tomada da casa deixa de depender de decisão judicial quando não é o domicílio do inquilino e há outro título; o cônjuge só tem de ser requerido se a sua identidade tiver sido comunicada por escrito); não mexe em 4 (prazo mínimo, contrato sem prazo, purga da mora, habitação própria: os arts. 1084.º, 1094.º e 1102.º do CC não estão na lista dos artigos alterados, art. 3.º do anteprojeto, p. 50; do art. 1095.º só muda o n.º 4, contratos turísticos, p. 54; do art. 1101.º a al. a) fica igual). N88 = N28 mais as 3 regras de N24 | proposta 2026 | — | F9 (texto da proposta: atrasos repetidos pp. 3, 15 e 51–52, CC 1083.º, n.ºs 4 e 6; despejo pp. 9–10, art. 2.º, subalíneas ii a ix); `lei-cristas-mecanismos.csv` (`proposta_lei_103_xvii`, `o_que_faz_a_proposta`) | 2026-11-14 / 2026-11-21 | provisório (proposta em especialidade; conferido no texto da PL a 21/11) |
+| N89 | 30/09/2026; 4 compromissos | facto | Acordo escrito PSD–Chega, assinado por Hugo Soares (líder parlamentar do PSD) e André Ventura (presidente do Chega) antes da votação na generalidade. O PSD «compromete-se formalmente» a: (1) limitar «a exigência de pagamentos antecipados e cauções, face à extensão proposta pelo Governo»; (2) proteger os idosos com contratos anteriores a 1990, sobretudo os mais carenciados; (3) reforçar a resposta social ao inquilino e o fundo de emergência habitacional; (4) distinguir o «incumprimento reiterado e propositado», com despejo «rápido e eficaz», da «incapacidade real» de pagar. Sem números nem artigos. Fontes do Chega ao Observador: «Só com alterações profundas poderá chegar à aprovação» | 2026 | — | F27, F28 | 2026-11-21 | definitivo (o acordo); o efeito no texto final não se sabe |
 | N79 | 12/10/2012 | data | Declaração de Retificação n.º 59-A/2012 retifica a Lei 31/2012. Explicação provável (não verificada artigo a artigo) de parte das diferenças entre o PDF e a PGDL em N59 | 2012 | — | F22 | 2026-11-21 | definitivo |
 
 N54 e N55 não são usados (os coeficientes de 2024–2027 estão juntos em N53).
@@ -180,13 +182,13 @@ N54 e N55 não são usados (os coeficientes de 2024–2027 estão juntos em N53)
   substituída por N61. O resultado principal (N5, N12–N16) não muda.
 - **Coincidência de números:** 21/43 aparece com dois sentidos. São os artigos do Código Civil e do NRAU entre os 64 (N1)
   e também os artigos sem e com versão de 2012 na PGDL (N57, N58). Não confundir.
-- **Base da renda real: 2000 = 100** (decisão do editor, 2026-11-21; antes era 2025 = 100). Os índices do INE continuam em base 2025; só a razão rendas ÷ total foi rebaseada. As variações (N45, N49, N77), o pico, o mínimo e a comparação 2025 vs 1976 não mudam.
+- **Base da renda real: 2000 = 100** (decisão do editor, 2026-11-21; antes era 2025 = 100). Os índices do INE continuam em base 2025; só a razão rendas ÷ total foi rebaseada. As variações (N45, N49, N77), o mínimo e a comparação 2025 vs 1976 não mudam.
 - **A série da renda real começa em 1976** (decisão do editor, 2026-11-21): antes, o INE usa a base de 1948, de cobertura que o ficheiro não documenta, e esses anos saem do gráfico, do texto, dos Dados e do CSV (agora `renda-real-1976-2025.csv`, sem a coluna `base_desde_1976`). Os valores de 1976 a 2025 não mudam.
 - **O IPC antes de 1976 tem outra base** (1948 = 100), de cobertura que o ficheiro do INE não documenta. O INE encadeia
   as bases 1948, 1976, 1983, 1991, 1997, 2002, 2008 e 2012 (ficheiro da série longa; F11) e a de 2025. Usa-se a série
   «Portugal» (o INE tem também uma série «Continente», quase igual: menos de 0,5% de diferença em 1976 e em 1985). A atribuição ao Banco
   de Portugal («primeiro índice representativo do continente em 1976») **sai**: não se encontrou a ligação (revisão 1).
-  A coluna do CSV chama-se agora `base_desde_1976`. As quedas contam-se desde 1976. **Corrigido na revisão 1:** a subida
+  As quedas contam-se desde 1976. **Corrigido na revisão 1:** a subida
   igual de 6,7% por ano vai de 1979 a 1983, não de 1978 (N85). O IPC das rendas mede casas já arrendadas, não a renda de
   quem procura casa hoje.
 - **Limite de 2% na PL 103/XVII (N70):** a leitura do texto da proposta a 14/11, a KPMG (F26), a Imojuris (F23) e as
@@ -194,8 +196,9 @@ N54 e N55 não são usados (os coeficientes de 2024–2027 estão juntos em N53)
   do limite os inquilinos com 65 anos ou mais e com deficiência ≥ 60% com rendimento abaixo de 64 400 €. Esse valor é
   exatamente 5 RMNA em 2026 (RMMG de 920 € × 14 × 5), o critério de rendimento das rendas antigas (arts. 35.º e 36.º do
   NRAU), e a DECO usa-o para os inquilinos antigos com 65 anos ou mais: a explicação mais provável é que a Lusa juntou a
-  proteção das rendas antigas ao fim do limite de 2%. O artigo não fala de exceções. Reconfirmar no texto da proposta se
-  abrir antes de publicar. O limite de hoje só se aplica a casas com contratos celebrados entre outubro de 2018 e outubro
+  proteção das rendas antigas ao fim do limite de 2%. O artigo não fala de exceções. **Conferido no texto da PL a
+  21/11:** a proposta revoga o art. 34.º da Lei 56/2023 sem exceções (pp. 2, 27 e 75); as salvaguardas dos 65 anos, da
+  incapacidade ≥ 60% e das 5 RMNA são das rendas antigas (pp. 4 e 12–13). Confirma-se que a Lusa juntou as duas. O limite de hoje só se aplica a casas com contratos celebrados entre outubro de 2018 e outubro
   de 2023 e com renda acima dos limites da Portaria 176/2019 (N70).
 - **A PL 103/XVII não está em vigor** e pode mudar na especialidade. A KPMG dizia que a regra dos 3 anos ficava; o texto
   da proposta (art. 2.º, sobre o art. 1097.º) e o anteprojeto (revoga os n.ºs 4 e 5 do art. 1097.º) dizem que cai. Segue-se
@@ -245,8 +248,8 @@ N54 e N55 não são usados (os coeficientes de 2024–2027 estão juntos em N53)
 | ID | Conclusão que o gráfico mostra | Dados | Restrições de honestidade | Bom para "adivinha primeiro"? |
 |---|---|---|---|---|
 | V1 | Quase metade dos 64 artigos mantém o texto; a outra metade mudou, quase toda depois de 2017 | `lei-cristas-artigos.csv` | Gráfico de unidades, um quadrado por artigo; não usar só a cor para o estado; dizer que a semelhança é mecânica | sim — contraria E1 |
-| V2 | Regra a regra: 10 das 14 caíram no todo ou em parte; o que faz a proposta | `lei-cristas-mecanismos.csv` | Mostrar 2006 / 2012 / hoje / proposta lado a lado; marcar a proposta como não estando em vigor | sim (pergunta antes da lista) |
-| V3 | O prazo de transição foi empurrado três vezes, sempre meses antes do fim, e abandonado | `transitionDeadlines` | Caso fictício, a assinalar; a suspensão de 2022 não tem data de fim | não |
+| V2 | Regra a regra: 11 das 14 caíram no todo ou em parte; o que faz a proposta | `lei-cristas-mecanismos.csv` | Mostrar 2006 / 2012 / hoje / proposta lado a lado; marcar a proposta como não estando em vigor | sim (pergunta antes da lista) |
+| V3 | O prazo de transição foi empurrado três vezes, sempre meses antes do fim, e abandonado | `transitionDeadlines` | Caso fictício, a assinalar; a suspensão de 2022 não tem data de fim: na barra de tempo, sem contagem de meses durante a suspensão nem depois de outubro de 2023 | não |
 | V4 | Rendas reais: queda de 1976 a 1985, subida lenta depois, 2025 abaixo de 1976 | `renda-real-1976-2025.csv` | Começar em 1976 (sem a base de 1948); não somar com rendas de novos contratos; eixo com o índice e 2000 = 100 | sim — período da maior queda |
 | V5 | O regime mudou muitas vezes: duas leis de raiz, a Lei Cristas, e uma chuva de leis pequenas em 2017–2023 | `versoes-de-artigos-por-diploma.csv` | Barras em zero; dizer que antes de 1990 as leis eram avulsas e não entram | não |
 | V6 | As regras de um contrato novo dependem do ano em que se assina | `newContractRules` | Texto, não números; proposta assinalada como não estando em vigor | não |
@@ -282,7 +285,7 @@ N54 e N55 não são usados (os coeficientes de 2024–2027 estão juntos em N53)
 | F6 | Diário da República, Lei 31/2012, de 14 de agosto (PDF, 1.ª série, n.º 157) | https://files.dre.pt/1s/2012/08/15700/0441104452.pdf | 2026-11-14 |
 | F7 | Diário da República, Lei 56/2023, de 6 de outubro | https://diariodarepublica.pt/dr/detalhe/lei/56-2023-222477692 | 2026-11-14 |
 | F8 | Decreto-Lei 43/2024, de 2 de julho | https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/Decreto_Lei_43_2024.pdf | 2026-11-14 |
-| F9 | Assembleia da República, Proposta de Lei 103/XVII (texto, anteprojeto, votação) | https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377135 | 2026-11-14 |
+| F9 | Assembleia da República, Proposta de Lei 103/XVII (texto, anteprojeto, votação) | https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377135 | 2026-11-14; página e texto da proposta (PDF da AR, 75 pp., exposição de motivos, autorização e anteprojeto de decreto-lei) relidos a 2026-11-21 |
 | F10 | Tribunal Constitucional, Acórdão 499/2026 | https://www.tribunalconstitucional.pt/tc/acordaos/20260499.html | 2026-11-14 |
 | F11 | INE, IPC base 2025, anual, indicador 0014641 (T e 04.1) | https://www.ine.pt/xurl/indx/0014641/PT | 2026-11-14; 2026-11-21 |
 | F12 | Portal da Habitação (IHRU), Coeficientes de atualização de rendas | https://www.portaldahabitacao.pt/coeficientes-de-atualizacao-de-rendas | 2026-11-14 |
@@ -300,12 +303,14 @@ N54 e N55 não são usados (os coeficientes de 2024–2027 estão juntos em N53)
 | F24 | DECO Proteste, «Arrendamento: revisão da lei prevê fim do limite às rendas e agiliza despejos» (01/10/2026) | https://www.deco.proteste.pt/dinheiro/arrendamento/noticias/arrendamento-revisao-lei-preve-fim-limite-rendas-agiliza-despejos | 2026-11-21 (idem) |
 | F25 | DECO Proteste, «Arrendamento: o que pode mudar nas rendas e nos despejos» (01/10/2026) | https://www.deco.proteste.pt/dinheiro/arrendamento/noticias/que-pode-mudar-com-revisao-lei-arrendamento | 2026-11-21 (idem) |
 | F26 | KPMG, «Alterações propostas ao regime do arrendamento urbano» | https://kpmg.com/pt/pt/insights/law-updates/alteracoes-propostas-ao-regime-do-arrendamento-urbano.html | 2026-11-21 |
+| F27 | RTP, «PSD e Chega chegaram a acordo para alterar na especialidade proposta do Governo sobre arrendamento» (30/09/2026; título a partir do endereço) | https://www.rtp.pt/noticias/pais/psd-e-chega-chegaram-a-acordo-para-alterar-na-especialidade-proposta-do-governo-sobre-arrendamento_n1768795 | 2026-11-21 (leitura automática) |
+| F28 | Observador, «PSD e Chega com acordo escrito para as rendas, mas nada está garantido» (01/10/2026; título a partir do endereço) | https://observador.pt/especiais/psd-e-chega-com-acordo-escrito-para-as-rendas-mas-nada-esta-garantido/ | 2026-11-21 (leitura automática) |
 
 ## Checklist
 - [x] Pergunta do leitor concreta (secção 1)
 - [x] Equívocos com prova e veredito (E2 com prova fraca, assinalada)
 - [x] Achados ligados a IDs
-- [x] Números com fonte, período, unidade, base, consulta e estado (a atribuição ao Banco de Portugal sobre o IPC de 1976 saiu; N81, N82 e o limite de 2% a reconfirmar no texto da PL)
+- [x] Números com fonte, período, unidade, base, consulta e estado (a atribuição ao Banco de Portugal sobre o IPC de 1976 saiu; N81, N82, N87, N88 e o limite de 2% conferidos no texto da PL a 21/11)
 - [x] Contas em código (`build-lei-das-rendas.py`, `lib/rentlaw`)
 - [x] Termos reais na renda (IPC); não há euros ao longo do tempo
 - [x] Revisões, quebras de série e dados provisórios nas ressalvas

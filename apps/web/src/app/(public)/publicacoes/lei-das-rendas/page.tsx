@@ -186,7 +186,7 @@ export default function LeiDasRendasPage() {
         <p>
           Escolhemos as {integer(mechanisms.length)} regras da Lei Cristas que, a nosso ver, mais mudam a vida de quem arrenda
           e de quem põe uma casa a arrendar. {fwords(kept, true)} estão como em 2012. {fwords(mechanismStatus.revertido, true)}{' '}
-          caíram e {fwords(mechanismStatus['revertido em parte'])} caíram em parte. Antes de veres a lista, pensa na Sónia: com
+          caíram e {fwords(mechanismStatus['revertido em parte'])} caíram em parte. Antes de veres as regras, pensa na Sónia: com
           a Lei Cristas, que regras mudavam para ela e para a D. Amélia?
         </p>
       </div>
@@ -267,7 +267,7 @@ export default function LeiDasRendasPage() {
       <div className={styles.articleBody}>
         <p>
           A linha mede a renda das casas já arrendadas, contratos antigos incluídos, comparada com os outros preços. Começa em{' '}
-          {realRentFrom}: antes, o índice do INE tem outra base, de cobertura que não documenta, e deixámo-lo de fora. Depois do
+          {realRentFrom}: antes, o índice tem outra base, cuja cobertura o INE não documenta, e deixámos esses anos de fora. Depois do
           congelamento de 1974, a queda é clara: de {integer(at(realRentFrom).realRent)} em {realRentFrom} para{' '}
           {integer(trough.realRent)} em {trough.year}.
         </p>
@@ -301,7 +301,11 @@ export default function LeiDasRendasPage() {
           , que pede autorização para o Governo mudar por decreto-lei o NRAU, o Código Civil, o Código de Processo Civil e o
           regime das obras em prédios arrendados. Foi aprovada na generalidade, a primeira votação, a 30 de setembro, com os
           votos a favor do PSD, da IL e do CDS-PP, a abstenção do Chega e os votos contra do PS, do Livre, do PCP, do BE, do PAN
-          e do JPP. Está agora em discussão na especialidade, artigo a artigo, e ainda pode mudar. Nada disto está em vigor.
+          e do JPP. O Chega absteve-se depois de assinar com o PSD um acordo escrito. Nele, o PSD promete limitar as cauções e
+          as rendas pagas adiantadas, face ao que a proposta deixa pedir, e proteger os idosos com contratos anteriores a 1990.
+          Promete também reforçar a resposta social aos inquilinos e o fundo de emergência habitacional e, nos despejos,
+          distinguir quem não paga, repetidamente e de propósito, de quem não consegue pagar. O acordo não tem números nem
+          artigos. Está agora em discussão na especialidade, artigo a artigo, e ainda pode mudar. Nada disto está em vigor.
         </p>
         <p>
           Das {integer(reverted.length)} regras da Lei Cristas que caíram, no todo ou em parte, a proposta volta a mexer em{' '}

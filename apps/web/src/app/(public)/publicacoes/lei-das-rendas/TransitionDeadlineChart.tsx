@@ -97,8 +97,12 @@ export function TransitionDeadlineChart() {
       <label className={local.timeSliderNow} htmlFor={`${id}-month`}>
         <strong>{asOf.slice(0, 4)}</strong>
         <span>
-          {monthName(month)} · em vigor: {inForce.diploma}
-          {inForce.kind === 'nunca' ? ' (sem prazo)' : inForce.kind === 'suspenso' ? ' (prazo suspenso)' : ''}
+          {monthName(month)} ·{' '}
+          {inForce.kind === 'nunca'
+            ? `sem prazo desde a ${inForce.diploma}`
+            : inForce.kind === 'suspenso'
+              ? `prazo suspenso pela ${inForce.diploma}`
+              : `prazo da ${inForce.diploma}`}
         </span>
       </label>
       <input
@@ -136,7 +140,7 @@ export function TransitionDeadlineChart() {
 
   return (
     <ChartContainer
-      caption="Exemplo de uma inquilina fictícia (a D. Amélia) com contrato anterior a 1990 e rendimentos abaixo de cinco salários mínimos anuais, que respondeu à carta da senhoria em março de 2013. Carrega em «Ver a cronologia», arrasta a data ou salta de lei em lei. Linha vertical: a data escolhida. Ponto preto: data da lei. Barra: até quando ia o período de transição com essa lei. Traço e círculo vazio grande: o tempo que faltava para o prazo em vigor. Círculo vazio pequeno: o prazo que estava em vigor quando a lei saiu. Fontes: NRAU, art. 35.º, nas versões das Leis n.º 31/2012, 43/2017 e 2/2020; Lei n.º 12/2022, art. 228.º; Lei n.º 56/2023, art. 36.º (normas citadas no Acórdão do Tribunal Constitucional n.º 499/2026). Consulta: 14 de novembro de 2026."
+      caption="Exemplo de uma inquilina fictícia (a D. Amélia) com contrato anterior a 1990 e rendimentos abaixo de cinco salários mínimos anuais, que respondeu à carta da senhoria em março de 2013. Carrega em «Ver a cronologia», arrasta a data ou salta de lei em lei. Linha vertical: a data escolhida. Ponto preto: data da lei. Barra: até quando ia o período de transição com essa lei. Traço: o tempo que falta, na data escolhida, até ao fim do prazo em vigor, marcado com um círculo vazio. Durante a suspensão e depois de 2023 não há prazo, nem traço. Fontes: NRAU, art. 35.º, nas versões das Leis n.º 31/2012, 43/2017 e 2/2020; Lei n.º 12/2022, art. 228.º; Lei n.º 56/2023, art. 36.º (normas citadas no Acórdão do Tribunal Constitucional n.º 499/2026). Consulta: 14 de novembro de 2026."
       description="Arrasta a data e vê o prazo fugir: cada vez que se aproximava, saía uma lei que o empurrava. A última acabou com ele."
       title={`O prazo que nunca chegou: ${formatCountWord(deadlineSteps.postponed, { feminine: true })} leis adiaram a passagem das rendas antigas ao regime novo${deadlineSteps.ended ? ` e a ${formatOrdinalWord(deadlineSteps.postponed + 1, { feminine: true })} acabou com ela` : ''}`}
     >

@@ -238,6 +238,14 @@ export const rentLawSources = [
     label: 'KPMG, «Alterações propostas ao regime do arrendamento urbano»',
     url: 'https://kpmg.com/pt/pt/insights/law-updates/alteracoes-propostas-ao-regime-do-arrendamento-urbano.html',
   },
+  {
+    label: 'RTP, «PSD e Chega chegaram a acordo para alterar na especialidade proposta do Governo sobre arrendamento» (30 de setembro de 2026)',
+    url: 'https://www.rtp.pt/noticias/pais/psd-e-chega-chegaram-a-acordo-para-alterar-na-especialidade-proposta-do-governo-sobre-arrendamento_n1768795',
+  },
+  {
+    label: 'Observador, «PSD e Chega com acordo escrito para as rendas, mas nada está garantido» (1 de outubro de 2026)',
+    url: 'https://observador.pt/especiais/psd-e-chega-com-acordo-escrito-para-as-rendas-mas-nada-esta-garantido/',
+  },
 ] as const
 
 export const rentLawDownloads = [

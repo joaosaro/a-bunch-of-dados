@@ -368,10 +368,13 @@ export type NamedDeadlineStep = DeadlineStep & { diploma: string; label: string 
 const monthLong = (value: string) => formatDate(isoDate(value), { month: 'long', year: 'numeric' })
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
+/** «faltam 8 meses», «falta 1 mês». */
+const remaining = (count: number) => `${count === 1 ? 'falta' : 'faltam'} ${plural(count, 'mês', 'meses')}`
 
 /**
- * Uma frase para cada mês do slider da transição dos contratos antigos: que lei estava em vigor, até quando ia o
- * prazo e quanto faltava. Quando sai uma lei nesse mês, diz quanto faltava para o prazo anterior.
+ * Uma frase para cada mês do slider da transição dos contratos antigos: de que lei é o prazo, até quando vai e quanto
+ * falta. Quando sai uma lei nesse mês, diz quanto faltava para o prazo anterior. O contrato nunca chegou a transitar,
+ * por isso as frases falam do prazo e não dizem que o contrato «passa» ao regime novo.
  */
 export function describeTransitionAt(steps: readonly NamedDeadlineStep[], asOf: string): string {
   const state = transitionStateAt(steps, asOf)
@@ -380,19 +383,19 @@ export function describeTransitionAt(steps: readonly NamedDeadlineStep[], asOf: 
   const step = steps[state.index]!
   const before = state.index > 0 ? monthsBeforeDeadline(steps)[state.index - 1]!.months : null
   const deadline = step.deadline ? monthLong(step.deadline) : null
-  // A carta é só no primeiro mês; nos seguintes, a frase é a de qualquer lei em vigor.
+  // A carta é só no primeiro mês; nos seguintes, a frase é a de qualquer prazo em vigor.
   if (state.index === 0 && state.changedThisMonth)
-    return `${month}: a D. Amélia responde à carta da senhoria. Com a ${step.diploma}, o contrato passa ao regime novo em ${deadline}${state.monthsLeft !== null ? `, daqui a ${plural(state.monthsLeft, 'mês', 'meses')}` : ''}.`
+    return `${month}: a D. Amélia responde à carta da senhoria. Com a ${step.diploma}, o contrato passaria ao regime novo em ${deadline}${state.monthsLeft !== null ? `, daqui a ${plural(state.monthsLeft, 'mês', 'meses')}` : ''}.`
   if (step.kind === 'prazo')
     return state.changedThisMonth && before !== null
-      ? `${month}: sai a ${step.diploma}, quando faltavam ${plural(before, 'mês', 'meses')} para o fim do prazo. Novo prazo: ${deadline}.`
-      : `${month}: está em vigor a ${step.diploma}. O contrato passa ao regime novo em ${deadline}: faltam ${plural(state.monthsLeft ?? 0, 'mês', 'meses')}.`
+      ? `${month}: sai a ${step.diploma}, quando ${remaining(before)} para o fim do prazo. Novo prazo: ${deadline}.`
+      : `${month}: vale o prazo da ${step.diploma}. Prazo em vigor: ${deadline}. ${capitalize(remaining(state.monthsLeft ?? 0))}.`
   if (step.kind === 'suspenso')
     return state.changedThisMonth && before !== null
-      ? `${month}: a ${step.diploma} suspende a contagem, quando faltavam ${plural(before, 'mês', 'meses')} para o fim do prazo.`
-      : `${month}: a contagem está suspensa desde a ${step.diploma}.`
+      ? `${month}: a ${step.diploma} suspende a contagem, quando ${remaining(before)} para o fim do prazo.`
+      : `${month}: a contagem do prazo está suspensa pela ${step.diploma}, sem data para recomeçar.`
   return state.changedThisMonth
-    ? `${month}: a ${step.diploma} decide que estes contratos não transitam. O prazo acaba sem nunca ter chegado.`
+    ? `${month}: a ${step.diploma} decide que estes contratos não passam ao regime novo. O prazo acaba sem nunca ter chegado.`
     : `${month}: já não há prazo. Desde a ${step.diploma}, o contrato da D. Amélia não passa ao regime novo.`
 }
 

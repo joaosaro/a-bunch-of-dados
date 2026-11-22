@@ -1,12 +1,13 @@
 import { isEvictionProcedure } from '@/lib/rentlaw/rentlaw'
-import { formatNumber } from '@/lib/charts/format'
+import { formatCountWord, formatNumber } from '@/lib/charts/format'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
-import { churn, lei79, mechanismStatus, rentFigures, rentLawPost, sensitivity, survival } from '../article-data'
+import { churn, lei79, mechanismStatus, proposalStatus, rentFigures, rentLawPost, sensitivity, survival } from '../article-data'
 import { cristasArticles, cristasMethod, mechanisms, realRentBase, realRentFrom } from '../rent-law-data'
 import styles from '../../../page.module.css'
 
 const integer = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
+const rules = (value = 0) => formatCountWord(value, { feminine: true })
 const percent = (value: number, digits = 0) =>
   `${formatNumber(value * 100, { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`
 
@@ -74,7 +75,10 @@ export default function LeiDasRendasMetodoPage() {
             {integer(mechanismStatus['revertido em parte'])}). «Caiu em parte» quer dizer que a regra de hoje fica entre a de
             2006 e a de 2012, ou que só mudou um dos seus elementos. Para a proposta do Governo, usámos o texto da autorização
             legislativa e o anteprojeto de decreto-lei que a acompanha, entregues no Parlamento a 12 de agosto de 2026. O texto
-            final pode ser diferente.
+            final pode ser diferente. No gráfico, cada regra ocupa uma de quatro posições: nada, uma parte, tudo ou mais do que a
+            mudança de 2012. Com a proposta, {rules(proposalStatus['repõe 2012'])} voltariam a 2012,{' '}
+            {rules(proposalStatus['repõe em parte'])} ficariam entre a regra de hoje e a de 2012,{' '}
+            {rules(proposalStatus['vai além'])} iriam além de 2012 e {rules(proposalStatus['não mexe'])} ficariam como estão.
           </li>
           <li>
             <strong>Quantas vezes mudou a lei.</strong> Contámos as versões de artigos escritas por cada diploma no Código
@@ -100,8 +104,9 @@ export default function LeiDasRendasMetodoPage() {
             março de 2013 e que invocou rendimentos do agregado abaixo de cinco retribuições mínimas anuais, com menos de 65
             anos (NRAU, art. 35.º). Os prazos seguem as versões do art. 35.º das Leis n.º 31/2012 (5 anos), 43/2017 (8 anos) e
             2/2020 (10 anos). A suspensão de 2022 (Lei n.º 12/2022, art. 228.º) aplicava-se «no ano de 2022 ou, se posterior,
-            após publicação» de um relatório, por isso não a convertemos numa data. Para quem respondeu noutra data, as datas
-            mudam, mas a sequência de leis é a mesma.
+            após publicação» de um relatório, por isso não a convertemos numa data. Na barra de tempo, contamos os meses
+            inteiros entre o mês escolhido e o do fim do prazo; durante a suspensão de 2022 e depois de 2023 não há contagem.
+            Para quem respondeu noutra data, as datas mudam, mas a sequência de leis é a mesma.
           </li>
           <li>
             <strong>Antes de 1990.</strong> Para 1910–1985 usámos fontes académicas e institucionais que citam os artigos: o

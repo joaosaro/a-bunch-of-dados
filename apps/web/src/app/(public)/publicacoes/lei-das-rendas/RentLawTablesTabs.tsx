@@ -75,7 +75,7 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: st
       }
     case 'rent':
       return {
-        caption: `IPC total e IPC das rendas efetivamente pagas pela habitação (INE, 2025 = 100) e renda real (rendas ÷ total, ${realRentBase} = 100), desde ${realRent[0]!.year}. Antes, o INE usa outra base (1948 = 100), de cobertura que não documenta`,
+        caption: `IPC total e IPC das rendas efetivamente pagas pela habitação (INE, base 2025) e renda real (rendas ÷ total, ${realRentBase} = 100), de ${realRent[0]!.year} a ${realRent.at(-1)!.year}. Antes de ${realRent[0]!.year}, o INE usa outra base (1948 = 100), cuja cobertura não documenta, e esses anos ficam de fora.`,
         head: ['Ano', 'IPC total', 'IPC rendas', 'Renda real'],
         rows: [...realRent].reverse().map((row) => [String(row.year), decimal(row.cpi, 3), decimal(row.rentCpi, 3), decimal(row.realRent)]),
       }

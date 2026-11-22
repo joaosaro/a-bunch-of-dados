@@ -192,23 +192,36 @@ test('steps through the transition month by month', () => {
 test('describes each month of the transition slider', () => {
   assert.equal(
     describeTransitionAt(transitionDeadlines, '2013-03-31'),
-    'Março de 2013: a D. Amélia responde à carta da senhoria. Com a Lei n.º 31/2012, o contrato passa ao regime novo em março de 2018, daqui a 59 meses.',
+    'Março de 2013: a D. Amélia responde à carta da senhoria. Com a Lei n.º 31/2012, o contrato passaria ao regime novo em março de 2018, daqui a 59 meses.',
   )
   assert.equal(
     describeTransitionAt(transitionDeadlines, '2015-05-31'),
-    'Maio de 2015: está em vigor a Lei n.º 31/2012. O contrato passa ao regime novo em março de 2018: faltam 33 meses.',
+    'Maio de 2015: vale o prazo da Lei n.º 31/2012. Prazo em vigor: março de 2018. Faltam 33 meses.',
   )
   assert.equal(
     describeTransitionAt(transitionDeadlines, '2017-06-30'),
-    'Junho de 2017: sai a Lei n.º 43/2017, quando faltavam 8 meses para o fim do prazo. Novo prazo: março de 2021.',
+    'Junho de 2017: sai a Lei n.º 43/2017, quando faltam 8 meses para o fim do prazo. Novo prazo: março de 2021.',
   )
   assert.equal(
-    describeTransitionAt(transitionDeadlines, '2019-01-31'),
-    'Janeiro de 2019: está em vigor a Lei n.º 43/2017. O contrato passa ao regime novo em março de 2021: faltam 25 meses.',
+    describeTransitionAt(transitionDeadlines, '2020-04-30'),
+    'Abril de 2020: vale o prazo da Lei n.º 2/2020. Prazo em vigor: março de 2023. Faltam 34 meses.',
   )
-  assert.match(describeTransitionAt(transitionDeadlines, '2022-06-30'), /suspende a contagem, quando faltavam 8 meses/)
-  assert.match(describeTransitionAt(transitionDeadlines, '2023-10-31'), /decide que estes contratos não transitam/)
+  assert.equal(
+    describeTransitionAt(transitionDeadlines, '2022-06-30'),
+    'Junho de 2022: a Lei n.º 12/2022 suspende a contagem, quando faltam 8 meses para o fim do prazo.',
+  )
+  // Durante a suspensão não há prazo, por isso não há contagem de meses.
+  assert.equal(
+    describeTransitionAt(transitionDeadlines, '2023-01-31'),
+    'Janeiro de 2023: a contagem do prazo está suspensa pela Lei n.º 12/2022, sem data para recomeçar.',
+  )
+  assert.equal(
+    describeTransitionAt(transitionDeadlines, '2023-10-31'),
+    'Outubro de 2023: a Lei n.º 56/2023 decide que estes contratos não passam ao regime novo. O prazo acaba sem nunca ter chegado.',
+  )
   assert.match(describeTransitionAt(transitionDeadlines, '2026-11-30'), /^Novembro de 2026: já não há prazo/)
+  for (const asOf of ['2013-03-31', '2017-06-30', '2020-04-30', '2022-06-30', '2023-10-31'])
+    assert.doesNotMatch(describeTransitionAt(transitionDeadlines, asOf), /contrato passa ao regime novo em/)
 })
 
 test('three laws postponed the transition and a fourth ended it', () => {
@@ -263,7 +276,7 @@ test('places each rule on the Cristas scale at each stage', () => {
 test('describes each stage of the rule comparison', () => {
   assert.equal(describeStage(mechanisms, 'antes'), 'Antes da Lei Cristas: as catorze regras como estavam no NRAU de 2006.')
   assert.equal(describeStage(mechanisms, 'cristas'), 'Em 2012, a Lei Cristas mudou as catorze regras.')
-  assert.equal(describeStage(mechanisms, 'hoje'), 'Hoje, quatro estão como em 2012, três caíram em parte e sete caíram.')
+  assert.equal(describeStage(mechanisms, 'hoje'), 'Hoje, três estão como em 2012, quatro caíram em parte e sete caíram.')
   assert.equal(
     describeStage(mechanisms, 'proposta'),
     'Com a proposta do Governo, três voltariam a ser como em 2012, quatro ficariam entre a regra de hoje e a de 2012, três iriam além de 2012 e quatro ficariam como estão.',

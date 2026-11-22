@@ -1,4 +1,8 @@
-# Rascunho: lei-das-rendas (parte 1) — versão 3
+# Rascunho: lei-das-rendas (parte 1) — versão 4
+
+Versão 4, de 2026-11-21: a versão 3 com as correções da `revisao-3.md` (volta parcial) e os atrasos repetidos
+reclassificados como «caiu em parte» (decisão do editor): 3 / 4 / 7 hoje, 11 de 14 caíram no todo ou em parte, a proposta
+mexe em 9 dessas 11. Frase nova sobre o acordo PSD–Chega na secção 5 [N89].
 
 Versão 3, de 2026-11-21: a versão 2 (texto revisto da `revisao-1.md`, com cada [EDITOR] resolvido) mais as correções da
 `revisao-2.md` (tabela abaixo). Os marcadores [Vn], [Qn] e [Nn] não são texto do artigo.
@@ -143,29 +147,30 @@ formulários e a uma regra que decide se alguém fica em casa. Por isso fizemos 
 ## 2. O que caiu, regra a regra
 
 Escolhemos as 14 regras da Lei Cristas que, a nosso ver, mais mudam a vida de quem arrenda e de quem põe uma casa a
-arrendar [N23]. Quatro estão como em 2012 [N24]. Sete caíram [N25] e três caíram em parte [N26]. Antes de veres a lista,
+arrendar [N23]. Três estão como em 2012 [N24]. Sete caíram [N25] e quatro caíram em parte [N26]. Antes de veres as regras,
 pensa na Sónia: com a Lei Cristas, que regras mudavam para ela e para a D. Amélia?
 
 [V2: RuleSwingChart — pêndulo regra a regra. Pergunta: o que caiu, regra a regra? Título: «A Lei Cristas, regra a
 regra». Introdução: «O que dizia a lei antes (NRAU de 2006), o que a Lei Cristas mudou em 2012, o que lhe aconteceu
-depois e o que faria a proposta do Governo que está no Parlamento. Escolhe um momento e vê as regras mexer.» Quatro
+depois e o que faria a proposta do Governo que está no Parlamento. Escolhe um momento e vê como as regras mudam.» Quatro
 botões (2006 / 2012 / Hoje / Proposta; abre em Hoje). Cada linha é uma regra num trilho com quatro posições — quanto da
 mudança de 2012 se aplica: Nada / Uma parte / Tudo / Vai além — tiradas de `status` (hoje) e `pl103Status` (proposta);
-se a proposta não mexe, a regra fica onde está hoje. Ponto: onde está a regra; círculo vazio: onde estava no passo
+se a proposta não mexe, a regra fica onde está hoje. Ponto: onde está a regra; círculo vazio: onde estava no momento
 anterior. Ao lado, o texto da regra nesse momento; em Hoje, o estado (Ficou como em 2012 / Caiu em parte / Caiu); na
 Proposta, o que faz (Repõe a regra de 2012 / Volta a mexer, a meio caminho / Não mexe / Vai além de 2012). Regras sem
-mudança no passo recuam e dizem «Sem mudança neste passo». Cada linha abre-se com as quatro versões e o artigo.
+mudança nesse momento recuam e mostram só o seu rótulo (sem «Sem mudança neste passo», revisão 3). Cada linha abre-se com as quatro versões e o artigo.
 Frase por momento, em `aria-live` (`describeStage`): «Antes da Lei Cristas: as catorze regras como estavam no NRAU de
-2006.» / «Em 2012, a Lei Cristas mudou as catorze regras.» / «Hoje, quatro estão como em 2012, três caíram em parte e
+2006.» / «Em 2012, a Lei Cristas mudou as catorze regras.» / «Hoje, três estão como em 2012, quatro caíram em parte e
 sete caíram.» / «Com a proposta do Governo, três voltariam a ser como em 2012, quatro ficariam entre a regra de hoje e a
 de 2012, três iriam além de 2012 e quatro ficariam como estão.» Legenda: «Cada linha é uma regra. O ponto mostra quanto
-da mudança feita pela Lei Cristas se aplica nesse momento: nada, uma parte, tudo, ou mais do que isso. O círculo vazio
-mostra onde a regra estava no passo anterior. A classificação é nossa, regra a regra, e dá a ordem, não a distância:
-«uma parte» quer dizer que a regra ficou entre a versão de 2012 e a anterior. Toca numa regra para ler as quatro versões
-e o artigo da lei; a tabela completa está no separador Dados. A proposta do Governo ainda pode mudar no Parlamento.
+da mudança feita pela Lei Cristas se aplica em cada momento: nada, uma parte, tudo ou mais do que isso. O círculo vazio
+mostra onde a regra estava no momento anterior. A classificação é nossa, regra a regra. As quatro posições são uma
+ordem, não uma medida: «uma parte» quer dizer que a regra ficou entre a versão de 2012 e a anterior, ou que só mudou um
+dos seus elementos; «nada» quer dizer que a mudança de 2012 já não se aplica, não que a regra voltou a ser a de 2006.
+Toca ou clica numa regra para ler as quatro versões e o artigo da lei; a tabela completa está no separador Dados. A
+proposta do Governo não está em vigor e ainda pode mudar no Parlamento.
 Fontes: Código Civil e NRAU, nas versões de cada data; Lei n.º 31/2012 e as leis que a alteraram, indicadas em cada
-regra; Proposta de Lei n.º 103/XVII.» Dados: `lei-cristas-mecanismos.csv`. [N23–N33, N28; contagem da proposta nas 14
-regras: por confirmar no dossier]]
+regra; Proposta de Lei n.º 103/XVII.» Dados: `lei-cristas-mecanismos.csv`. [N23–N33, N28, N88]]
 
 As nuances estão nos números. O prazo mínimo dos contratos, que a Lei Cristas eliminou, voltou em 2019, mas com 1 ano e
 não com os 5 de 2006 [N29]. As renovações voltaram a ter um mínimo de 3 anos [N30]. O senhorio continua a poder recusar a
@@ -186,17 +191,28 @@ contrato passava ao regime novo [N34]. Quando é que isso aconteceu?
 [V3: TransitionDeadlineChart — slider temporal (pedido do editor, 2026-11-21). Gráfico em cima, com uma linha por lei; por
 baixo, um slider mês a mês de março de 2013 a hoje, que começa na carta da D. Amélia. Ao arrastar, aparecem as leis já
 publicadas, uma linha vertical marca a data e um traço mostra os meses que faltam para o prazo em vigor. Por baixo do
-gráfico: o ano em grande, o mês e a lei em vigor («2017 · junho · em vigor: Lei n.º 43/2017»), uma marca no trilho por
-lei e os botões «‹ Lei anterior» e «Lei seguinte ›». Uma frase em `aria-live` descreve cada mês, por exemplo «Junho de
-2017: sai a Lei n.º 43/2017, quando faltavam 8 meses para o fim do prazo. Novo prazo: março de 2021.» ou «Abril de 2020:
-está em vigor a Lei n.º 2/2020. O contrato passa ao regime novo em março de 2023: faltam 34 meses.» Pergunta: quando é
+gráfico: o ano em grande, o mês e de que lei é o prazo («2017 · junho · prazo da Lei n.º 43/2017»; na suspensão, «prazo suspenso
+pela Lei n.º 12/2022»; depois de outubro de 2023, «sem prazo desde a Lei n.º 56/2023»), uma marca no trilho por lei e os
+botões «‹ Lei anterior» e «Lei seguinte ›». Ao lado da data, o botão «Ver a cronologia» (passa a «Pausa» enquanto corre e
+a «Ver outra vez» no fim): avança um mês a cada 60 ms e para 2,2 s em cada lei; corre sozinho uma vez quando a barra
+aparece inteira no ecrã, exceto com movimento reduzido (`prefers-reduced-motion`); qualquer gesto o para; enquanto corre,
+a frase não é anunciada. Uma frase em `aria-live` descreve cada mês (`describeTransitionAt`): «Março de 2013: a D. Amélia
+responde à carta da senhoria. Com a Lei n.º 31/2012, o contrato passaria ao regime novo em março de 2018, daqui a 59
+meses.» / «Junho de 2017: sai a Lei n.º 43/2017, quando faltam 8 meses para o fim do prazo. Novo prazo: março de 2021.» /
+«Abril de 2020: vale o prazo da Lei n.º 2/2020. Prazo em vigor: março de 2023. Faltam 34 meses.» / «Junho de 2022: a Lei
+n.º 12/2022 suspende a contagem, quando faltam 8 meses para o fim do prazo.» / de julho de 2022 a setembro de 2023, sem
+traço nem contagem: «Janeiro de 2023: a contagem do prazo está suspensa pela Lei n.º 12/2022, sem data para recomeçar.» /
+«Outubro de 2023: a Lei n.º 56/2023 decide que estes contratos não passam ao regime novo. O prazo acaba sem nunca ter
+chegado.» / daí em diante: «Novembro de 2026: já não há prazo. Desde a Lei n.º 56/2023, o contrato da D. Amélia não passa
+ao regime novo.» Pergunta: quando é
 que o contrato da D. Amélia passou ao regime novo? Título: «O prazo que nunca chegou: três leis adiaram a passagem das
 rendas antigas ao regime novo e a quarta acabou com ela». Descrição: «Arrasta a data e vê o prazo fugir: cada vez que se
 aproximava, saía uma lei que o empurrava. A última acabou com ele.» Legenda: «Exemplo de uma inquilina fictícia (a D.
 Amélia) com contrato anterior a 1990 e rendimentos abaixo de cinco salários mínimos anuais, que respondeu à carta da
-senhoria em março de 2013. Arrasta a data ou salta de lei em lei. Linha vertical: a data escolhida. Ponto preto: data
-da lei. Barra: até quando ia o período de transição com essa lei. Traço e círculo vazio grande: o tempo que faltava para
-o prazo em vigor. Círculo vazio pequeno: o prazo que estava em vigor quando a lei saiu.» Fontes: NRAU, art. 35.º, nas
+senhoria em março de 2013. Carrega em «Ver a cronologia», arrasta a data ou salta de lei em lei. Linha vertical: a data
+escolhida. Ponto preto: data da lei. Barra: até quando ia o período de transição com essa lei. Traço: o tempo que falta,
+na data escolhida, até ao fim do prazo em vigor, marcado com um círculo vazio. Durante a suspensão e depois de 2023 não há
+prazo, nem traço.» (Sai o círculo vazio pequeno do prazo anterior, revisão 3: o fim da barra anterior já o mostra.) Fontes: NRAU, art. 35.º, nas
 versões das Leis n.º 31/2012, 43/2017 e 2/2020; Lei n.º 12/2022, art. 228.º; Lei n.º 56/2023, art. 36.º (normas citadas
 no Acórdão do Tribunal Constitucional n.º 499/2026). [N34–N40, N83; os meses que faltam em cada mês do slider são
 calculados a partir das mesmas datas (`describeTransitionAt`)]]
@@ -233,15 +249,15 @@ Lei Cristas em vigor, subiram 11%.» [N45, N51, N49, N77]]
 
 [V4: RealRentChart — linha da renda real 1976–2025, com as leis marcadas (só as de 1976 em diante). Pergunta:
 como andaram as rendas, descontada a inflação? Título: «Entre 1976 e 1985, as rendas perderam 62% do valor real. Em 2025
-ainda estavam abaixo do nível de 1976». Descrição: «Em 1976, a renda real estava em 164 (2000 = 100). Em 1985, em 62:
-menos 62% do que em 1976. Em 2025, em 116.» Legenda: «Renda real = índice de preços das rendas efetivamente pagas pela
+ainda estavam abaixo do nível de 1976». Descrição: «Em 1976, a renda real estava em 164 (2000 = 100). Em 1985, tinha caído
+para 62. Em 2025, estava em 116, ainda abaixo de 1976.» Legenda: «Renda real = índice de preços das rendas efetivamente pagas pela
 habitação ÷ índice de preços no consumidor total, 2000 = 100. Mede quanto subiu o preço de arrendar as casas já
 arrendadas (contratos antigos e novos) face aos outros preços; não é a renda de quem procura casa hoje. A série começa em
-1976: antes, o INE usa outra base (1948 = 100), de cobertura que não documenta, e deixámo-la de fora. De 1979 a 1983 as rendas sobem
+1976: antes, o INE usa outra base (1948 = 100), cuja cobertura não documenta, e deixámos esses anos de fora. De 1979 a 1983 as rendas sobem
 exatamente 6,7% por ano, o que sugere valores estimados.» Fonte: INE, IPC base 2025 (indicador 0014641). [N43–N50, N85]]
 
 A linha mede a renda das casas já arrendadas, contratos antigos incluídos, comparada com os outros preços. Começa em
-1976: antes, o índice do INE tem outra base, de cobertura que não documenta, e deixámo-lo de fora. Depois do congelamento de
+1976: antes, o índice tem outra base, cuja cobertura o INE não documenta, e deixámos esses anos de fora. Depois do congelamento de
 1974, a queda é clara: de 164 em 1976 para 62 em 1985 [N43, N44].
 
 Com a Lei n.º 46/85 e o Regime do Arrendamento Urbano de 1990 (RAU), as rendas recuperaram até meados dos anos 90 [N78].
@@ -270,10 +286,14 @@ A 12 de agosto de 2026, o Governo de Luís Montenegro entregou na Assembleia da 
 que pede autorização para o Governo mudar por decreto-lei o NRAU, o Código Civil, o Código de Processo Civil e o regime das
 obras em prédios arrendados. Foi
 aprovada na generalidade, a primeira votação, a 30 de setembro, com os votos a favor do PSD, da IL e do CDS-PP, a
-abstenção do Chega e os votos contra do PS, do Livre, do PCP, do BE, do PAN e do JPP [N65]. Está agora em discussão na
-especialidade, artigo a artigo, e ainda pode mudar. Nada disto está em vigor.
+abstenção do Chega e os votos contra do PS, do Livre, do PCP, do BE, do PAN e do JPP [N65]. O Chega absteve-se depois
+de assinar com o PSD um acordo escrito. Nele, o PSD promete limitar as cauções e as rendas pagas adiantadas, face ao que a
+proposta deixa pedir, e proteger os idosos com contratos anteriores a 1990. Promete também reforçar a resposta social aos
+inquilinos e o fundo de emergência habitacional e, nos despejos, distinguir quem não paga, repetidamente e de propósito,
+de quem não consegue pagar. O acordo não tem números nem artigos [N89]. Está agora em discussão na especialidade, artigo a artigo, e ainda pode mudar. Nada disto
+está em vigor.
 
-Das 10 regras da Lei Cristas que caíram, no todo ou em parte [N27], a proposta volta a mexer em 8 [N28]. Repõe a mora de
+Das 11 regras da Lei Cristas que caíram, no todo ou em parte [N27], a proposta volta a mexer em 9 [N28]. Repõe a mora de
 2 meses, as renovações sem mínimo e a recusa da renovação sem a regra dos 3 anos. Encurta de 5 para 3 anos o aviso com
 que o senhorio pode pôr fim, sem motivo, a um contrato sem prazo [N31, N30, N33, N32]. E propõe acabar com os limites à
 caução e com o limite de 2% à renda inicial, duas regras posteriores à Lei Cristas [N70, N71]. Hoje, esse limite só vale
@@ -312,19 +332,19 @@ rendas antigas: quantos contratos como o da D. Amélia ainda existem e quanto pa
 - Dos 64 artigos que a Lei Cristas escreveu em 2012, 31 mantêm 90% ou mais do texto [N1, N5]. Alguma lei voltou a mudar
   45 deles: em 18, a primeira foi uma lei do mesmo Governo PSD/CDS, em 2014; em 27, leis dos anos dos governos de António
   Costa [N11, N12, N16, N67].
-- Ficou o procedimento especial de despejo e caíram, no todo ou em parte, 10 das 14 regras que mais pesam: o fim do
+- Ficou o procedimento especial de despejo e caíram, no todo ou em parte, 11 das 14 regras que mais pesam: o fim do
   prazo mínimo, as renovações sem mínimo, a mora de dois meses e a passagem das rendas antigas ao regime novo, adiada três
   vezes e abandonada em 2023 [N27, N23, N40].
-- A proposta do Governo que está no Parlamento volta a mexer em 8 dessas 10 regras. Não está em vigor e ainda pode mudar
+- A proposta do Governo que está no Parlamento volta a mexer em 9 dessas 11 regras. Não está em vigor e ainda pode mudar
   [N28, N65].
 
 Nota para o separador Método: «Como comparámos o texto de cada versão dos artigos, que regras escolhemos e porquê, e os
 limites do índice das rendas.»
 
 ### Fontes
-A lista da secção 9 do dossier (F1–F26). Face à página atual, acrescentar: F19 (Observador, 2014: proposta do Governo
+A lista da secção 9 do dossier (F1–F28). Face à página atual, acrescentar: F19 (Observador, 2014: proposta do Governo
 PSD/CDS), F20 (posse dos XXI e XXIV Governos: oito anos de governos PS), F21 (Sarsfield Cabral, Renascença, 2016: quem
-atribui o congelamento a Salazar) F22 (Declaração de Retificação n.º 59-A/2012) e F23–F26 (Imojuris, DECO e KPMG, resumos da proposta).
+atribui o congelamento a Salazar), F22 (Declaração de Retificação n.º 59-A/2012), F23–F26 (Imojuris, DECO e KPMG, resumos da proposta) e F27–F28 (RTP e Observador: acordo PSD–Chega).
 
 Nota final: «Leis e dados consultados a 14 de novembro de 2026; fontes reconferidas a 21 de novembro de 2026.»
 (Atualizar se a publicação for mais tarde e reconfirmar o estado da PL 103/XVII.) Segue-se o parágrafo sobre a autoria
@@ -342,8 +362,9 @@ Tabelas com separadores (sete; a sétima é nova):
 3. **Linha do tempo** — «Os diplomas da linha do tempo, de 1948 a 2026.» (Com a coluna «Fonte», própria de cada linha.)
 4. **Versões por diploma** — «Versões de artigos escritas por cada diploma no Código Civil (arts. 1022.º–1120.º), no RAU
    e no NRAU, desde 1990, retificações incluídas.»
-5. **Renda real** — «IPC total, IPC das rendas efetivamente pagas pela habitação e renda real (rendas ÷ total), 2000 =
-   100; os índices do INE em base 2025, desde 1976. Antes, o INE usa outra base (1948 = 100), de cobertura que não documenta.»
+5. **Renda real** — «IPC total e IPC das rendas efetivamente pagas pela habitação (INE, base 2025) e renda real (rendas ÷
+   total, 2000 = 100), de 1976 a 2025. Antes de 1976, o INE usa outra base (1948 = 100), cuja cobertura não documenta, e
+   esses anos ficam de fora.»
 6. **Coeficientes** — «Coeficientes anuais de atualização das rendas e diploma que os fixou. Até 1991, valores separados
    para renda condicionada e não habitacional e, a partir de 1986, também para renda livre.»
 7. **Revogados em 2012 (nova)** — «Os 15 artigos inteiros que a Lei n.º 31/2012 revogou (art. 13.º) e se uma lei
@@ -351,7 +372,7 @@ Tabelas com separadores (sete; a sétima é nova):
 
 Downloads (sete; o último é novo): Lei Cristas: os 64 artigos e o estado de cada um hoje · Lei Cristas: 14 regras, de
 2006 à proposta de 2026 · Versões de artigos escritas por cada diploma, 1990–2023 · Renda real (IPC das rendas e IPC
-total), 1948–2025 · Coeficientes de atualização das rendas, 1982–2027 · Diplomas da linha do tempo, 1948–2026 · **Lei
+total), 1976–2025 · Coeficientes de atualização das rendas, 1982–2027 · Diplomas da linha do tempo, 1948–2026 · **Lei
 Cristas: os 15 artigos revogados em 2012 (`lei-cristas-revogacoes.csv`)**.
 
 Texto: «Cada linha dos CSV tem a fonte indicada. O texto de todas as versões de todos os artigos está no repositório do
@@ -392,10 +413,12 @@ site, em data/lei-das-rendas/artigos.json. Leis e dados consultados a 14 de nove
 - **Regra a regra.** Escolhemos 14 regras da Lei Cristas que decidem quanto tempo dura um contrato, como acaba, quando há
   despejo, o que acontece às rendas antigas e a quem passa a casa quando o inquilino morre [N23]. A escolha é nossa: a
   tabela completa, com o artigo de cada regra e o texto antes e depois, está no separador «Dados» e no CSV. Classificámos
-  cada regra como «ficou como em 2012» (4), «caiu» (7) ou «caiu em parte» (3) [N24, N25, N26]. «Caiu em parte» quer
+  cada regra como «ficou como em 2012» (3), «caiu» (7) ou «caiu em parte» (4) [N24, N25, N26]. «Caiu em parte» quer
   dizer que a regra de hoje fica entre a de 2006 e a de 2012, ou que só mudou um dos seus elementos. Para a proposta do
   Governo, usámos o texto da autorização legislativa e o anteprojeto de decreto-lei que a acompanha, entregues no
-  Parlamento a 12 de agosto de 2026 [N65]. O texto final pode ser diferente.
+  Parlamento a 12 de agosto de 2026 [N65]. O texto final pode ser diferente. No gráfico, cada regra ocupa uma de quatro
+  posições: nada, uma parte, tudo ou mais do que a mudança de 2012. Com a proposta, três voltariam a 2012, quatro ficariam
+  entre a regra de hoje e a de 2012, três iriam além de 2012 e quatro ficariam como estão [N88].
 - **Quantas vezes mudou a lei.** Contámos as versões de artigos escritas por cada diploma no Código Civil, no RAU e no
   NRAU desde 1990: textos novos, reescritos e revogados, incluindo retificações. O Código Civil de 1966 é o ponto de
   partida e não conta. Antes de 1990, as grandes leis das rendas (1974, 1985) eram diplomas avulsos que não estão nestes
@@ -412,8 +435,9 @@ site, em data/lei-das-rendas/artigos.json. Leis e dados consultados a 14 de nove
   invocou rendimentos do agregado abaixo de cinco retribuições mínimas anuais, com menos de 65 anos (NRAU, art. 35.º). Os
   prazos seguem as versões do art. 35.º das Leis n.º 31/2012 (5 anos), 43/2017 (8 anos) e 2/2020 (10 anos) [N34–N36]. A
   suspensão de 2022 (Lei n.º 12/2022, art. 228.º) aplicava-se «no ano de 2022 ou, se posterior, após publicação» de um
-  relatório, por isso não a convertemos numa data [N83]. Para quem respondeu noutra data, as datas mudam, mas a sequência de
-  leis é a mesma.
+  relatório, por isso não a convertemos numa data [N83]. Na barra de tempo, contamos os meses inteiros entre o mês
+  escolhido e o do fim do prazo; durante a suspensão de 2022 e depois de 2023 não há contagem. Para quem respondeu noutra
+  data, as datas mudam, mas a sequência de leis é a mesma.
 - **Antes de 1990.** Para 1910–1985 usámos fontes académicas e institucionais que citam os artigos: o manual de
   Francisco Pereira Coelho, o artigo de Carlos Nunes Silva na Análise Social e um relatório do Provedor de Justiça. Não
   lemos esses diplomas no Diário da República.

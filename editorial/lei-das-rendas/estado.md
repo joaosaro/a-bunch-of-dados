@@ -16,14 +16,15 @@ As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a pági
 - 2026-11-21 — Renda real com 2000 = 100 (antes 2025 = 100).
 - 2026-11-21 — Secção 3 com slider temporal por baixo do gráfico, a dizer o ano e a lei em vigor.
 - 2026-11-21 — Renda real só desde 1976: os anos da base de 1948, de cobertura não documentada, saem (N41 e N42 retirados).
+- 2026-11-21 — Contagem da proposta nas 14 regras (V2: 3 / 4 / 3 / 4) passa ao dossier como N88 (provisório); o «simplificado» do despejo no balcão fica para confirmar no texto da PL.
+- 2026-11-21 — Parâmetros legais no texto (prazos de 1, 3, 5, 8 e 10 anos, mora de 2 e 3 meses, 120 dias, idades, 60%, 1/15) ficam escritos no JSX, com ID no mapa: são regras de leis publicadas e não mudam com os dados. Exceção à regra dos números aceite pelo editor.
+- 2026-11-21 — O artigo menciona na secção 5 o acordo escrito PSD–Chega (N89), numa frase.
+- 2026-11-21 — Atrasos repetidos passam a «caiu em parte» (aviso obrigatório da Lei 13/2019): 3 / 4 / 7 hoje, 11 de 14 caíram no todo ou em parte, a proposta mexe em 9 dessas 11.
+- 2026-11-21 — Notas antigas em `docs/lei-das-rendas-investigacao.md` ficam, com aviso no topo (parte 1 no dossier; o resto serve as partes 2 e 3) e as correções do dossier assinaladas.
 
 ## Pendente
-- **Decisão do editor por tomar:** se as notas antigas em `docs/lei-das-rendas-investigacao.md` saem do repositório (o dossier substitui-as).
-- **Antes de publicar:** reconfirmar o estado da PL 103/XVII (N65) e, no texto da proposta (PDF/DOCX na página da AR), as exceções ao fim do limite de 2% (Lusa vs KPMG/DECO), a regra do cônjuge com menos de 65 anos (N81) e a «mesma renda + coeficiente» (N82).
-- **V2 (pêndulo regra a regra):** texto novo por rever (introdução, rótulos Nada/Uma parte/Tudo/Vai além, frases por momento, legenda). A frase da proposta conta as 14 regras (3 repõem 2012, 4 a meio caminho, 3 vão além, 4 não mexem); o dossier só tem N28, que conta as 10 que caíram — falta uma linha nova no dossier ou o ok do editor.
-- **Etapa 3:** revisão `editor-economico` em agente separado.
-- **Etapa 4:** tirar do JSX os números escritos à mão (`page.tsx` e `metodo/page.tsx`) e pôr o texto revisto.
-- **Etapa 5:** verificação completa, incluindo revisão visual a 360 px.
+- **F27 e F28 (acordo PSD–Chega):** só houve leitura automática; ler as duas notícias diretamente (ou o texto do acordo) antes de publicar (revisão 3, correções ao dossier, 8).
+- **Etapa 5:** repetir a verificação depois das mudanças de V2, V3 e V4: `npm run build` (com o `next dev` parado), números da página contra o mapa, e artigo, Dados e Método a 360 px.
 
 ## Histórico
 | Data | Etapa | Nota |
@@ -50,17 +51,8 @@ As etapas 0–3 estão a ser reconstituídas a partir do que já existe; a pági
 | 2026-11-21 | 4. Implementação | Pedido do editor: V3 com cronologia automática. Botão «Ver a cronologia» (pausa / ver outra vez) ao lado da data; corre sozinha uma vez quando o slider aparece inteiro no ecrã, exceto com movimento reduzido; qualquer gesto a para. Um mês a cada 60 ms, pausa de 2,2 s em cada lei; a frase não é anunciada enquanto corre. Legenda: «Carrega em «Ver a cronologia», arrasta a data ou salta de lei em lei.» Corrigido em `describeTransitionAt`: «a D. Amélia responde à carta» só em março de 2013 (antes repetia-se até 2017), com teste. Margem esquerda do gráfico a 360 px: os nomes das leis já não ficam cortados. Testes 107/107, lint e typecheck ok; visto a 1280 e 360 px |
 | 2026-11-21 | 4. Implementação | Pedido do editor: V2 deixa os cartões filtráveis e passa a pêndulo regra a regra (`RuleSwingChart`): quatro momentos, trilho Nada/Uma parte/Tudo/Vai além a partir de `status` e `pl103Status`, ponto e círculo do passo anterior, linhas que se abrem com as quatro versões. Lógica em `lib/rentlaw` (`ruleAtStage`, `describeStage`) com testes. Testes 107/107, lint e typecheck ok. Vista a 1280 e 360 px no `next dev`. Rascunho e mapa atualizados |
 | 2026-11-21 | 2. Rascunho | `rascunho.md` reconstituído a partir da página, com 12 correções (secção 5 do dossier) e notas; `mapa-numeros.md` com cada número → ID e o que ainda está escrito à mão no JSX. Dossier: N40 corrigido; N73–N79 e F22 acrescentados (1083.º, regras do Tiago, artigos mais mudados, Cristas/troika, renda 2008–2014 e 1995, retificação 59-A/2012) |
-
-## Verificação final
-2026-11-21:
-1. `npm run test` 103/103 · `npm run lint` sem erros · `npm run typecheck` sem erros · `npm run build` ok (sem `next dev` a correr); as 6 rotas do artigo geram-se.
-2. **Revisão visual e 360 px: não feita** — esta sessão não tem browser. Falta abrir o artigo, Dados e Método com `npm run dev` e ver os gráficos a 360 px.
-3. Números: 45 frases com números conferidas no HTML gerado contra o rascunho v3 e o mapa (página, Método, Dados); todas batem. Sem resíduos («teal», «1978 a 1983», «Banco de Portugal», «quatro leis adiaram», «letra a letra», «do prédio», «supletivas»).
-4. Requisitos de publicação: título, resumo, conclusão («Em resumo»), período dos dados (1948–2026), uma categoria (Economia), visualização principal (V1) e fontes — ok.
-5. Acessibilidade: cada gráfico tem `aria-label`, descrição e legenda; tabelas no separador Dados (sete, com a nova); estados escritos, não só pela cor.
-
-**Decisões para o editor na Paragem 3:**
-- Parâmetros legais no texto (prazos de 1, 3 e 5 anos, mora de 2 e 3 meses, 120 dias, idades) ficaram escritos no JSX, com ID no mapa (N29–N33, N68, N81, N82, N87). As contagens e séries vêm todas dos dados. Se quiseres a regra dos números também para os parâmetros legais, é preciso uma tabela estruturada no script.
-- ~~`date` do artigo~~ — feito: 21 de novembro de 2026 (decisão do editor, 2026-11-21).
-- Reconfirmar antes de publicar: estado da PL 103/XVII (N65) e, se o texto da proposta abrir na AR, N81, N82 e a ausência de exceções ao fim do limite de 2%.
-- Notas antigas em `docs/lei-das-rendas-investigacao.md`: manter ou apagar.
+| 2026-11-21 | ⏸ Paragem 3 | Decisões do editor: N88 (contagem da proposta nas 14 regras), parâmetros legais ficam no JSX, notas antigas ficam com aviso. Testes 107/107, lint e typecheck ok |
+| 2026-11-21 | 1. Investigação | PL 103/XVII relida (página da AR e PDF do texto, 75 pp., extraído com PDFKit): ainda em especialidade, sem votação final global; N81, N82, N87, N88 e o fim do limite de 2% sem exceções conferidos no texto, com páginas; o «simplificado» do despejo detalhado em N88. Novo: N89 (acordo escrito PSD–Chega, 30/09), F27, F28 |
+| 2026-11-21 | 3. Revisão | `revisao-3.md` (volta parcial, agente separado, só o que mudou desde `1744b38`): **Publicar com correções**, 3 bloqueantes. Bloqueantes 2 e 3 eram só do rascunho (a página já não contava meses na suspensão e o download já dizia 1976–2025). Bloqueante 1 confirmado nas versões do art. 1083.º (n.º 6 da Lei 13/2019) |
+| 2026-11-21 | 1–4. Correções | Script: atrasos repetidos «revertido em parte»; dados gerados de novo (só muda essa linha; INE da cache de 21/11). Dossier: N24 = 3, N26 = 4, N27 = 11, N28 = 9 de 11, E1, A1, A4, N88 (artigos que a PL não mexe, com páginas), N43, ressalvas, restrição do V3. Página: V2 sem «Sem mudança neste passo», legenda e introdução revistas; V3 com frases do prazo («passaria», «vale o prazo da», «faltam», suspensão sem contagem), rótulo «prazo da…», sem o círculo pequeno; V4 com descrição sem 62/62%; texto da renda real; acordo PSD–Chega (quatro compromissos); F27 e F28; tabela 5 dos Dados; Método com as quatro posições (N88) e a contagem dos meses. Rascunho v4 e mapa v4 (coluna «Na página» refeita). Testes 107/107, lint e typecheck ok |
+| 2026-11-22 | 4. Implementação | Pedido do editor: espaçamentos do V2 em telemóvel com uma regra aberta. A ≤ 640 px, a parte aberta tem um filete por cima e 14 px de margem (antes colava-se ao texto de hoje) e 12 px entre versões; o fundo de hover só com rato (`@media (hover: hover)`), para não ficar preso na linha tocada. Visto a 360 px com toque emulado (Playwright) |

@@ -242,7 +242,7 @@ MECHANISMS = [
         "cristas": "Mais de 8 dias, mais de 4 vezes em 12 meses",
         "after": "Igual, com aviso obrigatório depois do 3.º atraso (Lei 13/2019)",
         "today": "4 vezes em 12 meses, com aviso",
-        "status": "em vigor",
+        "status": "revertido em parte",
         "pl103": "Mais de 3 vezes em 12 meses ou de 4 em 18, aviso depois do 2.º",
         "pl103Status": "vai além",
     },

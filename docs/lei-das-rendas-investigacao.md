@@ -1,5 +1,13 @@
 # Lei das rendas — dossier de investigação (1910–2026)
 
+> **Aviso (2026-11-21).** Para a parte 1 («O que sobrou da Lei Cristas»), estas notas foram substituídas pelo dossier
+> verificado em `editorial/lei-das-rendas/dossier.md`. Ficam aqui como ponto de partida para as partes 2 (tribunais e
+> despejos) e 3 (rendas antigas). Correções já feitas no dossier, assinaladas abaixo:
+> - a atribuição ao Banco de Portugal sobre o índice de 1976 foi retirada (sem fonte);
+> - a corrida de subidas iguais de 6,7% vai de 1979 a 1983, não de 1978 (N85);
+> - a renda real publicada começa em 1976 e tem 2000 = 100; os anos da base de 1948 saíram (N41 e N42 retirados);
+> - a sensibilidade com limiar de 97% dá 31 de 64 e 15/14/12/2, não 30 de 64 e 14/15/12/2 (N61).
+
 Notas de trabalho para a série «Lei das rendas». Cada facto tem fonte. Consulta: 14 de novembro de 2026.
 Diplomas citados pelo número; o texto de cada versão de cada artigo está em `data/lei-das-rendas/artigos.json`
 (gerado por `scripts/fetch-legislacao-arrendamento.py` a partir do PGDL).
@@ -120,8 +128,8 @@ transcreve as normas.
 - 1948: 76; pico em **1973: 155**; 1976: 141; **1985: 53** (mínimo); 1990: 70; 1995: 86; 2000–2013: 84–88; 2019: 94,5; 2025: 100.
 - Queda real de 1976 a 1985: −62% (já com o IPC do Continente, que existe desde 1976).
 - Limitações:
-  - antes de 1976 o índice tem outra base (1948 = 100), de cobertura não documentada no ficheiro do INE; o Banco de Portugal indica que o primeiro índice representativo do continente é de 1976;
-  - de 1978 a 1983 as rendas sobem exatamente 6,7% por ano, o que sugere imputação.
+  - antes de 1976 o índice tem outra base (1948 = 100), de cobertura não documentada no ficheiro do INE; ~~o Banco de Portugal indica que o primeiro índice representativo do continente é de 1976~~ *(retirado: sem fonte)*;
+  - ~~de 1978 a 1983~~ de 1979 a 1983 *(corrigido, N85)* as rendas sobem exatamente 6,7% por ano, o que sugere imputação.
 - O IPC das rendas mede a variação do preço das casas já arrendadas (com contratos antigos e novos), não a renda de quem procura casa hoje.
 
 ### Coeficientes de atualização (Portal da Habitação)
@@ -142,8 +150,8 @@ Código Civil 1022.º–1120.º, RAU, NRAU, Lei 56/2023 e DL 157/2006:
 - Resultado: 31 de 64 com 90% ou mais do texto; 23 alterados; 6 muito alterados; 4 revogados (15.º-L, N, O, P, pelo
   Mais Habitação). Dos 45 que mudaram, o primeiro a mexer foi: Lei 79/2014 em 18; Lei 56/2023 em 14 (quase todos do
   procedimento de despejo); Lei 13/2019 em 9; Lei 43/2017 em 4.
-- Sensibilidade: com um limiar único de 97% para contar uma alteração, a contagem passa a 30 de 64 e a 79/2014/56/2023/
-  13/2019/43/2017 = 14/15/12/2. Os governos de António Costa ficam sempre com cerca de 60% das primeiras alterações.
+- Sensibilidade *(não se reproduz; ver N61 no dossier: 31 de 64 e 15/14/12/2)*: com um limiar único de 97% para contar
+  uma alteração, a contagem passa a 30 de 64 e a 79/2014/56/2023/13/2019/43/2017 = 14/15/12/2. Os governos de António Costa ficam sempre com cerca de 60% das primeiras alterações.
 
 ### Tribunais e BAS (Parte 2)
 - Portal de estatísticas da DGPJ (estatisticas.justica.gov.pt): relatórios Power BI, sem descarga automática. **Pedir ao utilizador a exportação** das ações de despejo (entradas, findas, pendentes, duração média).
