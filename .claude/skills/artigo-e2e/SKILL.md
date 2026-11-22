@@ -41,6 +41,28 @@ Cada artigo tem `editorial/<slug>/estado.md` (modelo em `editorial/_modelo/estad
 - **Ao fechar cada etapa:** atualiza a etapa, as decisões tomadas e o que está pendente.
 - Decisões do editor ficam escritas no estado com a data. Não voltes a perguntar o que já está decidido.
 
+## Modelos e esforço
+
+Valores por defeito. O editor pode mudá-los para um artigo; regista a mudança no estado.
+
+| Etapa | Modelo | Esforço | Porquê |
+|---|---|---|---|
+| 0. Pauta | Opus | médio | Escolher o ângulo conta, mas é curto e o editor decide na paragem |
+| 1. Investigação | Opus; **Fable** se a metodologia for difícil | alto (Fable: muito alto) | É onde nascem os erros. Fable quando é preciso estimar, emendar séries ou corrigir composição |
+| 2. Rascunho | Opus | alto | Voz, título, fio B e PT-PT natural |
+| 3. Revisão | **Diferente do que escreveu o rascunho**: Fable; Opus se o rascunho foi feito com Fable | alto | Modelo diferente + agente novo = verificação independente. Nunca baixar |
+| 4. Implementação | Sonnet; Opus para gráficos D3 à medida | alto | React e Plot seguindo os padrões do repositório; you-draw-it, beeswarm e afins pedem Opus |
+| 5. Verificação final | Sonnet | médio | Correr testes e comparar números exige cuidado, não raciocínio profundo |
+| 6. Publicação | Haiku ou Sonnet | baixo | Commit e PR |
+| 7. Arquivo | Haiku | baixo | Estado e índice |
+| Atualizar artigo | Sonnet; volta a Opus/Fable se o achado principal mudar | médio | Correr o script e comparar CSV |
+
+Como aplicar:
+- **Sessão principal:** etapas 0–2 em Opus com esforço alto. Não consegues mudar o modelo da tua própria sessão, por isso, ao entrar numa etapa com outro modelo recomendado (1 com Fable, 4, 5 e 6–7), diz ao editor uma única vez qual é a recomendação e como mudar (`/model`). Se ele não mudar, continua.
+- **Revisão (etapa 3):** lança sempre o sub-agente com o parâmetro de modelo explícito, escolhendo um modelo diferente do que escreveu o rascunho (está no estado), e com esforço alto. Esta skill pede-o explicitamente.
+- **Investigação com Fable:** se a sessão não estiver em Fable e a metodologia for difícil, podes fazer só o cálculo difícil num sub-agente com `model: fable` e esforço muito alto, passando-lhe os ficheiros e a pergunta concreta.
+- **Registo:** no histórico do `estado.md`, indica o modelo usado em cada etapa. Ao fim de alguns artigos, os relatórios de revisão mostram onde aparecem os erros e onde vale a pena mudar o esforço.
+
 ## Quando o editor pede o estado
 
 Quando o editor pergunta em que ponto está um artigo («estado», «status», «em que fase estamos?»), responde a duas
@@ -57,6 +79,8 @@ de `editorial/<slug>/`, a página e o `git log`.
    - números «provisórios» ou «a confirmar» no dossier e no mapa de números;
    - números escritos à mão no JSX sem decisão do editor que o permita;
    - uma verificação final desatualizada (feita antes da última mudança à página) ou com passos por fazer;
+   - etapas feitas com outro modelo que não o recomendado em «Modelos e esforço» sem decisão do editor, sobretudo uma
+     revisão feita pelo mesmo modelo que escreveu o rascunho;
    - pendentes e decisões do editor em aberto no `estado.md`;
    - alterações por fazer commit.
 3. **A seguir:** o próximo passo e quem o faz.
@@ -104,7 +128,7 @@ Só há três paragens. Entre elas, trabalha sem pedir confirmação. Se o utili
 3. Escrever primeiro em markdown é de propósito: corrigir texto é barato, corrigir texto já dentro de componentes React não é.
 
 ### 3. Revisão
-1. Corre a `editor-economico` num **agente separado** (sub-agente), que não viu a escrita. Dá-lhe apenas os caminhos de `rascunho.md`, `dossier.md` e `mapa-numeros.md`, e a instrução de escrever o relatório em `editorial/<slug>/revisao-<n>.md`.
+1. Corre a `editor-economico` num **agente separado** (sub-agente), que não viu a escrita, num modelo diferente do do rascunho (ver "Modelos e esforço"). Dá-lhe apenas os caminhos de `rascunho.md`, `dossier.md` e `mapa-numeros.md`, e a instrução de escrever o relatório em `editorial/<slug>/revisao-<n>.md`.
 2. Encaminha cada correção para quem a deve fazer:
    - número errado **no dossier** → volta à etapa 1 (corrige o script e o dossier; outros artigos podem usar os mesmos dados);
    - número **no rascunho** diferente do dossier, ou facto fora do dossier → etapa 2;
