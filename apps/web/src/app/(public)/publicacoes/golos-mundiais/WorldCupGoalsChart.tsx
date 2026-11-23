@@ -2,6 +2,9 @@
 
 import { useState } from 'react'
 
+import { linePath, pushModeParam, tooltipTransform } from '@/lib/charts/svg-line'
+import { formatDecimal } from '@/lib/format'
+
 import { worldCupGoals } from './article-data'
 import styles from '../../page.module.css'
 
@@ -43,20 +46,8 @@ function y(value: number, max: number) {
   return padding.top + (1 - value / max) * plotHeight
 }
 
-function linePath(points: Array<{ x: number; y: number }>) {
-  return points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ')
-}
-
 function formatAverage(value: number) {
-  return value.toFixed(2).replace('.', ',')
-}
-
-function tooltipX(pointX: number) {
-  return Math.min(Math.max(pointX, 140), width - 140)
-}
-
-function tooltipY(pointY: number) {
-  return Math.max(pointY - 78, 48)
+  return formatDecimal(value, 2)
 }
 
 function highlightLabel(point: { x: number; y: number }, metric: PointMetric) {
@@ -77,12 +68,6 @@ function highlightLabel(point: { x: number; y: number }, metric: PointMetric) {
     textX: point.x + 34,
     textY: point.y + 32
   }
-}
-
-function updateModeParam(mode: ChartMode) {
-  const url = new URL(window.location.href)
-  url.searchParams.set('modo', modeParams[mode])
-  window.history.pushState(null, '', url)
 }
 
 export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: ChartMode }) {
@@ -122,7 +107,7 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
             key={item.value}
             onClick={() => {
               setMode(item.value)
-              updateModeParam(item.value)
+              pushModeParam(modeParams[item.value])
             }}
             type="button"
           >
@@ -297,7 +282,7 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
           <g
             className={styles.chartTooltip}
             pointerEvents="none"
-            transform={`translate(${tooltipX(activePoint.x)} ${tooltipY(activePoint.y)})`}
+            transform={tooltipTransform(activePoint, width)}
           >
             <rect height="78" rx="7" width="220" x="-110" y="-36" />
             <text className={styles.chartTooltipTitle} textAnchor="middle" x="0" y="-5">
