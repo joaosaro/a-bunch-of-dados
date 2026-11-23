@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article Workflow</title>
+<meta name="description" content="How an A Bunch of Dados article goes from idea to pull request, and which skill does each step.">
+<style>
+  :root {
+    --bg: #fbfaf6;
+    --panel: #ffffff;
+    --surface: #f5f2eb;
+    --ink: #202124;
+    --muted: #5f6670;
+    --line: #e1ddd4;
+    --accent: #2b756e;
+    --accent-soft: #e3f0ee;
+    --stop: #b4502f;
+    --stop-soft: #fbe9e2;
+    --code-bg: #f1eee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16181a;
+      --panel: #1e2124;
+      --surface: #24282c;
+      --ink: #e9e7e2;
+      --muted: #a3a9b0;
+      --line: #343a40;
+      --accent: #5fb3a9;
+      --accent-soft: #1d3330;
+      --stop: #e8896a;
+      --stop-soft: #3a2621;
+      --code-bg: #2a2e33;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16181a;
+    --panel: #1e2124;
+    --surface: #24282c;
+    --ink: #e9e7e2;
+    --muted: #a3a9b0;
+    --line: #343a40;
+    --accent: #5fb3a9;
+    --accent-soft: #1d3330;
+    --stop: #e8896a;
+    --stop-soft: #3a2621;
+    --code-bg: #2a2e33;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1, h2, h3 { line-height: 1.25; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(1.9rem, 5vw, 2.6rem); margin: 0 0 12px; }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 1.6rem; margin: 56px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  code {
+    font: 0.88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    border-radius: 4px;
+    padding: 1px 5px;
+    overflow-wrap: anywhere;
+  }
+  .lede { font-size: 1.12rem; color: var(--muted); max-width: 680px; }
+  .kicker { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 700; color: var(--accent); margin: 0 0 8px; }
+  nav.toc { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav.toc a {
+    text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 0.9rem;
+  }
+  nav.toc a:hover, nav.toc a:focus-visible { border-color: var(--accent); }
+
+  .callout {
+    background: var(--accent-soft); border-left: 4px solid var(--accent);
+    border-radius: 6px; padding: 14px 16px; margin: 20px 0;
+  }
+  .callout p:last-child { margin: 0; }
+
+  /* Pipeline */
+  ol.pipeline { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 0; }
+  ol.pipeline > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; position: relative; padding-bottom: 18px; }
+  ol.pipeline > li::before {
+    content: ""; position: absolute; left: 21px; top: 40px; bottom: 0; width: 2px; background: var(--line);
+  }
+  ol.pipeline > li:last-child::before { display: none; }
+  .num {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--panel); border: 2px solid var(--accent); color: var(--accent); font-weight: 700;
+  }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 8px; }
+  .card header h3 { margin: 0; }
+  .pt { color: var(--muted); font-size: 0.9rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+  .tag { font-size: 0.78rem; font-weight: 600; border-radius: 999px; padding: 2px 9px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .tag.skill { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+  .card dl { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 12px; margin: 0; font-size: 0.94rem; }
+  .card dt { color: var(--muted); }
+  .card dd { margin: 0; }
+  .stop {
+    margin-top: 12px; padding: 10px 12px; border-radius: 6px;
+    background: var(--stop-soft); color: var(--ink); font-size: 0.94rem;
+  }
+  .stop strong { color: var(--stop); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.94rem; min-width: 560px; }
+  caption { text-align: left; padding: 12px 14px 4px; color: var(--muted); font-size: 0.88rem; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-top: 1px solid var(--line); }
+  thead th { border-top: 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+
+  /* Prompts */
+  .prompts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 16px 0; }
+  .prompt { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .prompt q { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; quotes: "«" "»"; margin-bottom: 6px; }
+  .prompt p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+  ul.rules { padding-left: 20px; }
+  ul.rules li { margin-bottom: 8px; }
+  footer { margin-top: 56px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 16px; }
+
+  @media (max-width: 520px) {
+    ol.pipeline > li { grid-template-columns: 34px minmax(0, 1fr); gap: 10px; }
+    ol.pipeline > li::before { left: 16px; top: 34px; }
+    .num { width: 34px; height: 34px; font-size: 0.9rem; }
+    .card dl { grid-template-columns: 1fr; }
+    .card dt { margin-top: 6px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">A Bunch of Dados · Editorial</p>
+  <h1>How an article gets made</h1>
+  <p class="lede">From a question to a pull request in eight stages. One skill, <code>artigo-e2e</code>, runs the whole thing and calls the specialist skills at the right moment. You decide at three stops.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <a href="#start">Getting started</a>
+    <a href="#stages">The eight stages</a>
+    <a href="#skills">Skills</a>
+    <a href="#files">Where files go</a>
+    <a href="#prompts">What to say</a>
+    <a href="#rules">Rules</a>
+    <a href="#update">Updating an article</a>
+  </nav>
+
+  <h2 id="start">Getting started</h2>
+  <p>Open Claude Code in the repository and ask for an article. That's it: the request triggers <code>artigo-e2e</code>, which creates <code>editorial/&lt;slug&gt;/</code>, keeps a status file there, and works through the stages below without asking for confirmation in between.</p>
+  <div class="callout">
+    <p><strong>The status file is the memory.</strong> Every article has <code>editorial/&lt;slug&gt;/estado.md</code>: the current stage, your decisions (with dates), what's pending and which model did each stage. Any session can pick an article up from there, so you can stop at any point and continue another day.</p>
+  </div>
+
+  <h2 id="stages">The eight stages</h2>
+  <p>Stages marked with a stop wait for you. Everything else runs on its own. The model and effort are defaults from the skill; when they differ from your session, the stage runs in a sub-agent with the right model.</p>
+
+  <ol class="pipeline">
+    <li>
+      <span class="num" aria-hidden="true">0</span>
+      <article class="card">
+        <header><h3>Brief</h3><span class="pt">Pauta</span></header>
+        <div class="tags"><span class="tag skill">artigo-e2e</span><span class="tag">Opus · medium</span></div>
+        <dl>
+          <dt>Does</dt><dd>Picks the slug, writes the reader's question and 2–3 possible angles, each with its likely misconception and the data it needs. Checks whether the repo already has usable data.</dd>
+          <dt>Writes</dt><dd><code>pauta.md</code>, <code>estado.md</code></dd>
+        </dl>
+        <p class="stop"><strong>Stop 1.</strong> You choose the angle.</p>
+      </article>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">1</span>
+      <article class="card">
+        <header><h3>Research</h3><span class="pt">Investigação</span></header>
+        <div class="tags"><span class="tag skill">analista-dados-economia</span><span class="tag">Opus · high</span><span class="tag">Fable · very high for hard methods</span></div>
+        <dl>
+          <dt>Does</dt><dd>Investigates the angle in official sources and produces a verified dossier: numbers with IDs, sources, verdict on each misconception, the main finding and what the data does <em>not</em> let us say.</dd>
+          <dt>Writes</dt><dd><code>dossier.md</code>; <code>scripts/build-&lt;slug&gt;.py</code>, which writes the CSV downloads and the page's <code>*-data.ts</code></dd>
+        </dl>
+        <p class="stop"><strong>Stop 2.</strong> You approve the findings. A weak finding is the moment to change angle.</p>
+      </article>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">2</span>
+      <article class="card">
+        <header><h3>Draft</h3><span class="pt">Rascunho</span></header>
+        <div class="tags"><span class="tag skill">jornalista-redator</span><span class="tag">Opus · high</span></div>
+        <dl>
+          <dt>Does</dt><dd>Turns the dossier into the article: title, hook, structure, the B thread and the choice of visualisations, each marked where it goes. Adds no facts that aren't in the dossier.</dd>
+          <dt>Writes</dt><dd><code>rascunho.md</code> (text plus the Dados and Método tabs), <code>mapa-numeros.md</code> (every number → dossier ID)</dd>
+        </dl>
+      </article>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">3</span>
+      <article class="card">
+        <header><h3>Review</h3><span class="pt">Revisão</span></header>
+        <div class="tags"><span class="tag skill">editor-economico</span><span class="tag">a different model from the draft · high</span></div>
+        <dl>
+          <dt>Does</dt><dd>A fresh sub-agent that never saw the writing checks every figure against the dossier, the economic reasoning, PT-PT and readability. Fixes go back to stage 1 (wrong number in the dossier) or stage 2 (text). Up to two rounds.</dd>
+          <dt>Writes</dt><dd><code>revisao-1.md</code>, <code>revisao-2.md</code></dd>
+        </dl>
+      </article>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">4</span>
+      <article class="card">
+        <header><h3>Implementation</h3><span class="pt">Implementação</span></header>
+        <div class="tags"><span class="tag skill">artigo-e2e</span><span class="tag skill">dataviz</span><span class="tag">Sonnet · high</span><span class="tag">Opus for custom D3</span></div>
+        <dl>
+          <dt>Does</dt><dd>Builds the page from the approved draft, following <code>AGENTS.md</code> and the existing articles: <code>article-data.ts</code>, domain logic and tests in <code>lib/</code>, chart creators, the story page, the Dados and Método tabs, the share image, and the entry in <code>content.ts</code>.</dd>
+          <dt>Reuses</dt><dd><code>lib/format.ts</code>, <code>lib/charts/theme.ts</code>, <code>PlotChart</code>, and the widgets in <code>components/article/</code> (<code>TablesTabs</code>, <code>SourceList</code>, <code>ModeToggle</code>, <code>GuessQuiz</code>…)</dd>
+        </dl>
+      </article>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">5</span>
+      <article class="card">
+        <header><h3>Final checks</h3><span class="pt">Verificação final</span></header>
+        <div class="tags"><span class="tag skill">artigo-e2e</span><span class="tag">Sonnet · medium</span></div>
+        <dl>
+          <dt>Does</dt><dd>Tests, lint, typecheck and build; opens the page at phone width; compares every visible number with the draft and the dossier; checks the <a href="publication-gate.md">publication gate</a> and that every chart has an accessible name and a table or text alternative.</dd>
+          <dt>Writes</dt><dd>The «Verificação final» section of <code>estado.md</code></dd>
+        </dl>
+      </article>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">6</span>
+      <article class="card">
+        <header><h3>Publication</h3><span class="pt">Publicação</span></header>
+        <div class="tags"><span class="tag skill">artigo-e2e</span><span class="tag">Haiku or Sonnet · low</span></div>
+        <dl>
+          <dt>Does</dt><dd>Summarises what will go out, then commits on <code>joaosaro/&lt;slug&gt;</code>. Pushing and opening the PR only happen when you say so; the merge is yours, and Vercel deploys it.</dd>
+        </dl>
+        <p class="stop"><strong>Stop 3.</strong> You say «publica».</p>
+      </article>
+    </li>
+    <li>
+      <span class="num" aria-hidden="true">7</span>
+      <article class="card">
+        <header><h3>Archive</h3><span class="pt">Arquivo</span></header>
+        <div class="tags"><span class="tag skill">artigo-e2e</span><span class="tag">Haiku · low</span></div>
+        <dl>
+          <dt>Does</dt><dd>Marks the article as published in <code>estado.md</code> with the PR link, and adds a row to <code>editorial/README.md</code>: sources and when the data is next updated.</dd>
+        </dl>
+      </article>
+    </li>
+  </ol>
+
+  <h2 id="skills">Skills</h2>
+  <p>You only ever need to call <code>artigo-e2e</code>; it calls the others. The rest are listed so you know who does what, and which ones you can use on their own.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>Skills used in article work</caption>
+      <thead><tr><th scope="col">Skill</th><th scope="col">Role</th><th scope="col">Use it directly when…</th></tr></thead>
+      <tbody>
+        <tr><td><code>artigo-e2e</code></td><td>Orchestrator. Order, files, stops, models per stage, status reports. Holds no content rules itself.</td><td>Always the entry point: new article, continue one, or ask for its status.</td></tr>
+        <tr><td><code>analista-dados-economia</code></td><td>Stage 1. Research in official sources (INE, Eurostat, BdP…) and a verified dossier with numbers, sources and CSV.</td><td>You want a fact-checked answer to an economics question without writing an article.</td></tr>
+        <tr><td><code>jornalista-redator</code></td><td>Stage 2. Turns a dossier into a PT-PT article: hook, question before answer, B thread, visualisation choices. Never adds facts.</td><td>You already have a dossier and only want the text.</td></tr>
+        <tr><td><code>editor-economico</code></td><td>Stage 3. Independent review: every figure against the dossier, reasoning, PT-PT, readability. Gives a verdict.</td><td>You want a second opinion on any finished text.</td></tr>
+        <tr><td><code>dataviz</code></td><td>Stage 4 helper. Chart form, colour, marks and accessibility.</td><td>Designing a new kind of chart or checking an existing one.</td></tr>
+        <tr><td><code>jornalista-dados-economia</code></td><td>All-in-one: research and writing in one pass, for articles outside this repo's workflow.</td><td>A quick standalone piece. For this site, prefer <code>artigo-e2e</code>, which keeps research, writing and review separate.</td></tr>
+        <tr><td><code>graphify</code></td><td>Codebase map. Answers "where is X, what uses Y" from <code>graphify-out/</code>.</td><td>Finding an existing chart, widget or helper to reuse before writing a new one.</td></tr>
+        <tr><td><code>code-review</code>, <code>simplify</code></td><td>Code quality on the branch.</td><td>Before asking for the PR, if the implementation was large.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="pt">Note: <code>artigo-e2e</code> refers to the research skill as <code>analista-dados</code>; the installed skill is <code>analista-dados-economia</code>.</p>
+
+  <h2 id="files">Where files go</h2>
+  <div class="table-wrap">
+    <table>
+      <caption>One slug, short, Portuguese, no accents (e.g. <code>casa-em-anos-de-salario</code>), chosen at stage 0 and never changed</caption>
+      <thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Published?</th></tr></thead>
+      <tbody>
+        <tr><td>Status, brief, dossier, draft, number map, reviews</td><td><code>editorial/&lt;slug&gt;/</code></td><td>No</td></tr>
+        <tr><td>Script that fetches and computes the data</td><td><code>scripts/build-&lt;slug&gt;.py</code></td><td>No</td></tr>
+        <tr><td>CSV downloads</td><td><code>apps/web/public/data/&lt;slug&gt;/</code></td><td>Yes</td></tr>
+        <tr><td>Generated page data (<code>*-data.ts</code>), <code>article-data.ts</code>, page, tabs, chart adapters, share image</td><td><code>apps/web/src/app/(public)/publicacoes/&lt;slug&gt;/</code></td><td>Yes</td></tr>
+        <tr><td>Domain logic and tests</td><td><code>apps/web/src/lib/&lt;domain&gt;/</code></td><td>—</td></tr>
+        <tr><td>Chart creators</td><td><code>apps/web/src/lib/charts/create-*.ts</code></td><td>—</td></tr>
+        <tr><td>Article registry</td><td><code>apps/web/src/app/(public)/content.ts</code></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="prompts">What to say</h2>
+  <p>Plain language works, in Portuguese or English. These are the requests the skill recognises.</p>
+  <div class="prompts">
+    <div class="prompt"><q>Quero um artigo sobre o preço das rendas em Lisboa</q><p>Starts at stage 0 and stops with angles to choose from.</p></div>
+    <div class="prompt"><q>Continua o artigo da habitação</q><p>Finds the article in <code>editorial/*/estado.md</code> and resumes where it stopped.</p></div>
+    <div class="prompt"><q>Em que ponto está o artigo da lei das rendas?</q><p>Status report: current stage, a table of stages 0–7 with ✅ / ⚠️ / ⏳, the gaps and the next step. Fixes nothing.</p></div>
+    <div class="prompt"><q>Ângulo B</q><p>Answer at stop 1. Recorded in the status file with the date.</p></div>
+    <div class="prompt"><q>Aprovado, mas tira o achado secundário 2</q><p>Answer at stop 2. Changes go into the dossier before drafting.</p></div>
+    <div class="prompt"><q>Publica</q><p>Answer at stop 3. Commits; push and PR need an explicit go-ahead.</p></div>
+    <div class="prompt"><q>Não uses Fable neste artigo</q><p>Overrides the default models; Opus takes Fable's place and the review falls to Sonnet.</p></div>
+    <div class="prompt"><q>Vou estar fora, avança até à próxima paragem</q><p>Runs unattended and leaves the decision you need to take in <code>estado.md</code>.</p></div>
+  </div>
+
+  <h2 id="rules">Rules that don't bend</h2>
+  <ul class="rules">
+    <li><strong>Numbers come from data.</strong> Every number on the page comes from <code>article-data.ts</code> or a <code>lib/</code> function, never typed into JSX. When the data changes, the page changes with it. Exceptions need your decision in the status file.</li>
+    <li><strong>Text changes go through the draft.</strong> A sentence changed during implementation is changed in <code>rascunho.md</code> first; if it touches a number or a fact, it goes back to review.</li>
+    <li><strong>Review is independent.</strong> A new sub-agent, a different model from the one that wrote the draft, high effort. Never lowered.</li>
+    <li><strong>Two review rounds, then you.</strong> If the verdict is still «Precisa de revisão profunda» after two rounds, the work stops and the problem comes to you.</li>
+    <li><strong>Only three stops.</strong> Between them the work continues without asking. Decisions you've written down are not asked again.</li>
+    <li><strong>You merge.</strong> Push and PR only with your explicit go-ahead; the merge is always yours.</li>
+  </ul>
+
+  <h2 id="update">Updating a published article</h2>
+  <p>When a source publishes new or revised data: update <code>CONSULTED</code> in the script and run it again, compare the old and new CSV, update the dossier, then go through stages 3–6 with only what changed. If the main finding changes, treat it as a new article from stage 1. The page shows the update date.</p>
+  <p>The next data release for each article is listed in <a href="../../editorial/README.md"><code>editorial/README.md</code></a>.</p>
+
+  <footer>
+    Source of truth: <code>.claude/skills/artigo-e2e/SKILL.md</code>. If this page and the skill disagree, the skill wins; update this page.
+  </footer>
+</main>
+</body>
+</html>
