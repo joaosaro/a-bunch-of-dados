@@ -18,8 +18,8 @@ const basisOptions: ReadonlyArray<{ label: string; value: SalesBasis }> = [
 export function SalesDumbbellChart() {
   const [basis, setBasis] = useState<SalesBasis>('nominal')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createSalesDumbbellPlotOptions(medianSales, basis, salesFromQuarter, salesToQuarter, { width, compact }),
+    ({ width }: { width: number }) =>
+      createSalesDumbbellPlotOptions(medianSales, basis, salesFromQuarter, salesToQuarter, { width }),
     [basis],
   )
 

@@ -19,8 +19,8 @@ const description = rows
 
 export function ClassDumbbellChart() {
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createBasketDumbbellPlotOptions(coicopWeights, firstYear, lastCoicopYear, { width, compact }),
+    ({ width }: { width: number }) =>
+      createBasketDumbbellPlotOptions(coicopWeights, firstYear, lastCoicopYear, { width }),
     [],
   )
 

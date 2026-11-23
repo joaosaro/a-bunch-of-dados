@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import type { ClassWeight, SubgroupChange } from '@/lib/cabaz/types'
 
-import { formatPermilleChange, formatPointChange, formatShare } from './basket-theme'
+import { formatPointChange, formatShare } from './basket-theme'
 import { prepareBasketDumbbell } from './create-basket-dumbbell-chart'
 import { prepareBasketTrends } from './create-basket-trends-chart'
 import { countSelected, prepareBasketWaffle } from './create-basket-waffle-chart'
@@ -17,12 +17,6 @@ const weights: ClassWeight[] = [
   { year: 2005, code: '07', weight: 190 },
   { year: 2005, code: '11', weight: 600 },
 ]
-
-test('formats permille changes with a sign', () => {
-  assert.equal(formatPermilleChange(24.4), '+24,4')
-  assert.equal(formatPermilleChange(-41.5), '−41,5')
-  assert.equal(formatPermilleChange(0), '0,0')
-})
 
 test('formats shares in percent and differences in percentage points', () => {
   assert.equal(formatShare(225.2), '22,5%')

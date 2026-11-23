@@ -65,8 +65,8 @@ export function PercentileExplorer({
     [annotations, basis, breaks, indexBaseYear, phases, selected, yLabel],
   )
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createPercentileTrendsPlotOptions(data, config, { width, compact }),
+    ({ width }: { width: number }) =>
+      createPercentileTrendsPlotOptions(data, config, { width }),
     [config, data],
   )
   const prepared = useMemo(() => preparePercentileTrends(data, config), [config, data])

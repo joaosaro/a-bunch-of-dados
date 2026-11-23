@@ -25,7 +25,7 @@ const pct = (value: number) => `${formatNumber(value, { minimumFractionDigits: 1
 
 export function HousingComparisonChart() {
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createHousingComparisonPlotOptions(segments, { width, compact }, publishedTotals),
+    ({ width }: { width: number }) => createHousingComparisonPlotOptions(segments, { width }, publishedTotals),
     [],
   )
 
@@ -57,7 +57,7 @@ export function HousingComparisonChart() {
 
 export function TenantsChart() {
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createTenantsPlotOptions(housingTenure, { width, compact }),
+    ({ width }: { width: number }) => createTenantsPlotOptions(housingTenure, { width }),
     [],
   )
   const first = housingTenure[0]

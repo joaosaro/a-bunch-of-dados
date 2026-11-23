@@ -20,7 +20,7 @@ const rate = (value: number | null) => `${formatNumber(value ?? 0, { minimumFrac
 export function MortgageEffortChart() {
   const [mode, setMode] = useState<MortgageMode>('share')
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createMortgageEffortPlotOptions(effortSeries, effortSeriesDeeds, firstIneYear, mode, { width, compact }),
+    ({ width }: { width: number }) => createMortgageEffortPlotOptions(effortSeries, effortSeriesDeeds, firstIneYear, mode, { width }),
     [mode],
   )
   const { paymentPeak, paymentTrough, latest, loan } = keyFigures

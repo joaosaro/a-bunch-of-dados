@@ -17,8 +17,8 @@ const basisOptions: ReadonlyArray<{ label: string; value: LongIndexBasis }> = [
 export function LongPriceIndexChart() {
   const [basis, setBasis] = useState<LongIndexBasis>('real')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createLongPriceIndexPlotOptions(longPriceIndex, basis, { width, compact }),
+    ({ width }: { width: number }) =>
+      createLongPriceIndexPlotOptions(longPriceIndex, basis, { width }),
     [basis],
   )
   const isReal = basis === 'real'

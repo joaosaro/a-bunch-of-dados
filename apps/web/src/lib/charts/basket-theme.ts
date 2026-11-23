@@ -10,13 +10,6 @@ export const changeColors = {
   down: '#466eb6',
 } as const
 
-export const formatPermille = (value: number, digits = 1) =>
-  formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits })
-
-/** Diferença em pontos de ‰, sempre com sinal: «+24,4» ou «−41,5». */
-export const formatPermilleChange = (value: number, digits = 1) =>
-  `${value > 0 ? '+' : value < 0 ? '−' : ''}${formatPermille(Math.abs(value), digits)}`
-
 /** Peso em % a partir de ‰: «22,5%». */
 export const formatShare = (permille: number, digits = 1) =>
   `${formatNumber(permille / 10, { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`

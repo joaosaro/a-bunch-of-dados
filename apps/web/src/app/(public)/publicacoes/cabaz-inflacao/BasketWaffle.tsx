@@ -61,12 +61,12 @@ export function BasketWaffle() {
   const [mode, setMode] = useState<Mode>('per100')
   const [selected, setSelected] = useState<CoicopCode[]>(['01'])
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
+    ({ width }: { width: number }) =>
       createBasketWafflePlotOptions(
         coicopWeights,
         years,
         selected,
-        { width, compact },
+        { width },
         mode === 'budget' ? (year) => `${year}: ${money(euros(mode, year, selected))} em ${budget(year)}` : undefined,
       ),
     [mode, selected],

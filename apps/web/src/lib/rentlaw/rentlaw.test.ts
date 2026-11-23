@@ -26,7 +26,6 @@ import {
   extreme,
   isEvictionProcedure,
   isRectification,
-  lastYearAtOrAbove,
   layoutUnits,
   monthsBeforeDeadline,
   monthEndAfter,
@@ -106,7 +105,6 @@ test('measures the real rent series', () => {
   assert.equal(changeBetween(series, 2000, 2001), 25)
   assert.equal(extreme(series, 'max').year, 2001)
   assert.equal(extreme(series, 'min', 2000, 2001).year, 2000)
-  assert.equal(lastYearAtOrAbove(series, 90, 2002), 2001)
   assert.throws(() => changeBetween(series, 1999, 2001))
 })
 

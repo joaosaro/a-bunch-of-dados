@@ -60,7 +60,7 @@ test('builds plot options without mutating the source data', () => {
       selected: [10, 90],
       yLabel: { nominal: 'Euros', real: 'Euros de 2024', index: 'Índice' },
     },
-    { width: 720, compact: false },
+    { width: 720 },
   )
 
   assert.equal(JSON.stringify(data), before)

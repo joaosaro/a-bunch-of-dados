@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { allocateCells, basketForBudget, basketInflation, classChanges, classPriceChanges, setShare, sharesFromWeights } from './basket'
+import { allocateCells, basketInflation, classChanges, classPriceChanges, setShare, sharesFromWeights } from './basket'
 import type { ClassIndex, ClassWeight } from './types'
 
 const weights: ClassWeight[] = [
@@ -68,24 +68,6 @@ test('weights personal inflation by spending and ignores empty classes', () => {
 
   assert.ok(Math.abs((basketInflation({ '01': 300, '03': 100, '99': 50 }, changes) ?? 0) - 0.025) < 1e-12)
   assert.equal(basketInflation({ '01': 0 }, changes), null)
-})
-
-test('splits a monthly budget in proportion to the weights', () => {
-  assert.deepEqual(basketForBudget({ '01': 224, '07': 151.3, '04': 624.7 }, 1500), { '01': 336, '07': 227, '04': 937 })
-  assert.deepEqual(basketForBudget({ '01': 0 }, 1000), { '01': 0 })
-})
-
-test('rescales a custom basket to a new budget keeping the shares', () => {
-  assert.deepEqual(basketForBudget({ '01': 300, '07': 0, '04': 100 }, 2000), { '01': 1500, '07': 0, '04': 500 })
-})
-
-test('splits a budget into whole euros that add up to the budget', () => {
-  const weights = { a: 333.3, b: 333.3, c: 333.7 }
-
-  for (const budget of [300, 1000, 1550, 6000]) {
-    const basket = basketForBudget(weights, budget)
-    assert.equal(Object.values(basket).reduce((sum, value) => sum + value, 0), budget)
-  }
 })
 
 test('turns weights into shares that add up to one', () => {

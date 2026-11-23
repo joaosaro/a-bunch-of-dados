@@ -30,7 +30,7 @@ export function EverydayPricesChart() {
   const rows = useMemo(() => everydayChanges(productIndices, everydayItems, from, endYear), [from])
   const total = annualChange(productIndices, '00', from, endYear) ?? 0
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createEverydayPricesPlotOptions(rows, total, { width, compact }),
+    ({ width }: { width: number }) => createEverydayPricesPlotOptions(rows, total, { width }),
     [rows, total],
   )
   const top = rows[0]

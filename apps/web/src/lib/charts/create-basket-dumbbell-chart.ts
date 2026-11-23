@@ -6,7 +6,6 @@ import { coicopShortNames, type ClassWeight, type CoicopCode } from '@/lib/cabaz
 
 import { changeColors, formatPointChange } from './basket-theme'
 import { formatNumber } from './format'
-import { createPlotChart } from './create-chart'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -94,9 +93,4 @@ export function createBasketDumbbellPlotOptions(
       ),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createBasketDumbbellChart(data: readonly ClassWeight[], fromYear: number, toYear: number, size: ChartSize) {
-  return createPlotChart(createBasketDumbbellPlotOptions(data, fromYear, toYear, size))
 }

@@ -1,7 +1,6 @@
 import * as Plot from '@observablehq/plot'
 import { extent, group, max } from 'd3'
 
-import { createPlotChart } from './create-chart'
 import { formatCurrency, formatNumber } from './format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
@@ -115,7 +114,7 @@ export function spreadLabels<T extends { value: number }>(items: readonly T[], m
 export function createPercentileTrendsPlotOptions(
   data: readonly PercentileDatum[],
   config: PercentileChartConfig,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const { annotations = [], basis, breaks = [], indexBaseYear, phases = [], yLabel } = config
   const chartData = preparePercentileTrends(data, config)
@@ -126,7 +125,7 @@ export function createPercentileTrendsPlotOptions(
   const yDomain = [lower - (maxValue - lower) * 0.06, maxValue + (maxValue - lower) * 0.04]
   const narrow = width < 560
   const margins = chartMargins(width)
-  const height = compact ? 260 : narrow ? 380 : 460
+  const height = narrow ? 380 : 460
   const plotHeight = height - margins.marginTop - margins.marginBottom
   const labelGap = ((yDomain[1] - yDomain[0]) / plotHeight) * 14
   const latestYear = max(chartData, (datum) => datum.year)
@@ -220,7 +219,7 @@ export function createPercentileTrendsPlotOptions(
       x: 'year',
       y: 'value',
       fill: 'label',
-      r: compact ? 1.5 : 2,
+      r: 2,
     }),
   ]
 
@@ -228,32 +227,30 @@ export function createPercentileTrendsPlotOptions(
     marks.push(Plot.ruleY([100], { stroke: chartColors.muted, strokeOpacity: 0.8 }))
   }
 
-  if (!compact) {
-    marks.push(
-      Plot.text(endLabels, {
+  marks.push(
+    Plot.text(endLabels, {
+      x: 'year',
+      y: 'labelValue',
+      text: 'label',
+      dx: 8,
+      fill: chartColors.text,
+      fontWeight: 700,
+      textAnchor: 'start',
+    }),
+    Plot.ruleX(byYear, Plot.pointerX({ x: 'year', stroke: chartColors.muted, strokeOpacity: 0.6 })),
+    Plot.tip(
+      byYear,
+      Plot.pointerX({
         x: 'year',
-        y: 'labelValue',
-        text: 'label',
-        dx: 8,
-        fill: chartColors.text,
-        fontWeight: 700,
-        textAnchor: 'start',
+        y: 'top',
+        title: (datum: (typeof byYear)[number]) =>
+          [
+            String(datum.year),
+            ...datum.lines.map((line) => `${line.label}  ${formatPercentileValue(line.value, basis)}`),
+          ].join('\n'),
       }),
-      Plot.ruleX(byYear, Plot.pointerX({ x: 'year', stroke: chartColors.muted, strokeOpacity: 0.6 })),
-      Plot.tip(
-        byYear,
-        Plot.pointerX({
-          x: 'year',
-          y: 'top',
-          title: (datum: (typeof byYear)[number]) =>
-            [
-              String(datum.year),
-              ...datum.lines.map((line) => `${line.label}  ${formatPercentileValue(line.value, basis)}`),
-            ].join('\n'),
-        }),
-      ),
-    )
-  }
+    ),
+  )
 
   return {
     width,
@@ -281,13 +278,4 @@ export function createPercentileTrendsPlotOptions(
     },
     marks,
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createPercentileTrendsChart(
-  data: readonly PercentileDatum[],
-  config: PercentileChartConfig,
-  options: ChartSize,
-) {
-  return createPlotChart(createPercentileTrendsPlotOptions(data, config, options))
 }

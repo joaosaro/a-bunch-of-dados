@@ -16,8 +16,8 @@ const description = prepareSubgroupChanges(subgroupChanges, subgroupLabels)
 
 export function SubgroupChangesChart() {
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createSubgroupChangesPlotOptions(subgroupChanges, subgroupLabels, ecoicopFrom, ecoicopTo, { width, compact }),
+    ({ width }: { width: number }) =>
+      createSubgroupChangesPlotOptions(subgroupChanges, subgroupLabels, ecoicopFrom, ecoicopTo, { width }),
     [],
   )
 

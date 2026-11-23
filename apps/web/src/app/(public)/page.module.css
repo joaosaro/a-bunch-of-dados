@@ -840,17 +840,6 @@
   padding-top: 28px;
 }
 
-.articleLayout {
-  align-items: start;
-  display: grid;
-  gap: 34px;
-  grid-template-columns: 190px minmax(0, 1fr);
-}
-
-.articleContent {
-  min-width: 0;
-}
-
 .relatedBox {
   background: #f5f2eb;
   border: 1px solid rgba(32, 33, 36, 0.1);
@@ -879,8 +868,7 @@
   text-decoration: none;
 }
 
-.chartFrame,
-.compactChartFrame {
+.chartFrame {
   background: #ffffff;
   border: 1px solid rgba(32, 33, 36, 0.1);
   border-radius: 8px;
@@ -914,12 +902,6 @@
   background: #2f3437;
   border-color: #2f3437;
   color: #ffffff;
-}
-
-.compactChartFrame {
-  border: 0;
-  flex: 1;
-  margin: 0;
 }
 
 .chartFrame figcaption {
@@ -1004,12 +986,6 @@
   fill: none;
   stroke: var(--yellow);
   stroke-width: 4;
-}
-
-.scorerDot {
-  fill: rgba(43, 117, 110, 0.76);
-  stroke: #ffffff;
-  stroke-width: 2;
 }
 
 .calloutLine {
@@ -1221,14 +1197,6 @@
   padding: 4px 6px;
   text-transform: uppercase;
   white-space: nowrap;
-}
-
-.groupedCell {
-  display: grid;
-  gap: 6px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 .scorerName {
@@ -1792,11 +1760,6 @@
   width: 100%;
 }
 
-.breadcrumbs {
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
 .inlineSelect {
   align-items: center;
   display: inline-flex;
@@ -1841,14 +1804,6 @@
   display: inline-block;
   height: 12px;
   width: 12px;
-}
-
-.priceHeadline {
-  background: #f5f2eb;
-  border-radius: 8px;
-  line-height: 1.5;
-  margin: 14px 18px 4px;
-  padding: 12px 14px;
 }
 
 .rentCompareNote {
@@ -1907,11 +1862,6 @@
   font-weight: 600;
 }
 
-.explorerDrill {
-  border-top: 1px solid var(--line);
-  padding: 12px 16px;
-}
-
 .methodBox {
   border-top: 2px solid var(--ink);
   margin: 44px 0 0;
@@ -1964,9 +1914,6 @@
 }
 
 @media (max-width: 960px) {
-  .articleLayout {
-    display: block;
-  }
 
   .tableOfContents {
     position: static;
@@ -2031,10 +1978,6 @@
 
   .hero {
     padding-top: 30px;
-  }
-
-  .articleLayout {
-    display: block;
   }
 
   .tableOfContents {

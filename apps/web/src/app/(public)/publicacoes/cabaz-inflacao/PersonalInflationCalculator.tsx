@@ -57,8 +57,8 @@ export function PersonalInflationCalculator() {
     [changes, shares],
   )
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createBasketDonutPlotOptions(slices, { width, compact }, {
+    ({ width }: { width: number }) =>
+      createBasketDonutPlotOptions(slices, { width }, {
         active,
         budget,
         centre: { label: 'A tua inflação', value: pct(mine), note: `cabaz médio: ${pct(average)}` },

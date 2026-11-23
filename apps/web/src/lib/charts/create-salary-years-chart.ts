@@ -2,7 +2,6 @@ import * as Plot from '@observablehq/plot'
 
 import type { EffortYear } from '@/lib/housing/effort'
 
-import { createPlotChart } from './create-chart'
 import { formatNumber } from './format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
@@ -43,7 +42,7 @@ export function createSalaryYearsPlotOptions(
   alternative: readonly EffortYear[],
   splitYear: number,
   mode: SalaryYearsMode,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const narrow = width < 560
   const { mean, alt, band, median } = prepareSalaryYears(series, alternative, splitYear)
@@ -144,46 +143,33 @@ export function createSalaryYearsPlotOptions(
     )
   }
 
-  if (!compact) {
-    marks.push(
-      Plot.tip(
-        mean,
-        Plot.pointerX({
-          x: 'date',
-          y: 'value',
-          title: (point: Point) => {
-            const altValue = alt.find((row) => row.year === point.year && row.year < splitYear)
-            const medianValue = median.find((row) => row.year === point.year)
-            return [
-              `${point.year}${point.estimate ? ' (estimativa)' : ''}`,
-              point.year < splitYear ? `Preços anunciados: ${years(point.value)} anos` : `Salário médio: ${years(point.value)} anos`,
-              ...(altValue ? [`Escrituras (estimativa): ${years(altValue.value)} anos`] : []),
-              ...(showMedian && medianValue ? [`Salário mediano: ${years(medianValue.value)} anos`] : []),
-            ].join('\n')
-          },
-        }),
-      ),
-    )
-  }
+  marks.push(
+    Plot.tip(
+      mean,
+      Plot.pointerX({
+        x: 'date',
+        y: 'value',
+        title: (point: Point) => {
+          const altValue = alt.find((row) => row.year === point.year && row.year < splitYear)
+          const medianValue = median.find((row) => row.year === point.year)
+          return [
+            `${point.year}${point.estimate ? ' (estimativa)' : ''}`,
+            point.year < splitYear ? `Preços anunciados: ${years(point.value)} anos` : `Salário médio: ${years(point.value)} anos`,
+            ...(altValue ? [`Escrituras (estimativa): ${years(altValue.value)} anos`] : []),
+            ...(showMedian && medianValue ? [`Salário mediano: ${years(medianValue.value)} anos`] : []),
+          ].join('\n')
+        },
+      }),
+    ),
+  )
 
   return {
     width,
-    height: compact ? 260 : narrow ? 340 : 420,
+    height: narrow ? 340 : 420,
     ...chartMargins(width),
     marginRight: narrow ? 20 : 32,
     x: { label: null, ticks: narrow ? 5 : 10, tickFormat: (value: Date) => String(value.getUTCFullYear()) },
     y: { domain: [0, yMax], label: 'Anos de salário bruto para pagar a casa', ticks: 6 },
     marks,
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createSalaryYearsChart(
-  series: readonly EffortYear[],
-  alternative: readonly EffortYear[],
-  splitYear: number,
-  mode: SalaryYearsMode,
-  size: ChartSize,
-) {
-  return createPlotChart(createSalaryYearsPlotOptions(series, alternative, splitYear, mode, size))
 }

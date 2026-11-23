@@ -19,7 +19,7 @@ const toDate = (year: number) => new Date(Date.UTC(year, 6, 1))
 export function createRealRentPlotOptions(
   series: readonly RealRentYear[],
   laws: readonly LawMark[],
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
   baseYear: number,
 ): Plot.PlotOptions {
   const narrow = width < 560
@@ -93,22 +93,20 @@ export function createRealRentPlotOptions(
     }),
   ]
 
-  if (!compact) {
-    marks.push(
-      Plot.tip(
-        points,
-        Plot.pointerX({
-          x: 'date',
-          y: 'realRent',
-          title: (point: Point) => [String(point.year), `Renda real: ${index(point.realRent)} (${baseYear} = 100)`].join('\n'),
-        }),
-      ),
-    )
-  }
+  marks.push(
+    Plot.tip(
+      points,
+      Plot.pointerX({
+        x: 'date',
+        y: 'realRent',
+        title: (point: Point) => [String(point.year), `Renda real: ${index(point.realRent)} (${baseYear} = 100)`].join('\n'),
+      }),
+    ),
+  )
 
   return {
     width,
-    height: compact ? 280 : narrow ? 340 : 400,
+    height: narrow ? 340 : 400,
     ...chartMargins(width),
     marginRight: narrow ? 24 : 40,
     x: { label: null, ticks: narrow ? 5 : 10, tickFormat: (value: Date) => String(value.getUTCFullYear()) },

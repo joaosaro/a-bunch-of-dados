@@ -85,8 +85,8 @@ export function TransitionDeadlineChart() {
   }
 
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createTransitionDeadlinePlotOptions(transitionDeadlines, today, { width, compact }, asOf),
+    ({ width }: { width: number }) =>
+      createTransitionDeadlinePlotOptions(transitionDeadlines, today, { width }, asOf),
     [asOf],
   )
 

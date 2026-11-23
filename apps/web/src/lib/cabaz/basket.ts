@@ -61,27 +61,6 @@ export function classPriceChanges(indices: readonly ClassIndex[], fromYear: numb
 }
 
 /**
- * Despesa por classe, em euros inteiros, repartindo o orçamento mensal na proporção dos pesos. Os pesos
- * publicados, arredondados, não somam exatamente 1000: reparte-se pela soma real e arredonda-se pelo método
- * dos maiores restos, para o total dar sempre o orçamento.
- */
-export function basketForBudget(weights: Readonly<Record<string, number>>, budget: number): Record<string, number> {
-  const totalWeight = Object.values(weights).reduce((sum, weight) => sum + weight, 0)
-  const exact = Object.entries(weights).map(([code, weight], order) => {
-    const value = totalWeight > 0 ? (weight / totalWeight) * budget : 0
-    return { code, order, amount: Math.floor(value), remainder: value - Math.floor(value) }
-  })
-  let left = Math.round(budget) - exact.reduce((sum, item) => sum + item.amount, 0)
-  if (totalWeight <= 0) left = 0
-  for (const item of [...exact].sort((a, b) => b.remainder - a.remainder || a.order - b.order)) {
-    if (left <= 0) break
-    item.amount += 1
-    left -= 1
-  }
-  return Object.fromEntries(exact.map((item) => [item.code, item.amount]))
-}
-
-/**
  * Inflação de um cabaz pessoal: média das variações de preço de cada classe, ponderada pela despesa.
  * É uma aproximação de cabaz fixo, não o índice encadeado do INE. Devolve null sem despesa.
  */

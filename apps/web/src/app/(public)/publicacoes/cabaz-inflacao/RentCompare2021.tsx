@@ -44,8 +44,8 @@ export function RentCompare2021() {
     [shown, year],
   )
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createRentComparePlotOptions(prepareRentRanges(visible, labels), { width, compact }),
+    ({ width }: { width: number }) =>
+      createRentComparePlotOptions(prepareRentRanges(visible, labels), { width }),
     [visible],
   )
   const toggle = (name: string) =>

@@ -3,7 +3,6 @@ import * as Plot from '@observablehq/plot'
 import type { RentComparison } from '@/lib/cabaz/rent-2021'
 
 import { changeColors } from './basket-theme'
-import { createPlotChart } from './create-chart'
 import { formatNumber } from './format'
 import { chartColors } from './theme'
 import type { ChartSize } from './types'
@@ -78,9 +77,4 @@ export function createRentComparePlotOptions(ranges: readonly RentRange[], { wid
       Plot.text(ranges.filter((range) => !fitsRight(range)), { ...label, x: 'low', dx: -6, textAnchor: 'end' }),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createRentCompareChart(ranges: readonly RentRange[], size: ChartSize) {
-  return createPlotChart(createRentComparePlotOptions(ranges, size))
 }

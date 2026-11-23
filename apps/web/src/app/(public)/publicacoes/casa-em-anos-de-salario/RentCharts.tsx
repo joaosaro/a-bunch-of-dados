@@ -17,7 +17,7 @@ const placeName = (place: string) => (place === 'Portugal' ? 'Portugal' : `${pla
 
 export function RentSharesChart() {
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createRentSharesPlotOptions(rentShares.stock, rentShares.newLease, { width, compact }),
+    ({ width }: { width: number }) => createRentSharesPlotOptions(rentShares.stock, rentShares.newLease, { width }),
     [],
   )
   const census2021 = rentShares.stock.at(-1)!
@@ -55,7 +55,7 @@ const rentPlaces = [...new Set(rentByPlace.map((row) => row.place))]
 
 export function RentByPlaceChart() {
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createRentByPlacePlotOptions(rentByPlace, { width, compact }),
+    ({ width }: { width: number }) => createRentByPlacePlotOptions(rentByPlace, { width }),
     [],
   )
   const first = rentYears[0]!

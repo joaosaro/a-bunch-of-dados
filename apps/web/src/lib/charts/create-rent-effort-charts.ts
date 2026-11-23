@@ -1,6 +1,5 @@
 import * as Plot from '@observablehq/plot'
 
-import { createPlotChart } from './create-chart'
 import { formatNumber } from './format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
@@ -20,7 +19,7 @@ export const rentGroupLabels = { stock: 'Quem já arrendava (todos os contratos)
 export function createRentSharesPlotOptions(
   stock: readonly RentShareRow[],
   newLease: readonly RentShareRow[],
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const narrow = width < 560
   const toPoint = (group: RentPoint['group']) => (row: RentShareRow): RentPoint => ({ ...row, group, date: new Date(Date.UTC(row.year, 6, 1)) })
@@ -33,7 +32,7 @@ export function createRentSharesPlotOptions(
 
   return {
     width,
-    height: compact ? 240 : narrow ? 300 : 340,
+    height: narrow ? 300 : 340,
     ...chartMargins(width),
     marginRight: narrow ? 24 : 40,
     x: {
@@ -83,23 +82,15 @@ export function createRentSharesPlotOptions(
         fill: chartColors.comparison,
         fontWeight: 800,
       }),
-      ...(compact
-        ? []
-        : [
-            Plot.tip(
-              all,
-              Plot.pointer({
-                x: 'date',
-                y: (point: RentPoint) => point.share * 100,
-                title: (point: RentPoint) =>
-                  `${point.year}${point.estimate ? ' (estimativa)' : ''}\n${rentGroupLabels[point.group]}\n${pct(point.share)} do salário médio`,
-              }),
-            ),
-          ]),
+      Plot.tip(
+        all,
+        Plot.pointer({
+          x: 'date',
+          y: (point: RentPoint) => point.share * 100,
+          title: (point: RentPoint) =>
+            `${point.year}${point.estimate ? ' (estimativa)' : ''}\n${rentGroupLabels[point.group]}\n${pct(point.share)} do salário médio`,
+        }),
+      ),
     ],
   }
-}
-
-export function createRentSharesChart(stock: readonly RentShareRow[], newLease: readonly RentShareRow[], size: ChartSize) {
-  return createPlotChart(createRentSharesPlotOptions(stock, newLease, size))
 }

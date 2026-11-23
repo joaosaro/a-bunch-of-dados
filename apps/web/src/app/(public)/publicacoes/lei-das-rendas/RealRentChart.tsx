@@ -15,7 +15,7 @@ const pct = (value: number) => `${formatNumber(Math.abs(value), { maximumFractio
 
 export function RealRentChart() {
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createRealRentPlotOptions(realRent, lawMarks, { width, compact }, realRentBase),
+    ({ width }: { width: number }) => createRealRentPlotOptions(realRent, lawMarks, { width }, realRentBase),
     [],
   )
   const { first, trough, last } = rentFigures

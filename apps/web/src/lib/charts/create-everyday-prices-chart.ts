@@ -4,7 +4,6 @@ import { max, min } from 'd3'
 import type { EverydayChange } from '@/lib/cabaz/everyday'
 
 import { changeColors } from './basket-theme'
-import { createPlotChart } from './create-chart'
 import { formatRate } from './create-monthly-inflation-chart'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
@@ -92,9 +91,4 @@ export function createEverydayPricesPlotOptions(
       ),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createEverydayPricesChart(rows: readonly EverydayChange[], total: number, size: ChartSize) {
-  return createPlotChart(createEverydayPricesPlotOptions(rows, total, size))
 }

@@ -31,8 +31,8 @@ const descriptions: Record<PriceMode, string> = {
 export function CityPricesChart() {
   const [mode, setMode] = useState<PriceMode>('nominal')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createCityPricesPlotOptions(bankValuations, mode, { width, compact }),
+    ({ width }: { width: number }) =>
+      createCityPricesPlotOptions(bankValuations, mode, { width }),
     [mode],
   )
 

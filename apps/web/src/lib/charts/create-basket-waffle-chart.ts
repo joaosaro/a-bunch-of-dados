@@ -3,7 +3,6 @@ import * as Plot from '@observablehq/plot'
 import { allocateCells, weightsForYear } from '@/lib/cabaz/basket'
 import { coicopCodes, coicopShortNames, type ClassWeight } from '@/lib/cabaz/types'
 
-import { createPlotChart } from './create-chart'
 import { chartColors } from './theme'
 import type { ChartSize } from './types'
 
@@ -117,15 +116,4 @@ export function createBasketWafflePlotOptions(
       }),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createBasketWaffleChart(
-  data: readonly ClassWeight[],
-  years: readonly number[],
-  selected: readonly string[],
-  size: ChartSize,
-  yearLabel?: (year: number, cells: number) => string,
-) {
-  return createPlotChart(createBasketWafflePlotOptions(data, years, selected, size, yearLabel))
 }

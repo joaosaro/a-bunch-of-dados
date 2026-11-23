@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { addMonths, childrenOf, formatMonth, monthOffset, parentOf, priceChangeBetween, yearOnYear, type MonthlyIndexSet } from './monthly'
+import { addMonths, formatMonth, monthOffset, yearOnYear, type MonthlyIndexSet } from './monthly'
 
 const months = (count: number, first: number, step: number) => Array.from({ length: count }, (_, i) => first + i * step)
 
@@ -22,25 +22,12 @@ test('counts months across years', () => {
   assert.equal(addMonths('2026-01', -1), '2025-12')
 })
 
-test('computes price change between two months', () => {
-  assert.ok(Math.abs((priceChangeBetween(set, '00', '2024-01', '2025-01') ?? 0) - 0.06) < 1e-12)
-  assert.equal(priceChangeBetween(set, '01', '2024-01', '2025-01'), null)
-})
-
 test('computes year-on-year rates only where both months exist', () => {
   const rates = yearOnYear(set, '01')
 
   assert.equal(rates[0]?.month, '2025-02')
   assert.ok(Math.abs((rates[0]?.value ?? 0) - 0.12) < 1e-12)
   assert.equal(yearOnYear(set, '00', '2026-01').length, 1)
-})
-
-test('lists children with data and finds parents', () => {
-  assert.deepEqual(childrenOf(set, '00'), ['01'])
-  assert.deepEqual(childrenOf(set, '01'), ['011'])
-  assert.equal(parentOf('011'), '01')
-  assert.equal(parentOf('01'), '00')
-  assert.equal(parentOf('00'), null)
 })
 
 test('formats months in European Portuguese', () => {

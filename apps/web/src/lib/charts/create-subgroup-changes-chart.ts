@@ -4,7 +4,6 @@ import { max } from 'd3'
 import type { SubgroupChange } from '@/lib/cabaz/types'
 
 import { changeColors, formatPct, formatPointChange } from './basket-theme'
-import { createPlotChart } from './create-chart'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -89,15 +88,4 @@ export function createSubgroupChangesPlotOptions(
       ),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createSubgroupChangesChart(
-  data: readonly SubgroupChange[],
-  labels: Readonly<Record<string, string>>,
-  fromYear: number,
-  toYear: number,
-  size: ChartSize,
-) {
-  return createPlotChart(createSubgroupChangesPlotOptions(data, labels, fromYear, toYear, size))
 }

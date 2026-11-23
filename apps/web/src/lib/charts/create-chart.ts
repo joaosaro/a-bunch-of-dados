@@ -7,4 +7,3 @@ import { withChartTheme } from './theme'
 export function createPlotChart(options: PlotOptions): HTMLElement | SVGSVGElement {
   return Plot.plot(withChartTheme(options))
 }
-

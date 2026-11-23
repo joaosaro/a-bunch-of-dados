@@ -22,7 +22,7 @@ const integer = (value: number) => formatNumber(value, { maximumFractionDigits: 
 
 export function LawChurnChart() {
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createLawChurnPlotOptions(diplomaVersions, cristas, labelled, { width, compact }),
+    ({ width }: { width: number }) => createLawChurnPlotOptions(diplomaVersions, cristas, labelled, { width }),
     [],
   )
   const last = diplomaVersions.at(-1)!

@@ -14,7 +14,7 @@ const percent = (value: number) => `${Math.round(Math.min(value, 1) * 100)}%`
 
 export function CristasSurvivalChart() {
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createCristasSurvivalPlotOptions(cristasArticles, { width, compact }),
+    ({ width }: { width: number }) => createCristasSurvivalPlotOptions(cristasArticles, { width }),
     [],
   )
 

@@ -45,8 +45,8 @@ export function InflationYearChart() {
     [focus, from, option.label],
   )
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createMonthlyInflationPlotOptions(series, { from: `${year}-01`, to: latest, label: year }, { width, compact }),
+    ({ width }: { width: number }) =>
+      createMonthlyInflationPlotOptions(series, { from: `${year}-01`, to: latest, label: year }, { width }),
     [series, year, latest],
   )
   const total = series[0]?.points.at(-1)

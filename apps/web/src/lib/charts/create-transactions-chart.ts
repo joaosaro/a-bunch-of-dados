@@ -3,7 +3,6 @@ import { max } from 'd3'
 
 import type { TransactionsYearDatum } from '@/lib/housing/types'
 
-import { createPlotChart } from './create-chart'
 import { formatCompactNumber, formatNumber } from './format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
@@ -133,9 +132,4 @@ export function createTransactionsPlotOptions(
       Plot.ruleY([0], { stroke: chartColors.muted }),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createTransactionsChart(data: readonly TransactionsYearDatum[], measure: TransactionsMeasure, size: ChartSize) {
-  return createPlotChart(createTransactionsPlotOptions(data, measure, size))
 }

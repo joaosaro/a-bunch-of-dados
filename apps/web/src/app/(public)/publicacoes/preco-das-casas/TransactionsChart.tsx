@@ -17,8 +17,8 @@ const measureOptions: ReadonlyArray<{ label: string; value: TransactionsMeasure 
 export function TransactionsChart() {
   const [measure, setMeasure] = useState<TransactionsMeasure>('count')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createTransactionsPlotOptions(transactionsByYear, measure, { width, compact }),
+    ({ width }: { width: number }) =>
+      createTransactionsPlotOptions(transactionsByYear, measure, { width }),
     [measure],
   )
   const isCount = measure === 'count'

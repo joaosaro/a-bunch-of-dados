@@ -2,7 +2,6 @@ import * as Plot from '@observablehq/plot'
 
 import { housingPlaces, type HousingPlace } from '@/lib/housing/types'
 
-import { createPlotChart } from './create-chart'
 import { formatNumber } from './format'
 import { placeColors, placeDash, spreadLabelPositions } from './housing-theme'
 import { chartColors, chartMargins } from './theme'
@@ -15,9 +14,9 @@ type Point = RentByPlaceRow & { date: Date; value: number }
 const pct = (value: number) => `${formatNumber(value, { maximumFractionDigits: 0 })}%`
 
 /** Renda mediana de um contrato novo em % do salário mediano, por local e por ano: uma linha por local. */
-export function createRentByPlacePlotOptions(rows: readonly RentByPlaceRow[], { width, compact }: ChartSize): Plot.PlotOptions {
+export function createRentByPlacePlotOptions(rows: readonly RentByPlaceRow[], { width }: ChartSize): Plot.PlotOptions {
   const narrow = width < 560
-  const height = compact ? 260 : narrow ? 340 : 380
+  const height = narrow ? 340 : 380
   const margins = chartMargins(width)
   const marginRight = narrow ? 96 : 130
   const points: Point[] = rows.map((row) => ({ ...row, date: new Date(Date.UTC(row.year, 6, 1)), value: row.share * 100 }))
@@ -51,19 +50,17 @@ export function createRentByPlacePlotOptions(rows: readonly RentByPlaceRow[], { 
     Plot.text(labels, { x: 'date', y: 'labelY', text: 'text', dx: 10, textAnchor: 'start', fill: chartColors.text, fontWeight: 700 }),
   ]
 
-  if (!compact) {
-    marks.push(
-      Plot.tip(
-        points,
-        Plot.pointer({
-          x: 'date',
-          y: 'value',
-          stroke: (point: Point) => placeColors[point.place],
-          title: (point: Point) => `${point.place}, ${point.year}\n${pct(point.value)} do salário mediano`,
-        }),
-      ),
-    )
-  }
+  marks.push(
+    Plot.tip(
+      points,
+      Plot.pointer({
+        x: 'date',
+        y: 'value',
+        stroke: (point: Point) => placeColors[point.place],
+        title: (point: Point) => `${point.place}, ${point.year}\n${pct(point.value)} do salário mediano`,
+      }),
+    ),
+  )
 
   return {
     width,
@@ -78,9 +75,4 @@ export function createRentByPlacePlotOptions(rows: readonly RentByPlaceRow[], { 
     y: { domain: [0, yMax], label: 'Renda, % do salário mediano bruto', ticks: 5, tickFormat: (value: number) => `${value}%` },
     marks,
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createRentByPlaceChart(rows: readonly RentByPlaceRow[], size: ChartSize) {
-  return createPlotChart(createRentByPlacePlotOptions(rows, size))
 }

@@ -21,8 +21,8 @@ const frequencyOptions: ReadonlyArray<{ label: string; value: WageFrequency }> =
 export function WageTrendsChart({ basis }: { basis: WageBasis }) {
   const [frequency, setFrequency] = useState<WageFrequency>('monthly')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createWageTrendsPlotOptions(wageData, basis, frequency, { width, compact }),
+    ({ width }: { width: number }) =>
+      createWageTrendsPlotOptions(wageData, basis, frequency, { width }),
     [basis, frequency],
   )
 

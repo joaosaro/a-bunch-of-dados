@@ -77,10 +77,6 @@ export function findMedianSale(
   return data.find((datum) => datum.place === place && datum.quarter === quarter)
 }
 
-export function latestQuarter(data: readonly MedianSaleDatum[]) {
-  return data.reduce((latest, datum) => (datum.quarter > latest ? datum.quarter : latest), data[0]?.quarter ?? '')
-}
-
 /** "2026-Q1" → "1.º trim. 2026" */
 export function formatQuarter(quarter: string, long = false) {
   const [year, number] = quarter.split('-Q')

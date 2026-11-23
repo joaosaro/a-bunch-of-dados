@@ -19,7 +19,7 @@ const years = (value: number | null) => formatNumber(value ?? 0, { minimumFracti
 export function SalaryYearsChart() {
   const [mode, setMode] = useState<SalaryYearsMode>('median')
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createSalaryYearsPlotOptions(effortSeries, effortSeriesDeeds, firstIneYear, mode, { width, compact }),
+    ({ width }: { width: number }) => createSalaryYearsPlotOptions(effortSeries, effortSeriesDeeds, firstIneYear, mode, { width }),
     [mode],
   )
   const { medianFirst, medianTrough, latest, estimate } = keyFigures

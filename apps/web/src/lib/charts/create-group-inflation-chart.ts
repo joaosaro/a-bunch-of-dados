@@ -1,5 +1,4 @@
 import * as Plot from '@observablehq/plot'
-import { createPlotChart } from './create-chart'
 import { percentileColors, type Percentile, type PercentileDatum } from './create-percentile-trends-chart'
 import { formatNumber } from './format'
 import { chartColors, chartMargins } from './theme'
@@ -206,7 +205,7 @@ export function formatPoints(value: number) {
 export function createInflationGapPlotOptions(
   data: readonly GroupInflationDatum[],
   range: { fromYear: number; toYear: number },
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const gap = cumulativeInflationGap(data, range)
   const values = gap.map((datum) => datum.value)
@@ -217,7 +216,7 @@ export function createInflationGapPlotOptions(
 
   return {
     width,
-    height: compact ? 240 : narrow ? 280 : 320,
+    height: narrow ? 280 : 320,
     ...chartMargins(width),
     marginLeft: narrow ? 44 : 52,
     marginRight: narrow ? 64 : 80,
@@ -239,7 +238,7 @@ export function createInflationGapPlotOptions(
       Plot.ruleY([0], { stroke: chartColors.muted }),
       Plot.areaY(gap, { x: 'year', y: 'value', fill: chartColors.primary, fillOpacity: 0.12 }),
       Plot.lineY(gap, { x: 'year', y: 'value', stroke: chartColors.primary, strokeWidth: 2 }),
-      Plot.dot(gap, { x: 'year', y: 'value', fill: chartColors.primary, r: compact ? 2.5 : 3.5 }),
+      Plot.dot(gap, { x: 'year', y: 'value', fill: chartColors.primary, r: 3.5 }),
       Plot.text(last ? [last] : [], {
         x: 'year',
         y: 'value',
@@ -261,28 +260,15 @@ export function createInflationGapPlotOptions(
         lineWidth: 30,
         textAnchor: 'start',
       }),
-      ...(compact
-        ? []
-        : [
-            Plot.ruleX(gap, Plot.pointerX({ x: 'year', stroke: chartColors.muted, strokeOpacity: 0.6 })),
-            Plot.tip(
-              gap,
-              Plot.pointerX({
-                x: 'year',
-                y: 'value',
-                title: (datum: InflationGapDatum) => `${range.fromYear}–${datum.year}\n${formatPoints(datum.value)}`,
-              }),
-            ),
-          ]),
+      Plot.ruleX(gap, Plot.pointerX({ x: 'year', stroke: chartColors.muted, strokeOpacity: 0.6 })),
+      Plot.tip(
+        gap,
+        Plot.pointerX({
+          x: 'year',
+          y: 'value',
+          title: (datum: InflationGapDatum) => `${range.fromYear}–${datum.year}\n${formatPoints(datum.value)}`,
+        }),
+      ),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createInflationGapChart(
-  data: readonly GroupInflationDatum[],
-  range: { fromYear: number; toYear: number },
-  options: ChartSize,
-) {
-  return createPlotChart(createInflationGapPlotOptions(data, range, options))
 }

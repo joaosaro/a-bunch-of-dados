@@ -5,7 +5,6 @@ import { weightsForYear } from '@/lib/cabaz/basket'
 import type { ClassWeight } from '@/lib/cabaz/types'
 
 import { formatPct } from './basket-theme'
-import { createPlotChart } from './create-chart'
 import { formatNumber } from './format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
@@ -172,17 +171,4 @@ export function createTenantsPlotOptions(rows: readonly TenureRow[], { width }: 
       Plot.tip(data, Plot.pointerX({ x: 'year', y: 'tenant', title: (row: { year: number; tenant: number }) => `${row.year}\nInquilinos: ${pct(row.tenant)}` })),
     ],
   }
-}
-
-/** Framework-agnostic entry points; append the returned element to any DOM node. */
-export function createHousingComparisonChart(
-  segments: readonly HousingSegment[],
-  size: ChartSize,
-  publishedTotals: Readonly<Record<string, number>> = {},
-) {
-  return createPlotChart(createHousingComparisonPlotOptions(segments, size, publishedTotals))
-}
-
-export function createTenantsChart(rows: readonly TenureRow[], size: ChartSize) {
-  return createPlotChart(createTenantsPlotOptions(rows, size))
 }
