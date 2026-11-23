@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
-import { formatNumber, formatDecimal, formatPct, formatRate } from '@/lib/format'
+import { formatNumber, formatInteger, formatDecimal, formatPct, formatRate } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import { HeroCounter } from '@/components/article/HeroCounter'
@@ -44,7 +44,6 @@ const between = (range: Range, format: (value: number) => string) =>
   format(range.low) === format(range.high) ? format(range.low) : `entre ${format(range.low)} e ${format(range.high)}`
 const span = (range: Range, format: (value: number) => string) =>
   format(range.low) === format(range.high) ? format(range.low) : `${format(range.low)}–${format(range.high)}`
-const integer = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
 const contosNumber = (value: number) => formatNumber((value * escudosPerEuro) / 1000, { maximumFractionDigits: 0 })
 const yearsOf = (row: { yearsOfMeanWage: number }) => row.yearsOfMeanWage
 const shareOf = (row: { paymentShareOfMean: number | null }) => row.paymentShareOfMean
@@ -167,7 +166,7 @@ export default function CasaEmAnosDeSalarioPage() {
           {
             name: 'Marta',
             row: marta,
-            note: `${span(rangeAt(marta.year, (row) => row.price), integer)} euros pela casa; ganhava ${euros(marta.meanWage)} por mês`,
+            note: `${span(rangeAt(marta.year, (row) => row.price), formatInteger)} euros pela casa; ganhava ${euros(marta.meanWage)} por mês`,
           },
           { name: 'Rui', row: rui, note: `${euros(rui.price)} pela casa; ganhava ${euros(rui.meanWage)} por mês` },
           { name: 'Sara', row: sara, note: `${euros(sara.price)} pela casa; ganha ${euros(sara.meanWage)} por mês` },
@@ -238,7 +237,7 @@ export default function CasaEmAnosDeSalarioPage() {
 
       <GuessQuiz
         actual={((rangeAt(fernanda.year, shareOf).low + rangeAt(fernanda.year, shareOf).high) / 2) * 100}
-        answer={`Com juros de ${rate(fernanda.rate)}, a prestação da Fernanda seria ${between(rangeAt(fernanda.year, (row) => row.payment), integer)} euros por mês: ${between(rangeAt(fernanda.year, shareOf), pct)} do salário. Na prática, quem comprava precisaria provavelmente de dois salários, ou de uma casa mais pequena. Muitos jovens tinham acesso ao crédito bonificado, com juros mais baixos do que estes.`}
+        answer={`Com juros de ${rate(fernanda.rate)}, a prestação da Fernanda seria ${between(rangeAt(fernanda.year, (row) => row.payment), formatInteger)} euros por mês: ${between(rangeAt(fernanda.year, shareOf), pct)} do salário. Na prática, quem comprava precisaria provavelmente de dois salários, ou de uma casa mais pequena. Muitos jovens tinham acesso ao crédito bonificado, com juros mais baixos do que estes.`}
         options={[
           { label: 'Um quarto', value: 25 },
           { label: 'Metade', value: 50 },
@@ -255,7 +254,7 @@ export default function CasaEmAnosDeSalarioPage() {
           A casa da Fernanda era «barata» em anos de salário, mas o dinheiro era caro. Em {paymentPeak.year}, o primeiro ano com
           dados de juros, a taxa dos novos créditos à habitação andava nos {rate(paymentPeak.rate)}. Na preparação para o euro, os juros caíram. Em{' '}
           {marta.year}, com juros de {rate(marta.rate)}, a prestação da Marta seria{' '}
-          {between(rangeAt(marta.year, (row) => row.payment), integer)} euros: {between(rangeAt(marta.year, shareOf), pct)} do salário.
+          {between(rangeAt(marta.year, (row) => row.payment), formatInteger)} euros: {between(rangeAt(marta.year, shareOf), pct)} do salário.
           Em 2003, nas duas versões, já pesava menos de metade do que em {paymentPeak.year}.
         </p>
         <p>

@@ -4,16 +4,15 @@ import { useCallback } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
-import { formatNumber, formatPointChange } from '@/lib/format'
+import { formatPct, formatPointChange } from '@/lib/format'
 import { createBasketDumbbellPlotOptions, prepareBasketDumbbell } from '@/lib/charts/create-basket-dumbbell-chart'
 
 import { firstYear, lastCoicopYear } from './article-data'
 import { coicopWeights } from './basket-data'
 
 const rows = prepareBasketDumbbell(coicopWeights, firstYear, lastCoicopYear)
-const pct = (value: number) => `${formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
 const description = rows
-  .map((row) => `${row.label}: ${pct(row.from)} para ${pct(row.to)} (${formatPointChange(row.change)})`)
+  .map((row) => `${row.label}: ${formatPct(row.from)} para ${formatPct(row.to)} (${formatPointChange(row.change)})`)
   .join('; ')
 
 export function ClassDumbbellChart() {

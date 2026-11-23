@@ -1,11 +1,10 @@
-import { formatNumber } from '@/lib/format'
+import { formatNumber, formatDecimal } from '@/lib/format'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
 import { basketPost, keyFigures } from '../article-data'
 import styles from '../../../page.module.css'
 
 const pct = (value: number) => `${formatNumber(value * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
-const twoDecimals = (value: number) => formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export const metadata = articleTabMetadata(basketPost, 'metodo')
 
@@ -35,7 +34,7 @@ export default function CabazInflacaoMetodoPage() {
           <li>
             <strong>Calculadora.</strong> Variação de preços de cada classe a partir dos índices anuais do IPC, base
             2025 (indicador 0014641), aplicada a um cabaz fixo. Com o cabaz médio de 2025 dá{' '}
-            {twoDecimals(keyFigures.averageBasketLastYear * 100)}% em 2025 (o INE mede {twoDecimals(keyFigures.officialLastYear * 100)}%) e{' '}
+            {formatDecimal(keyFigures.averageBasketLastYear * 100, 2)}% em 2025 (o INE mede {formatDecimal(keyFigures.officialLastYear * 100, 2)}%) e{' '}
             {pct(keyFigures.averageBasketSinceFifteen)} de 2015 a 2025 (o INE mede{' '}
             {pct(keyFigures.officialSinceFifteen)}). A diferença de 2015 a 2025 vem de o INE mudar os pesos todos os anos e
             valorizá-los a preços de dezembro do ano anterior.

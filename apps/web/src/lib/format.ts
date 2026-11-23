@@ -73,6 +73,9 @@ export function formatDate(
   return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', ...options }).format(new Date(value))
 }
 
+/** Número inteiro, arredondado: «1 191». */
+export const formatInteger = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
+
 /** Número com casas decimais fixas: «22,5», «3,0». */
 export const formatDecimal = (value: number, digits = 1) =>
   formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits })

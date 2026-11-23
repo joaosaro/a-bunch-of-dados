@@ -1,5 +1,5 @@
 import { TablesTabs } from '@/components/article/TablesTabs'
-import { formatNumber } from '@/lib/format'
+import { formatNumber, formatInteger } from '@/lib/format'
 import { articleStatusLabels } from '@/lib/rentlaw/rentlaw'
 
 import {
@@ -28,7 +28,6 @@ const tabs: ReadonlyArray<{ label: string; value: TableKey }> = [
 
 const decimal = (value: number | null, digits = 1) =>
   value === null ? '—' : formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits })
-const integer = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
 const shortDiploma = (value: string | null) => (value ? value.replace(/, de \d{2}\/\d{2}$/, '') : '—')
 // Até quando há coeficientes separados por regime, e desde quando há renda livre.
 const lastSplitYear = Math.max(...coefficients.filter((row) => row.conditioned !== null).map((row) => row.year))
@@ -46,7 +45,7 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: st
           row.article,
           row.heading,
           articleStatusLabels[row.status],
-          `${integer(Math.min(row.similarity, 1) * 100)}%`,
+          `${formatInteger(Math.min(row.similarity, 1) * 100)}%`,
           shortDiploma(row.firstChangedBy),
           shortDiploma(row.lastChangedBy),
           row.pgdlHas2012 ? 'Sim' : 'Não',
@@ -68,7 +67,7 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: st
       return {
         caption: `Versões de artigos escritas por cada diploma no Código Civil (arts. 1022.º–1120.º), no RAU e no NRAU, desde ${diplomaVersions[0]!.year}, retificações incluídas`,
         head: ['Ano', 'Diploma', 'Versões de artigos', 'Das quais revogações'],
-        rows: [...diplomaVersions].reverse().map((row) => [String(row.year), row.diploma, integer(row.total), integer(row.revocations)]),
+        rows: [...diplomaVersions].reverse().map((row) => [String(row.year), row.diploma, formatInteger(row.total), formatInteger(row.revocations)]),
       }
     case 'rent':
       return {

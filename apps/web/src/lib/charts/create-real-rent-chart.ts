@@ -1,6 +1,6 @@
 import * as Plot from '@observablehq/plot'
 
-import { formatNumber } from '../format'
+import { formatInteger } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -9,7 +9,6 @@ export type LawMark = { year: number; label: string; short: string; key?: boolea
 
 type Point = RealRentYear & { date: Date }
 
-const index = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
 const toDate = (year: number) => new Date(Date.UTC(year, 6, 1))
 
 /**
@@ -42,9 +41,9 @@ export function createRealRentPlotOptions(
   const trough = points.reduce((best, point) => (point.realRent < best.realRent ? point : best))
   // O pico, o mínimo e o último ano; nas pontas do eixo, a etiqueta encosta para dentro.
   const labelled = [
-    { ...peak, text: `${peak.year}: ${index(peak.realRent)}`, anchor: 'bottom' as const },
-    { ...trough, text: `${trough.year}: ${index(trough.realRent)}`, anchor: 'top' as const },
-    { ...last, text: `${last.year}: ${index(last.realRent)}`, anchor: 'bottom' as const },
+    { ...peak, text: `${peak.year}: ${formatInteger(peak.realRent)}`, anchor: 'bottom' as const },
+    { ...trough, text: `${trough.year}: ${formatInteger(trough.realRent)}`, anchor: 'top' as const },
+    { ...last, text: `${last.year}: ${formatInteger(last.realRent)}`, anchor: 'bottom' as const },
   ].filter((point, position, all) => all.findIndex((other) => other.year === point.year) === position)
   const textAnchorOf = (point: Point) => (point.year === first.year ? 'start' : point.year === last.year ? 'end' : 'middle')
 
@@ -99,7 +98,7 @@ export function createRealRentPlotOptions(
       Plot.pointerX({
         x: 'date',
         y: 'realRent',
-        title: (point: Point) => [String(point.year), `Renda real: ${index(point.realRent)} (${baseYear} = 100)`].join('\n'),
+        title: (point: Point) => [String(point.year), `Renda real: ${formatInteger(point.realRent)} (${baseYear} = 100)`].join('\n'),
       }),
     ),
   )
