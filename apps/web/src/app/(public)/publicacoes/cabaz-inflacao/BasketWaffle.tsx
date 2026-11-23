@@ -9,7 +9,7 @@ import { cellCounts, createBasketWafflePlotOptions } from '@/lib/charts/create-b
 import { weightsForYear } from '@/lib/cabaz/basket'
 import { coicopCodes, coicopShortNames, type CoicopCode } from '@/lib/cabaz/types'
 
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import { basketBudgets, firstYear, lastCoicopYear } from './article-data'
 import { coicopWeights } from './basket-data'
 import styles from '../../page.module.css'

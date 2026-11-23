@@ -7,7 +7,7 @@ import { PlotChart } from '@/components/charts/PlotChart'
 import { createRentComparePlotOptions, prepareRentRanges } from '@/lib/charts/create-rent-compare-chart'
 import { formatNumber } from '@/lib/format'
 
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import { housingFigures, rentLatestYear } from './article-data'
 import styles from '../../page.module.css'
 

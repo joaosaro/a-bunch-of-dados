@@ -8,7 +8,7 @@ import { createSalesDumbbellPlotOptions, type SalesBasis } from '@/lib/charts/cr
 
 import { salesFromQuarter, salesToQuarter } from './article-data'
 import { medianSales } from './housing-data'
-import { ModeToggle } from './ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 
 const basisOptions: ReadonlyArray<{ label: string; value: SalesBasis }> = [
   { label: 'Euros correntes', value: 'nominal' },

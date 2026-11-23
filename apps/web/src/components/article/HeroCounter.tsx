@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { formatNumber } from '@/lib/format'
 
-import styles from '../../page.module.css'
+import styles from '@/app/(public)/page.module.css'
 
 type HeroCounterProps = {
   value: number

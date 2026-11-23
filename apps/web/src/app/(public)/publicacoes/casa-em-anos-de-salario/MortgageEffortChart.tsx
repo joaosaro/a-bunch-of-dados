@@ -7,7 +7,7 @@ import { PlotChart } from '@/components/charts/PlotChart'
 import { createMortgageEffortPlotOptions, type MortgageMode } from '@/lib/charts/create-mortgage-effort-chart'
 import { formatNumber, formatPct, formatRate } from '@/lib/format'
 
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import { effortAt, effortDeedsAt, effortSeries, effortSeriesDeeds, firstIneYear, keyFigures } from './article-data'
 
 const modeOptions: ReadonlyArray<{ label: string; value: MortgageMode }> = [

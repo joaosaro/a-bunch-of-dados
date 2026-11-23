@@ -8,7 +8,7 @@ import { formatMonth, yearOnYear } from '@/lib/cabaz/monthly'
 import { createMonthlyInflationPlotOptions, type InflationSeries } from '@/lib/charts/create-monthly-inflation-chart'
 
 import { aggregateIndices } from './monthly-data'
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import styles from '../../page.module.css'
 import { formatRate } from '@/lib/format'
 

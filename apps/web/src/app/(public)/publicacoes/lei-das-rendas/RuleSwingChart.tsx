@@ -13,7 +13,7 @@ import {
   type ProposalStatus,
 } from '@/lib/rentlaw/rentlaw'
 
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import local from './LeiRendas.module.css'
 import { mechanisms } from './rent-law-data'
 

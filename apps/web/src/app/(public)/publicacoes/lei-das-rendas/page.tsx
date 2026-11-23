@@ -5,8 +5,8 @@ import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatCountWord, formatOrdinalWord, formatList } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
 
-import { GuessQuiz } from '../casa-em-anos-de-salario/GuessQuiz'
-import { HeroCounter } from '../preco-das-casas/HeroCounter'
+import { GuessQuiz } from '@/components/article/GuessQuiz'
+import { HeroCounter } from '@/components/article/HeroCounter'
 import {
   changedAgain79,
   changersOf,

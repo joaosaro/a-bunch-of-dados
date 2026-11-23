@@ -15,6 +15,7 @@ import {
   housingFigures,
   keyFigures,
   lastCoicopYear,
+  restaurantsQuiz,
 } from './article-data'
 import { subgroupChanges } from './basket-data'
 import { BasketWaffle } from './BasketWaffle'
@@ -23,10 +24,10 @@ import { ClassTrendsChart } from './ClassTrendsChart'
 import { EverydayPricesChart } from './EverydayPricesChart'
 import { PersonalInflationCalculator } from './PersonalInflationCalculator'
 import { RentCompare2021 } from './RentCompare2021'
-import { RestaurantsQuiz } from './RestaurantsQuiz'
 import { SubgroupChangesChart } from './SubgroupChangesChart'
 import { HousingComparisonChart, TenantsChart } from './HousingWeightCharts'
-import { HeroCounter } from '../preco-das-casas/HeroCounter'
+import { GuessQuiz } from '@/components/article/GuessQuiz'
+import { HeroCounter } from '@/components/article/HeroCounter'
 import styles from '../../page.module.css'
 
 /** «ovos (+88,9%), batatas (+84,2%) e maçãs e peras (+63,9%)». */
@@ -167,11 +168,7 @@ export default function CabazInflacaoPage() {
           revisão: vem de um ano em que as famílias mudaram de repente onde gastavam o dinheiro.
         </p>
 
-        <RestaurantsQuiz
-          actual={keyFigures.restaurants2021.weight}
-          after={keyFigures.restaurants2024.weight}
-          before={keyFigures.restaurants2020.weight}
-        />
+        <GuessQuiz {...restaurantsQuiz} />
       </div>
 
       <ClassTrendsChart />

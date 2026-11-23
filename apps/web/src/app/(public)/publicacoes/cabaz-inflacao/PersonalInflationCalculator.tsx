@@ -9,7 +9,7 @@ import { formatCurrency, formatNumber } from '@/lib/format'
 import { ecoicopCodes, ecoicopExamples, ecoicopShortNames } from '@/lib/cabaz/types'
 
 import { averageSpending2025, keyFigures, priceChanges } from './article-data'
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import styles from '../../page.module.css'
 
 type Period = 'lastYear' | 'sinceFifteen'

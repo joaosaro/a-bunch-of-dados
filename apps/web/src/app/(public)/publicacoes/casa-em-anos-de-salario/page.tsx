@@ -5,7 +5,7 @@ import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatDecimal, formatPct, formatRate } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
 
-import { HeroCounter } from '../preco-das-casas/HeroCounter'
+import { HeroCounter } from '@/components/article/HeroCounter'
 import {
   affordabilityPost,
   affordabilitySources,
@@ -23,7 +23,7 @@ import {
   rentShares,
 } from './article-data'
 import local from './CasaSalarios.module.css'
-import { GuessQuiz } from './GuessQuiz'
+import { GuessQuiz } from '@/components/article/GuessQuiz'
 import { MortgageEffortChart } from './MortgageEffortChart'
 // PARTE 2: voltar a importar RentByPlaceChart.
 import { RentSharesChart } from './RentCharts'

@@ -4,6 +4,7 @@ import { requireValue } from '@/lib/article/data'
 
 import { wageData } from '../salario-minimo-mediana-media/article-data'
 import { bankValuations, longPriceIndex, medianSales, transactionsByYear } from './housing-data'
+import { formatCurrency, formatRate } from '@/lib/format'
 
 export const housingPost = {
   category: 'Economia',
@@ -131,3 +132,16 @@ export const housingDownloads = [
   { label: 'Preço mediano de venda, trimestral, 2016–2026', href: '/data/preco-das-casas/preco-mediano-vendas-2016-2026.csv' },
   { label: 'Transações, Portugal, 2009–2026', href: '/data/preco-das-casas/transacoes-portugal-2009-2026.csv' },
 ] as const
+
+/** Palpite antes do gráfico das vendas: quanto subiu o m² vendido no Porto em dez anos. */
+export const portoQuiz = {
+  question: `Em 2016, um m² no Porto vendia-se por ${formatCurrency(salesPorto.from.nominal)}. Quanto subiu em dez anos?`,
+  options: [
+    { label: '+60%', value: 0.6 },
+    { label: '+120%', value: 1.2 },
+    { label: '+220%', value: 2.2 },
+    { label: '+400%', value: 4 },
+  ],
+  actual: salesPorto.to.nominal / salesPorto.from.nominal - 1,
+  answer: `Subiu ${formatRate(salesPorto.to.nominal / salesPorto.from.nominal - 1, 0)}: hoje o m² vende-se por ${formatCurrency(salesPorto.to.nominal)}. Mais do que triplicou.`,
+}

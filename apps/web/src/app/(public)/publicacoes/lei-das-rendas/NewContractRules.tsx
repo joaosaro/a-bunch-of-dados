@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react'
 
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import local from './LeiRendas.module.css'
 import styles from '../../page.module.css'
 import { newContractRules, regimes } from './rent-law-data'

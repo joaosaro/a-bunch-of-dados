@@ -9,7 +9,7 @@ import { createEverydayPricesPlotOptions, signedRate } from '@/lib/charts/create
 
 import { everydayItems } from './price-examples'
 import { productIndices } from './everyday-prices-data'
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import styles from '../../page.module.css'
 
 type StartYear = '2015' | '2020' | '2022' | '2024'

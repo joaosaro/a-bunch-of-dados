@@ -4,10 +4,10 @@ import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatPercent, formatDecimal, formatRate } from '@/lib/format'
 
 import { AffordabilityCalculator } from './AffordabilityCalculator'
-import { housingPost, housingSources, keyFigures, yearsOfMedianEarnings } from './article-data'
+import { housingPost, housingSources, keyFigures, portoQuiz, yearsOfMedianEarnings } from './article-data'
 import { CityPricesChart } from './CityPricesChart'
-import { GuessPortoQuiz } from './GuessPortoQuiz'
-import { HeroCounter } from './HeroCounter'
+import { GuessQuiz } from '@/components/article/GuessQuiz'
+import { HeroCounter } from '@/components/article/HeroCounter'
 import { LongPriceIndexChart } from './LongPriceIndexChart'
 import { SalesDumbbellChart } from './SalesDumbbellChart'
 import { TransactionsChart } from './TransactionsChart'
@@ -140,8 +140,7 @@ export default function PrecoDasCasasPage() {
           oscilações de cada trimestre. A série mudou de metodologia em 2019, mas, nos trimestres em que as duas versões se
           sobrepõem, a diferença não passa de 2,1%. Isso permite juntá-las numa década contínua.
         </p>
-
-        <GuessPortoQuiz from={keyFigures.salesPorto.from.nominal} to={keyFigures.salesPorto.to.nominal} />
+        <GuessQuiz {...portoQuiz} />
       </div>
 
       <SalesDumbbellChart />

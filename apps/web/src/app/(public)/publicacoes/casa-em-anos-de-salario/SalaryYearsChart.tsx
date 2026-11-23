@@ -7,7 +7,7 @@ import { PlotChart } from '@/components/charts/PlotChart'
 import { createSalaryYearsPlotOptions, type SalaryYearsMode } from '@/lib/charts/create-salary-years-chart'
 import { formatNumber, formatDecimal } from '@/lib/format'
 
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import { effortAt, effortSeries, effortSeriesDeeds, firstIneYear, keyFigures, lastFullYear, rangeAt } from './article-data'
 
 const modeOptions: ReadonlyArray<{ label: string; value: SalaryYearsMode }> = [

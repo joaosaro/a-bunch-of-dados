@@ -15,6 +15,7 @@ import {
   newLeaseRents,
 } from './housing-data'
 import { everydayItems } from './price-examples'
+import { formatPct, formatShare } from '@/lib/format'
 
 export const basketPost = {
   category: 'Economia',
@@ -277,3 +278,11 @@ export const basketDownloads = [
   { label: 'IPC anual por produto, da classe à subclasse, 1948–2025 (JSON)', href: '/data/cabaz-inflacao/ipc-anual-por-produto.json' },
   { label: 'Habitação: pesos no IPC, despesa das famílias com renda imputada e regime de ocupação', href: '/data/cabaz-inflacao/habitacao-cabaz-e-despesa.csv' },
 ] as const
+
+/** Palpite sobre o peso de restaurantes e hotéis no cabaz de 2021 (opções em %). */
+export const restaurantsQuiz = {
+  question: `Em 2020, restaurantes e hotéis valiam ${formatShare(keyFigures.restaurants2020.weight)} do cabaz. Quanto passaram a valer em 2021?`,
+  options: [11, 9, 7.5, 6].map((value) => ({ label: formatPct(value, value % 1 ? 1 : 0), value })),
+  actual: keyFigures.restaurants2021.weight / 10,
+  answer: `Caíram para ${formatShare(keyFigures.restaurants2021.weight)}, o efeito da pandemia nos pesos. Em 2024 já iam em ${formatShare(keyFigures.restaurants2024.weight)}.`,
+}
