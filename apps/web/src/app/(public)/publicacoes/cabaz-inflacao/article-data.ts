@@ -1,3 +1,4 @@
+import type { Post } from '@/lib/article/post'
 import { basketInflation, classChanges, classPriceChanges, weightsForYear } from '@/lib/cabaz/basket'
 import { annualChange, everydayChanges } from '@/lib/cabaz/everyday'
 import { compareRents2021, rollRentComparison, type BracketCount, type RentComparison } from '@/lib/cabaz/rent-2021'
@@ -31,7 +32,7 @@ export const basketPost = {
   },
   slug: '/publicacoes/cabaz-inflacao',
   tabs: ['dados', 'metodo'] as const,
-}
+} satisfies Post
 
 export const firstYear = 2002
 export const lastCoicopYear = 2025

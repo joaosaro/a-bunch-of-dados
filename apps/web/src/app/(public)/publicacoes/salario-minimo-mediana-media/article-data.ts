@@ -1,3 +1,4 @@
+import type { Post } from "@/lib/article/post";
 import type { WageDatum } from "@/lib/charts/create-wage-trends-chart";
 
 export const wagesPost = {
@@ -15,7 +16,7 @@ export const wagesPost = {
   },
   slug: "/publicacoes/salario-minimo-mediana-media",
   tabs: ["dados", "metodo"] as const,
-};
+} satisfies Post;
 
 export const wageData: readonly WageDatum[] = [
   {

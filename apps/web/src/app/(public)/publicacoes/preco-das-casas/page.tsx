@@ -1,5 +1,5 @@
-import Image from 'next/image'
-
+import { ArticlePhoto } from '@/components/article/ArticlePhoto'
+import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatPercent, formatDecimal, formatRate } from '@/lib/format'
 
@@ -22,25 +22,16 @@ export default function PrecoDasCasasPage() {
 
   return (
     <>
-      <figure className={styles.articlePhoto}>
-        <Image
-          alt={housingPost.image.alt}
-          height={1365}
-          priority
-          src={housingPost.image.src}
-          width={2048}
-        />
-        <figcaption>
-          Foto de{' '}
-          <a href={housingPost.image.creditUrl} rel="noreferrer" target="_blank">
-            {housingPost.image.credit}
-          </a>{' '}
-          na{' '}
-          <a href={housingPost.image.photoUrl} rel="noreferrer" target="_blank">
-            Unsplash
-          </a>
-        </figcaption>
-      </figure>
+      <ArticlePhoto alt={housingPost.image.alt} height={1365} src={housingPost.image.src} width={2048}>
+        Foto de{' '}
+        <a href={housingPost.image.creditUrl} rel="noreferrer" target="_blank">
+          {housingPost.image.credit}
+        </a>{' '}
+        na{' '}
+        <a href={housingPost.image.photoUrl} rel="noreferrer" target="_blank">
+          Unsplash
+        </a>
+      </ArticlePhoto>
 
       <HeroCounter
         label="o preço das casas em Portugal face ao mínimo de 2013, já descontada a inflação."
@@ -205,19 +196,9 @@ export default function PrecoDasCasasPage() {
         </TabNote>
       </div>
 
-      <section className={styles.sources} aria-labelledby="sources-title">
-        <h2 id="sources-title">Fontes</h2>
-        <ul>
-          {housingSources.map((source) => (
-            <li key={source.url}>
-              <a href={source.url} rel="noreferrer" target="_blank">
-                {source.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <SourceList sources={housingSources}>
         <p>Dados consultados e cálculos verificados em 20 de outubro de 2026.</p>
-      </section>
+      </SourceList>
     </>
   )
 }

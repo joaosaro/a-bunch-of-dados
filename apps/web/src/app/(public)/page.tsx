@@ -1,65 +1,13 @@
 import Link from 'next/link'
 import Image from 'next/image'
 
+import type { Post } from '@/lib/article/post'
+
 import { categories, collections, highlightPost, recentPosts } from './content'
 import styles from './page.module.css'
 
-type RecentPost = (typeof recentPosts)[number]
-
 /** O destaque pode ser uma foto com crédito ou uma ilustração própria, sem crédito. */
-const highlightImage: { alt: string; src: string; credit?: string; creditUrl?: string; photoUrl?: string } =
-  highlightPost.image
-
-function hasPostImage(
-  post: RecentPost,
-): post is RecentPost & { image: { alt: string; src: string } } {
-  return 'image' in post && typeof post.image === 'object' && post.image !== null
-}
-
-function Sparkline({ label, variant = 'default' }: { label: string; variant?: 'default' | 'bars' | 'map' }) {
-  if (variant === 'bars') {
-    return (
-      <div className={`${styles.visual} ${styles.barVisual}`} aria-label={label} role="img">
-        {[62, 88, 47, 74, 96, 53, 81].map((height, index) => (
-          <span key={index} style={{ height: `${height}%` }} />
-        ))}
-      </div>
-    )
-  }
-
-  if (variant === 'map') {
-    return (
-      <div className={`${styles.visual} ${styles.mapVisual}`} aria-label={label} role="img">
-        <span className={styles.blockLarge} />
-        <span className={styles.blockTall} />
-        <span className={styles.blockWide} />
-        <span className={styles.blockSmall} />
-      </div>
-    )
-  }
-
-  return (
-    <svg className={styles.visual} viewBox="0 0 320 180" role="img" aria-label={label}>
-      <path
-        d="M24 142 C62 132 70 94 110 100 C144 106 144 62 184 70 C224 80 230 38 292 44"
-        fill="none"
-        stroke="#21766f"
-        strokeLinecap="round"
-        strokeWidth="8"
-      />
-      <path
-        d="M24 142 C62 132 70 94 110 100 C144 106 144 62 184 70 C224 80 230 38 292 44 L292 160 L24 160 Z"
-        fill="#21766f"
-        opacity="0.16"
-      />
-      <g fill="#f45d48">
-        <circle cx="110" cy="100" r="6" />
-        <circle cx="184" cy="70" r="6" />
-        <circle cx="292" cy="44" r="6" />
-      </g>
-    </svg>
-  )
-}
+const highlightImage: Post['image'] = highlightPost.image
 
 export default function HomePage() {
   return (
@@ -156,27 +104,20 @@ export default function HomePage() {
           <Link href="/recentes">Ver todas</Link>
         </div>
         <div className={styles.cardGrid}>
-          {recentPosts.map((post, index) => {
+          {recentPosts.map((post) => {
             const postTitle = post.title
 
             return (
               <article className={styles.postCard} key={postTitle}>
-                {hasPostImage(post) ? (
-                  <Link className={styles.postImageLink} href={post.slug}>
-                    <Image
-                      alt={post.image.alt}
-                      className={styles.postImage}
-                      height={1365}
-                      src={post.image.src}
-                      width={2048}
-                    />
-                  </Link>
-                ) : (
-                  <Sparkline
-                    label={`Pré-visualização visual: ${postTitle}`}
-                    variant={index === 0 ? 'bars' : index === 1 ? 'map' : 'default'}
+                <Link className={styles.postImageLink} href={post.slug}>
+                  <Image
+                    alt={post.image.alt}
+                    className={styles.postImage}
+                    height={1365}
+                    src={post.image.src}
+                    width={2048}
                   />
-                )}
+                </Link>
                 <div className={styles.postBody}>
                   <p className={styles.meta}>
                     <span>{post.category}</span>
@@ -184,11 +125,9 @@ export default function HomePage() {
                   </p>
                   <h3>{postTitle}</h3>
                   <p>{post.summary}</p>
-                  {'slug' in post && (
-                    <Link className={styles.postLink} href={post.slug}>
-                      Ler artigo
-                    </Link>
-                  )}
+                  <Link className={styles.postLink} href={post.slug}>
+                    Ler artigo
+                  </Link>
                 </div>
               </article>
             )

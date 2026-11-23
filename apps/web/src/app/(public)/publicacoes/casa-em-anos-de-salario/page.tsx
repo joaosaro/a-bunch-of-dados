@@ -1,6 +1,7 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
+import { ArticlePhoto } from '@/components/article/ArticlePhoto'
+import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatDecimal, formatPct, formatRate } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
@@ -69,13 +70,10 @@ export default function CasaEmAnosDeSalarioPage() {
 
   return (
     <>
-      <figure className={styles.articlePhoto}>
-        <Image alt={affordabilityPost.image.alt} height={727} priority src={affordabilityPost.image.src} width={1600} />
-        <figcaption>
-          Ilustração: a altura de cada casa segue os anos de salário médio que a mesma casa custava em 2013 e em{' '}
-          {estimate.year} (estimativa). E em 1990? Mais abaixo, desenhas tu.
-        </figcaption>
-      </figure>
+      <ArticlePhoto alt={affordabilityPost.image.alt} height={727} src={affordabilityPost.image.src} width={1600}>
+        Ilustração: a altura de cada casa segue os anos de salário médio que a mesma casa custava em 2013 e em{' '}
+        {estimate.year} (estimativa). E em 1990? Mais abaixo, desenhas tu.
+      </ArticlePhoto>
 
       <HeroCounter
         label={`de salário médio bruto para pagar a casa média vendida em ${lastFullYear}, sem crédito e sem gastar um cêntimo em mais nada. Em ${trough.year}, a mesma casa custava ${years(trough.yearsOfMeanWage)}; em ${estimate.year}, estimamos ${years(estimate.yearsOfMeanWage)}.`}
@@ -400,28 +398,13 @@ export default function CasaEmAnosDeSalarioPage() {
         </TabNote>
       </div>
 
-      <section className={styles.sources} aria-labelledby="sources-title">
-        <h2 id="sources-title">Fontes</h2>
-        <ul>
-          {affordabilitySources.map((source) => (
-            <li key={source.url}>
-              <a href={source.url} rel="noreferrer" target="_blank">
-                {source.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <SourceList sources={affordabilitySources} byline={affordabilityPost.byline}>
         <p>
           Dados consultados e cálculos verificados em 9 de novembro de 2026. Lê também{' '}
           <Link href="/publicacoes/preco-das-casas">Descontada a inflação, as casas custam 2,5 vezes o que custavam em 2013</Link> e{' '}
           <Link href="/publicacoes/salario-minimo-mediana-media">o artigo sobre a média e a mediana dos salários</Link>.
         </p>
-        <p>
-          Este artigo foi escrito e programado maioritariamente por {affordabilityPost.byline.ai} (IA). A orientação e a
-          revisão são de {affordabilityPost.byline.editor}. Pode ter erros: se encontrares algum, diz-nos.{' '}
-          <Link href="/sobre#como-fazemos">Saber mais sobre como são feitos os artigos</Link>.
-        </p>
-      </section>
+      </SourceList>
     </>
   )
 }

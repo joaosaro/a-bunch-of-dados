@@ -1,3 +1,4 @@
+import type { Post } from '@/lib/article/post'
 import {
   changeBetween,
   changedAgainAfter,
@@ -46,7 +47,7 @@ export const rentLawPost = {
   },
   slug: '/publicacoes/lei-das-rendas',
   tabs: ['dados', 'metodo'] as const,
-}
+} satisfies Post
 
 /** Data de referência do artigo (estado da lei e da proposta no Parlamento). */
 export const today = '2026-11-14'

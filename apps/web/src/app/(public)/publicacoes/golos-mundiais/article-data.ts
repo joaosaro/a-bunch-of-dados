@@ -1,3 +1,5 @@
+import type { Post } from '@/lib/article/post'
+
 export const featuredPost = {
   category: 'Desporto',
   title: 'Os Mundiais têm mais golos, mas não mais golos por jogo',
@@ -15,7 +17,7 @@ export const featuredPost = {
   sourceUrl: 'https://www.zerozero.pt/competicao/mundial',
   slug: '/publicacoes/golos-mundiais',
   narrow: true
-}
+} satisfies Post
 
 export const worldCupGoals = [
   { edition: 1930, matches: 18, goals: 70, goalsPerMatch: 3.89 },

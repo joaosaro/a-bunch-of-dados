@@ -1,3 +1,4 @@
+import type { Post } from '@/lib/article/post'
 import { annualBankAverages, findMedianSale, relativeChange } from '@/lib/housing/series'
 import { housingPlaces, type HousingPlace } from '@/lib/housing/types'
 import { requireValue } from '@/lib/article/data'
@@ -24,7 +25,7 @@ export const housingPost = {
   },
   slug: '/publicacoes/preco-das-casas',
   tabs: ['dados', 'metodo'] as const,
-}
+} satisfies Post
 
 export const salesFromQuarter = '2016-Q1'
 export const salesToQuarter = '2026-Q1'

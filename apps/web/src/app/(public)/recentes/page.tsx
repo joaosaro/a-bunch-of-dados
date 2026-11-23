@@ -3,10 +3,6 @@ import Link from 'next/link'
 import { allPosts } from '../content'
 import styles from '../page.module.css'
 
-function getPostHref(post: (typeof allPosts)[number]) {
-  return 'slug' in post && typeof post.slug === 'string' ? post.slug : '/recentes'
-}
-
 export default function RecentesPage() {
   return (
     <main className={styles.page}>
@@ -17,7 +13,7 @@ export default function RecentesPage() {
         <p>Arquivo cronológico das leituras visuais publicadas.</p>
         <div className={styles.listStack}>
           {allPosts.map((post) => (
-            <Link className={styles.listItem} href={getPostHref(post)} key={post.title}>
+            <Link className={styles.listItem} href={post.slug} key={post.title}>
               <p className={styles.meta}>
                 <span>{post.category}</span>
                 <span>{post.date}</span>

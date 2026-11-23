@@ -1,3 +1,4 @@
+import type { Post } from '@/lib/article/post'
 import {
   annualIndex,
   buildEffortSeries,
@@ -30,7 +31,7 @@ export const affordabilityPost = {
   },
   slug: '/publicacoes/casa-em-anos-de-salario',
   tabs: ['dados', 'metodo'] as const,
-}
+} satisfies Post
 
 /** Área da casa nas comparações de rendas: o escalão mais comum das casas arrendadas nos Censos 2021 é 60–79 m². */
 export const rentArea = 70

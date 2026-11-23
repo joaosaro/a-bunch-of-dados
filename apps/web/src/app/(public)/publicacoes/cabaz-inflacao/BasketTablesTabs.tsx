@@ -1,7 +1,6 @@
-'use client'
+import type { ReactNode } from 'react'
 
-import { useId, useState, type ReactNode } from 'react'
-
+import { TablesTabs } from '@/components/article/TablesTabs'
 import { availableYears, weightsForYear } from '@/lib/cabaz/basket'
 import { formatNumber, formatPct, formatPointChange, formatShare } from '@/lib/format'
 import { prepareSubgroupChanges } from '@/lib/charts/create-subgroup-changes-chart'
@@ -9,7 +8,6 @@ import { coicopCodes, coicopShortNames, ecoicopCodes, ecoicopShortNames } from '
 
 import { ecoicopFrom, ecoicopTo, priceChanges, subgroupLabels } from './article-data'
 import { coicopWeights, ecoicopWeights, subgroupChanges } from './basket-data'
-import styles from '../../page.module.css'
 
 type TableKey = 'coicop' | 'ecoicop' | 'subgroups' | 'prices'
 
@@ -74,59 +72,7 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: Re
 }
 
 export function BasketTablesTabs() {
-  const [active, setActive] = useState<TableKey>('coicop')
-  const id = useId()
-  const table = renderTable(active)
-  const panelId = `${id}-${active}`
+  const tables = tabs.map((tab) => ({ key: tab.value, label: tab.label, ...renderTable(tab.value) }))
 
-  return (
-    <section aria-label="Tabelas com os dados do artigo" className={styles.tableTabs}>
-      <div aria-label="Escolher tabela" className={styles.tabList} role="tablist">
-        {tabs.map((tab) => {
-          const isActive = tab.value === active
-
-          return (
-            <button
-              aria-controls={panelId}
-              aria-selected={isActive}
-              className={isActive ? styles.activeTab : undefined}
-              id={`${id}-tab-${tab.value}`}
-              key={tab.value}
-              onClick={() => setActive(tab.value)}
-              role="tab"
-              tabIndex={isActive ? 0 : -1}
-              type="button"
-            >
-              {tab.label}
-            </button>
-          )
-        })}
-      </div>
-      <div aria-labelledby={`${id}-tab-${active}`} className={styles.tabPanel} id={panelId} role="tabpanel">
-        <div className={`${styles.tableWrap} ${styles.scrollTable}`} tabIndex={0}>
-          <table className={styles.dataTable}>
-            <caption>{table.caption}</caption>
-            <thead>
-              <tr>
-                {table.head.map((cell) => (
-                  <th key={cell} scope="col">
-                    {cell}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {table.rows.map((row, rowIndex) => (
-                <tr key={rowIndex}>
-                  {row.map((cell, cellIndex) => (
-                    <td key={cellIndex}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  )
+  return <TablesTabs tables={tables} />
 }

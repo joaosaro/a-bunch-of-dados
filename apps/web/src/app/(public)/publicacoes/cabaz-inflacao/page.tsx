@@ -1,7 +1,6 @@
-import Image from 'next/image'
-import Link from 'next/link'
-
 import { formatList, formatNumber, formatPct, formatPointChange, formatRate, formatShare as share } from '@/lib/format'
+import { ArticlePhoto } from '@/components/article/ArticlePhoto'
+import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { articleMetadata } from '@/lib/social/metadata'
 
@@ -56,13 +55,10 @@ export default function CabazInflacaoPage() {
 
   return (
     <>
-      <figure className={styles.articlePhoto}>
-        <Image alt={basketPost.image.alt} height={900} priority src={basketPost.image.src} width={1600} />
-        <figcaption>
-          Ilustração: a largura de cada caixa segue o peso da classe no IPC de 2025; o tracejado mostra o tamanho da
-          comida e dos transportes em 2002.
-        </figcaption>
-      </figure>
+      <ArticlePhoto alt={basketPost.image.alt} height={900} src={basketPost.image.src} width={1600}>
+        Ilustração: a largura de cada caixa segue o peso da classe no IPC de 2025; o tracejado mostra o tamanho da
+        comida e dos transportes em 2002.
+      </ArticlePhoto>
 
       <HeroCounter
         label={`do cabaz da inflação foi para comida e bebidas não alcoólicas em 2025. Em 2002 era ${share(food.from)}.`}
@@ -354,24 +350,9 @@ export default function CabazInflacaoPage() {
         </TabNote>
       </div>
 
-      <section className={styles.sources} aria-labelledby="sources-title">
-        <h2 id="sources-title">Fontes</h2>
-        <ul>
-          {basketSources.map((source) => (
-            <li key={source.url}>
-              <a href={source.url} rel="noreferrer" target="_blank">
-                {source.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <SourceList sources={basketSources} byline={basketPost.byline}>
         <p>Dados consultados entre 21 e 23 de outubro de 2026.</p>
-        <p>
-          Este artigo foi escrito e programado maioritariamente por {basketPost.byline.ai} (IA). A orientação e a
-          revisão são de {basketPost.byline.editor}. Pode ter erros: se encontrares algum, diz-nos.{' '}
-          <Link href="/sobre#como-fazemos">Saber mais sobre como são feitos os artigos</Link>.
-        </p>
-      </section>
+      </SourceList>
     </>
   )
 }

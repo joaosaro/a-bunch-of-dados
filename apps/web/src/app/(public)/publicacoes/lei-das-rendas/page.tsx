@@ -1,6 +1,6 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
+import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatCountWord, formatOrdinalWord, formatList } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
@@ -66,13 +66,10 @@ export default function LeiDasRendasPage() {
 
   return (
     <>
-      <figure className={styles.articlePhoto}>
-        <Image alt={rentLawPost.image.alt} height={727} priority src={rentLawPost.image.src} width={1600} />
-        <figcaption>
-          Ilustração: os {survival.total} artigos que a Lei Cristas escreveu em 2012. Os que continuam iguais ou quase estão a
-          verde-azulado; os outros foram reescritos ou revogados depois.
-        </figcaption>
-      </figure>
+      <ArticlePhoto alt={rentLawPost.image.alt} height={727} src={rentLawPost.image.src} width={1600}>
+        Ilustração: os {survival.total} artigos que a Lei Cristas escreveu em 2012. Os que continuam iguais ou quase estão a
+        verde-azulado; os outros foram reescritos ou revogados depois.
+      </ArticlePhoto>
 
       <HeroCounter
         fractionDigits={0}

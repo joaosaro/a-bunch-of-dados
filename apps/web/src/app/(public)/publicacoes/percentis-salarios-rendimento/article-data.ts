@@ -1,3 +1,5 @@
+import type { Post } from '@/lib/article/post'
+
 export const percentilesPost = {
   category: "Economia",
   title: "Do P10 ao P90: como mudou a distribuição dos salários e do rendimento das famílias",
@@ -11,7 +13,7 @@ export const percentilesPost = {
   },
   slug: "/publicacoes/percentis-salarios-rendimento",
   tabs: ["dados", "metodo"] as const,
-};
+} satisfies Post;
 
 export const percentileSources = [
   {
