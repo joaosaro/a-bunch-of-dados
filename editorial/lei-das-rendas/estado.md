@@ -24,7 +24,7 @@ modelo diferente do que escreveu o rascunho). Último commit da página: `192951
 - 2026-11-22 — Limiares do método (90%, 50%, 97%) e data de consulta («14 de novembro de 2026», em seis legendas e notas) ficam escritos no JSX, como os parâmetros legais. Exceção à regra dos números aceite pelo editor; se os dados forem atualizados, mudar a data de consulta à mão nesses sítios.
 - 2026-11-22 — **Publica** (Paragem 3). A data do artigo fica 21 de novembro de 2026 (decisão de 2026-11-21). Proposta do Governo reconfirmada em especialidade a 22/11.
 - 2026-11-22 — Revisão 4: despejo no balcão fica «como em 2012», com a nuance do art. 15.º, n.º 9, no texto (R5); frase «a idade conta na data da resposta» na secção 3 e na legenda do V3 (R15, N91); suspensão «por um tempo que a lei não fixa» (R7); legenda do V3 explica que se contam meses inteiros (R12).
-- 2026-11-22 — A skill passa a ter modelos por etapa. Sem Fable por agora: a revisão independente (modelo diferente do que escreveu o rascunho, Opus) é feita com Sonnet, esforço alto. As etapas anteriores desta sessão correram em Opus.
+- 2026-11-22 — A skill passa a ter modelos por etapa. A revisão independente (modelo diferente do que escreveu o rascunho, Opus) é feita com Sonnet, esforço alto. As etapas anteriores desta sessão correram em Opus.
 - 2026-11-22 — O artigo diz logo no início que é o primeiro de três (nota de abertura antes do primeiro parágrafo); o título não muda.
 - 2026-11-21 — Notas antigas em `docs/lei-das-rendas-investigacao.md` ficam, com aviso no topo (parte 1 no dossier; o resto serve as partes 2 e 3) e as correções do dossier assinaladas.
 
