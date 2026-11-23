@@ -2,7 +2,7 @@
 
 Trabalho editorial dos artigos do A Bunch of Dados: pautas, dossiers, rascunhos e revisões. Nada desta pasta é publicado no site.
 
-O fluxo completo, da pauta ao PR, está na skill `.claude/skills/artigo-e2e/SKILL.md`. Para começar, pede ao Claude Code um artigo novo ("quero um artigo sobre…") ou para continuar um artigo em curso. Há um guia visual do fluxo e das skills em [`docs/editorial/article-workflow.html`](../docs/editorial/article-workflow.html) (abre no navegador).
+O fluxo completo, da pauta ao PR, está na skill `.claude/skills/artigo-e2e/SKILL.md`. Para começar, pede ao Claude Code um artigo novo ("quero um artigo sobre…") ou para continuar um artigo em curso. Há um guia visual do fluxo, com a skill, o agente e o modelo de cada etapa, em [`docs/editorial/article-workflow.md`](../docs/editorial/article-workflow.md).
 
 ## Uma pasta por artigo
 

@@ -1,0 +1,113 @@
+# How to make an article
+
+You ask, you decide three times, you merge. Claude Code does the rest.
+
+1. **Ask for it.** In Claude Code, in this repo: «Quero um artigo sobre *tema*».
+2. **Answer three questions.** Which angle? · Are the findings right? · Can we publish?
+3. **Merge the pull request.** Vercel deploys the article.
+
+## The flow
+
+Eight steps. You're only needed at the three ⏸ stops; between them, work continues on its own. Every step is coordinated by the `artigo-e2e` skill, which calls the other skills for you.
+
+```mermaid
+flowchart TD
+  ask(["You: «Quero um artigo sobre…»"]) --> S0
+
+  S0["<b>0 · Angles</b><br/>skill: artigo-e2e<br/>Opus · medium"] --> P1
+  P1{{"⏸ You choose the angle"}} --> S1
+
+  S1["<b>1 · Research</b><br/>skill: analista-dados-economia<br/>Opus · high"] --> P2
+  P2{{"⏸ You approve the findings"}} --> S2
+  P2 -. weak finding .-> S0
+
+  S2["<b>2 · Draft</b><br/>skill: jornalista-redator<br/>Opus · high"] --> S3
+
+  S3["<b>3 · Review</b><br/>skill: editor-economico<br/>separate sub-agent<br/>Sonnet · high"] --> S4
+  S3 -. "wrong number in dossier" .-> S1
+  S3 -. "text or number in draft<br/>(max 2 rounds)" .-> S2
+
+  S4["<b>4 · Build</b><br/>skill: dataviz + AGENTS.md<br/>sub-agent · Sonnet · high<br/>(Opus for custom D3)"] --> S5
+
+  S5["<b>5 · Check</b><br/>tests, build, 360 px, numbers<br/>sub-agent · Sonnet · medium"] --> P3
+  P3{{"⏸ You say «publica»"}} --> S6
+
+  S6["<b>6 · Publish</b><br/>commit + PR<br/>Haiku or Sonnet · low"] --> S7
+  S7["<b>7 · Archive</b><br/>estado.md + README<br/>Haiku · low"] --> merge
+  merge(["You merge the PR → Vercel deploys"])
+
+  classDef you fill:#fbe9e2,stroke:#b4502f,color:#202124
+  classDef step fill:#e3f0ee,stroke:#2b756e,color:#202124
+  class ask,P1,P2,P3,merge you
+  class S0,S1,S2,S3,S4,S5,S6,S7 step
+```
+
+Orange = you. Green = Claude Code. Dotted arrows = going back a step.
+
+| Step | Skill / agent | Model · effort | Output | You |
+|---|---|---|---|---|
+| 0 Angles | `artigo-e2e` (main session) | Opus · medium | `pauta.md`, 2–3 angles | ⏸ choose |
+| 1 Research | `analista-dados-economia` | Opus · high | `dossier.md`, `scripts/build-<slug>.py`, CSV | ⏸ approve |
+| 2 Draft | `jornalista-redator` | Opus · high | `rascunho.md`, `mapa-numeros.md` | |
+| 3 Review | `editor-economico`, **separate sub-agent** | a model different from the draft's (Sonnet if the draft was Opus) · high | `revisao-<n>.md` | |
+| 4 Build | `dataviz` + `AGENTS.md`, sub-agent | Sonnet · high (Opus for custom D3) | page, charts, Dados and Método tabs | |
+| 5 Check | sub-agent | Sonnet · medium | "Verificação final" in `estado.md` | |
+| 6 Publish | main session | Haiku or Sonnet · low | commit, PR (push only with your OK) | ⏸ «publica» |
+| 7 Archive | main session | Haiku · low | `estado.md`, `editorial/README.md` | merge |
+
+When a step's model or effort differs from the session's, `artigo-e2e` runs it in a sub-agent with that model and effort. The three stops always stay in the main session.
+
+## What to say
+
+| Say | To |
+|---|---|
+| «Quero um artigo sobre…» | Start a new one. |
+| «Continua o artigo da habitação» | Pick up where it stopped. |
+| «Em que ponto está o artigo X?» | See the status and what's missing. |
+| «Ângulo B» | Answer stop 1. |
+| «Aprovado» | Answer stop 2 (or say what to change). |
+| «Publica» | Answer stop 3. |
+| «Atualiza os dados do artigo X» | Refresh a published article with new data. |
+
+## Four rules
+
+- **Numbers come from the data,** never typed into the page.
+- **Text is fixed in the draft first,** then in the code.
+- **The review is done by a different agent and model** from the one that wrote.
+- **You merge.** Nothing goes live without you.
+
+## Details
+
+You don't need these to make an article.
+
+### Where the files go
+
+| What | Where |
+|---|---|
+| Status, angles, research, draft, reviews | `editorial/<slug>/` (never published) |
+| Data script | `scripts/build-<slug>.py` |
+| CSV downloads | `apps/web/public/data/<slug>/` |
+| Page, tabs, charts, article data | `apps/web/src/app/(public)/publicacoes/<slug>/` |
+| List of articles | `apps/web/src/app/(public)/content.ts` |
+
+The status file `editorial/<slug>/estado.md` is what lets any session continue an article.
+
+### All skills and when to use them alone
+
+| Skill | Use it alone to… |
+|---|---|
+| `artigo-e2e` | Always the entry point for articles. |
+| `analista-dados-economia` | Get a checked answer to an economics question, no article. |
+| `jornalista-redator` | Write text from a dossier you already have. |
+| `editor-economico` | Get a second opinion on any finished text. |
+| `dataviz` | Design or check a chart. |
+| `jornalista-dados-economia` | Research and write in one go, outside this site's workflow. |
+| `graphify` | Find an existing chart or widget to reuse. |
+
+### Updating a published article
+
+When a source publishes new data, say «Atualiza os dados do artigo X». The script runs again (Sonnet · medium), the changes go through review, and you approve publishing as usual. If the main finding changes, it's treated as a new article from step 1, on Opus.
+
+---
+
+The full rules live in [`.claude/skills/artigo-e2e/SKILL.md`](../../.claude/skills/artigo-e2e/SKILL.md). If this page and the skill disagree, the skill wins.

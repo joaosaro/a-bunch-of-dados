@@ -48,21 +48,19 @@ Valores por defeito. O editor pode mudá-los para um artigo; regista a mudança 
 | Etapa | Modelo | Esforço | Porquê |
 |---|---|---|---|
 | 0. Pauta | Opus | médio | Escolher o ângulo conta, mas é curto e o editor decide na paragem |
-| 1. Investigação | Opus; **Fable** se a metodologia for difícil | alto (Fable: muito alto) | É onde nascem os erros. Fable quando é preciso estimar, emendar séries ou corrigir composição |
+| 1. Investigação | Opus | alto | É onde nascem os erros: estimar, emendar séries ou corrigir composição pede cuidado |
 | 2. Rascunho | Opus | alto | Voz, título, fio B e PT-PT natural |
-| 3. Revisão | **Diferente do que escreveu o rascunho**: Fable; Opus se o rascunho foi feito com Fable | alto | Modelo diferente + agente novo = verificação independente. Nunca baixar |
+| 3. Revisão | **Diferente do que escreveu o rascunho**: Sonnet; Opus se o rascunho foi feito com outro modelo | alto | Modelo diferente + agente novo = verificação independente. Nunca baixar |
 | 4. Implementação | Sonnet; Opus para gráficos D3 à medida | alto | React e Plot seguindo os padrões do repositório; you-draw-it, beeswarm e afins pedem Opus |
 | 5. Verificação final | Sonnet | médio | Correr testes e comparar números exige cuidado, não raciocínio profundo |
 | 6. Publicação | Haiku ou Sonnet | baixo | Commit e PR |
 | 7. Arquivo | Haiku | baixo | Estado e índice |
-| Atualizar artigo | Sonnet; volta a Opus/Fable se o achado principal mudar | médio | Correr o script e comparar CSV |
+| Atualizar artigo | Sonnet; volta a Opus se o achado principal mudar | médio | Correr o script e comparar CSV |
 
 Como aplicar:
 - **Cada etapa no modelo da tabela, automaticamente.** Não consegues mudar o modelo nem o esforço da tua própria sessão, e não peças ao editor que o faça. Quando o modelo ou o esforço recomendados para uma etapa forem diferentes dos da sessão, faz essa etapa num **sub-agente** lançado com `model` e `effort` explícitos, tirados da tabela; esta skill pede-o, por isso podes passar os dois parâmetros. Dá-lhe os caminhos dos ficheiros, o que tem de fazer e as regras que se aplicam (o `AGENTS.md` na etapa 4; a lista da etapa 5). A sessão principal coordena: confere o resultado, encaminha o que for preciso e atualiza o estado. O mesmo vale para uma parte de uma etapa (por exemplo, gráficos D3 à medida em Opus dentro da etapa 4).
 - **Paragens com a sessão principal.** As três paragens e as conversas com o editor ficam na sessão principal, seja qual for o modelo dela.
 - **Revisão (etapa 3):** lança sempre o sub-agente com o modelo explícito, diferente do que escreveu o rascunho (está no estado), e com esforço alto.
-- **Investigação com Fable:** se a metodologia for difícil, faz o cálculo difícil num sub-agente com `model: fable` e esforço muito alto, passando-lhe os ficheiros e a pergunta concreta.
-- **Sem Fable:** se o editor disser para não usar Fable, usa Opus onde a tabela diz Fable. Na revisão, o modelo diferente de um rascunho escrito em Opus passa a ser o Sonnet, com esforço alto.
 - **Registo:** no histórico do `estado.md`, indica o modelo e o esforço usados em cada etapa (e se foi num sub-agente). Ao fim de alguns artigos, os relatórios de revisão mostram onde aparecem os erros e onde vale a pena mudar o esforço.
 
 ## Quando o editor pede o estado
