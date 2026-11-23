@@ -35,9 +35,29 @@ npm run build
 - `apps/web/src/app/(public)/content.ts`: the list of published posts, categories and collections.
 - `apps/web/src/app/(public)/publicacoes/<slug>/`: one folder per article, with its page, optional `dados` and `metodo` tabs, `article-data.ts` (metadata and the figures the text cites) and generated `*-data.ts` modules.
 - `apps/web/public/data/<slug>/`: the CSV files readers can download.
-- `editorial/<slug>/`: briefs, dossiers, drafts and reviews. Never published. New articles follow `.claude/skills/artigo-e2e/SKILL.md`.
+- `editorial/<slug>/`: briefs, dossiers, drafts and reviews. Never published. See [Editorial workflow](#editorial-workflow).
 
 Articles are committed as code. Interactive state that belongs to a visualisation is handled client-side; URL query params may be mirrored with the browser History API when a shareable state is useful.
+
+## Editorial workflow
+
+New articles are made with Claude Code, following the `artigo-e2e` skill (`.claude/skills/artigo-e2e/SKILL.md`). Ask for one ("quero um artigo sobre…") or continue one in progress. You decide at three stops (⏸); the rest runs on its own.
+
+| Step | Stop? |
+|---|---|
+| 0. Angles | ⏸ the editor picks the angle |
+| 1. Research | ⏸ the editor approves the findings |
+| 2. Draft | |
+| 3. Review (separate agent and model) | |
+| 4. Build | |
+| 5. Final checks | |
+| 6. Publish | ⏸ the editor says "publica" |
+| 7. Archive | |
+
+- Flow diagram, with the skill, agent, model and effort of each step: [`docs/editorial/article-workflow.md`](docs/editorial/article-workflow.md).
+- Working files, folder layout and the list of articles made with this flow: [`editorial/README.md`](editorial/README.md).
+- Status of each article: `editorial/<slug>/estado.md`.
+- Publication requirements: [`docs/editorial/publication-gate.md`](docs/editorial/publication-gate.md).
 
 ## Data
 
