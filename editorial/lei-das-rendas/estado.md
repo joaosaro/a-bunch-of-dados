@@ -74,6 +74,7 @@ modelo diferente do que escreveu o rascunho). Último commit da página: `192951
 | 2026-11-22 | ⏸ Paragem 3 | Opus | O editor diz «publica». Data mantém-se 21/11. PL 103/XVII reconfirmada em especialidade (pesquisa de notícias a 22/11) |
 | 2026-11-22 | 6. Publicação | Haiku / baixo (sub-agente) | Commit, push do ramo e PR: https://github.com/joaosaro/a-bunch-of-dados/pull/14 |
 | 2026-11-22 | 7. Arquivo | Haiku / baixo (sub-agente) | Estado «PR aberto» e linha em editorial/README.md |
+| 2026-11-23 | — | — | Notas antigas movidas de `docs/lei-das-rendas-investigacao.md` para `investigacao-partes-2-3.md`, nesta pasta (arrumação do repositório) |
 
 ## Verificação final
 2026-11-22 (depois das correções da revisão 4), sub-agente em Sonnet, esforço médio:

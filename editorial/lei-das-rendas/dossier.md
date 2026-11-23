@@ -1,7 +1,7 @@
 # Dossier: Lei das rendas, parte 1 — o que sobrou da Lei Cristas
 formato: dossier v1 · área: economia e direito · preparado em: 2026-11-21 · por: analista-dados-economia
 
-Passado a limpo a partir das notas de trabalho de 2026-11-14 (`docs/lei-das-rendas-investigacao.md`), com nova
+Passado a limpo a partir das notas de trabalho de 2026-11-14 (`investigacao-partes-2-3.md`), com nova
 verificação a 2026-11-21. Dados e código ficam nos caminhos do repositório (ver secção 8).
 
 ## 1. Pergunta do leitor

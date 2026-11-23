@@ -1,13 +1,15 @@
 # Publication Gate
 
-The initial server-side gate blocks publication when a post does not have:
+A manual checklist, run before an article is published (stage 5 of `.claude/skills/artigo-e2e/SKILL.md`). There is no automated gate: articles are code, so publication is a merged pull request.
+
+An article is not published unless it has:
 
 - title
 - summary
 - conclusion
 - data period
-- exactly one primary category field
+- exactly one primary category
 - primary visualisation
 - at least one source
 
-Drafts may be saved incomplete. The gate runs only when the document status is `published`.
+Drafts in `editorial/<slug>/` may be incomplete.

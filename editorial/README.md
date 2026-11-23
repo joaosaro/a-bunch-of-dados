@@ -35,7 +35,7 @@ Os modelos estão em `_modelo/`.
 
 ## Artigos
 
-Artigos feitos com este fluxo. Os anteriores a 21 de novembro de 2026 não têm pasta aqui.
+Artigos feitos com este fluxo. Os anteriores a 21 de novembro de 2026 não têm pasta aqui, exceto o texto original de dois deles (`salario-minimo-mediana-media/artigo-original.md` e `percentis-salarios-rendimento/artigo-original.md`), mudado de `docs/` para junto do resto do trabalho editorial.
 
 | Slug | Publicado | Fontes principais | Próxima atualização dos dados |
 |---|---|---|---|
