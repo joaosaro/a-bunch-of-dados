@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import Image from 'next/image'
 
+import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import { ChartMode, WorldCupGoalsChart } from './WorldCupGoalsChart'
@@ -46,22 +46,13 @@ export default async function PublicacaoPage({
 
   return (
     <>
-      <figure className={styles.articlePhoto}>
-        <Image
-          alt="Bancadas cheias e relvado iluminado durante a final do Mundial 2022"
-          height={1365}
-          priority
-          src={featuredPost.image.src}
-          width={2048}
-        />
-        <figcaption>
-          Foto:{' '}
-          <a href="https://unsplash.com/@igorvw" rel="noreferrer" target="_blank">
-            Igor Batista
-          </a>{' '}
-          / Unsplash
-        </figcaption>
-      </figure>
+      <ArticlePhoto alt="Bancadas cheias e relvado iluminado durante a final do Mundial 2022" height={1365} src={featuredPost.image.src} width={2048}>
+        Foto:{' '}
+        <a href="https://unsplash.com/@igorvw" rel="noreferrer" target="_blank">
+          Igor Batista
+        </a>{' '}
+        / Unsplash
+      </ArticlePhoto>
 
       <WorldCupGoalsChart initialMode={chartMode} />
 

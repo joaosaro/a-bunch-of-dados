@@ -35,13 +35,6 @@ export function indexAt(set: MonthlyIndexSet, code: string, month: string): numb
   return set.items[code]?.values[offset] ?? null
 }
 
-/** Variação de preço entre dois meses (0,1 = 10%), ou null se faltar algum índice. */
-export function priceChangeBetween(set: MonthlyIndexSet, code: string, from: string, to: string): number | null {
-  const start = indexAt(set, code, from)
-  const end = indexAt(set, code, to)
-  return start && end ? end / start - 1 : null
-}
-
 /** Taxa de variação homóloga (mês face ao mesmo mês do ano anterior), mês a mês. */
 export function yearOnYear(set: MonthlyIndexSet, code: string, from?: string): MonthlyPoint[] {
   const values = set.items[code]?.values ?? []
@@ -54,23 +47,6 @@ export function yearOnYear(set: MonthlyIndexSet, code: string, from?: string): M
   })
 
   return points
-}
-
-/**
- * Códigos filhos diretos na hierarquia COICOP (um dígito a mais), com valor publicado. Serve para séries
- * mensais e anuais: só usa os itens.
- */
-export function childrenOf(set: { items: Record<string, Pick<MonthlyIndexItem, 'values'>> }, code: string): string[] {
-  const length = code === '00' ? 2 : code.length + 1
-  return Object.keys(set.items)
-    .filter((child) => child !== code && child.length === length && (code === '00' || child.startsWith(code)))
-    .filter((child) => set.items[child]?.values.some((value) => value !== null))
-    .sort()
-}
-
-export function parentOf(code: string): string | null {
-  if (code === '00') return null
-  return code.length <= 2 ? '00' : code.slice(0, -1)
 }
 
 const monthNames = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.']

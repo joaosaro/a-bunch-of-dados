@@ -4,8 +4,7 @@ import { max, maxIndex, minIndex } from 'd3'
 import { formatQuarter } from '@/lib/housing/series'
 import type { LongPriceIndexDatum } from '@/lib/housing/types'
 
-import { createPlotChart } from './create-chart'
-import { formatNumber } from './format'
+import { formatNumber } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -42,7 +41,7 @@ export function findLongIndexHighlights(points: readonly PreparedIndexPoint[]) {
 export function createLongPriceIndexPlotOptions(
   data: readonly LongPriceIndexDatum[],
   basis: LongIndexBasis,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const points = prepareLongPriceIndex(data, basis)
   // A ligação entre os dois troços repete o primeiro ponto de transação no troço de oferta.
@@ -120,25 +119,23 @@ export function createLongPriceIndexPlotOptions(
     }),
   ]
 
-  if (!compact) {
-    marks.push(
-      Plot.tip(
-        points,
-        Plot.pointerX({
-          x: 'date',
-          y: 'value',
-          title: (point: PreparedIndexPoint) =>
-            `${formatQuarter(point.quarter)}\nÍndice: ${formatNumber(point.value, { maximumFractionDigits: 1 })}\n${
-              point.basis === 'oferta' ? 'Preços pedidos' : 'Preços de transação'
-            }`,
-        }),
-      ),
-    )
-  }
+  marks.push(
+    Plot.tip(
+      points,
+      Plot.pointerX({
+        x: 'date',
+        y: 'value',
+        title: (point: PreparedIndexPoint) =>
+          `${formatQuarter(point.quarter)}\nÍndice: ${formatNumber(point.value, { maximumFractionDigits: 1 })}\n${
+            point.basis === 'oferta' ? 'Preços pedidos' : 'Preços de transação'
+          }`,
+      }),
+    ),
+  )
 
   return {
     width,
-    height: compact ? 260 : narrow ? 340 : 420,
+    height: narrow ? 340 : 420,
     ...chartMargins(width),
     marginRight: narrow ? 16 : 24,
     x: { label: null, ticks: narrow ? 5 : 10, tickFormat: (value: Date) => String(value.getUTCFullYear()) },
@@ -149,9 +146,4 @@ export function createLongPriceIndexPlotOptions(
     },
     marks,
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createLongPriceIndexChart(data: readonly LongPriceIndexDatum[], basis: LongIndexBasis, size: ChartSize) {
-  return createPlotChart(createLongPriceIndexPlotOptions(data, basis, size))
 }

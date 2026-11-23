@@ -23,7 +23,7 @@ const monthYear = (date: Date) => `${months[date.getUTCMonth()]} ${date.getUTCFu
 export function createTransitionDeadlinePlotOptions(
   steps: readonly DeadlineStep[],
   today: string,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
   asOf?: string,
 ): Plot.PlotOptions {
   const narrow = width < 560
@@ -129,23 +129,19 @@ export function createTransitionDeadlinePlotOptions(
         fontSize: narrow ? 11 : 12,
         lineWidth: narrow ? 26 : 60,
       }),
-      ...(compact
-        ? []
-        : [
-            Plot.tip(
-              rows,
-              Plot.pointer({
-                x: 'start',
-                y: 'row',
-                title: (row: Row) =>
-                  [
-                    `${row.diploma} (${monthYear(row.start)})`,
-                    row.label,
-                    ...(row.previous ? [`Prazo que estava em vigor: ${monthYear(row.previous)}`] : []),
-                  ].join('\n'),
-              }),
-            ),
-          ]),
+      Plot.tip(
+        rows,
+        Plot.pointer({
+          x: 'start',
+          y: 'row',
+          title: (row: Row) =>
+            [
+              `${row.diploma} (${monthYear(row.start)})`,
+              row.label,
+              ...(row.previous ? [`Prazo que estava em vigor: ${monthYear(row.previous)}`] : []),
+            ].join('\n'),
+        }),
+      ),
     ],
   }
 }

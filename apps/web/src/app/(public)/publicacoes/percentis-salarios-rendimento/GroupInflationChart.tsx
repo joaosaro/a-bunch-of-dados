@@ -23,8 +23,8 @@ const inflation = withGroupsAverage(groupInflation)
 
 export function GroupInflationChart() {
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createInflationGapPlotOptions(inflation, range, { width, compact }),
+    ({ width }: { width: number }) =>
+      createInflationGapPlotOptions(inflation, range, { width }),
     [],
   )
   const cumulative = cumulativeGroupInflation(inflation, range.fromYear, range.toYear)

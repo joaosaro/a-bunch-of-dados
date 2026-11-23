@@ -1,0 +1,6 @@
+# Not code: published assets, raw source data, editorial drafts and lockfiles.
+apps/web/public/
+data/
+editorial/
+package-lock.json
+*.csv

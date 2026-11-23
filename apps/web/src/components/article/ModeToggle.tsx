@@ -1,4 +1,4 @@
-import styles from '../../page.module.css'
+import styles from '@/app/(public)/page.module.css'
 
 type ModeToggleProps<T extends string> = {
   label: string

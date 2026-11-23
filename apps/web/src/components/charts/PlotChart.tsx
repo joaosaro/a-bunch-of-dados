@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef } from 'react'
 
-import { createPlotChart } from '@/lib/charts/create-chart'
+import { createPlotChart } from '@/lib/charts/theme'
 import type { ResponsivePlotOptions } from '@/lib/charts/types'
 
 import styles from './PlotChart.module.css'
@@ -10,8 +10,6 @@ import styles from './PlotChart.module.css'
 type PlotChartProps = {
   'aria-description'?: string
   'aria-label': string
-  className?: string
-  compact?: boolean
   minHeight?: number
   options: ResponsivePlotOptions
 }
@@ -19,8 +17,6 @@ type PlotChartProps = {
 export function PlotChart({
   'aria-description': ariaDescription,
   'aria-label': ariaLabel,
-  className,
-  compact = false,
   minHeight = 320,
   options,
 }: PlotChartProps) {
@@ -39,7 +35,7 @@ export function PlotChart({
 
       if (width <= 0) return
 
-      const chart = createPlotChart(options({ width, compact }))
+      const chart = createPlotChart(options({ width }))
       chart.classList.add(styles.plot)
       chart.setAttribute('role', 'img')
       chart.setAttribute('aria-label', ariaLabel)
@@ -65,10 +61,10 @@ export function PlotChart({
       observer.disconnect()
       container.replaceChildren()
     }
-  }, [ariaDescription, ariaLabel, compact, descriptionId, options])
+  }, [ariaDescription, ariaLabel, descriptionId, options])
 
   return (
-    <div className={className}>
+    <div>
       <div className={styles.root} ref={containerRef} style={{ minHeight }} />
       {ariaDescription ? (
         <p className={styles.srOnly} id={descriptionId}>

@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from 'react'
 
+import { ModeToggle } from '@/components/article/ModeToggle'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
 import {
@@ -11,7 +12,6 @@ import {
 } from '@/lib/charts/create-wage-trends-chart'
 
 import { wageData } from './article-data'
-import styles from '../../page.module.css'
 
 const frequencyOptions: ReadonlyArray<{ label: string; value: WageFrequency }> = [
   { label: 'Mensal', value: 'monthly' },
@@ -21,8 +21,8 @@ const frequencyOptions: ReadonlyArray<{ label: string; value: WageFrequency }> =
 export function WageTrendsChart({ basis }: { basis: WageBasis }) {
   const [frequency, setFrequency] = useState<WageFrequency>('monthly')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createWageTrendsPlotOptions(wageData, basis, frequency, { width, compact }),
+    ({ width }: { width: number }) =>
+      createWageTrendsPlotOptions(wageData, basis, frequency, { width }),
     [basis, frequency],
   )
 
@@ -38,23 +38,7 @@ export function WageTrendsChart({ basis }: { basis: WageBasis }) {
   return (
     <ChartContainer
       caption={`Ganho mensal bruto de outubro, trabalhadores por conta de outrem a tempo completo, continente: Quadros de Pessoal (DGCP/MTSSS). O SMN, a cinzento, serve apenas de referência: Pordata até 2013 e nota do quadro 21 dos Quadros de Pessoal desde 2014.${isReal ? ' Real: euros de outubro de 2024, deflacionados com o IPC de outubro do continente (INE).' : ''} Consulta: 9 de novembro de 2026.`}
-      controls={
-        <div className={styles.chartControls}>
-          <div aria-label="Periodicidade" className={styles.chartToggle} role="group">
-            {frequencyOptions.map((option) => (
-              <button
-                aria-pressed={frequency === option.value}
-                className={frequency === option.value ? styles.activeMode : undefined}
-                key={option.value}
-                onClick={() => setFrequency(option.value)}
-                type="button"
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      }
+      controls={<ModeToggle label="Periodicidade" onChange={setFrequency} options={frequencyOptions} value={frequency} />}
       description={
         isReal
           ? isAnnual

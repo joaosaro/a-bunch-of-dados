@@ -7,7 +7,7 @@ import { PlotChart } from '@/components/charts/PlotChart'
 import { createTransactionsPlotOptions, type TransactionsMeasure } from '@/lib/charts/create-transactions-chart'
 
 import { transactionsByYear } from './housing-data'
-import { ModeToggle } from './ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 
 const measureOptions: ReadonlyArray<{ label: string; value: TransactionsMeasure }> = [
   { label: 'Número de casas', value: 'count' },
@@ -17,8 +17,8 @@ const measureOptions: ReadonlyArray<{ label: string; value: TransactionsMeasure 
 export function TransactionsChart() {
   const [measure, setMeasure] = useState<TransactionsMeasure>('count')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createTransactionsPlotOptions(transactionsByYear, measure, { width, compact }),
+    ({ width }: { width: number }) =>
+      createTransactionsPlotOptions(transactionsByYear, measure, { width }),
     [measure],
   )
   const isCount = measure === 'count'

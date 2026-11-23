@@ -1,6 +1,8 @@
+import type { Post } from '@/lib/article/post'
 import { basketInflation, classChanges, classPriceChanges, weightsForYear } from '@/lib/cabaz/basket'
 import { annualChange, everydayChanges } from '@/lib/cabaz/everyday'
 import { compareRents2021, rollRentComparison, type BracketCount, type RentComparison } from '@/lib/cabaz/rent-2021'
+import { requireValue } from '@/lib/article/data'
 
 import { classIndices, coicopWeights, ecoicopWeights, hicpWeights2025, totalIndices } from './basket-data'
 import { productIndices } from './everyday-prices-data'
@@ -14,6 +16,7 @@ import {
   newLeaseRents,
 } from './housing-data'
 import { everydayItems } from './price-examples'
+import { formatPct, formatShare } from '@/lib/format'
 
 export const basketPost = {
   category: 'Economia',
@@ -29,17 +32,12 @@ export const basketPost = {
   },
   slug: '/publicacoes/cabaz-inflacao',
   tabs: ['dados', 'metodo'] as const,
-}
+} satisfies Post
 
 export const firstYear = 2002
 export const lastCoicopYear = 2025
 export const ecoicopFrom = 2015
 export const ecoicopTo = 2026
-
-function requireValue<T>(value: T | undefined, label: string): T {
-  if (value === undefined) throw new Error(`Valor em falta: ${label}`)
-  return value
-}
 
 /** Último ano com rendas de novos contratos e índice de rendas do IPC. */
 export const rentLatestYear = Math.min(requireValue(newLeaseRents.at(-1), 'rendas novas, último ano').year, productIndices.end)
@@ -281,3 +279,11 @@ export const basketDownloads = [
   { label: 'IPC anual por produto, da classe à subclasse, 1948–2025 (JSON)', href: '/data/cabaz-inflacao/ipc-anual-por-produto.json' },
   { label: 'Habitação: pesos no IPC, despesa das famílias com renda imputada e regime de ocupação', href: '/data/cabaz-inflacao/habitacao-cabaz-e-despesa.csv' },
 ] as const
+
+/** Palpite sobre o peso de restaurantes e hotéis no cabaz de 2021 (opções em %). */
+export const restaurantsQuiz = {
+  question: `Em 2020, restaurantes e hotéis valiam ${formatShare(keyFigures.restaurants2020.weight)} do cabaz. Quanto passaram a valer em 2021?`,
+  options: [11, 9, 7.5, 6].map((value) => ({ label: formatPct(value, value % 1 ? 1 : 0), value })),
+  actual: keyFigures.restaurants2021.weight / 10,
+  answer: `Caíram para ${formatShare(keyFigures.restaurants2021.weight)}, o efeito da pandemia nos pesos. Em 2024 já iam em ${formatShare(keyFigures.restaurants2024.weight)}.`,
+}

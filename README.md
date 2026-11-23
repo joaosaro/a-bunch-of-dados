@@ -4,13 +4,13 @@ File-driven editorial data publication built with Next.js, React and TypeScript.
 
 ## Current Stack
 
-- Next.js App Router for the public website.
-- Observable Plot for standard charts, with D3 for lower-level visualisation utilities and custom work.
-- Local TypeScript content files for articles, categories, collections and chart data.
+- Next.js App Router for the public website (`apps/web`, the only app in the npm workspace).
+- Observable Plot for standard charts, with D3 for transforms, scales and custom work.
+- Local TypeScript modules for articles, categories, collections and chart data.
+- Python scripts in `scripts/` that fetch official data and write the CSV downloads and the generated TypeScript data modules.
 - Static assets in `apps/web/public`.
-- Shared TypeScript/Zod packages for future validation and visualisation contracts.
 
-The current public implementation does not require a database, CMS, object storage or external search service.
+There is no database, CMS, object storage or external search service. The architecture is described in `docs/technical-specs/a-bunch-of-dados-technical-architecture.md`.
 
 ## First Run
 
@@ -19,31 +19,43 @@ npm install
 npm run dev
 ```
 
-Then open:
+Then open `http://localhost:3000`.
 
-- Public site: `http://localhost:3000`
+Checks:
+
+```bash
+npm test
+npm run lint
+npm run typecheck
+npm run build
+```
 
 ## Content Model
 
-Current published content lives in:
+- `apps/web/src/app/(public)/content.ts`: the list of published posts, categories and collections.
+- `apps/web/src/app/(public)/publicacoes/<slug>/`: one folder per article, with its page, optional `dados` and `metodo` tabs, `article-data.ts` (metadata and the figures the text cites) and generated `*-data.ts` modules.
+- `apps/web/public/data/<slug>/`: the CSV files readers can download.
+- `editorial/<slug>/`: briefs, dossiers, drafts and reviews. Never published. New articles follow `.claude/skills/artigo-e2e/SKILL.md`.
 
-- `apps/web/src/app/(public)/content.ts`
-- `apps/web/src/app/(public)/publicacoes/*`
-- `apps/web/public/*`
+Articles are committed as code. Interactive state that belongs to a visualisation is handled client-side; URL query params may be mirrored with the browser History API when a shareable state is useful.
 
-Articles are committed as code. Interactive state that belongs to a visualisation should be handled client-side; URL query params may be mirrored with the browser History API when a shareable state is useful.
+## Data
+
+`scripts/build-<slug>.py` regenerates an article's CSV downloads and its `*-data.ts` modules from official sources. Generated files carry a "Do not edit by hand" header; change the script and rerun it instead. Raw inputs that aren't published live in `data/`.
 
 ## Visualisations
 
-Shared chart code lives in `apps/web/src/lib/charts`. Chart creators return Observable Plot's native DOM output and do not depend on React; `PlotChart` is the thin responsive React adapter.
+Chart creators live in `apps/web/src/lib/charts`. They return Observable Plot options for a given width and don't depend on React. `PlotChart` is the thin responsive React adapter; from plain TypeScript:
 
 ```ts
-const chart = createReadershipTrendChart(data, { width: element.clientWidth, compact: false })
-element.append(chart)
+import { createPlotChart } from '@/lib/charts/theme'
+import { createWageTrendsPlotOptions } from '@/lib/charts/create-wage-trends-chart'
+
+element.append(createPlotChart(createWageTrendsPlotOptions(data, 'nominal', 'monthly', { width: element.clientWidth })))
 ```
 
-The integrated example is available at `/visualizacoes/exemplo`.
+Shared formatting is in `apps/web/src/lib/format.ts`; shared article widgets (tables, sources, toggles, quizzes) are in `apps/web/src/components/article`.
 
 ## Deferred CMS Work
 
-The repository still contains an earlier Payload CMS scaffold. It is not used by the current public pages and should not be treated as an operational requirement. Reintroduce a CMS only when the project needs non-developer publishing, drafts, scheduled publishing, uploaded media workflows or database-backed search.
+Reintroduce a CMS only when the project needs non-developer publishing, drafts outside Git, scheduled publishing, uploaded media workflows or database-backed search.

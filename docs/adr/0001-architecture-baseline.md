@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted for the current implementation.
+Partially superseded (23 November 2026). The file-driven content model below still holds. The workspace packages it lists (`packages/content-contracts`, `packages/visualisations`, `packages/social-renderer`, `data-pipelines/shared`) and the Payload CMS scaffold were removed in commit `9a83dde`; the repository now has one app, `apps/web`. See `docs/technical-specs/a-bunch-of-dados-technical-architecture.md` for the current structure.
 
 ## Decision
 

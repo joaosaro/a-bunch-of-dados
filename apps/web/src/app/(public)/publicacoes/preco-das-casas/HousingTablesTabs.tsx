@@ -1,14 +1,12 @@
-'use client'
+import type { ReactNode } from 'react'
 
-import { useId, useState, type ReactNode } from 'react'
-
-import { formatCurrency, formatNumber, formatPercent } from '@/lib/charts/format'
+import { TablesTabs } from '@/components/article/TablesTabs'
+import { formatCurrency, formatNumber, formatPercent } from '@/lib/format'
 import { annualBankAverages, formatQuarter } from '@/lib/housing/series'
 import { housingPlaces } from '@/lib/housing/types'
 
 import { yearsOfMedianEarnings } from './article-data'
 import { bankValuations, longPriceIndex, medianSales, transactionsByYear } from './housing-data'
-import styles from '../../page.module.css'
 
 type TableKey = 'index' | 'bank' | 'sales' | 'transactions' | 'salary'
 
@@ -87,59 +85,7 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: Re
 }
 
 export function HousingTablesTabs() {
-  const [active, setActive] = useState<TableKey>('index')
-  const id = useId()
-  const table = renderTable(active)
-  const panelId = `${id}-${active}`
+  const tables = tabs.map((tab) => ({ key: tab.value, label: tab.label, ...renderTable(tab.value) }))
 
-  return (
-    <section className={styles.tableTabs} aria-label="Tabelas com os dados do artigo">
-      <div className={styles.tabList} aria-label="Escolher tabela" role="tablist">
-        {tabs.map((tab) => {
-          const isActive = tab.value === active
-
-          return (
-            <button
-              aria-controls={panelId}
-              aria-selected={isActive}
-              className={isActive ? styles.activeTab : undefined}
-              id={`${id}-tab-${tab.value}`}
-              key={tab.value}
-              onClick={() => setActive(tab.value)}
-              role="tab"
-              tabIndex={isActive ? 0 : -1}
-              type="button"
-            >
-              {tab.label}
-            </button>
-          )
-        })}
-      </div>
-      <div aria-labelledby={`${id}-tab-${active}`} className={styles.tabPanel} id={panelId} role="tabpanel">
-        <div className={`${styles.tableWrap} ${styles.scrollTable}`} tabIndex={0}>
-          <table className={styles.dataTable}>
-            <caption>{table.caption}</caption>
-            <thead>
-              <tr>
-                {table.head.map((cell) => (
-                  <th key={cell} scope="col">
-                    {cell}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {table.rows.map((row, rowIndex) => (
-                <tr key={rowIndex}>
-                  {row.map((cell, cellIndex) => (
-                    <td key={cellIndex}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  )
+  return <TablesTabs tables={tables} />
 }

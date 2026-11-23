@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react'
 
-import styles from '../../page.module.css'
+import styles from '@/app/(public)/page.module.css'
 
 type GuessQuizProps = {
   question: string

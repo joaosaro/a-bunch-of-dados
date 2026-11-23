@@ -2,7 +2,7 @@
 
 Trabalho editorial dos artigos do A Bunch of Dados: pautas, dossiers, rascunhos e revisões. Nada desta pasta é publicado no site.
 
-O fluxo completo, da pauta ao PR, está na skill `.claude/skills/artigo-e2e/SKILL.md`. Para começar, pede ao Claude Code um artigo novo ("quero um artigo sobre…") ou para continuar um artigo em curso.
+O fluxo completo, da pauta ao PR, está na skill `.claude/skills/artigo-e2e/SKILL.md`. Para começar, pede ao Claude Code um artigo novo ("quero um artigo sobre…") ou para continuar um artigo em curso. Há um guia visual do fluxo e das skills em [`docs/editorial/article-workflow.html`](../docs/editorial/article-workflow.html) (abre no navegador).
 
 ## Uma pasta por artigo
 
@@ -35,7 +35,7 @@ Os modelos estão em `_modelo/`.
 
 ## Artigos
 
-Artigos feitos com este fluxo. Os anteriores a 21 de novembro de 2026 não têm pasta aqui.
+Artigos feitos com este fluxo. Os anteriores a 21 de novembro de 2026 não têm pasta aqui, exceto o texto original de dois deles (`salario-minimo-mediana-media/artigo-original.md` e `percentis-salarios-rendimento/artigo-original.md`), mudado de `docs/` para junto do resto do trabalho editorial.
 
 | Slug | Publicado | Fontes principais | Próxima atualização dos dados |
 |---|---|---|---|

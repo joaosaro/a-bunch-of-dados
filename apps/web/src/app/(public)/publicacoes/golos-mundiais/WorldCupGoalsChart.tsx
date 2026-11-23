@@ -2,6 +2,9 @@
 
 import { useState } from 'react'
 
+import { linePath, pushModeParam, tooltipTransform } from '@/lib/charts/svg-line'
+import { formatDecimal } from '@/lib/format'
+
 import { worldCupGoals } from './article-data'
 import styles from '../../page.module.css'
 
@@ -43,20 +46,8 @@ function y(value: number, max: number) {
   return padding.top + (1 - value / max) * plotHeight
 }
 
-function linePath(points: Array<{ x: number; y: number }>) {
-  return points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ')
-}
-
 function formatAverage(value: number) {
-  return value.toFixed(2).replace('.', ',')
-}
-
-function tooltipX(pointX: number) {
-  return Math.min(Math.max(pointX, 140), width - 140)
-}
-
-function tooltipY(pointY: number) {
-  return Math.max(pointY - 78, 48)
+  return formatDecimal(value, 2)
 }
 
 function highlightLabel(point: { x: number; y: number }, metric: PointMetric) {
@@ -79,13 +70,7 @@ function highlightLabel(point: { x: number; y: number }, metric: PointMetric) {
   }
 }
 
-function updateModeParam(mode: ChartMode) {
-  const url = new URL(window.location.href)
-  url.searchParams.set('modo', modeParams[mode])
-  window.history.pushState(null, '', url)
-}
-
-export function WorldCupGoalsChart({ compact = false, initialMode = 'compare' }: { compact?: boolean; initialMode?: ChartMode }) {
+export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: ChartMode }) {
   const [mode, setMode] = useState<ChartMode>(initialMode)
   const [hoveredPoint, setHoveredPoint] = useState<{ edition: number; metric: PointMetric } | null>(null)
   const showGoals = mode === 'compare' || mode === 'total'
@@ -113,25 +98,23 @@ export function WorldCupGoalsChart({ compact = false, initialMode = 'compare' }:
   const xLabels = worldCupGoals.filter((_, index) => index % 4 === 0 || index === worldCupGoals.length - 1)
 
   return (
-    <figure className={compact ? styles.compactChartFrame : styles.chartFrame}>
-      {!compact && (
-        <div className={styles.chartToolbar} aria-label="Forma de contabilização">
-          {modes.map((item) => (
-            <button
-              aria-pressed={mode === item.value}
-              className={mode === item.value ? styles.activeMode : undefined}
-              key={item.value}
-              onClick={() => {
-                setMode(item.value)
-                updateModeParam(item.value)
-              }}
-              type="button"
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      )}
+    <figure className={styles.chartFrame}>
+      <div className={styles.chartToolbar} aria-label="Forma de contabilização">
+        {modes.map((item) => (
+          <button
+            aria-pressed={mode === item.value}
+            className={mode === item.value ? styles.activeMode : undefined}
+            key={item.value}
+            onClick={() => {
+              setMode(item.value)
+              pushModeParam(modeParams[item.value])
+            }}
+            type="button"
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
       <svg
         className={styles.worldCupChart}
         viewBox={`0 0 ${width} ${height}`}
@@ -186,16 +169,12 @@ export function WorldCupGoalsChart({ compact = false, initialMode = 'compare' }:
               const label = highlightLabel(point, point.metric)
 
               return (
-                <g className={styles.chartHighlight} key={`${point.item.edition}-goals-highlight`} pointerEvents="none">
-                  <circle className={styles.highlightRing} cx={point.x} cy={point.y} r={compact ? 8 : 10} />
-                  {!compact && (
-                    <>
-                      <line className={styles.calloutLine} x1={point.x} x2={label.lineX} y1={point.y} y2={label.lineY} />
-                      <text className={styles.calloutText} x={label.textX} y={label.textY} textAnchor={label.textAnchor}>
-                        Máx. golos
-                      </text>
-                    </>
-                  )}
+                <g key={`${point.item.edition}-goals-highlight`} pointerEvents="none">
+                  <circle className={styles.highlightRing} cx={point.x} cy={point.y} r={10} />
+                  <line className={styles.calloutLine} x1={point.x} x2={label.lineX} y1={point.y} y2={label.lineY} />
+                  <text className={styles.calloutText} x={label.textX} y={label.textY} textAnchor={label.textAnchor}>
+                    Máx. golos
+                  </text>
                 </g>
               )
             })}
@@ -206,16 +185,12 @@ export function WorldCupGoalsChart({ compact = false, initialMode = 'compare' }:
               const label = highlightLabel(point, point.metric)
 
               return (
-                <g className={styles.chartHighlight} key={`${point.item.edition}-average-highlight`} pointerEvents="none">
-                  <circle className={styles.highlightRing} cx={point.x} cy={point.y} r={compact ? 8 : 10} />
-                  {!compact && (
-                    <>
-                      <line className={styles.calloutLine} x1={point.x} x2={label.lineX} y1={point.y} y2={label.lineY} />
-                      <text className={styles.calloutText} x={label.textX} y={label.textY} textAnchor={label.textAnchor}>
-                        Máx. média
-                      </text>
-                    </>
-                  )}
+                <g key={`${point.item.edition}-average-highlight`} pointerEvents="none">
+                  <circle className={styles.highlightRing} cx={point.x} cy={point.y} r={10} />
+                  <line className={styles.calloutLine} x1={point.x} x2={label.lineX} y1={point.y} y2={label.lineY} />
+                  <text className={styles.calloutText} x={label.textX} y={label.textY} textAnchor={label.textAnchor}>
+                    Máx. média
+                  </text>
                 </g>
               )
             })}
@@ -239,12 +214,8 @@ export function WorldCupGoalsChart({ compact = false, initialMode = 'compare' }:
                   hoveredPoint?.edition === point.item.edition && hoveredPoint.metric === point.metric
                     ? 6
                     : point.item.edition === maxGoalsEdition.edition
-                      ? compact
-                        ? 5
-                        : 6
-                      : compact
-                        ? 3.5
-                        : 4.5
+                      ? 6
+                      : 4.5
                 }
               >
                 <title>{`${point.item.edition}: ${point.value} golos${
@@ -272,12 +243,8 @@ export function WorldCupGoalsChart({ compact = false, initialMode = 'compare' }:
                   hoveredPoint?.edition === point.item.edition && hoveredPoint.metric === point.metric
                     ? 6
                     : point.item.edition === maxAverageEdition.edition
-                      ? compact
-                        ? 5
-                        : 6
-                      : compact
-                        ? 3.5
-                        : 4.5
+                      ? 6
+                      : 4.5
                 }
               >
                 <title>{`${point.item.edition}: ${formatAverage(point.value)} golos por jogo${
@@ -315,7 +282,7 @@ export function WorldCupGoalsChart({ compact = false, initialMode = 'compare' }:
           <g
             className={styles.chartTooltip}
             pointerEvents="none"
-            transform={`translate(${tooltipX(activePoint.x)} ${tooltipY(activePoint.y)})`}
+            transform={tooltipTransform(activePoint, width)}
           >
             <rect height="78" rx="7" width="220" x="-110" y="-36" />
             <text className={styles.chartTooltipTitle} textAnchor="middle" x="0" y="-5">
@@ -330,11 +297,9 @@ export function WorldCupGoalsChart({ compact = false, initialMode = 'compare' }:
           </g>
         )}
       </svg>
-      {!compact && (
-        <figcaption>
-          Fonte: zerozero.pt. Alterna a forma de contabilização: total de golos, média por partida ou comparação das duas linhas.
-        </figcaption>
-      )}
+      <figcaption>
+        Fonte: zerozero.pt. Alterna a forma de contabilização: total de golos, média por partida ou comparação das duas linhas.
+      </figcaption>
     </figure>
   )
 }

@@ -1,6 +1,6 @@
 import { area, axisBottom, axisLeft, line, pointer, scaleLinear, select } from 'd3'
 
-import { formatNumber } from './format'
+import { formatDecimal } from '../format'
 
 export type DrawPoint = { year: number; value: number }
 
@@ -39,7 +39,6 @@ const palette = {
   grid: 'var(--chart-grid)',
 }
 
-const years = (value: number) => formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
 /** Anos que o leitor tem de desenhar. */
 export function yearsToDraw(data: readonly DrawPoint[], knownFrom: number) {
@@ -165,7 +164,7 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
       .attr('y', y(anchor.value) - 10)
       .attr('fill', palette.text)
       .attr('font-weight', 700)
-      .text(`${anchor.year}: ${years(anchor.value)}`)
+      .text(`${anchor.year}: ${formatDecimal(anchor.value)}`)
   }
   const lastKnown = known.at(-1)
   if (lastKnown) {
@@ -176,7 +175,7 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
       .attr('text-anchor', 'end')
       .attr('fill', palette.text)
       .attr('font-weight', 700)
-      .text(`${lastKnown.year}: ${years(lastKnown.value)}`)
+      .text(`${lastKnown.year}: ${formatDecimal(lastKnown.value)}`)
   }
 
   const bandPath = svg.append('path').attr('fill', palette.known).attr('fill-opacity', 0).attr('stroke', 'none')
@@ -240,13 +239,13 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
         altLabel
           .attr('x', x(altAtPeak.year) + 6)
           .attr('y', y(Math.min(altAtPeak.value, peak.value)) + 58)
-          .text(`${labels?.alternative ?? 'Outra versão'}: ${years(altAtPeak.value)}`)
+          .text(`${labels?.alternative ?? 'Outra versão'}: ${formatDecimal(altAtPeak.value)}`)
       }
     }
     truthLabel
       .attr('x', x(peak.year) + 6)
       .attr('y', y(peak.value) - 10)
-      .text(`${labels?.data ?? 'Real'}: ${years(peak.value)} anos em ${peak.year}`)
+      .text(`${labels?.data ?? 'Real'}: ${formatDecimal(peak.value)} anos em ${peak.year}`)
   }
 
   const overlay = svg

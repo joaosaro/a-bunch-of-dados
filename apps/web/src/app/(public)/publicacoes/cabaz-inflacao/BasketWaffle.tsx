@@ -4,13 +4,12 @@ import { useCallback, useState } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
-import { formatShare } from '@/lib/charts/basket-theme'
+import { formatNumber, formatShare } from '@/lib/format'
 import { cellCounts, createBasketWafflePlotOptions } from '@/lib/charts/create-basket-waffle-chart'
-import { formatNumber } from '@/lib/charts/format'
 import { weightsForYear } from '@/lib/cabaz/basket'
 import { coicopCodes, coicopShortNames, type CoicopCode } from '@/lib/cabaz/types'
 
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import { basketBudgets, firstYear, lastCoicopYear } from './article-data'
 import { coicopWeights } from './basket-data'
 import styles from '../../page.module.css'
@@ -61,12 +60,12 @@ export function BasketWaffle() {
   const [mode, setMode] = useState<Mode>('per100')
   const [selected, setSelected] = useState<CoicopCode[]>(['01'])
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
+    ({ width }: { width: number }) =>
       createBasketWafflePlotOptions(
         coicopWeights,
         years,
         selected,
-        { width, compact },
+        { width },
         mode === 'budget' ? (year) => `${year}: ${money(euros(mode, year, selected))} em ${budget(year)}` : undefined,
       ),
     [mode, selected],

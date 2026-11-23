@@ -1,3 +1,4 @@
+import type { Post } from '@/lib/article/post'
 import {
   changeBetween,
   changedAgainAfter,
@@ -12,6 +13,7 @@ import {
   tally,
   yearsWithGrowthAbove,
 } from '@/lib/rentlaw/rentlaw'
+import { requireValue } from '@/lib/article/data'
 
 import {
   churnFrom,
@@ -25,11 +27,6 @@ import {
   rentFlatRun,
   transitionDeadlines,
 } from './rent-law-data'
-
-function requireValue<T>(value: T | undefined | null, label: string): T {
-  if (value === undefined || value === null) throw new Error(`Valor em falta: ${label}`)
-  return value
-}
 
 export const cristas = 'Lei n.º 31/2012, de 14/08'
 export const lei79 = 'Lei n.º 79/2014, de 19/12'
@@ -50,7 +47,7 @@ export const rentLawPost = {
   },
   slug: '/publicacoes/lei-das-rendas',
   tabs: ['dados', 'metodo'] as const,
-}
+} satisfies Post
 
 /** Data de referência do artigo (estado da lei e da proposta no Parlamento). */
 export const today = '2026-11-14'

@@ -2,7 +2,7 @@ import * as Plot from '@observablehq/plot'
 
 import { articleStatusLabels, articleStatuses, layoutUnits, type ArticleStatus } from '@/lib/rentlaw/rentlaw'
 
-import { formatNumber } from './format'
+import { formatNumber } from '../format'
 import { chartColors } from './theme'
 import type { ChartSize } from './types'
 
@@ -48,7 +48,7 @@ const shortDiploma = (diploma: string | null) => (diploma ? diploma.replace(/, d
  * Um quadrado por artigo que a Lei Cristas escreveu, um bloco por estado atual do texto. Os blocos partem-se em
  * várias linhas quando não cabem na largura (telemóvel).
  */
-export function createCristasSurvivalPlotOptions(articles: readonly SurvivalArticle[], { width, compact }: ChartSize): Plot.PlotOptions {
+export function createCristasSurvivalPlotOptions(articles: readonly SurvivalArticle[], { width }: ChartSize): Plot.PlotOptions {
   const narrow = width < 560
   const labels = narrow ? shortLabels : articleStatusLabels
   const marginLeft = narrow ? 112 : 262
@@ -119,26 +119,22 @@ export function createCristasSurvivalPlotOptions(articles: readonly SurvivalArti
         fill: chartColors.text,
         fontWeight: 700,
       }),
-      ...(compact
-        ? []
-        : [
-            Plot.tip(
-              cells,
-              Plot.pointer({
-                x: (cell: Cell) => cell.index + 0.5,
-                y: (cell: Cell) => cell.row + 0.5,
-                title: (cell: Cell) =>
-                  [
-                    cell.label,
-                    cell.heading,
-                    `Hoje: ${articleStatusLabels[cell.status].toLowerCase()} (${formatNumber(Math.min(cell.similarity, 1) * 100, { maximumFractionDigits: 0 })}% do texto de 2012)`,
-                    ...(cell.firstChangedBy ? [] : ['Nenhuma lei posterior o alterou']),
-                    ...(cell.firstChangedBy ? [`Primeira alteração: ${shortDiploma(cell.firstChangedBy)}`] : []),
-                    ...(cell.lastChangedBy && cell.lastChangedBy !== cell.firstChangedBy ? [`Última: ${shortDiploma(cell.lastChangedBy)}`] : []),
-                  ].join('\n'),
-              }),
-            ),
-          ]),
+      Plot.tip(
+        cells,
+        Plot.pointer({
+          x: (cell: Cell) => cell.index + 0.5,
+          y: (cell: Cell) => cell.row + 0.5,
+          title: (cell: Cell) =>
+            [
+              cell.label,
+              cell.heading,
+              `Hoje: ${articleStatusLabels[cell.status].toLowerCase()} (${formatNumber(Math.min(cell.similarity, 1) * 100, { maximumFractionDigits: 0 })}% do texto de 2012)`,
+              ...(cell.firstChangedBy ? [] : ['Nenhuma lei posterior o alterou']),
+              ...(cell.firstChangedBy ? [`Primeira alteração: ${shortDiploma(cell.firstChangedBy)}`] : []),
+              ...(cell.lastChangedBy && cell.lastChangedBy !== cell.firstChangedBy ? [`Última: ${shortDiploma(cell.lastChangedBy)}`] : []),
+            ].join('\n'),
+        }),
+      ),
     ],
   }
 }

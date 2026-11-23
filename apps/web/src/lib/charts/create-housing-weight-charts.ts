@@ -4,17 +4,15 @@ import { max } from 'd3'
 import { weightsForYear } from '@/lib/cabaz/basket'
 import type { ClassWeight } from '@/lib/cabaz/types'
 
-import { formatPct } from './basket-theme'
-import { createPlotChart } from './create-chart'
-import { formatNumber } from './format'
-import { chartColors, chartMargins } from './theme'
+import { formatPct } from '../format'
+import { chartBlue, chartColors, chartGold, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
 /** Componentes da despesa com a casa. Cores validadas para daltonismo; cada segmento tem etiqueta com o valor. */
 export const housingParts = {
   imputedRent: { label: 'Renda imputada a quem vive em casa própria', short: 'Renda imputada', color: chartColors.comparison },
-  actualRent: { label: 'Rendas pagas pelos inquilinos', short: 'Rendas', color: '#466eb6' },
-  energy: { label: 'Eletricidade, gás e combustíveis', short: 'Energia', color: '#c99a1e' },
+  actualRent: { label: 'Rendas pagas pelos inquilinos', short: 'Rendas', color: chartBlue },
+  energy: { label: 'Eletricidade, gás e combustíveis', short: 'Energia', color: chartGold },
   other: { label: 'Água, esgotos, lixo, condomínio e manutenção', short: 'Água e outros', color: '#9aa3ab' },
 } as const
 
@@ -156,7 +154,6 @@ export function createTenantsPlotOptions(rows: readonly TenureRow[], { width }: 
   const narrow = width < 560
   const data = rows.filter((row): row is { year: number; tenant: number } => row.tenant !== null)
   const ends = [data[0], data.at(-1)].filter((row): row is { year: number; tenant: number } => Boolean(row))
-  const pct = (value: number) => `${formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
 
   return {
     width,
@@ -166,23 +163,10 @@ export function createTenantsPlotOptions(rows: readonly TenureRow[], { width }: 
     x: { label: null, type: 'band', tickFormat: (year: number) => (year % (narrow ? 5 : 3) === 1 || year === data.at(-1)?.year ? String(year) : '') },
     y: { domain: [0, 40], label: '% da população', ticks: 4, grid: true },
     marks: [
-      Plot.barY(data, { x: 'year', y: 'tenant', fill: '#466eb6', insetLeft: 2, insetRight: 2, rx: 2 }),
-      Plot.text(ends, { x: 'year', y: 'tenant', text: (row: { tenant: number }) => pct(row.tenant), dy: -8, fill: chartColors.text, fontWeight: 800 }),
+      Plot.barY(data, { x: 'year', y: 'tenant', fill: chartBlue, insetLeft: 2, insetRight: 2, rx: 2 }),
+      Plot.text(ends, { x: 'year', y: 'tenant', text: (row: { tenant: number }) => formatPct(row.tenant), dy: -8, fill: chartColors.text, fontWeight: 800 }),
       Plot.ruleY([0], { stroke: chartColors.text, strokeOpacity: 0.5 }),
-      Plot.tip(data, Plot.pointerX({ x: 'year', y: 'tenant', title: (row: { year: number; tenant: number }) => `${row.year}\nInquilinos: ${pct(row.tenant)}` })),
+      Plot.tip(data, Plot.pointerX({ x: 'year', y: 'tenant', title: (row: { year: number; tenant: number }) => `${row.year}\nInquilinos: ${formatPct(row.tenant)}` })),
     ],
   }
-}
-
-/** Framework-agnostic entry points; append the returned element to any DOM node. */
-export function createHousingComparisonChart(
-  segments: readonly HousingSegment[],
-  size: ChartSize,
-  publishedTotals: Readonly<Record<string, number>> = {},
-) {
-  return createPlotChart(createHousingComparisonPlotOptions(segments, size, publishedTotals))
-}
-
-export function createTenantsChart(rows: readonly TenureRow[], size: ChartSize) {
-  return createPlotChart(createTenantsPlotOptions(rows, size))
 }

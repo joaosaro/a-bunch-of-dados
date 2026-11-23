@@ -1,3 +1,5 @@
+import type { Post } from '@/lib/article/post'
+
 export const topScorersPost = {
   category: 'Desporto',
   title: 'Quem marcou mais em cada Mundial?',
@@ -15,7 +17,7 @@ export const topScorersPost = {
   sourceUrl: 'https://www.zerozero.pt/competicao/mundial',
   slug: '/publicacoes/melhores-marcadores-mundiais',
   narrow: true
-}
+} satisfies Post
 
 export type WorldCupTopScorer = {
   edition: number

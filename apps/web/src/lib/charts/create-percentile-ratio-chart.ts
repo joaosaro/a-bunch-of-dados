@@ -1,9 +1,8 @@
 import * as Plot from '@observablehq/plot'
 import { extent, max } from 'd3'
 
-import { createPlotChart } from './create-chart'
 import type { Percentile, PercentileDatum } from './create-percentile-trends-chart'
-import { formatNumber } from './format'
+import { formatNumber } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -68,7 +67,7 @@ export function prepareRatioSeries(series: readonly RatioSeriesInput[]): RatioDa
 export function createPercentileRatioPlotOptions(
   series: readonly RatioSeriesInput[],
   annotations: readonly RatioAnnotation[],
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const chartData = prepareRatioSeries(series)
   const [minYear = 2000, maxYear = 2025] = extent(chartData, (datum) => datum.year)
@@ -87,7 +86,7 @@ export function createPercentileRatioPlotOptions(
 
   return {
     width,
-    height: compact ? 260 : narrow ? 320 : 380,
+    height: narrow ? 320 : 380,
     ...chartMargins(width),
     marginLeft: narrow ? 40 : 48,
     marginRight: narrow ? 64 : 76,
@@ -119,7 +118,7 @@ export function createPercentileRatioPlotOptions(
         stroke: 'label',
         strokeWidth: 2,
       }),
-      Plot.dot(chartData, { x: 'year', y: 'value', fill: 'label', r: compact ? 2.5 : 3.5 }),
+      Plot.dot(chartData, { x: 'year', y: 'value', fill: 'label', r: 3.5 }),
       Plot.text(lastPoints, {
         x: 'year',
         y: 'value',
@@ -138,27 +137,14 @@ export function createPercentileRatioPlotOptions(
         fontSize: narrow ? 10 : 11,
         textAnchor: 'end',
       }),
-      ...(compact
-        ? []
-        : [
-            Plot.tip(
-              chartData,
-              Plot.pointer({
-                x: 'year',
-                y: 'value',
-                title: (datum: RatioDatum) => `${datum.label}, ${datum.year}\nP90/P10: ${formatRatio(datum.value)}`,
-              }),
-            ),
-          ]),
+      Plot.tip(
+        chartData,
+        Plot.pointer({
+          x: 'year',
+          y: 'value',
+          title: (datum: RatioDatum) => `${datum.label}, ${datum.year}\nP90/P10: ${formatRatio(datum.value)}`,
+        }),
+      ),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createPercentileRatioChart(
-  series: readonly RatioSeriesInput[],
-  annotations: readonly RatioAnnotation[],
-  options: ChartSize,
-) {
-  return createPlotChart(createPercentileRatioPlotOptions(series, annotations, options))
 }

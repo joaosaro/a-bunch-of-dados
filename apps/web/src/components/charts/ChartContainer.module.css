@@ -13,12 +13,6 @@
   overflow: hidden;
 }
 
-.compact {
-  border: 0;
-  flex: 1;
-  margin: 0;
-}
-
 .heading {
   padding: 18px 18px 0;
 }

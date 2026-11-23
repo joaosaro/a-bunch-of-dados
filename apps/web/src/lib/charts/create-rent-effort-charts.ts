@@ -1,11 +1,9 @@
 import * as Plot from '@observablehq/plot'
 
-import { createPlotChart } from './create-chart'
-import { formatNumber } from './format'
+import { formatRate } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
-const pct = (value: number) => `${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`
 
 export type RentShareRow = { year: number; share: number; estimate: boolean }
 
@@ -20,7 +18,7 @@ export const rentGroupLabels = { stock: 'Quem já arrendava (todos os contratos)
 export function createRentSharesPlotOptions(
   stock: readonly RentShareRow[],
   newLease: readonly RentShareRow[],
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const narrow = width < 560
   const toPoint = (group: RentPoint['group']) => (row: RentShareRow): RentPoint => ({ ...row, group, date: new Date(Date.UTC(row.year, 6, 1)) })
@@ -33,7 +31,7 @@ export function createRentSharesPlotOptions(
 
   return {
     width,
-    height: compact ? 240 : narrow ? 300 : 340,
+    height: narrow ? 300 : 340,
     ...chartMargins(width),
     marginRight: narrow ? 24 : 40,
     x: {
@@ -60,7 +58,7 @@ export function createRentSharesPlotOptions(
       Plot.text(stockPoints, {
         x: 'date',
         y: (point: RentPoint) => point.share * 100,
-        text: (point: RentPoint) => pct(point.share),
+        text: (point: RentPoint) => formatRate(point.share, 0),
         dy: 16,
         fill: chartColors.text,
         fontWeight: 700,
@@ -77,29 +75,21 @@ export function createRentSharesPlotOptions(
       Plot.text(lastLease ? [lastLease] : [], {
         x: 'date',
         y: (point: RentPoint) => point.share * 100,
-        text: (point: RentPoint) => `${narrow ? 'Novos' : 'Contratos novos'}: ${pct(point.share)}`,
+        text: (point: RentPoint) => `${narrow ? 'Novos' : 'Contratos novos'}: ${formatRate(point.share, 0)}`,
         dy: -14,
         textAnchor: 'end',
         fill: chartColors.comparison,
         fontWeight: 800,
       }),
-      ...(compact
-        ? []
-        : [
-            Plot.tip(
-              all,
-              Plot.pointer({
-                x: 'date',
-                y: (point: RentPoint) => point.share * 100,
-                title: (point: RentPoint) =>
-                  `${point.year}${point.estimate ? ' (estimativa)' : ''}\n${rentGroupLabels[point.group]}\n${pct(point.share)} do salário médio`,
-              }),
-            ),
-          ]),
+      Plot.tip(
+        all,
+        Plot.pointer({
+          x: 'date',
+          y: (point: RentPoint) => point.share * 100,
+          title: (point: RentPoint) =>
+            `${point.year}${point.estimate ? ' (estimativa)' : ''}\n${rentGroupLabels[point.group]}\n${formatRate(point.share, 0)} do salário médio`,
+        }),
+      ),
     ],
   }
-}
-
-export function createRentSharesChart(stock: readonly RentShareRow[], newLease: readonly RentShareRow[], size: ChartSize) {
-  return createPlotChart(createRentSharesPlotOptions(stock, newLease, size))
 }

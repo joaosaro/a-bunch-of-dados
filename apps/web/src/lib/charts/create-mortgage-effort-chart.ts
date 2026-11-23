@@ -2,8 +2,7 @@ import * as Plot from '@observablehq/plot'
 
 import type { EffortYear } from '@/lib/housing/effort'
 
-import { createPlotChart } from './create-chart'
-import { formatNumber } from './format'
+import { formatNumber, formatPct } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -11,8 +10,8 @@ export type MortgageMode = 'share' | 'rate'
 
 type Point = { year: number; date: Date; value: number; estimate: boolean }
 
-const pct = (value: number) => `${formatNumber(value, { maximumFractionDigits: 0 })}%`
-const rate = (value: number) => `${formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+const pct = (value: number) => formatPct(value, 0)
+const rate = (value: number) => formatPct(value)
 
 /** Prestação em % do salário médio (ou a taxa de juro), só nos anos com juros dos 12 meses. */
 export function prepareMortgageEffort(series: readonly EffortYear[], mode: MortgageMode): Point[] {
@@ -33,7 +32,7 @@ export function createMortgageEffortPlotOptions(
   alternative: readonly EffortYear[],
   splitYear: number,
   mode: MortgageMode,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const narrow = width < 560
   const points = prepareMortgageEffort(series, mode)
@@ -99,32 +98,30 @@ export function createMortgageEffortPlotOptions(
     )
   }
 
-  if (!compact) {
-    marks.push(
-      Plot.tip(
-        points,
-        Plot.pointerX({
-          x: 'date',
-          y: 'value',
-          title: (point: Point) => {
-            const row = series.find((datum) => datum.year === point.year)
-            const other = alternative.find((datum) => datum.year === point.year)
-            return [
-              `${point.year}${point.estimate ? ' (estimativa)' : ''}`,
-              ...(point.year < splitYear && other?.paymentShareOfMean != null ? [`Escrituras (estimativa): ${pct(other.paymentShareOfMean * 100)}`] : []),
-              `Taxa de juro: ${rate(row?.rate ?? 0)}`,
-              `Prestação: ${formatNumber(row?.payment ?? 0, { maximumFractionDigits: 0 })} € por mês`,
-              `= ${pct((row?.paymentShareOfMean ?? 0) * 100)} do salário médio`,
-            ].join('\n')
-          },
-        }),
-      ),
-    )
-  }
+  marks.push(
+    Plot.tip(
+      points,
+      Plot.pointerX({
+        x: 'date',
+        y: 'value',
+        title: (point: Point) => {
+          const row = series.find((datum) => datum.year === point.year)
+          const other = alternative.find((datum) => datum.year === point.year)
+          return [
+            `${point.year}${point.estimate ? ' (estimativa)' : ''}`,
+            ...(point.year < splitYear && other?.paymentShareOfMean != null ? [`Escrituras (estimativa): ${pct(other.paymentShareOfMean * 100)}`] : []),
+            `Taxa de juro: ${rate(row?.rate ?? 0)}`,
+            `Prestação: ${formatNumber(row?.payment ?? 0, { maximumFractionDigits: 0 })} € por mês`,
+            `= ${pct((row?.paymentShareOfMean ?? 0) * 100)} do salário médio`,
+          ].join('\n')
+        },
+      }),
+    ),
+  )
 
   return {
     width,
-    height: compact ? 260 : narrow ? 320 : 380,
+    height: narrow ? 320 : 380,
     ...chartMargins(width),
     marginRight: narrow ? 20 : 32,
     x: { label: null, ticks: narrow ? 5 : 10, tickFormat: (value: Date) => String(value.getUTCFullYear()) },
@@ -136,15 +133,4 @@ export function createMortgageEffortPlotOptions(
     },
     marks,
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createMortgageEffortChart(
-  series: readonly EffortYear[],
-  alternative: readonly EffortYear[],
-  splitYear: number,
-  mode: MortgageMode,
-  size: ChartSize,
-) {
-  return createPlotChart(createMortgageEffortPlotOptions(series, alternative, splitYear, mode, size))
 }

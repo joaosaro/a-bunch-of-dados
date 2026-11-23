@@ -14,13 +14,6 @@
   width: 100%;
 }
 
-.empty {
-  color: var(--chart-muted, #68707a);
-  margin: 0;
-  padding: 36px 18px;
-  text-align: center;
-}
-
 .srOnly {
   border: 0;
   clip: rect(0, 0, 0, 0);

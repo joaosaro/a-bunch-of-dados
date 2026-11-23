@@ -1,9 +1,8 @@
 import * as Plot from '@observablehq/plot'
 import { max } from 'd3'
 
-import { createPlotChart } from './create-chart'
-import { formatCurrency } from './format'
-import { chartColors, chartMargins } from './theme'
+import { formatCurrency } from '../format'
+import { chartBlue, chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
 export type WageDatum = {
@@ -39,7 +38,7 @@ const measures: ReadonlyArray<{
   { label: 'Ganho médio', nominalKey: 'mean', realKey: 'meanReal', shortLabel: 'Média' },
 ]
 
-const measureColors = [chartColors.muted, chartColors.comparison, '#466eb6']
+const measureColors = [chartColors.muted, chartColors.comparison, chartBlue]
 
 const contextBand = [{ start: 2010.5, end: 2014.5, label: 'Troika' }]
 const contextLines = [
@@ -69,7 +68,7 @@ export function createWageTrendsPlotOptions(
   data: readonly WageDatum[],
   basis: WageBasis,
   frequency: WageFrequency,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const chartData = prepareWageTrends(data, basis, frequency).filter((datum) => datum.year >= 2002)
   const referenceData = chartData.filter((datum) => datum.measure === 'Salário mínimo')
@@ -131,7 +130,7 @@ export function createWageTrendsPlotOptions(
       x: 'year',
       y: 'value',
       fill: chartColors.muted,
-      r: compact ? 2 : 2.5,
+      r: 2.5,
       title: (datum) => `${datum.measure}, ${datum.year}: ${formatCurrency(datum.value)}`,
     }),
     Plot.lineY(earningsData, {
@@ -145,47 +144,45 @@ export function createWageTrendsPlotOptions(
       x: 'year',
       y: 'value',
       fill: 'measure',
-      r: compact ? 2.5 : 3.5,
+      r: 3.5,
       title: (datum) => `${datum.measure}, ${datum.year}: ${formatCurrency(datum.value)}`,
     }),
   ]
 
-  if (!compact) {
-    marks.push(
-      Plot.text(latestEarnings, {
+  marks.push(
+    Plot.text(latestEarnings, {
+      x: 'year',
+      y: 'value',
+      text: 'shortLabel',
+      dx: 9,
+      fill: 'measure',
+      fontWeight: 700,
+      textAnchor: 'start',
+    }),
+    Plot.text(latestReference, {
+      x: 'year',
+      y: 'value',
+      text: 'shortLabel',
+      dx: 9,
+      fill: chartColors.muted,
+      fontWeight: 700,
+      textAnchor: 'start',
+    }),
+    Plot.tip(
+      chartData,
+      Plot.pointerX({
         x: 'year',
         y: 'value',
-        text: 'shortLabel',
-        dx: 9,
         fill: 'measure',
-        fontWeight: 700,
-        textAnchor: 'start',
+        title: (datum) =>
+          `${datum.measure}\n${datum.year}\n${formatCurrency(datum.value, 'EUR', { maximumFractionDigits: 1 })}`,
       }),
-      Plot.text(latestReference, {
-        x: 'year',
-        y: 'value',
-        text: 'shortLabel',
-        dx: 9,
-        fill: chartColors.muted,
-        fontWeight: 700,
-        textAnchor: 'start',
-      }),
-      Plot.tip(
-        chartData,
-        Plot.pointerX({
-          x: 'year',
-          y: 'value',
-          fill: 'measure',
-          title: (datum) =>
-            `${datum.measure}\n${datum.year}\n${formatCurrency(datum.value, 'EUR', { maximumFractionDigits: 1 })}`,
-        }),
-      ),
-    )
-  }
+    ),
+  )
 
   return {
     width,
-    height: compact ? 250 : narrow ? 360 : 430,
+    height: narrow ? 360 : 430,
     ...margins,
     marginLeft: narrow ? 62 : 72,
     marginRight: narrow ? 66 : 100,
@@ -216,14 +213,4 @@ export function createWageTrendsPlotOptions(
     },
     marks,
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createWageTrendsChart(
-  data: readonly WageDatum[],
-  basis: WageBasis,
-  frequency: WageFrequency,
-  options: ChartSize,
-) {
-  return createPlotChart(createWageTrendsPlotOptions(data, basis, frequency, options))
 }

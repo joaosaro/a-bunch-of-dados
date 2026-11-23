@@ -10,7 +10,7 @@ import { coicopWeights } from './basket-data'
 
 export function ClassTrendsChart() {
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createBasketTrendsPlotOptions(coicopWeights, { width, compact }),
+    ({ width }: { width: number }) => createBasketTrendsPlotOptions(coicopWeights, { width }),
     [],
   )
 

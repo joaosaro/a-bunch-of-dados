@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import type { LongPriceIndexDatum, MedianSaleDatum, TransactionsYearDatum } from '@/lib/housing/types'
 
-import { spreadLabelPositions } from './housing-theme'
+import { spreadLabelPositions } from './labels'
 import { findLongIndexHighlights, prepareLongPriceIndex } from './create-long-price-index-chart'
 import { prepareSalesDumbbell } from './create-sales-dumbbell-chart'
 import { completeYears, prepareTransactionSegments } from './create-transactions-chart'

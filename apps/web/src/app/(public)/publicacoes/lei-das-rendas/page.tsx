@@ -1,12 +1,12 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
+import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { TabNote } from '@/components/article/TabNote'
-import { formatCountWord, formatNumber, formatOrdinalWord } from '@/lib/charts/format'
+import { formatNumber, formatCountWord, formatOrdinalWord, formatInteger, formatList } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
 
-import { GuessQuiz } from '../casa-em-anos-de-salario/GuessQuiz'
-import { HeroCounter } from '../preco-das-casas/HeroCounter'
+import { GuessQuiz } from '@/components/article/GuessQuiz'
+import { HeroCounter } from '@/components/article/HeroCounter'
 import {
   changedAgain79,
   changersOf,
@@ -37,11 +37,9 @@ import { RuleSwingChart } from './RuleSwingChart'
 import { TransitionDeadlineChart } from './TransitionDeadlineChart'
 import styles from '../../page.module.css'
 
-const integer = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
 const pct = (value: number) => `${formatNumber(Math.abs(value), { maximumFractionDigits: 0 })}%`
 const words = (value: number, capitalize = false) => formatCountWord(value, { capitalize })
 const fwords = (value: number, capitalize = false) => formatCountWord(value, { feminine: true, capitalize })
-const joinPt = (items: readonly string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`)
 const articleNumber = (article: string) => article.replace('Artigo ', '')
 
 export const metadata = articleMetadata(rentLawPost)
@@ -58,22 +56,19 @@ export default function LeiDasRendasPage() {
   const fromCostaYears = survival.changed - first2014
   const cristasVersions = churn.of(cristas)
   const kept = mechanismStatus['em vigor']
-  const mostChangedNames = joinPt(mostChangedArticles.map((row) => `o ${articleNumber(row.article)}`))
-  const mostChangedTimes = joinPt(mostChangedArticles.map((row) => fwords(row.changes)))
+  const mostChangedNames = formatList(mostChangedArticles.map((row) => `o ${articleNumber(row.article)}`))
+  const mostChangedTimes = formatList(mostChangedArticles.map((row) => fwords(row.changes)))
   const recent = churn.recent
   const plateau = rentFigures.plateau
   const emptyRecent =
-    recent.emptyYears.length === 1 ? `só ${recent.emptyYears[0]} ficou sem nenhum` : `${joinPt(recent.emptyYears.map(String))} ficaram sem nenhum`
+    recent.emptyYears.length === 1 ? `só ${recent.emptyYears[0]} ficou sem nenhum` : `${formatList(recent.emptyYears.map(String))} ficaram sem nenhum`
 
   return (
     <>
-      <figure className={styles.articlePhoto}>
-        <Image alt={rentLawPost.image.alt} height={727} priority src={rentLawPost.image.src} width={1600} />
-        <figcaption>
-          Ilustração: os {survival.total} artigos que a Lei Cristas escreveu em 2012. Os que continuam iguais ou quase estão a
-          verde-azulado; os outros foram reescritos ou revogados depois.
-        </figcaption>
-      </figure>
+      <ArticlePhoto alt={rentLawPost.image.alt} height={727} src={rentLawPost.image.src} width={1600}>
+        Ilustração: os {survival.total} artigos que a Lei Cristas escreveu em 2012. Os que continuam iguais ou quase estão a
+        verde-azulado; os outros foram reescritos ou revogados depois.
+      </ArticlePhoto>
 
       <HeroCounter
         fractionDigits={0}
@@ -113,7 +108,7 @@ export default function LeiDasRendasPage() {
           , de 2024, segundo o qual muitos dos preceitos da Lei Cristas foram revogados «ao longo dos Governos socialistas».
         </p>
         <p>
-          Revogados, quantos? Poucos: dos {integer(survival.total)} artigos que a Lei Cristas escreveu, só{' '}
+          Revogados, quantos? Poucos: dos {formatInteger(survival.total)} artigos que a Lei Cristas escreveu, só{' '}
           {words(survival.byStatus.revogado)} foram revogados, todos em 2023. Mas uma lei também muda sem revogar artigos.
           Fomos buscar todas as versões de cada artigo da lei das rendas no Código Civil, no Regime do Arrendamento Urbano de
           1990 (RAU) e no Novo Regime do Arrendamento Urbano de 2006 (NRAU), do Código Civil de 1966 à proposta que o Governo
@@ -141,9 +136,9 @@ export default function LeiDasRendasPage() {
 
         <h2 className={styles.sectionHeading} id="sobrou">1. O que sobrou da Lei Cristas?</h2>
         <p>
-          A Lei n.º 31/2012 deu texto novo a {integer(survival.total)} artigos do Código Civil e do Novo Regime do Arrendamento
-          Urbano (NRAU): reescreveu uns e acrescentou outros, como os {integer(evictionArticles)} do novo procedimento de
-          despejo. E revogou {integer(revocations.total)}. Medida pelo número de artigos que mexeu, foi a{' '}
+          A Lei n.º 31/2012 deu texto novo a {formatInteger(survival.total)} artigos do Código Civil e do Novo Regime do Arrendamento
+          Urbano (NRAU): reescreveu uns e acrescentou outros, como os {formatInteger(evictionArticles)} do novo procedimento de
+          despejo. E revogou {formatInteger(revocations.total)}. Medida pelo número de artigos que mexeu, foi a{' '}
           {formatOrdinalWord(churn.cristasRank, { feminine: true })} maior revisão do regime desde {churn.from}, só atrás das
           duas leis que o reescreveram de raiz. Catorze anos depois, quanto desse texto ainda está em vigor?
         </p>
@@ -165,15 +160,15 @@ export default function LeiDasRendasPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Quase metade. E quem mexeu no resto? Alguma lei voltou a mudar {integer(survival.changed)} dos{' '}
-          {integer(survival.total)} artigos. Em {integer(first2014)} deles, a primeira lei a fazê-lo não veio de um governo
+          Quase metade. E quem mexeu no resto? Alguma lei voltou a mudar {formatInteger(survival.changed)} dos{' '}
+          {formatInteger(survival.total)} artigos. Em {formatInteger(first2014)} deles, a primeira lei a fazê-lo não veio de um governo
           PS: foi a Lei n.º 79/2014, proposta pelo mesmo Governo PSD/CDS que fizera a Lei Cristas e publicada em dezembro de
-          2014. {words(changedAgain79.again, true)} desses {integer(changedAgain79.first)} voltaram a ser mudados depois, por
+          2014. {words(changedAgain79.again, true)} desses {formatInteger(changedAgain79.first)} voltaram a ser mudados depois, por
           leis de {recentChurnYears.from} a {recentChurnYears.to}, entre eles os {words(mostChangedArticles.length)} artigos
-          das rendas antigas que mais mudaram desde 2012, {mostChangedNames} do NRAU. Nos outros {integer(fromCostaYears)}, a
+          das rendas antigas que mais mudaram desde 2012, {mostChangedNames} do NRAU. Nos outros {formatInteger(fromCostaYears)}, a
           primeira foi uma lei dos anos dos governos de António Costa. O Mais Habitação (Lei n.º 56/2023) foi a primeira em{' '}
-          {integer(first2023)}, quase todos do procedimento de despejo; a Lei n.º 13/2019 em {integer(first2019)}; e a Lei n.º
-          43/2017 em {integer(first2017)}.
+          {formatInteger(first2023)}, quase todos do procedimento de despejo; a Lei n.º 13/2019 em {formatInteger(first2019)}; e a Lei n.º
+          43/2017 em {formatInteger(first2017)}.
         </p>
         <p>
           Ficaram de pé algumas peças importantes: a regra de que o inquilino só trava um despejo pagando o que deve uma vez em
@@ -181,7 +176,7 @@ export default function LeiDasRendasPage() {
           tribunal, no Balcão Nacional do Arrendamento, também continua, embora o Mais Habitação tenha reescrito boa parte dele
           em 2023 e revogado {words(survival.byStatus.revogado)} dos seus artigos: desde então, o processo vai a tribunal logo que
           surja uma questão que um juiz tenha de decidir. E ficou o que a Lei Cristas apagou: nenhum
-          dos {integer(revocations.stillRevoked)} artigos do regime de 2006 para atualizar as rendas antigas, que ela revogou,
+          dos {formatInteger(revocations.stillRevoked)} artigos do regime de 2006 para atualizar as rendas antigas, que ela revogou,
           voltou.
         </p>
         <p>
@@ -191,7 +186,7 @@ export default function LeiDasRendasPage() {
 
         <h2 className={styles.sectionHeading} id="caiu">2. O que caiu, regra a regra</h2>
         <p>
-          Escolhemos as {integer(mechanisms.length)} regras da Lei Cristas que, a nosso ver, mais mudam a vida de quem arrenda
+          Escolhemos as {formatInteger(mechanisms.length)} regras da Lei Cristas que, a nosso ver, mais mudam a vida de quem arrenda
           e de quem põe uma casa a arrendar. {fwords(kept, true)} estão como em 2012. {fwords(mechanismStatus.revertido, true)}{' '}
           caíram e {fwords(mechanismStatus['revertido em parte'])} caíram em parte. Antes de veres as regras, pensa na Sónia: com
           a Lei Cristas, que regras mudavam para ela e para a D. Amélia?
@@ -226,9 +221,9 @@ export default function LeiDasRendasPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Nunca. No caso dela, a Lei n.º 43/2017 alargou o período para 8 anos, quando faltavam {integer(months2017)} meses
-          para os 5 acabarem. A Lei do Orçamento para 2020 alargou-o para 10 anos, quando faltavam {integer(months2020)} meses
-          para os 8 acabarem. O Orçamento para 2022 suspendeu a contagem quando faltavam {integer(months2022)} meses para o fim
+          Nunca. No caso dela, a Lei n.º 43/2017 alargou o período para 8 anos, quando faltavam {formatInteger(months2017)} meses
+          para os 5 acabarem. A Lei do Orçamento para 2020 alargou-o para 10 anos, quando faltavam {formatInteger(months2020)} meses
+          para os 8 acabarem. O Orçamento para 2022 suspendeu a contagem quando faltavam {formatInteger(months2022)} meses para o fim
           dos 10. E o Mais Habitação, em outubro de 2023, decidiu que estes contratos não transitam. Para inquilinos com 65 anos
           ou mais, a Lei Cristas já só permitia a passagem com acordo; em 2023, a renda deles passou também a só subir com o
           coeficiente anual de atualização das rendas.
@@ -275,15 +270,15 @@ export default function LeiDasRendasPage() {
         <p>
           A linha mede a renda das casas já arrendadas, contratos antigos incluídos, comparada com os outros preços. Começa em{' '}
           {realRentFrom}: antes, o índice tem outra base, cuja cobertura o INE não documenta, e deixámos esses anos de fora. Depois do
-          congelamento de 1974, a queda é clara: de {integer(at(realRentFrom).realRent)} em {realRentFrom} para{' '}
-          {integer(trough.realRent)} em {trough.year}.
+          congelamento de 1974, a queda é clara: de {formatInteger(at(realRentFrom).realRent)} em {realRentFrom} para{' '}
+          {formatInteger(trough.realRent)} em {trough.year}.
         </p>
         <p>
           No tempo da Lei n.º 46/85 e do RAU, as rendas recuperaram até meados dos anos 90. Depois ficaram quase paradas,
-          entre {integer(plateau.min.realRent)} e {integer(plateau.max.realRent)} de {plateau.from} a {plateau.to}; com o NRAU, de{' '}
-          {integer(at(2006).realRent)} em 2006 para {integer(at(2011).realRent)} em 2011. Com a Lei Cristas em vigor, subiram{' '}
+          entre {formatInteger(plateau.min.realRent)} e {formatInteger(plateau.max.realRent)} de {plateau.from} a {plateau.to}; com o NRAU, de{' '}
+          {formatInteger(at(2006).realRent)} em 2006 para {formatInteger(at(2011).realRent)} em 2011. Com a Lei Cristas em vigor, subiram{' '}
           {pct(cristasRise)} entre 2012 e 2019. O índice não mostra se foi por causa das
-          leis. Em {last.year} estavam em {integer(last.realRent)}, abaixo do nível de {realRentFrom}. Quem procura casa hoje
+          leis. Em {last.year} estavam em {formatInteger(last.realRent)}, abaixo do nível de {realRentFrom}. Quem procura casa hoje
           enfrenta outra realidade, a das rendas dos contratos novos, que já mostrámos{' '}
           <Link href="/publicacoes/casa-em-anos-de-salario">noutro artigo</Link>.
         </p>
@@ -295,7 +290,7 @@ export default function LeiDasRendasPage() {
       <div className={styles.articleBody}>
         <p>
           O RAU, em 1990, e o NRAU, em 2006, reescreveram o regime de raiz. A Lei Cristas, com{' '}
-          {integer(cristasVersions.total)} versões de artigos, foi a maior revisão desde então. Mas o gráfico mostra outra
+          {formatInteger(cristasVersions.total)} versões de artigos, foi a maior revisão desde então. Mas o gráfico mostra outra
           coisa: entre as leis grandes há uma chuva de mudanças pequenas, {words(recent.total)} diplomas entre{' '}
           {recentChurnYears.from} e {recentChurnYears.to} ({words(recent.rectifications)} deles retificações), e {emptyRecent}.
         </p>
@@ -316,8 +311,8 @@ export default function LeiDasRendasPage() {
           artigos. Está agora em discussão na especialidade, artigo a artigo, e ainda pode mudar. Nada disto está em vigor.
         </p>
         <p>
-          Das {integer(reverted.length)} regras da Lei Cristas que caíram, no todo ou em parte, a proposta volta a mexer em{' '}
-          {integer(revertedTouched.length)}. Repõe a mora de 2 meses, as renovações sem mínimo e a recusa da renovação sem a
+          Das {formatInteger(reverted.length)} regras da Lei Cristas que caíram, no todo ou em parte, a proposta volta a mexer em{' '}
+          {formatInteger(revertedTouched.length)}. Repõe a mora de 2 meses, as renovações sem mínimo e a recusa da renovação sem a
           regra dos 3 anos. Encurta de 5 para 3 anos o aviso com que o senhorio pode pôr fim, sem motivo, a um contrato sem
           prazo. E propõe acabar com os limites à caução e com o limite de 2% à renda inicial, duas regras posteriores à Lei
           Cristas. Hoje, esse limite só vale para casas que tiveram contratos assinados entre outubro de 2018 e outubro de 2023.
@@ -356,19 +351,19 @@ export default function LeiDasRendasPage() {
           <h2 id="summary-title">Em resumo</h2>
           <ul>
             <li>
-              Dos {integer(survival.total)} artigos que a Lei Cristas escreveu em 2012, {integer(survival.surviving)} mantêm 90%
-              ou mais do texto. Alguma lei voltou a mudar {integer(survival.changed)} dos {integer(survival.total)}: em {integer(first2014)}, a primeira
-              foi uma lei do mesmo Governo PSD/CDS, em 2014; em {integer(fromCostaYears)}, leis dos anos dos governos de António
+              Dos {formatInteger(survival.total)} artigos que a Lei Cristas escreveu em 2012, {formatInteger(survival.surviving)} mantêm 90%
+              ou mais do texto. Alguma lei voltou a mudar {formatInteger(survival.changed)} dos {formatInteger(survival.total)}: em {formatInteger(first2014)}, a primeira
+              foi uma lei do mesmo Governo PSD/CDS, em 2014; em {formatInteger(fromCostaYears)}, leis dos anos dos governos de António
               Costa.
             </li>
             <li>
-              Ficou o procedimento especial de despejo e caíram, no todo ou em parte, {integer(reverted.length)} das{' '}
-              {integer(mechanisms.length)} regras que escolhemos como as que mais pesam: o fim do prazo mínimo, as renovações sem mínimo, a mora de
+              Ficou o procedimento especial de despejo e caíram, no todo ou em parte, {formatInteger(reverted.length)} das{' '}
+              {formatInteger(mechanisms.length)} regras que escolhemos como as que mais pesam: o fim do prazo mínimo, as renovações sem mínimo, a mora de
               dois meses e a passagem das rendas antigas ao regime novo, adiada {fwords(deadlineSteps.postponed)} vezes e abandonada em 2023.
             </li>
             <li>
-              A proposta do Governo que está no Parlamento volta a mexer em {integer(revertedTouched.length)} dessas{' '}
-              {integer(reverted.length)} regras. Não está em vigor e ainda pode mudar.
+              A proposta do Governo que está no Parlamento volta a mexer em {formatInteger(revertedTouched.length)} dessas{' '}
+              {formatInteger(reverted.length)} regras. Não está em vigor e ainda pode mudar.
             </li>
           </ul>
         </section>

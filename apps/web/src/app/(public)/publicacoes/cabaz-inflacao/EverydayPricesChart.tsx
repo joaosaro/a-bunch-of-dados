@@ -9,7 +9,7 @@ import { createEverydayPricesPlotOptions, signedRate } from '@/lib/charts/create
 
 import { everydayItems } from './price-examples'
 import { productIndices } from './everyday-prices-data'
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import styles from '../../page.module.css'
 
 type StartYear = '2015' | '2020' | '2022' | '2024'
@@ -30,7 +30,7 @@ export function EverydayPricesChart() {
   const rows = useMemo(() => everydayChanges(productIndices, everydayItems, from, endYear), [from])
   const total = annualChange(productIndices, '00', from, endYear) ?? 0
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) => createEverydayPricesPlotOptions(rows, total, { width, compact }),
+    ({ width }: { width: number }) => createEverydayPricesPlotOptions(rows, total, { width }),
     [rows, total],
   )
   const top = rows[0]

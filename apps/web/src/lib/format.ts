@@ -72,3 +72,27 @@ export function formatDate(
 ) {
   return new Intl.DateTimeFormat(locale, { timeZone: 'UTC', ...options }).format(new Date(value))
 }
+
+/** Número inteiro, arredondado: «1 191». */
+export const formatInteger = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
+
+/** Número com casas decimais fixas: «22,5», «3,0». */
+export const formatDecimal = (value: number, digits = 1) =>
+  formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits })
+
+/** Valor que já está em %: «4,8%». */
+export const formatPct = (value: number, digits = 1) => `${formatDecimal(value, digits)}%`
+
+/** Fração em %: 0,048 → «4,8%». */
+export const formatRate = (value: number, digits = 1) => formatPct(value * 100, digits)
+
+/** Peso em % a partir de ‰: «22,5%». */
+export const formatShare = (permille: number, digits = 1) => formatPct(permille / 10, digits)
+
+/** Diferença entre duas percentagens, em pontos percentuais e com sinal: «+2,4 p.p.» ou «−4,2 p.p.». */
+export const formatPointChange = (points: number, digits = 1) =>
+  `${points > 0 ? '+' : points < 0 ? '−' : ''}${formatDecimal(Math.abs(points), digits)} p.p.`
+
+/** Lista em PT-PT: «a, b e c». */
+export const formatList = (items: readonly string[]) =>
+  items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`

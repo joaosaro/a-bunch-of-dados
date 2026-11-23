@@ -4,10 +4,8 @@ import { max } from 'd3'
 import { findMedianSale, formatQuarter, relativeChange } from '@/lib/housing/series'
 import { housingPlaces, type HousingPlace, type MedianSaleDatum } from '@/lib/housing/types'
 
-import { createPlotChart } from './create-chart'
-import { formatCurrency, formatNumber } from './format'
-import { placeColors } from './housing-theme'
-import { chartColors, chartMargins } from './theme'
+import { formatCurrency, formatNumber } from '../format'
+import { chartColors, chartMargins, placeColors } from './theme'
 import type { ChartSize } from './types'
 
 const formatChange = (value: number) => `+${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`
@@ -121,15 +119,4 @@ export function createSalesDumbbellPlotOptions(
       }),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createSalesDumbbellChart(
-  data: readonly MedianSaleDatum[],
-  basis: SalesBasis,
-  fromQuarter: string,
-  toQuarter: string,
-  size: ChartSize,
-) {
-  return createPlotChart(createSalesDumbbellPlotOptions(data, basis, fromQuarter, toQuarter, size))
 }

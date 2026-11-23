@@ -8,7 +8,7 @@ import { createCityPricesPlotOptions } from '@/lib/charts/create-city-prices-cha
 import type { PriceMode } from '@/lib/housing/series'
 
 import { bankValuations } from './housing-data'
-import { ModeToggle } from './ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 
 const modeOptions: ReadonlyArray<{ label: string; value: PriceMode }> = [
   { label: '€/m²', value: 'nominal' },
@@ -31,8 +31,8 @@ const descriptions: Record<PriceMode, string> = {
 export function CityPricesChart() {
   const [mode, setMode] = useState<PriceMode>('nominal')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createCityPricesPlotOptions(bankValuations, mode, { width, compact }),
+    ({ width }: { width: number }) =>
+      createCityPricesPlotOptions(bankValuations, mode, { width }),
     [mode],
   )
 

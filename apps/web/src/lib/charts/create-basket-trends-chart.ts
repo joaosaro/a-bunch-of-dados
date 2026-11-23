@@ -4,8 +4,7 @@ import { max } from 'd3'
 import { availableYears } from '@/lib/cabaz/basket'
 import { coicopCodes, coicopShortNames, type ClassWeight } from '@/lib/cabaz/types'
 
-import { formatPct } from './basket-theme'
-import { createPlotChart } from './create-chart'
+import { formatPct } from '../format'
 import { chartColors } from './theme'
 import type { ChartSize } from './types'
 
@@ -134,9 +133,4 @@ export function createBasketTrendsPlotOptions(data: readonly ClassWeight[], { wi
       ),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createBasketTrendsChart(data: readonly ClassWeight[], size: ChartSize) {
-  return createPlotChart(createBasketTrendsPlotOptions(data, size))
 }

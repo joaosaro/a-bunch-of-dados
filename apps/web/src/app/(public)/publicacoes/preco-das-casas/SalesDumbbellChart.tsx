@@ -8,7 +8,7 @@ import { createSalesDumbbellPlotOptions, type SalesBasis } from '@/lib/charts/cr
 
 import { salesFromQuarter, salesToQuarter } from './article-data'
 import { medianSales } from './housing-data'
-import { ModeToggle } from './ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 
 const basisOptions: ReadonlyArray<{ label: string; value: SalesBasis }> = [
   { label: 'Euros correntes', value: 'nominal' },
@@ -18,8 +18,8 @@ const basisOptions: ReadonlyArray<{ label: string; value: SalesBasis }> = [
 export function SalesDumbbellChart() {
   const [basis, setBasis] = useState<SalesBasis>('nominal')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createSalesDumbbellPlotOptions(medianSales, basis, salesFromQuarter, salesToQuarter, { width, compact }),
+    ({ width }: { width: number }) =>
+      createSalesDumbbellPlotOptions(medianSales, basis, salesFromQuarter, salesToQuarter, { width }),
     [basis],
   )
 

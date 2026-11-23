@@ -5,11 +5,11 @@ import { useCallback, useId, useMemo, useState } from 'react'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { basketInflation, setShare, sharesFromWeights } from '@/lib/cabaz/basket'
 import { createBasketDonutPlotOptions } from '@/lib/charts/create-basket-donut-chart'
-import { formatCurrency, formatNumber } from '@/lib/charts/format'
+import { formatCurrency, formatNumber } from '@/lib/format'
 import { ecoicopCodes, ecoicopExamples, ecoicopShortNames } from '@/lib/cabaz/types'
 
 import { averageSpending2025, keyFigures, priceChanges } from './article-data'
-import { ModeToggle } from '../preco-das-casas/ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 import styles from '../../page.module.css'
 
 type Period = 'lastYear' | 'sinceFifteen'
@@ -57,8 +57,8 @@ export function PersonalInflationCalculator() {
     [changes, shares],
   )
   const options = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createBasketDonutPlotOptions(slices, { width, compact }, {
+    ({ width }: { width: number }) =>
+      createBasketDonutPlotOptions(slices, { width }, {
         active,
         budget,
         centre: { label: 'A tua inflação', value: pct(mine), note: `cabaz médio: ${pct(average)}` },

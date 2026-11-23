@@ -37,7 +37,7 @@ test('builds plot options without mutating the source data', () => {
   const options = createPercentileRatioPlotOptions(
     [{ label: 'A', color: 'red', data }],
     [{ series: 'A', year: 2004, label: 'Nota' }],
-    { width: 720, compact: false },
+    { width: 720 },
   )
 
   assert.equal(JSON.stringify(data), before)

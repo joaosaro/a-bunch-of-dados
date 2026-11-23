@@ -5,7 +5,6 @@ import styles from './ChartContainer.module.css'
 type ChartContainerProps = {
   children: ReactNode
   caption?: ReactNode
-  compact?: boolean
   controls?: ReactNode
   description?: string
   title?: string
@@ -14,15 +13,12 @@ type ChartContainerProps = {
 export function ChartContainer({
   children,
   caption,
-  compact = false,
   controls,
   description,
   title,
 }: ChartContainerProps) {
-  const className = compact ? `${styles.frame} ${styles.compact}` : styles.frame
-
   return (
-    <figure className={className}>
+    <figure className={styles.frame}>
       {title ? (
         <header className={styles.heading}>
           <h2>{title}</h2>

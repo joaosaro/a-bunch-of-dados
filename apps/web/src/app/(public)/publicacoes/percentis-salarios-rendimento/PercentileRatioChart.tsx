@@ -28,8 +28,8 @@ const years = [...new Set(rows.flatMap(({ values }) => [...values.keys()]))].sor
 
 export function PercentileRatioChart() {
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createPercentileRatioPlotOptions(series, annotations, { width, compact }),
+    ({ width }: { width: number }) =>
+      createPercentileRatioPlotOptions(series, annotations, { width }),
     [],
   )
   const ariaDescription = rows

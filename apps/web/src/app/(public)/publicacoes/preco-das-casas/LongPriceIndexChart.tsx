@@ -7,7 +7,7 @@ import { PlotChart } from '@/components/charts/PlotChart'
 import { createLongPriceIndexPlotOptions, type LongIndexBasis } from '@/lib/charts/create-long-price-index-chart'
 
 import { longPriceIndex } from './housing-data'
-import { ModeToggle } from './ModeToggle'
+import { ModeToggle } from '@/components/article/ModeToggle'
 
 const basisOptions: ReadonlyArray<{ label: string; value: LongIndexBasis }> = [
   { label: 'Sem inflação (real)', value: 'real' },
@@ -17,8 +17,8 @@ const basisOptions: ReadonlyArray<{ label: string; value: LongIndexBasis }> = [
 export function LongPriceIndexChart() {
   const [basis, setBasis] = useState<LongIndexBasis>('real')
   const chartOptions = useCallback(
-    ({ width, compact }: { width: number; compact: boolean }) =>
-      createLongPriceIndexPlotOptions(longPriceIndex, basis, { width, compact }),
+    ({ width }: { width: number }) =>
+      createLongPriceIndexPlotOptions(longPriceIndex, basis, { width }),
     [basis],
   )
   const isReal = basis === 'real'

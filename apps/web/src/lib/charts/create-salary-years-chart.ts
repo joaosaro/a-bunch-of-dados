@@ -2,8 +2,7 @@ import * as Plot from '@observablehq/plot'
 
 import type { EffortYear } from '@/lib/housing/effort'
 
-import { createPlotChart } from './create-chart'
-import { formatNumber } from './format'
+import { formatDecimal } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -12,7 +11,6 @@ export type SalaryYearsMode = 'mean' | 'median'
 type Point = { year: number; date: Date; value: number; estimate: boolean }
 type BandPoint = { date: Date; low: number; high: number }
 
-const years = (value: number) => formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const toDate = (year: number) => new Date(Date.UTC(year, 6, 1))
 
 const toPoints = (series: readonly EffortYear[], value: (row: EffortYear) => number | null): Point[] =>
@@ -43,7 +41,7 @@ export function createSalaryYearsPlotOptions(
   alternative: readonly EffortYear[],
   splitYear: number,
   mode: SalaryYearsMode,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const narrow = width < 560
   const { mean, alt, band, median } = prepareSalaryYears(series, alternative, splitYear)
@@ -65,7 +63,7 @@ export function createSalaryYearsPlotOptions(
   const firstMedian = median[0]
   // O último ano observado e a estimativa partilham uma etiqueta, por baixo, para não chocarem com a linha mediana.
   const endLabel = last
-    ? [{ ...(estimate[0] ?? last), text: `${last.year}: ${years(last.value)}${estimate[0] ? ` · ${estimate[0].year}: ≈${years(estimate[0].value)}*` : ''}` }]
+    ? [{ ...(estimate[0] ?? last), text: `${last.year}: ${formatDecimal(last.value)}${estimate[0] ? ` · ${estimate[0].year}: ≈${formatDecimal(estimate[0].value)}*` : ''}` }]
     : []
 
   const marks: Plot.Markish[] = [
@@ -95,7 +93,7 @@ export function createSalaryYearsPlotOptions(
     Plot.text([peak], {
       x: 'date',
       y: 'value',
-      text: (point: Point) => (narrow ? `Anúncios: ${years(point.value)}` : `${point.year}, preços anunciados: ${years(point.value)} anos`),
+      text: (point: Point) => (narrow ? `Anúncios: ${formatDecimal(point.value)}` : `${point.year}, preços anunciados: ${formatDecimal(point.value)} anos`),
       lineAnchor: 'bottom',
       textAnchor: 'start',
       dx: -4,
@@ -106,7 +104,7 @@ export function createSalaryYearsPlotOptions(
     Plot.text([altPeak], {
       x: 'date',
       y: 'value',
-      text: (point: Point) => (narrow ? `Escrituras: ≈${years(point.value)}` : `escrituras (estimativa): ≈${years(point.value)}`),
+      text: (point: Point) => (narrow ? `Escrituras: ≈${formatDecimal(point.value)}` : `escrituras (estimativa): ≈${formatDecimal(point.value)}`),
       lineAnchor: 'top',
       textAnchor: 'start',
       dx: -4,
@@ -114,7 +112,7 @@ export function createSalaryYearsPlotOptions(
       fill: chartColors.primary,
       fontWeight: 700,
     }),
-    Plot.text([trough], { x: 'date', y: 'value', text: (point: Point) => `${point.year}: ${years(point.value)}`, lineAnchor: 'top', dy: 10, fill: chartColors.text, fontWeight: 700 }),
+    Plot.text([trough], { x: 'date', y: 'value', text: (point: Point) => `${point.year}: ${formatDecimal(point.value)}`, lineAnchor: 'top', dy: 10, fill: chartColors.text, fontWeight: 700 }),
     Plot.text(endLabel, { x: 'date', y: 'value', text: 'text', lineAnchor: 'top', textAnchor: 'end', dy: 14, fill: chartColors.text, fontWeight: 700 }),
   ]
 
@@ -125,7 +123,7 @@ export function createSalaryYearsPlotOptions(
       Plot.text(lastMedian ? [lastMedian] : [], {
         x: 'date',
         y: 'value',
-        text: (point: Point) => `${point.year}: ${years(point.value)}`,
+        text: (point: Point) => `${point.year}: ${formatDecimal(point.value)}`,
         dy: -12,
         textAnchor: 'end',
         fill: chartColors.text,
@@ -144,46 +142,33 @@ export function createSalaryYearsPlotOptions(
     )
   }
 
-  if (!compact) {
-    marks.push(
-      Plot.tip(
-        mean,
-        Plot.pointerX({
-          x: 'date',
-          y: 'value',
-          title: (point: Point) => {
-            const altValue = alt.find((row) => row.year === point.year && row.year < splitYear)
-            const medianValue = median.find((row) => row.year === point.year)
-            return [
-              `${point.year}${point.estimate ? ' (estimativa)' : ''}`,
-              point.year < splitYear ? `Preços anunciados: ${years(point.value)} anos` : `Salário médio: ${years(point.value)} anos`,
-              ...(altValue ? [`Escrituras (estimativa): ${years(altValue.value)} anos`] : []),
-              ...(showMedian && medianValue ? [`Salário mediano: ${years(medianValue.value)} anos`] : []),
-            ].join('\n')
-          },
-        }),
-      ),
-    )
-  }
+  marks.push(
+    Plot.tip(
+      mean,
+      Plot.pointerX({
+        x: 'date',
+        y: 'value',
+        title: (point: Point) => {
+          const altValue = alt.find((row) => row.year === point.year && row.year < splitYear)
+          const medianValue = median.find((row) => row.year === point.year)
+          return [
+            `${point.year}${point.estimate ? ' (estimativa)' : ''}`,
+            point.year < splitYear ? `Preços anunciados: ${formatDecimal(point.value)} anos` : `Salário médio: ${formatDecimal(point.value)} anos`,
+            ...(altValue ? [`Escrituras (estimativa): ${formatDecimal(altValue.value)} anos`] : []),
+            ...(showMedian && medianValue ? [`Salário mediano: ${formatDecimal(medianValue.value)} anos`] : []),
+          ].join('\n')
+        },
+      }),
+    ),
+  )
 
   return {
     width,
-    height: compact ? 260 : narrow ? 340 : 420,
+    height: narrow ? 340 : 420,
     ...chartMargins(width),
     marginRight: narrow ? 20 : 32,
     x: { label: null, ticks: narrow ? 5 : 10, tickFormat: (value: Date) => String(value.getUTCFullYear()) },
     y: { domain: [0, yMax], label: 'Anos de salário bruto para pagar a casa', ticks: 6 },
     marks,
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createSalaryYearsChart(
-  series: readonly EffortYear[],
-  alternative: readonly EffortYear[],
-  splitYear: number,
-  mode: SalaryYearsMode,
-  size: ChartSize,
-) {
-  return createPlotChart(createSalaryYearsPlotOptions(series, alternative, splitYear, mode, size))
 }

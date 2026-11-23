@@ -1,10 +1,8 @@
-import Image from 'next/image'
-import Link from 'next/link'
-
-import { formatPointChange, formatShare as share } from '@/lib/charts/basket-theme'
+import { formatList, formatNumber, formatPct, formatPointChange, formatRate, formatShare as share } from '@/lib/format'
+import { ArticlePhoto } from '@/components/article/ArticlePhoto'
+import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { articleMetadata } from '@/lib/social/metadata'
-import { formatNumber } from '@/lib/charts/format'
 
 import {
   basketBudgets,
@@ -16,6 +14,7 @@ import {
   housingFigures,
   keyFigures,
   lastCoicopYear,
+  restaurantsQuiz,
 } from './article-data'
 import { subgroupChanges } from './basket-data'
 import { BasketWaffle } from './BasketWaffle'
@@ -24,21 +23,19 @@ import { ClassTrendsChart } from './ClassTrendsChart'
 import { EverydayPricesChart } from './EverydayPricesChart'
 import { PersonalInflationCalculator } from './PersonalInflationCalculator'
 import { RentCompare2021 } from './RentCompare2021'
-import { RestaurantsQuiz } from './RestaurantsQuiz'
 import { SubgroupChangesChart } from './SubgroupChangesChart'
 import { HousingComparisonChart, TenantsChart } from './HousingWeightCharts'
-import { HeroCounter } from '../preco-das-casas/HeroCounter'
+import { GuessQuiz } from '@/components/article/GuessQuiz'
+import { HeroCounter } from '@/components/article/HeroCounter'
 import styles from '../../page.module.css'
 
-const pct = (value: number) => `${formatNumber(value * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
-const pctOne = (value: number) => `${formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
 /** «ovos (+88,9%), batatas (+84,2%) e maçãs e peras (+63,9%)». */
 const listChanges = (rows: ReadonlyArray<{ label: string; change: number }>) => {
-  const parts = rows.map((row) => `${row.label.toLowerCase()} (${row.change > 0 ? '+' : ''}${pct(row.change)})`)
-  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} e ${parts.at(-1)}` : parts.join('')
+  const parts = rows.map((row) => `${row.label.toLowerCase()} (${row.change > 0 ? '+' : ''}${formatRate(row.change)})`)
+  return formatList(parts)
 }
 
-const relative = (from: number, to: number) => pct(Math.abs(to / from - 1))
+const relative = (from: number, to: number) => formatRate(Math.abs(to / from - 1))
 /** Diferença em p.p. entre dois pesos (em ‰), a partir dos valores com uma casa decimal que o leitor vê. */
 const pointChange = (from: number, to: number) => formatPointChange(Math.round(to) / 10 - Math.round(from) / 10)
 
@@ -58,13 +55,10 @@ export default function CabazInflacaoPage() {
 
   return (
     <>
-      <figure className={styles.articlePhoto}>
-        <Image alt={basketPost.image.alt} height={900} priority src={basketPost.image.src} width={1600} />
-        <figcaption>
-          Ilustração: a largura de cada caixa segue o peso da classe no IPC de 2025; o tracejado mostra o tamanho da
-          comida e dos transportes em 2002.
-        </figcaption>
-      </figure>
+      <ArticlePhoto alt={basketPost.image.alt} height={900} src={basketPost.image.src} width={1600}>
+        Ilustração: a largura de cada caixa segue o peso da classe no IPC de 2025; o tracejado mostra o tamanho da
+        comida e dos transportes em 2002.
+      </ArticlePhoto>
 
       <HeroCounter
         label={`do cabaz da inflação foi para comida e bebidas não alcoólicas em 2025. Em 2002 era ${share(food.from)}.`}
@@ -84,7 +78,7 @@ export default function CabazInflacaoPage() {
           </li>
           <li>
             O peso é a fatia da despesa: sobe quando a despesa nessa categoria cresce mais do que a média, seja por comprarmos mais, seja por o preço subir mais. De 2015 a 2025, os preços
-            da alimentação subiram {pct(keyFigures.foodPricesSinceFifteen)}, contra {pct(keyFigures.officialSinceFifteen)}{' '}
+            da alimentação subiram {formatRate(keyFigures.foodPricesSinceFifteen)}, contra {formatRate(keyFigures.officialSinceFifteen)}{' '}
             no cabaz todo.
           </li>
           <li>
@@ -110,8 +104,8 @@ export default function CabazInflacaoPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Quando se diz que a inflação foi de {pct(keyFigures.officialLastYear)} em 2025, a pergunta seguinte devia ser:{' '}
-          {pct(keyFigures.officialLastYear)} de quê? A resposta é
+          Quando se diz que a inflação foi de {formatRate(keyFigures.officialLastYear)} em 2025, a pergunta seguinte devia ser:{' '}
+          {formatRate(keyFigures.officialLastYear)} de quê? A resposta é
           um cabaz. O Índice de Preços no Consumidor (IPC) acompanha os preços de centenas de tipos de bens e
           serviços, da carne ao dentista, e junta-os numa média. Cada produto pesa na média o que pesa na despesa das famílias. Se a gasolina leva 3%
           do dinheiro, conta 3% na inflação.
@@ -170,11 +164,7 @@ export default function CabazInflacaoPage() {
           revisão: vem de um ano em que as famílias mudaram de repente onde gastavam o dinheiro.
         </p>
 
-        <RestaurantsQuiz
-          actual={keyFigures.restaurants2021.weight}
-          after={keyFigures.restaurants2024.weight}
-          before={keyFigures.restaurants2020.weight}
-        />
+        <GuessQuiz {...restaurantsQuiz} />
       </div>
 
       <ClassTrendsChart />
@@ -222,8 +212,8 @@ export default function CabazInflacaoPage() {
         </p>
         <p>
           O caso mais revelador está do outro lado. Os combustíveis foram o subgrupo que mais peso perdeu: passaram de{' '}
-          {fuel.from} para {fuel.to}. E, no entanto, o gasóleo ficou {pct(keyFigures.dieselSinceFifteen)} mais caro
-          entre 2015 e 2025, mais do que o cabaz todo ({pct(keyFigures.officialSinceFifteen)}). O preço subiu, mas a
+          {fuel.from} para {fuel.to}. E, no entanto, o gasóleo ficou {formatRate(keyFigures.dieselSinceFifteen)} mais caro
+          entre 2015 e 2025, mais do que o cabaz todo ({formatRate(keyFigures.officialSinceFifteen)}). O preço subiu, mas a
           despesa em combustível cresceu menos do que o resto da despesa, e a fatia encolheu. Ficar mais caro não chega
           para pesar mais na inflação.
         </p>
@@ -291,9 +281,9 @@ export default function CabazInflacaoPage() {
         <p>
           Há outra razão: os pesos são a média de todas as famílias. As rendas contam com o que pagam os inquilinos e
           com zero para quem vive em casa própria. Em {housingFigures.tenureLatest.year},{' '}
-          {pctOne(housingFigures.tenureLatest.tenant)} da população vivia em casa arrendada ou cedida (
-          {pctOne(housingFigures.tenureLatest.tenantMarket)} a preço de mercado) e {pctOne(housingFigures.tenureLatest.owner)} em
-          casa própria, {pctOne(housingFigures.tenureLatest.ownerWithLoan)} com crédito à habitação. Para quem arrenda,
+          {formatPct(housingFigures.tenureLatest.tenant)} da população vivia em casa arrendada ou cedida (
+          {formatPct(housingFigures.tenureLatest.tenantMarket)} a preço de mercado) e {formatPct(housingFigures.tenureLatest.owner)} em
+          casa própria, {formatPct(housingFigures.tenureLatest.ownerWithLoan)} com crédito à habitação. Para quem arrenda,
           a renda pesa muito mais no orçamento do que no cabaz médio; na calculadora da secção 7 podes subir a
           habitação e ver o efeito.
         </p>
@@ -322,15 +312,15 @@ export default function CabazInflacaoPage() {
       <div className={styles.articleBody}>
         <p>
           Desde então, a distância cresceu: entre 2021 e {housingFigures.newLeaseLast.year}, a renda mediana dos novos
-          contratos por m² subiu {pct(housingFigures.rentsSince2021.newLease)}, e o índice de rendas do IPC{' '}
-          {pct(housingFigures.rentsSince2021.stock)}.
+          contratos por m² subiu {formatRate(housingFigures.rentsSince2021.newLease)}, e o índice de rendas do IPC{' '}
+          {formatRate(housingFigures.rentsSince2021.stock)}.
         </p>
 
         <h2 className={styles.sectionHeading} id="explorar">6. O que ficou mais caro (e mais barato) desde 2015?</h2>
         <p>
           Os pesos dizem quanto conta cada coisa; os preços, quanto sobe. Escolhemos {everydayFigures.count} coisas do
           dia a dia e fomos ver quanto variou o preço médio de cada uma. Entre {everydayFigures.from} e{' '}
-          {everydayFigures.to}, o cabaz todo ficou {pct(everydayFigures.total)} mais caro. As maiores subidas foram as
+          {everydayFigures.to}, o cabaz todo ficou {formatRate(everydayFigures.total)} mais caro. As maiores subidas foram as
           dos {listChanges(everydayFigures.top)}. No sentido contrário, {listChanges(everydayFigures.bottom)} ficaram
           mais baratos.
         </p>
@@ -346,9 +336,9 @@ export default function CabazInflacaoPage() {
         <h2 className={styles.sectionHeading} id="tu">7. E isto mexe contigo porquê?</h2>
         <p>
           Porque ninguém tem o cabaz médio. Quem não tem carro escapa ao que acontece aos combustíveis. Quem paga renda sente as rendas com um peso muito maior do que os {share(housingFigures.cpiRents2026)} do cabaz médio. E quem gasta muito em comida sentiu mais a inflação: de 2015 a 2025, a
-          comida ficou {pct(keyFigures.foodPricesSinceFifteen)} mais cara e os restaurantes{' '}
-          {pct(keyFigures.restaurantPricesSinceFifteen)}, enquanto o vestuário ficou{' '}
-          {pct(-keyFigures.clothingPricesSinceFifteen)} mais barato. Põe as tuas despesas na calculadora.
+          comida ficou {formatRate(keyFigures.foodPricesSinceFifteen)} mais cara e os restaurantes{' '}
+          {formatRate(keyFigures.restaurantPricesSinceFifteen)}, enquanto o vestuário ficou{' '}
+          {formatRate(-keyFigures.clothingPricesSinceFifteen)} mais barato. Põe as tuas despesas na calculadora.
         </p>
 
         <PersonalInflationCalculator />
@@ -360,24 +350,9 @@ export default function CabazInflacaoPage() {
         </TabNote>
       </div>
 
-      <section className={styles.sources} aria-labelledby="sources-title">
-        <h2 id="sources-title">Fontes</h2>
-        <ul>
-          {basketSources.map((source) => (
-            <li key={source.url}>
-              <a href={source.url} rel="noreferrer" target="_blank">
-                {source.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <SourceList sources={basketSources} byline={basketPost.byline}>
         <p>Dados consultados entre 21 e 23 de outubro de 2026.</p>
-        <p>
-          Este artigo foi escrito e programado maioritariamente por {basketPost.byline.ai} (IA). A orientação e a
-          revisão são de {basketPost.byline.editor}. Pode ter erros: se encontrares algum, diz-nos.{' '}
-          <Link href="/sobre#como-fazemos">Saber mais sobre como são feitos os artigos</Link>.
-        </p>
-      </section>
+      </SourceList>
     </>
   )
 }

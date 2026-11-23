@@ -3,9 +3,8 @@ import { extent, max, min, range } from 'd3'
 
 import { formatMonth, type MonthlyPoint } from '@/lib/cabaz/monthly'
 
-import { createPlotChart } from './create-chart'
-import { formatNumber } from './format'
-import { spreadLabelPositions } from './housing-theme'
+import { formatRate } from '../format'
+import { spreadLabelPositions } from './labels'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -23,9 +22,6 @@ type PreparedPoint = { key: string; label: string; date: Date; month: string; va
 export function tickStep(span: number) {
   return [0.01, 0.02, 0.05, 0.1, 0.2].find((step) => span / step <= 8) ?? 0.5
 }
-
-export const formatRate = (value: number, digits = 1) =>
-  `${formatNumber(value * 100, { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`
 
 const toDate = (month: string) => new Date(`${month}-01T00:00:00Z`)
 
@@ -48,7 +44,7 @@ export type MonthBand = { from: string; to: string; label: string }
 export function createMonthlyInflationPlotOptions(
   series: readonly InflationSeries[],
   band: MonthBand | null,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
   /** Séries anuais (pontos «AAAA-01»): eixo e dicas mostram só o ano e a taxa é média anual. */
   { annual = false }: { annual?: boolean } = {},
 ): Plot.PlotOptions {
@@ -63,7 +59,7 @@ export function createMonthlyInflationPlotOptions(
     const last = item.points.at(-1)
     return last ? [{ ...last, key: item.key, label: item.label, role: item.role, date: toDate(last.month) }] : []
   })
-  const height = compact ? 260 : narrow ? 320 : 380
+  const height = narrow ? 320 : 380
   const marginTop = 30
   const marginBottom = 40
   const plotHeight = height - marginTop - marginBottom
@@ -130,18 +126,16 @@ export function createMonthlyInflationPlotOptions(
     ),
   )
 
-  if (!compact) {
-    marks.push(
-      Plot.tip(
-        points,
-        Plot.pointerX({
-          x: 'date',
-          y: 'value',
-          title: (point: PreparedPoint) => `${point.label}\n${formatPeriod(point.month)}: ${formatRate(point.value)}`,
-        }),
-      ),
-    )
-  }
+  marks.push(
+    Plot.tip(
+      points,
+      Plot.pointerX({
+        x: 'date',
+        y: 'value',
+        title: (point: PreparedPoint) => `${point.label}\n${formatPeriod(point.month)}: ${formatRate(point.value)}`,
+      }),
+    ),
+  )
 
   return {
     width,
@@ -160,14 +154,4 @@ export function createMonthlyInflationPlotOptions(
     },
     marks,
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createMonthlyInflationChart(
-  series: readonly InflationSeries[],
-  band: MonthBand | null,
-  size: ChartSize,
-  options: { annual?: boolean } = {},
-) {
-  return createPlotChart(createMonthlyInflationPlotOptions(series, band, size, options))
 }

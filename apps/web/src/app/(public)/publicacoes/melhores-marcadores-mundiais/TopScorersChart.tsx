@@ -2,6 +2,9 @@
 
 import { useState } from 'react'
 
+import { linePath, pushModeParam, tooltipTransform } from '@/lib/charts/svg-line'
+import { formatDecimal } from '@/lib/format'
+
 import { worldCupTopScorers } from './article-data'
 import styles from '../../page.module.css'
 
@@ -80,13 +83,9 @@ function y(value: number, max: number) {
   return padding.top + (1 - value / max) * plotHeight
 }
 
-function linePath(points: Array<{ x: number; y: number }>) {
-  return points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`).join(' ')
-}
-
 function formatValue(value: number, mode: TopScorersMode) {
   if (mode === 'perMatch') {
-    return value.toFixed(2).replace('.', ',')
+    return formatDecimal(value, 2)
   }
 
   return value.toString()
@@ -102,20 +101,6 @@ function formatTooltipMetric(value: number, mode: TopScorersMode) {
   }
 
   return `${formatValue(value, mode)} golos/jogo`
-}
-
-function tooltipX(pointX: number) {
-  return Math.min(Math.max(pointX, 140), width - 140)
-}
-
-function tooltipY(pointY: number) {
-  return Math.max(pointY - 78, 48)
-}
-
-function updateModeParam(mode: TopScorersMode) {
-  const url = new URL(window.location.href)
-  url.searchParams.set('modo', modeParams[mode])
-  window.history.pushState(null, '', url)
 }
 
 export function TopScorersChart({ initialMode = 'goals' }: { initialMode?: TopScorersMode }) {
@@ -140,7 +125,7 @@ export function TopScorersChart({ initialMode = 'goals' }: { initialMode?: TopSc
             key={item.value}
             onClick={() => {
               setMode(item.value)
-              updateModeParam(item.value)
+              pushModeParam(modeParams[item.value])
             }}
             type="button"
           >
@@ -180,7 +165,7 @@ export function TopScorersChart({ initialMode = 'goals' }: { initialMode?: TopSc
             </text>
           ))}
 
-        <path className={styles.goalsLine} d={linePath(points.map((point) => ({ x: point.x, y: point.y })))} />
+        <path className={styles.goalsLine} d={linePath(points)} />
 
         {points.map((point) => (
           <g
@@ -227,7 +212,7 @@ export function TopScorersChart({ initialMode = 'goals' }: { initialMode?: TopSc
           <g
             className={styles.chartTooltip}
             pointerEvents="none"
-            transform={`translate(${tooltipX(hoveredPoint.x)} ${tooltipY(hoveredPoint.y)})`}
+            transform={tooltipTransform(hoveredPoint, width)}
           >
             <rect height="78" rx="7" width="220" x="-110" y="-36" />
             <text className={styles.chartTooltipTitle} textAnchor="middle" x="0" y="-5">

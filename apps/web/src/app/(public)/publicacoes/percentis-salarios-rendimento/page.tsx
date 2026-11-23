@@ -1,5 +1,3 @@
-import Image from 'next/image'
-
 import {
   formatInflation,
   groupAdjustedGrowth,
@@ -7,6 +5,8 @@ import {
   withGroupsAverage,
 } from '@/lib/charts/create-group-inflation-chart'
 
+import { ArticlePhoto } from '@/components/article/ArticlePhoto'
+import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { articleMetadata } from '@/lib/social/metadata'
 
@@ -56,16 +56,7 @@ export default function PercentisSalariosRendimentoPage() {
         </ol>
       </nav>
 
-      <figure className={styles.articlePhoto}>
-        <Image
-          alt={percentilesPost.image.alt}
-          height={900}
-          priority
-          src={percentilesPost.image.src}
-          width={1600}
-        />
-        <figcaption>Ilustração: dez pessoas, uma por cada 10% da população, ordenadas do menor para o maior rendimento.</figcaption>
-      </figure>
+      <ArticlePhoto alt={percentilesPost.image.alt} height={900} src={percentilesPost.image.src} width={1600}>Ilustração: dez pessoas, uma por cada 10% da população, ordenadas do menor para o maior rendimento.</ArticlePhoto>
 
       <div className={styles.articleBody}>
         <p>
@@ -573,19 +564,9 @@ export default function PercentisSalariosRendimentoPage() {
         </TabNote>
       </div>
 
-      <section className={styles.sources} aria-labelledby="sources-title">
-        <h2 id="sources-title">Fontes</h2>
-        <ul>
-          {percentileSources.map((source) => (
-            <li key={source.url}>
-              <a href={source.url} rel="noreferrer" target="_blank">
-                {source.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <SourceList sources={percentileSources}>
         <p>Dados consultados e cálculos verificados em 20 de outubro de 2026.</p>
-      </section>
+      </SourceList>
     </>
   )
 }

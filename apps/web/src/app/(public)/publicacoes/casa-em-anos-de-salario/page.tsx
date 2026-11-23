@@ -1,11 +1,12 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
+import { ArticlePhoto } from '@/components/article/ArticlePhoto'
+import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber, formatInteger, formatDecimal, formatPct, formatRate } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
 
-import { HeroCounter } from '../preco-das-casas/HeroCounter'
+import { HeroCounter } from '@/components/article/HeroCounter'
 import {
   affordabilityPost,
   affordabilitySources,
@@ -23,7 +24,7 @@ import {
   rentShares,
 } from './article-data'
 import local from './CasaSalarios.module.css'
-import { GuessQuiz } from './GuessQuiz'
+import { GuessQuiz } from '@/components/article/GuessQuiz'
 import { MortgageEffortChart } from './MortgageEffortChart'
 // PARTE 2: voltar a importar RentByPlaceChart.
 import { RentSharesChart } from './RentCharts'
@@ -32,18 +33,17 @@ import { SalaryDrawIt } from './SalaryDrawIt'
 import { SalaryYearsChart } from './SalaryYearsChart'
 import styles from '../../page.module.css'
 
-const years = (value: number | null) => formatNumber(value ?? 0, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-const pct = (value: number | null) => `${formatNumber((value ?? 0) * 100, { maximumFractionDigits: 0 })}%`
+const years = (value: number | null) => formatDecimal(value ?? 0)
+const pct = (value: number | null) => formatRate(value ?? 0, 0)
 const euros = (value: number | null) => `${formatNumber(value ?? 0, { maximumFractionDigits: 0 })} euros`
 const contos = (value: number) =>
   `${formatNumber((value * escudosPerEuro) / 1000, { maximumFractionDigits: (value * escudosPerEuro) / 1000 >= 1000 ? 0 : 1 })} contos`
-const rate = (value: number | null) => `${formatNumber(value ?? 0, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+const rate = (value: number | null) => formatPct(value ?? 0)
 /** «entre 10,2 e 11,4» antes de 2008, quando há duas versões; um só valor depois. */
 const between = (range: Range, format: (value: number) => string) =>
   format(range.low) === format(range.high) ? format(range.low) : `entre ${format(range.low)} e ${format(range.high)}`
 const span = (range: Range, format: (value: number) => string) =>
   format(range.low) === format(range.high) ? format(range.low) : `${format(range.low)}–${format(range.high)}`
-const integer = (value: number) => formatNumber(value, { maximumFractionDigits: 0 })
 const contosNumber = (value: number) => formatNumber((value * escudosPerEuro) / 1000, { maximumFractionDigits: 0 })
 const yearsOf = (row: { yearsOfMeanWage: number }) => row.yearsOfMeanWage
 const shareOf = (row: { paymentShareOfMean: number | null }) => row.paymentShareOfMean
@@ -69,13 +69,10 @@ export default function CasaEmAnosDeSalarioPage() {
 
   return (
     <>
-      <figure className={styles.articlePhoto}>
-        <Image alt={affordabilityPost.image.alt} height={727} priority src={affordabilityPost.image.src} width={1600} />
-        <figcaption>
-          Ilustração: a altura de cada casa segue os anos de salário médio que a mesma casa custava em 2013 e em{' '}
-          {estimate.year} (estimativa). E em 1990? Mais abaixo, desenhas tu.
-        </figcaption>
-      </figure>
+      <ArticlePhoto alt={affordabilityPost.image.alt} height={727} src={affordabilityPost.image.src} width={1600}>
+        Ilustração: a altura de cada casa segue os anos de salário médio que a mesma casa custava em 2013 e em{' '}
+        {estimate.year} (estimativa). E em 1990? Mais abaixo, desenhas tu.
+      </ArticlePhoto>
 
       <HeroCounter
         label={`de salário médio bruto para pagar a casa média vendida em ${lastFullYear}, sem crédito e sem gastar um cêntimo em mais nada. Em ${trough.year}, a mesma casa custava ${years(trough.yearsOfMeanWage)}; em ${estimate.year}, estimamos ${years(estimate.yearsOfMeanWage)}.`}
@@ -169,7 +166,7 @@ export default function CasaEmAnosDeSalarioPage() {
           {
             name: 'Marta',
             row: marta,
-            note: `${span(rangeAt(marta.year, (row) => row.price), integer)} euros pela casa; ganhava ${euros(marta.meanWage)} por mês`,
+            note: `${span(rangeAt(marta.year, (row) => row.price), formatInteger)} euros pela casa; ganhava ${euros(marta.meanWage)} por mês`,
           },
           { name: 'Rui', row: rui, note: `${euros(rui.price)} pela casa; ganhava ${euros(rui.meanWage)} por mês` },
           { name: 'Sara', row: sara, note: `${euros(sara.price)} pela casa; ganha ${euros(sara.meanWage)} por mês` },
@@ -240,7 +237,7 @@ export default function CasaEmAnosDeSalarioPage() {
 
       <GuessQuiz
         actual={((rangeAt(fernanda.year, shareOf).low + rangeAt(fernanda.year, shareOf).high) / 2) * 100}
-        answer={`Com juros de ${rate(fernanda.rate)}, a prestação da Fernanda seria ${between(rangeAt(fernanda.year, (row) => row.payment), integer)} euros por mês: ${between(rangeAt(fernanda.year, shareOf), pct)} do salário. Na prática, quem comprava precisaria provavelmente de dois salários, ou de uma casa mais pequena. Muitos jovens tinham acesso ao crédito bonificado, com juros mais baixos do que estes.`}
+        answer={`Com juros de ${rate(fernanda.rate)}, a prestação da Fernanda seria ${between(rangeAt(fernanda.year, (row) => row.payment), formatInteger)} euros por mês: ${between(rangeAt(fernanda.year, shareOf), pct)} do salário. Na prática, quem comprava precisaria provavelmente de dois salários, ou de uma casa mais pequena. Muitos jovens tinham acesso ao crédito bonificado, com juros mais baixos do que estes.`}
         options={[
           { label: 'Um quarto', value: 25 },
           { label: 'Metade', value: 50 },
@@ -257,7 +254,7 @@ export default function CasaEmAnosDeSalarioPage() {
           A casa da Fernanda era «barata» em anos de salário, mas o dinheiro era caro. Em {paymentPeak.year}, o primeiro ano com
           dados de juros, a taxa dos novos créditos à habitação andava nos {rate(paymentPeak.rate)}. Na preparação para o euro, os juros caíram. Em{' '}
           {marta.year}, com juros de {rate(marta.rate)}, a prestação da Marta seria{' '}
-          {between(rangeAt(marta.year, (row) => row.payment), integer)} euros: {between(rangeAt(marta.year, shareOf), pct)} do salário.
+          {between(rangeAt(marta.year, (row) => row.payment), formatInteger)} euros: {between(rangeAt(marta.year, shareOf), pct)} do salário.
           Em 2003, nas duas versões, já pesava menos de metade do que em {paymentPeak.year}.
         </p>
         <p>
@@ -400,28 +397,13 @@ export default function CasaEmAnosDeSalarioPage() {
         </TabNote>
       </div>
 
-      <section className={styles.sources} aria-labelledby="sources-title">
-        <h2 id="sources-title">Fontes</h2>
-        <ul>
-          {affordabilitySources.map((source) => (
-            <li key={source.url}>
-              <a href={source.url} rel="noreferrer" target="_blank">
-                {source.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <SourceList sources={affordabilitySources} byline={affordabilityPost.byline}>
         <p>
           Dados consultados e cálculos verificados em 9 de novembro de 2026. Lê também{' '}
           <Link href="/publicacoes/preco-das-casas">Descontada a inflação, as casas custam 2,5 vezes o que custavam em 2013</Link> e{' '}
           <Link href="/publicacoes/salario-minimo-mediana-media">o artigo sobre a média e a mediana dos salários</Link>.
         </p>
-        <p>
-          Este artigo foi escrito e programado maioritariamente por {affordabilityPost.byline.ai} (IA). A orientação e a
-          revisão são de {affordabilityPost.byline.editor}. Pode ter erros: se encontrares algum, diz-nos.{' '}
-          <Link href="/sobre#como-fazemos">Saber mais sobre como são feitos os artigos</Link>.
-        </p>
-      </section>
+      </SourceList>
     </>
   )
 }

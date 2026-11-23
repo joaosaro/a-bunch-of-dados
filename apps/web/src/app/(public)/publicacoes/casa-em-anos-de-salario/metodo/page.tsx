@@ -1,4 +1,4 @@
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber, formatDecimal, formatRate } from '@/lib/format'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
 import {
@@ -16,9 +16,6 @@ import {
 } from '../article-data'
 import styles from '../../../page.module.css'
 
-const pct = (value: number) => `${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`
-const decimalPct = (value: number) => `${formatNumber(value * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
-const decimal = (value: number) => formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const index2015 = (year: number) => formatNumber((effortAt(year).yearsOfMeanWage / effortAt(2015).yearsOfMeanWage) * 100, { maximumFractionDigits: 0 })
 
 export const metadata = articleTabMetadata(affordabilityPost, 'metodo')
@@ -49,24 +46,24 @@ export default function CasaEmAnosDeSalarioMetodoPage() {
           <li>
             <strong>Estimativa de preços de escritura.</strong> Usámos o valor médio dos prédios transacionados em
             propriedade horizontal (DGPJ, via INE, indicador 0001077), de 2000 a 2014. Em {`${deedEstimate.calibration[0]}–${deedEstimate.calibration[1]}`}, comparámo-lo com o índice do INE: o valor médio sobe cerca de{' '}
-            {decimalPct(keyFigures.deedDrift)} por ano a mais, por mudar o tipo de casas vendidas. Descontada essa deriva,
-            as escrituras subiram {pct(keyFigures.deedBridge.deeds)} entre {deedEstimate.bridge[0]} e {firstIneYear}, contra{' '}
-            {`${keyFigures.deedBridge.listed < 0 ? '−' : '+'}${pct(Math.abs(keyFigures.deedBridge.listed))}`} na série do BIS (anúncios até 2007, {firstIneYear} reconstruído). A linha estimada segue essas escrituras de{' '}
+            {formatRate(keyFigures.deedDrift)} por ano a mais, por mudar o tipo de casas vendidas. Descontada essa deriva,
+            as escrituras subiram {formatRate(keyFigures.deedBridge.deeds, 0)} entre {deedEstimate.bridge[0]} e {firstIneYear}, contra{' '}
+            {`${keyFigures.deedBridge.listed < 0 ? '−' : '+'}${formatRate(Math.abs(keyFigures.deedBridge.listed), 0)}`} na série do BIS (anúncios até 2007, {firstIneYear} reconstruído). A linha estimada segue essas escrituras de{' '}
             {deedEstimate.bridge[0]} a {firstIneYear} e, para trás, o ritmo dos anúncios; antes de {deedEstimate.bridge[0]}{' '}
-            fica {pct(keyFigures.deedGap)} abaixo. Não usámos as escrituras anteriores a 2004: saltam 13% em 2003 e 17% em
+            fica {formatRate(keyFigures.deedGap, 0)} abaixo. Não usámos as escrituras anteriores a 2004: saltam 13% em 2003 e 17% em
             2004, o que é consistente com o fim da sisa (substituída pelo IMT em 2004), quando era habitual declarar menos do
             que o preço pago. Limites: a deriva foi medida em anos de crise; a propriedade horizontal inclui frações que não
             são habitação; são só quatro anos de ligação. Com a estimativa, {peak.year} passa de{' '}
-            {decimal(peak.yearsOfMeanWage)} para {decimal(effortDeedsAt(peak.year).yearsOfMeanWage)} anos de salário, e a
-            prestação de 1996 de {pct(effortAt(1996).paymentShareOfMean ?? 0)} para{' '}
-            {pct(effortDeedsAt(1996).paymentShareOfMean ?? 0)} do salário.
+            {formatDecimal(peak.yearsOfMeanWage)} para {formatDecimal(effortDeedsAt(peak.year).yearsOfMeanWage)} anos de salário, e a
+            prestação de 1996 de {formatRate(effortAt(1996).paymentShareOfMean ?? 0, 0)} para{' '}
+            {formatRate(effortDeedsAt(1996).paymentShareOfMean ?? 0, 0)} do salário.
           </li>
           <li>
             <strong>Verificação com a Confidencial depois de 2008.</strong> O BCE publica a série da Confidencial
             Imobiliário até 2025; desde 2007, mede preços de venda numa amostra de mediadoras. Entre {firstIneYear} e 2025
-            esteve até {pct(-keyFigures.divergence.low)} abaixo e até {pct(keyFigures.divergence.high)} acima do índice do
+            esteve até {formatRate(-keyFigures.divergence.low, 0)} abaixo e até {formatRate(keyFigures.divergence.high, 0)} acima do índice do
             INE. Se a usássemos sozinha de 1988 a 2025, {peak.year} daria{' '}
-            {decimal(effortConfidencialAt(peak.year).yearsOfMeanWage)} anos, perto da estimativa de escrituras, por um
+            {formatDecimal(effortConfidencialAt(peak.year).yearsOfMeanWage)} anos, perto da estimativa de escrituras, por um
             caminho independente.
           </li>
           <li>
@@ -147,7 +144,7 @@ export default function CasaEmAnosDeSalarioMetodoPage() {
           </li>
           <li>
             <strong>Limites.</strong> Nenhuma série tem ajustamento sazonal. Os anos de salário em {estimate.year} (
-            {decimal(estimate.yearsOfMeanWage)}) dependem de uma estimativa do salário. Antes de {firstIneYear}, cada valor
+            {formatDecimal(estimate.yearsOfMeanWage)}) dependem de uma estimativa do salário. Antes de {firstIneYear}, cada valor
             tem duas versões (preços anunciados e estimativa de escrituras), e a verdade pode estar fora da faixa. As personagens do artigo são fictícias: os números delas são os da média de cada ano.
             Dados consultados a 9 de novembro de 2026.
           </li>

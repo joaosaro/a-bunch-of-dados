@@ -26,4 +26,3 @@ test('stacks household spending and the CPI weights for the same year', () => {
   assert.ok(Math.abs((basket.at(-1)?.end ?? 0) - 9.65) < 1e-9)
   assert.equal(basket.some((segment) => segment.part === 'imputedRent'), false)
 })
-

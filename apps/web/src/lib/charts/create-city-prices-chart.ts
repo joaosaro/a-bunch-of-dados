@@ -4,10 +4,9 @@ import { group, max } from 'd3'
 import { prepareBankValuations, type PreparedPricePoint, type PriceMode } from '@/lib/housing/series'
 import { housingPlaces, type BankValuationDatum } from '@/lib/housing/types'
 
-import { createPlotChart } from './create-chart'
-import { formatCurrency, formatDate, formatNumber } from './format'
-import { placeColors, placeDash, spreadLabelPositions } from './housing-theme'
-import { chartColors, chartMargins } from './theme'
+import { formatCurrency, formatDate, formatNumber } from '../format'
+import { chartColors, chartMargins, placeColors, placeDash } from './theme'
+import { spreadLabelPositions } from './labels'
 import type { ChartSize } from './types'
 
 const troika = [{ start: new Date('2011-05-01'), end: new Date('2014-05-01'), label: 'Troika' }]
@@ -19,11 +18,11 @@ function formatValue(value: number, mode: PriceMode) {
 export function createCityPricesPlotOptions(
   data: readonly BankValuationDatum[],
   mode: PriceMode,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const points = prepareBankValuations(data, mode)
   const narrow = width < 560
-  const height = compact ? 260 : narrow ? 380 : 440
+  const height = narrow ? 380 : 440
   const margins = chartMargins(width)
   const marginRight = narrow ? 92 : 128
   const yMax = Math.ceil((max(points, (datum) => datum.value) ?? 1) / (mode === 'index' ? 25 : 500)) * (mode === 'index' ? 25 : 500)
@@ -99,20 +98,18 @@ export function createCityPricesPlotOptions(
     }),
   )
 
-  if (!compact) {
-    marks.push(
-      Plot.tip(
-        points,
-        Plot.pointerX({
-          x: 'date',
-          y: 'value',
-          stroke: (datum: PreparedPricePoint) => placeColors[datum.place],
-          title: (datum: PreparedPricePoint) =>
-            `${datum.place}\n${formatDate(datum.date, { month: 'long', year: 'numeric' })}\n${formatValue(datum.value, mode)}`,
-        }),
-      ),
-    )
-  }
+  marks.push(
+    Plot.tip(
+      points,
+      Plot.pointerX({
+        x: 'date',
+        y: 'value',
+        stroke: (datum: PreparedPricePoint) => placeColors[datum.place],
+        title: (datum: PreparedPricePoint) =>
+          `${datum.place}\n${formatDate(datum.date, { month: 'long', year: 'numeric' })}\n${formatValue(datum.value, mode)}`,
+      }),
+    ),
+  )
 
   return {
     width,
@@ -129,9 +126,4 @@ export function createCityPricesPlotOptions(
     },
     marks,
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createCityPricesChart(data: readonly BankValuationDatum[], mode: PriceMode, size: ChartSize) {
-  return createPlotChart(createCityPricesPlotOptions(data, mode, size))
 }

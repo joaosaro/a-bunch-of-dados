@@ -5,7 +5,7 @@ Usage: python3 -I scripts/fetch-percentis.py
 Standard library only. Values are stored as published (nominal). For the
 Quadros de Pessoal rows, real_2024 restates each value at October 2024 prices
 using the INE October CPI for mainland Portugal, the same method as
-docs/portugal-wages-2000-2024.md. For the EU-SILC rows, real_2024 restates the
+editorial/salario-minimo-mediana-media/artigo-original.md. For the EU-SILC rows, real_2024 restates the
 income at 2024 prices using the Eurostat annual average HICP for Portugal of
 the income year (survey year − 1).
 """

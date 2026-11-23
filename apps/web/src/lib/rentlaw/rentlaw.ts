@@ -2,7 +2,7 @@
  * Regras e contas da série «Lei das rendas». Sem React: servem o artigo, os gráficos e os testes.
  */
 
-import { formatCountWord, formatDate } from '../charts/format'
+import { formatCountWord, formatDate, formatList } from '../format'
 
 export type ArticleStatus = 'igual' | 'alterado' | 'muito alterado' | 'revogado'
 
@@ -147,12 +147,6 @@ export function extreme(series: readonly RealRentPoint[], kind: 'max' | 'min', f
   return window.reduce((best, point) => ((kind === 'max' ? point.realRent > best.realRent : point.realRent < best.realRent) ? point : best))
 }
 
-/** O último ano em que a renda real esteve pelo menos ao nível de `level`, antes de `before`. */
-export function lastYearAtOrAbove(series: readonly RealRentPoint[], level: number, before: number): number | null {
-  const years = series.filter((point) => point.year < before && point.realRent >= level)
-  return years.length ? years[years.length - 1]!.year : null
-}
-
 export type MechanismStatus = 'em vigor' | 'revertido' | 'revertido em parte'
 export type ProposalStatus = 'repõe 2012' | 'repõe em parte' | 'não mexe' | 'vai além'
 
@@ -266,13 +260,12 @@ export function ruleAtStage(mechanism: StagedMechanism, stage: LawStage): RuleAt
   }
 }
 
-const listPt = (items: readonly string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`)
 
 /** A frase que resume um momento, com as contagens tiradas das regras. */
 export function describeStage(mechanisms: readonly StagedMechanism[], stage: LawStage): string {
   const count = (value: number, capitalize = false) => formatCountWord(value, { feminine: true, capitalize })
   const parts = (pieces: ReadonlyArray<[number, string]>) =>
-    listPt(pieces.filter(([value]) => value > 0).map(([value, text]) => `${count(value)} ${text}`))
+    formatList(pieces.filter(([value]) => value > 0).map(([value, text]) => `${count(value)} ${text}`))
   const total = mechanisms.length
 
   switch (stage) {

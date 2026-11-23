@@ -3,9 +3,8 @@ import { max } from 'd3'
 
 import type { TransactionsYearDatum } from '@/lib/housing/types'
 
-import { createPlotChart } from './create-chart'
-import { formatCompactNumber, formatNumber } from './format'
-import { chartColors, chartMargins } from './theme'
+import { formatCompactNumber, formatNumber } from '../format'
+import { chartBlue, chartColors, chartGold, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
 export type TransactionsMeasure = 'count' | 'value'
@@ -16,7 +15,7 @@ type TransactionSegment = {
   value: number
 }
 
-const segmentColors = { Existentes: '#466eb6', Novos: '#c99a1e' }
+const segmentColors = { Existentes: chartBlue, Novos: chartGold }
 
 /** Só anos completos: um ano com dois trimestres não é comparável com os outros. */
 export function completeYears(data: readonly TransactionsYearDatum[]) {
@@ -69,7 +68,7 @@ export function createTransactionsPlotOptions(
         Plot.barY(years, {
           x: 'year',
           y: 'valueMillions',
-          fill: (datum: TransactionsYearDatum) => (datum === record ? chartColors.comparison : '#466eb6'),
+          fill: (datum: TransactionsYearDatum) => (datum === record ? chartColors.comparison : chartBlue),
           rx: 4,
           tip: true,
           title: (datum: TransactionsYearDatum) =>
@@ -133,9 +132,4 @@ export function createTransactionsPlotOptions(
       Plot.ruleY([0], { stroke: chartColors.muted }),
     ],
   }
-}
-
-/** Framework-agnostic entry point; append the returned element to any DOM node. */
-export function createTransactionsChart(data: readonly TransactionsYearDatum[], measure: TransactionsMeasure, size: ChartSize) {
-  return createPlotChart(createTransactionsPlotOptions(data, measure, size))
 }

@@ -94,7 +94,7 @@ test('measures the cumulative gap between the bottom and top quintiles in points
 
 test('builds plot options without mutating the source data', () => {
   const before = JSON.stringify(data)
-  const options = createInflationGapPlotOptions(data, { fromYear: 2003, toYear: 2005 }, { width: 720, compact: false })
+  const options = createInflationGapPlotOptions(data, { fromYear: 2003, toYear: 2005 }, { width: 720 })
 
   assert.equal(JSON.stringify(data), before)
   assert.ok(Array.isArray(options.marks) && options.marks.length > 0)

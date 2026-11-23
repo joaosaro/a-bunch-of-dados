@@ -1,6 +1,6 @@
 import { renderPostShareImage, shareImageAlt, shareImageContentType, shareImageSize } from '@/components/social/share-image'
 import { shareColors } from '@/components/social/ShareCard'
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber } from '@/lib/format'
 import type { ShareChartSpec } from '@/lib/social/share-chart'
 
 import { affordabilityPost, effortSeries, lastFullYear } from './article-data'

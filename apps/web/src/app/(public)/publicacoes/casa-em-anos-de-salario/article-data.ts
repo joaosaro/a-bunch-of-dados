@@ -1,3 +1,4 @@
+import type { Post } from '@/lib/article/post'
 import {
   annualIndex,
   buildEffortSeries,
@@ -10,6 +11,7 @@ import {
 } from '@/lib/housing/effort'
 import { findMedianSale } from '@/lib/housing/series'
 import { housingPlaces, type HousingPlace } from '@/lib/housing/types'
+import { requireValue } from '@/lib/article/data'
 
 import { censusAverageRents } from '../cabaz-inflacao/housing-data'
 import { longPriceIndex, medianSales, transactionsByYear } from '../preco-das-casas/housing-data'
@@ -29,12 +31,7 @@ export const affordabilityPost = {
   },
   slug: '/publicacoes/casa-em-anos-de-salario',
   tabs: ['dados', 'metodo'] as const,
-}
-
-function requireValue<T>(value: T | undefined | null, label: string): T {
-  if (value === undefined || value === null) throw new Error(`Valor em falta: ${label}`)
-  return value
-}
+} satisfies Post
 
 /** Área da casa nas comparações de rendas: o escalão mais comum das casas arrendadas nos Censos 2021 é 60–79 m². */
 export const rentArea = 70

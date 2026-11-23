@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react'
 
-import { formatCurrency, formatNumber } from '@/lib/charts/format'
+import { formatCurrency, formatNumber } from '@/lib/format'
 import { estimateAffordability } from '@/lib/housing/affordability'
 import { formatQuarter } from '@/lib/housing/series'
 import { housingPlaces, type HousingPlace } from '@/lib/housing/types'

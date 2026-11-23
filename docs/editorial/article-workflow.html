@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Article Workflow</title>
+<meta name="description" content="How to make an A Bunch of Dados article with Claude Code: what to say, what to decide, and which skill does what.">
+<style>
+  :root {
+    --bg: #fbfaf6; --panel: #ffffff; --surface: #f5f2eb; --ink: #202124; --muted: #5f6670;
+    --line: #e1ddd4; --accent: #2b756e; --accent-soft: #e3f0ee; --you: #b4502f; --you-soft: #fbe9e2; --code-bg: #f1eee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16181a; --panel: #1e2124; --surface: #24282c; --ink: #e9e7e2; --muted: #a3a9b0;
+      --line: #343a40; --accent: #5fb3a9; --accent-soft: #1d3330; --you: #e8896a; --you-soft: #3a2621; --code-bg: #2a2e33;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16181a; --panel: #1e2124; --surface: #24282c; --ink: #e9e7e2; --muted: #a3a9b0;
+    --line: #343a40; --accent: #5fb3a9; --accent-soft: #1d3330; --you: #e8896a; --you-soft: #3a2621; --code-bg: #2a2e33;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.2; }
+  h1 { font-size: clamp(2rem, 6vw, 2.6rem); margin: 0 0 12px; }
+  h2 { font-size: 1.55rem; margin: 52px 0 14px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  code { font: 0.86em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+  .lede { font-size: 1.15rem; color: var(--muted); }
+  .muted { color: var(--muted); }
+
+  /* The three things you do */
+  .short { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; counter-reset: s; }
+  .short li { counter-increment: s; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .short li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--panel); font-weight: 700; font-size: 1.1rem; }
+  .short strong { display: block; font-size: 1.08rem; }
+  .say { font-family: Georgia, "Times New Roman", serif; font-size: 1.1rem; }
+
+  /* Steps */
+  .steps { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; }
+  .steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 14px 16px; border-top: 1px solid var(--line); }
+  .steps li:first-child { border-top: 0; }
+  .steps .n { color: var(--muted); font-weight: 700; padding-top: 1px; }
+  .steps b { font-size: 1.02rem; }
+  .steps p { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
+  .steps li.you { background: var(--you-soft); }
+  .badge { display: inline-block; font-size: 0.76rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  .badge.you { background: var(--you); color: var(--panel); }
+  .badge.skill { background: var(--accent-soft); color: var(--accent); }
+
+  /* Phrases */
+  .phrases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .phrase { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .phrase .say { display: block; margin-bottom: 4px; }
+  .phrase span:last-child { color: var(--muted); font-size: 0.92rem; }
+
+  ul.rules { padding-left: 20px; margin: 0; }
+  ul.rules li { margin-bottom: 10px; }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; }
+  summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+  details > div { padding: 0 16px 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-top: 1px solid var(--line); }
+  th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border-top: 0; }
+  .scroll { overflow-x: auto; }
+  footer { margin-top: 52px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How to make an article</h1>
+  <p class="lede">You ask, you decide three times, you merge. Claude Code does the rest.</p>
+
+  <ol class="short">
+    <li><div><strong>Ask for it</strong>In Claude Code, in this repo: <span class="say">«Quero um artigo sobre <em>tema</em>»</span></div></li>
+    <li><div><strong>Answer three questions</strong>Which angle? · Are the findings right? · Can we publish?</div></li>
+    <li><div><strong>Merge the pull request</strong>Vercel deploys the article.</div></li>
+  </ol>
+
+  <h2>What happens</h2>
+  <p>Eight steps. You're only needed at the three highlighted ones; between them, work continues on its own.</p>
+  <ol class="steps">
+    <li class="you"><span class="n">0</span><div><b>Angles</b><span class="badge you">you choose</span><p>2–3 ways to tell the story. You pick one.</p></div></li>
+    <li class="you"><span class="n">1</span><div><b>Research</b><span class="badge skill">analista-dados-economia</span><span class="badge you">you approve</span><p>Numbers from official sources, checked. You see the main finding and approve it.</p></div></li>
+    <li><span class="n">2</span><div><b>Draft</b><span class="badge skill">jornalista-redator</span><p>The article text and which charts go where.</p></div></li>
+    <li><span class="n">3</span><div><b>Review</b><span class="badge skill">editor-economico</span><p>A separate agent checks every number and the Portuguese.</p></div></li>
+    <li><span class="n">4</span><div><b>Build</b><span class="badge skill">dataviz</span><p>The page, charts, data tab and method tab.</p></div></li>
+    <li><span class="n">5</span><div><b>Check</b><p>Tests, build, phone width, every number against the research.</p></div></li>
+    <li class="you"><span class="n">6</span><div><b>Publish</b><span class="badge you">you say «publica»</span><p>Commit, then a pull request once you allow it.</p></div></li>
+    <li><span class="n">7</span><div><b>Archive</b><p>Status marked as published; next data update noted.</p></div></li>
+  </ol>
+  <p class="muted" style="margin-top:12px">All steps are run by the <code>artigo-e2e</code> skill. It calls the others for you.</p>
+
+  <h2>What to say</h2>
+  <div class="phrases">
+    <div class="phrase"><span class="say">«Quero um artigo sobre…»</span><span>Start a new one.</span></div>
+    <div class="phrase"><span class="say">«Continua o artigo da habitação»</span><span>Pick up where it stopped.</span></div>
+    <div class="phrase"><span class="say">«Em que ponto está o artigo X?»</span><span>Status and what's missing.</span></div>
+    <div class="phrase"><span class="say">«Ângulo B»</span><span>Answer step 0.</span></div>
+    <div class="phrase"><span class="say">«Aprovado»</span><span>Answer step 1 (or say what to change).</span></div>
+    <div class="phrase"><span class="say">«Publica»</span><span>Answer step 6.</span></div>
+  </div>
+
+  <h2>Four rules</h2>
+  <ul class="rules">
+    <li><strong>Numbers come from the data,</strong> never typed into the page.</li>
+    <li><strong>Text is fixed in the draft first,</strong> then in the code.</li>
+    <li><strong>The review is done by a different agent</strong> from the one that wrote.</li>
+    <li><strong>You merge.</strong> Nothing goes live without you.</li>
+  </ul>
+
+  <h2>Details</h2>
+  <p class="muted">You don't need these to make an article.</p>
+
+  <details>
+    <summary>Where the files go</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>What</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>Status, angles, research, draft, reviews</td><td><code>editorial/&lt;slug&gt;/</code> (never published)</td></tr>
+        <tr><td>Data script</td><td><code>scripts/build-&lt;slug&gt;.py</code></td></tr>
+        <tr><td>CSV downloads</td><td><code>apps/web/public/data/&lt;slug&gt;/</code></td></tr>
+        <tr><td>Page, tabs, charts, article data</td><td><code>apps/web/src/app/(public)/publicacoes/&lt;slug&gt;/</code></td></tr>
+        <tr><td>List of articles</td><td><code>apps/web/src/app/(public)/content.ts</code></td></tr>
+      </tbody>
+    </table></div>
+    <div><p>The status file <code>editorial/&lt;slug&gt;/estado.md</code> is what lets any session continue an article.</p></div>
+  </details>
+
+  <details>
+    <summary>All skills and when to use them alone</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Skill</th><th>Use it alone to…</th></tr></thead>
+      <tbody>
+        <tr><td><code>artigo-e2e</code></td><td>Always the entry point for articles.</td></tr>
+        <tr><td><code>analista-dados-economia</code></td><td>Get a checked answer to an economics question, no article.</td></tr>
+        <tr><td><code>jornalista-redator</code></td><td>Write text from a dossier you already have.</td></tr>
+        <tr><td><code>editor-economico</code></td><td>Get a second opinion on any finished text.</td></tr>
+        <tr><td><code>dataviz</code></td><td>Design or check a chart.</td></tr>
+        <tr><td><code>jornalista-dados-economia</code></td><td>Research and write in one go, outside this site's workflow.</td></tr>
+        <tr><td><code>graphify</code></td><td>Find an existing chart or widget to reuse.</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+
+  <details>
+    <summary>Models used at each step</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>Step</th><th>Model · effort</th></tr></thead>
+      <tbody>
+        <tr><td>0 Angles</td><td>Opus · medium</td></tr>
+        <tr><td>1 Research</td><td>Opus · high (Fable · very high if the method is hard)</td></tr>
+        <tr><td>2 Draft</td><td>Opus · high</td></tr>
+        <tr><td>3 Review</td><td>A different model from the draft · high</td></tr>
+        <tr><td>4 Build</td><td>Sonnet · high (Opus for custom D3 charts)</td></tr>
+        <tr><td>5 Check</td><td>Sonnet · medium</td></tr>
+        <tr><td>6–7 Publish, archive</td><td>Haiku or Sonnet · low</td></tr>
+      </tbody>
+    </table></div>
+    <div><p>To skip Fable, say <span class="say">«Não uses Fable neste artigo»</span>.</p></div>
+  </details>
+
+  <details>
+    <summary>Updating a published article</summary>
+    <div><p>When a source publishes new data, say <span class="say">«Atualiza os dados do artigo X»</span>. The script runs again, the changes are reviewed, and you approve publishing as usual. If the main finding changes, it's treated as a new article.</p></div>
+  </details>
+
+  <footer>The full rules live in <code>.claude/skills/artigo-e2e/SKILL.md</code>. If this page and the skill disagree, the skill wins.</footer>
+</main>
+</body>
+</html>

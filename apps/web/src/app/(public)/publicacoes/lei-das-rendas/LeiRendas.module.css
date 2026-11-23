@@ -300,11 +300,6 @@ details[open] > .swingSummary::after {
   line-height: 1.45;
 }
 
-.swingSame {
-  color: var(--muted, #68707a);
-  font-size: 0.82rem;
-}
-
 /* Regras que não mudaram neste passo: texto e ponto recuam; a etiqueta «Sem mudança neste passo» diz o mesmo. */
 .swingRow[data-same] .swingText {
   color: var(--muted, #68707a);

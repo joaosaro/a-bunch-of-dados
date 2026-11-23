@@ -1,6 +1,6 @@
 import * as Plot from '@observablehq/plot'
 
-import { formatNumber } from './format'
+import { formatNumber } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -24,7 +24,7 @@ export function createLawChurnPlotOptions(
   rows: readonly DiplomaVersions[],
   highlight: string,
   labelled: ReadonlyArray<{ diploma: string; anchor: 'start' | 'middle' | 'end' }>,
-  { width, compact }: ChartSize,
+  { width }: ChartSize,
 ): Plot.PlotOptions {
   const narrow = width < 560
   const bars: Bar[] = rows.map((row) => ({ ...row, short: shortName(row.diploma), highlight: row.diploma === highlight }))
@@ -39,7 +39,7 @@ export function createLawChurnPlotOptions(
 
   return {
     width,
-    height: compact ? 260 : narrow ? 300 : 340,
+    height: narrow ? 300 : 340,
     ...chartMargins(width),
     marginRight: narrow ? 16 : 28,
     x: { domain: [first - 0.5, last + 1.5], label: null, ticks: narrow ? 5 : 9, tickFormat: (year: number) => String(year) },
@@ -56,14 +56,10 @@ export function createLawChurnPlotOptions(
           fillOpacity: (bar: Bar) => (bar.highlight ? 1 : 0.55),
           stroke: 'var(--panel, #fff)',
           strokeWidth: 1,
-          ...(compact
-            ? {}
-            : {
-                title: (bar: Bar) =>
-                  `${bar.diploma}\n${formatNumber(bar.total, { maximumFractionDigits: 0 })} versões de artigos${
-                    bar.revocations ? `, das quais ${formatNumber(bar.revocations, { maximumFractionDigits: 0 })} revogações` : ''
-                  }`,
-              }),
+          title: (bar: Bar) =>
+            `${bar.diploma}\n${formatNumber(bar.total, { maximumFractionDigits: 0 })} versões de artigos${
+              bar.revocations ? `, das quais ${formatNumber(bar.revocations, { maximumFractionDigits: 0 })} revogações` : ''
+            }`,
         }),
       ),
       // Plot não aceita alinhamento nem peso de letra por ponto: um grupo de etiquetas por combinação.
