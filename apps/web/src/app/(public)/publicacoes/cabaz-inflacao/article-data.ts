@@ -1,6 +1,7 @@
 import { basketInflation, classChanges, classPriceChanges, weightsForYear } from '@/lib/cabaz/basket'
 import { annualChange, everydayChanges } from '@/lib/cabaz/everyday'
 import { compareRents2021, rollRentComparison, type BracketCount, type RentComparison } from '@/lib/cabaz/rent-2021'
+import { requireValue } from '@/lib/article/data'
 
 import { classIndices, coicopWeights, ecoicopWeights, hicpWeights2025, totalIndices } from './basket-data'
 import { productIndices } from './everyday-prices-data'
@@ -35,11 +36,6 @@ export const firstYear = 2002
 export const lastCoicopYear = 2025
 export const ecoicopFrom = 2015
 export const ecoicopTo = 2026
-
-function requireValue<T>(value: T | undefined, label: string): T {
-  if (value === undefined) throw new Error(`Valor em falta: ${label}`)
-  return value
-}
 
 /** Último ano com rendas de novos contratos e índice de rendas do IPC. */
 export const rentLatestYear = Math.min(requireValue(newLeaseRents.at(-1), 'rendas novas, último ano').year, productIndices.end)

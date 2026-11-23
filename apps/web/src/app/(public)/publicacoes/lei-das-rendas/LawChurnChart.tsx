@@ -5,7 +5,7 @@ import { useCallback } from 'react'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { createLawChurnPlotOptions } from '@/lib/charts/create-law-churn-chart'
-import { formatNumber, formatOrdinalWord } from '@/lib/charts/format'
+import { formatNumber, formatOrdinalWord } from '@/lib/format'
 
 import { churn, cristas } from './article-data'
 import { diplomaVersions } from './rent-law-data'

@@ -3,8 +3,7 @@
 import { useId, useState, type ReactNode } from 'react'
 
 import { availableYears, weightsForYear } from '@/lib/cabaz/basket'
-import { formatPct, formatPointChange, formatShare } from '@/lib/charts/basket-theme'
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber, formatPct, formatPointChange, formatShare } from '@/lib/format'
 import { prepareSubgroupChanges } from '@/lib/charts/create-subgroup-changes-chart'
 import { coicopCodes, coicopShortNames, ecoicopCodes, ecoicopShortNames } from '@/lib/cabaz/types'
 

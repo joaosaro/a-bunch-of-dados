@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef } from 'react'
 
-import { createPlotChart } from '@/lib/charts/create-chart'
+import { createPlotChart } from '@/lib/charts/theme'
 import type { ResponsivePlotOptions } from '@/lib/charts/types'
 
 import styles from './PlotChart.module.css'

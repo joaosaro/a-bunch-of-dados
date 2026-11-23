@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import type { ClassWeight, SubgroupChange } from '@/lib/cabaz/types'
 
-import { formatPointChange, formatShare } from './basket-theme'
+import { formatPointChange, formatShare } from '../format'
 import { prepareBasketDumbbell } from './create-basket-dumbbell-chart'
 import { prepareBasketTrends } from './create-basket-trends-chart'
 import { countSelected, prepareBasketWaffle } from './create-basket-waffle-chart'

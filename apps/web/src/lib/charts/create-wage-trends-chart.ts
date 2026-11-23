@@ -1,8 +1,8 @@
 import * as Plot from '@observablehq/plot'
 import { max } from 'd3'
 
-import { formatCurrency } from './format'
-import { chartColors, chartMargins } from './theme'
+import { formatCurrency } from '../format'
+import { chartBlue, chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
 export type WageDatum = {
@@ -38,7 +38,7 @@ const measures: ReadonlyArray<{
   { label: 'Ganho médio', nominalKey: 'mean', realKey: 'meanReal', shortLabel: 'Média' },
 ]
 
-const measureColors = [chartColors.muted, chartColors.comparison, '#466eb6']
+const measureColors = [chartColors.muted, chartColors.comparison, chartBlue]
 
 const contextBand = [{ start: 2010.5, end: 2014.5, label: 'Troika' }]
 const contextLines = [

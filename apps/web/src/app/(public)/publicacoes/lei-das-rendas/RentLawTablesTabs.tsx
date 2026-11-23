@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react'
 
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber } from '@/lib/format'
 import { articleStatusLabels } from '@/lib/rentlaw/rentlaw'
 
 import {

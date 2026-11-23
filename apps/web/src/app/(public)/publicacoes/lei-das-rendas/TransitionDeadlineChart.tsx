@@ -5,7 +5,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { createTransitionDeadlinePlotOptions } from '@/lib/charts/create-transition-deadline-chart'
-import { formatCountWord, formatDate, formatOrdinalWord } from '@/lib/charts/format'
+import { formatCountWord, formatDate, formatOrdinalWord } from '@/lib/format'
 import { describeTransitionAt, isoDate, monthEndAfter, monthsBetween, transitionStateAt } from '@/lib/rentlaw/rentlaw'
 
 import { deadlineSteps, today } from './article-data'

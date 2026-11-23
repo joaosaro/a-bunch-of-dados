@@ -4,9 +4,9 @@ import { group, max } from 'd3'
 import { prepareBankValuations, type PreparedPricePoint, type PriceMode } from '@/lib/housing/series'
 import { housingPlaces, type BankValuationDatum } from '@/lib/housing/types'
 
-import { formatCurrency, formatDate, formatNumber } from './format'
-import { placeColors, placeDash, spreadLabelPositions } from './housing-theme'
-import { chartColors, chartMargins } from './theme'
+import { formatCurrency, formatDate, formatNumber } from '../format'
+import { chartColors, chartMargins, placeColors, placeDash } from './theme'
+import { spreadLabelPositions } from './labels'
 import type { ChartSize } from './types'
 
 const troika = [{ start: new Date('2011-05-01'), end: new Date('2014-05-01'), label: 'Troika' }]

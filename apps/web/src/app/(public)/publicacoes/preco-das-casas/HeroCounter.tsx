@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber } from '@/lib/format'
 
 import styles from '../../page.module.css'
 

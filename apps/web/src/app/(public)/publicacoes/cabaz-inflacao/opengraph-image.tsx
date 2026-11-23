@@ -1,6 +1,6 @@
 import { renderPostShareImage, shareImageAlt, shareImageContentType, shareImageSize } from '@/components/social/share-image'
 import { shareColors } from '@/components/social/ShareCard'
-import { formatPct } from '@/lib/charts/basket-theme'
+import { formatPct } from '@/lib/format'
 import type { ShareChartSpec } from '@/lib/social/share-chart'
 
 import { basketPost, lastCoicopYear } from './article-data'

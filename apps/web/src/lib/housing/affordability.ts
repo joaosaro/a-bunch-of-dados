@@ -1,3 +1,4 @@
+import { paymentsPerYear } from './effort'
 import { findMedianSale } from './series'
 import type { HousingPlace, MedianSaleDatum } from './types'
 
@@ -20,7 +21,6 @@ export type AffordabilityResult = {
   yearsOfSalary: number | null
 }
 
-const paymentsPerYear = 14
 
 /**
  * Estima o preço de uma casa a partir do valor mediano de venda por m². É uma ordem de

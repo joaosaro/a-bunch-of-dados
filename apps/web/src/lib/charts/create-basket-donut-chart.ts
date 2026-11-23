@@ -1,9 +1,8 @@
 import type * as Plot from '@observablehq/plot'
 import { arc, create, interpolateRgb, pie, scaleDiverging, select } from 'd3'
 
-import { changeColors, formatPct } from './basket-theme'
-import { formatCurrency, formatNumber } from './format'
-import { chartColors } from './theme'
+import { changeColors, chartColors } from './theme'
+import { formatCurrency, formatNumber, formatPct } from '../format'
 import type { ChartSize } from './types'
 
 export type DonutSlice = {

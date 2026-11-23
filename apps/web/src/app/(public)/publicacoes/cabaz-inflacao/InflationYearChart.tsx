@@ -5,11 +5,12 @@ import { useCallback, useMemo, useState } from 'react'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { formatMonth, yearOnYear } from '@/lib/cabaz/monthly'
-import { createMonthlyInflationPlotOptions, formatRate, type InflationSeries } from '@/lib/charts/create-monthly-inflation-chart'
+import { createMonthlyInflationPlotOptions, type InflationSeries } from '@/lib/charts/create-monthly-inflation-chart'
 
 import { aggregateIndices } from './monthly-data'
 import { ModeToggle } from '../preco-das-casas/ModeToggle'
 import styles from '../../page.module.css'
+import { formatRate } from '@/lib/format'
 
 /** Agregados especiais do INE a comparar com o total, por ordem de interesse. */
 export const aggregateOptions = [

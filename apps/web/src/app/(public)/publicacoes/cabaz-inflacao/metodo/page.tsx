@@ -1,4 +1,4 @@
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber } from '@/lib/format'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
 import { basketPost, keyFigures } from '../article-data'

@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { TabNote } from '@/components/article/TabNote'
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber, formatDecimal, formatPct, formatRate } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import { HeroCounter } from '../preco-das-casas/HeroCounter'
@@ -32,12 +32,12 @@ import { SalaryDrawIt } from './SalaryDrawIt'
 import { SalaryYearsChart } from './SalaryYearsChart'
 import styles from '../../page.module.css'
 
-const years = (value: number | null) => formatNumber(value ?? 0, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
-const pct = (value: number | null) => `${formatNumber((value ?? 0) * 100, { maximumFractionDigits: 0 })}%`
+const years = (value: number | null) => formatDecimal(value ?? 0)
+const pct = (value: number | null) => formatRate(value ?? 0, 0)
 const euros = (value: number | null) => `${formatNumber(value ?? 0, { maximumFractionDigits: 0 })} euros`
 const contos = (value: number) =>
   `${formatNumber((value * escudosPerEuro) / 1000, { maximumFractionDigits: (value * escudosPerEuro) / 1000 >= 1000 ? 0 : 1 })} contos`
-const rate = (value: number | null) => `${formatNumber(value ?? 0, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+const rate = (value: number | null) => formatPct(value ?? 0)
 /** «entre 10,2 e 11,4» antes de 2008, quando há duas versões; um só valor depois. */
 const between = (range: Range, format: (value: number) => string) =>
   format(range.low) === format(range.high) ? format(range.low) : `entre ${format(range.low)} e ${format(range.high)}`

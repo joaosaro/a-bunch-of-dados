@@ -4,9 +4,8 @@ import { useCallback, useState } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
-import { formatShare } from '@/lib/charts/basket-theme'
+import { formatNumber, formatShare } from '@/lib/format'
 import { cellCounts, createBasketWafflePlotOptions } from '@/lib/charts/create-basket-waffle-chart'
-import { formatNumber } from '@/lib/charts/format'
 import { weightsForYear } from '@/lib/cabaz/basket'
 import { coicopCodes, coicopShortNames, type CoicopCode } from '@/lib/cabaz/types'
 

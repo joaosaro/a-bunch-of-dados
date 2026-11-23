@@ -14,7 +14,7 @@ import {
   rentFlatRun,
   transitionDeadlines,
 } from '../../app/(public)/publicacoes/lei-das-rendas/rent-law-data'
-import { formatCountWord, formatOrdinalWord } from '../charts/format'
+import { formatCountWord, formatOrdinalWord } from '../format'
 import {
   changeBetween,
   changedAgainAfter,

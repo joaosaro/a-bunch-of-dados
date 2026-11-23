@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react'
 
-import { formatCurrency } from '@/lib/charts/format'
+import { formatCurrency } from '@/lib/format'
 
 import { wageData } from './article-data'
 import styles from '../../page.module.css'

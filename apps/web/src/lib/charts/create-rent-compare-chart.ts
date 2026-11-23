@@ -2,9 +2,8 @@ import * as Plot from '@observablehq/plot'
 
 import type { RentComparison } from '@/lib/cabaz/rent-2021'
 
-import { changeColors } from './basket-theme'
-import { formatNumber } from './format'
-import { chartColors } from './theme'
+import { changeColors, chartColors } from './theme'
+import { formatNumber } from '../format'
 import type { ChartSize } from './types'
 
 export type RentRange = {

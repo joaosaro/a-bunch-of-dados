@@ -1,5 +1,6 @@
 import { annualBankAverages, findMedianSale, relativeChange } from '@/lib/housing/series'
 import { housingPlaces, type HousingPlace } from '@/lib/housing/types'
+import { requireValue } from '@/lib/article/data'
 
 import { wageData } from '../salario-minimo-mediana-media/article-data'
 import { bankValuations, longPriceIndex, medianSales, transactionsByYear } from './housing-data'
@@ -30,11 +31,6 @@ export const salesToQuarter = '2026-Q1'
 const longByQuarter = new Map(longPriceIndex.map((datum) => [datum.quarter, datum]))
 const bankAt = (place: string, date: string) =>
   bankValuations.find((datum) => datum.place === place && datum.date === date)
-
-function requireValue<T>(value: T | undefined, label: string): T {
-  if (value === undefined) throw new Error(`Valor em falta: ${label}`)
-  return value
-}
 
 const realTrough = requireValue(longByQuarter.get('2013-Q2'), 'índice 2013-Q2')
 const realLatest = requireValue(longPriceIndex.at(-1), 'último índice')

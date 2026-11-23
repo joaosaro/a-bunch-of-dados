@@ -3,7 +3,7 @@
 import { useId, useMemo, useState } from 'react'
 
 import { filterHistory, multipliers, type HistoryLevel } from '@/lib/cabaz/history'
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber } from '@/lib/format'
 
 import { priceHistory, priceHistoryYears } from './price-history-data'
 import { ModeToggle } from '../preco-das-casas/ModeToggle'

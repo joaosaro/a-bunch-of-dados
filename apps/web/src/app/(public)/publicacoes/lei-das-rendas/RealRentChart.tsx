@@ -5,7 +5,7 @@ import { useCallback } from 'react'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { createRealRentPlotOptions } from '@/lib/charts/create-real-rent-chart'
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber } from '@/lib/format'
 
 import { lawMarks, rentFigures } from './article-data'
 import { realRent, realRentBase, realRentFrom } from './rent-law-data'

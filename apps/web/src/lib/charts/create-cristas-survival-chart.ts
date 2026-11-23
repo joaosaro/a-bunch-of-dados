@@ -2,7 +2,7 @@ import * as Plot from '@observablehq/plot'
 
 import { articleStatusLabels, articleStatuses, layoutUnits, type ArticleStatus } from '@/lib/rentlaw/rentlaw'
 
-import { formatNumber } from './format'
+import { formatNumber } from '../format'
 import { chartColors } from './theme'
 import type { ChartSize } from './types'
 

@@ -1,6 +1,6 @@
 import * as Plot from '@observablehq/plot'
 import { percentileColors, type Percentile, type PercentileDatum } from './create-percentile-trends-chart'
-import { formatNumber } from './format'
+import { formatNumber } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 

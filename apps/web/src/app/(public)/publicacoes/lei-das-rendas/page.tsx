@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { TabNote } from '@/components/article/TabNote'
-import { formatCountWord, formatNumber, formatOrdinalWord } from '@/lib/charts/format'
+import { formatNumber, formatCountWord, formatOrdinalWord, formatList } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import { GuessQuiz } from '../casa-em-anos-de-salario/GuessQuiz'
@@ -41,7 +41,6 @@ const integer = (value: number) => formatNumber(value, { maximumFractionDigits: 
 const pct = (value: number) => `${formatNumber(Math.abs(value), { maximumFractionDigits: 0 })}%`
 const words = (value: number, capitalize = false) => formatCountWord(value, { capitalize })
 const fwords = (value: number, capitalize = false) => formatCountWord(value, { feminine: true, capitalize })
-const joinPt = (items: readonly string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`)
 const articleNumber = (article: string) => article.replace('Artigo ', '')
 
 export const metadata = articleMetadata(rentLawPost)
@@ -58,12 +57,12 @@ export default function LeiDasRendasPage() {
   const fromCostaYears = survival.changed - first2014
   const cristasVersions = churn.of(cristas)
   const kept = mechanismStatus['em vigor']
-  const mostChangedNames = joinPt(mostChangedArticles.map((row) => `o ${articleNumber(row.article)}`))
-  const mostChangedTimes = joinPt(mostChangedArticles.map((row) => fwords(row.changes)))
+  const mostChangedNames = formatList(mostChangedArticles.map((row) => `o ${articleNumber(row.article)}`))
+  const mostChangedTimes = formatList(mostChangedArticles.map((row) => fwords(row.changes)))
   const recent = churn.recent
   const plateau = rentFigures.plateau
   const emptyRecent =
-    recent.emptyYears.length === 1 ? `só ${recent.emptyYears[0]} ficou sem nenhum` : `${joinPt(recent.emptyYears.map(String))} ficaram sem nenhum`
+    recent.emptyYears.length === 1 ? `só ${recent.emptyYears[0]} ficou sem nenhum` : `${formatList(recent.emptyYears.map(String))} ficaram sem nenhum`
 
   return (
     <>

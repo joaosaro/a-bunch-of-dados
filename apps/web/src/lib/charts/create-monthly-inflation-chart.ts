@@ -3,8 +3,8 @@ import { extent, max, min, range } from 'd3'
 
 import { formatMonth, type MonthlyPoint } from '@/lib/cabaz/monthly'
 
-import { formatNumber } from './format'
-import { spreadLabelPositions } from './housing-theme'
+import { formatRate } from '../format'
+import { spreadLabelPositions } from './labels'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -22,9 +22,6 @@ type PreparedPoint = { key: string; label: string; date: Date; month: string; va
 export function tickStep(span: number) {
   return [0.01, 0.02, 0.05, 0.1, 0.2].find((step) => span / step <= 8) ?? 0.5
 }
-
-export const formatRate = (value: number, digits = 1) =>
-  `${formatNumber(value * 100, { minimumFractionDigits: digits, maximumFractionDigits: digits })}%`
 
 const toDate = (month: string) => new Date(`${month}-01T00:00:00Z`)
 

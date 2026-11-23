@@ -1,6 +1,6 @@
 import * as Plot from '@observablehq/plot'
 
-import { formatPercent } from './format'
+import { formatPercent } from '../format'
 import { chartColors } from './theme'
 import type { ChartSize } from './types'
 import type { WageDatum } from './create-wage-trends-chart'

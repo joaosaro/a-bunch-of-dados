@@ -4,9 +4,8 @@ import { max } from 'd3'
 import { classChanges, type ClassChange } from '@/lib/cabaz/basket'
 import { coicopShortNames, type ClassWeight, type CoicopCode } from '@/lib/cabaz/types'
 
-import { changeColors, formatPointChange } from './basket-theme'
-import { formatNumber } from './format'
-import { chartColors, chartMargins } from './theme'
+import { changeColors, chartColors, chartMargins } from './theme'
+import { formatPct, formatPointChange } from '../format'
 import type { ChartSize } from './types'
 
 export type BasketDumbbellRow = ClassChange & { label: string }
@@ -33,7 +32,6 @@ export function createBasketDumbbellPlotOptions(
   const rows = prepareBasketDumbbell(data, fromYear, toYear)
   const narrow = width < 560
   const xMax = Math.ceil((max(rows, (row) => Math.max(row.from, row.to)) ?? 1) / 5) * 5
-  const pct = (value: number) => `${formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
   const colorOf = (row: BasketDumbbellRow) => (row.change >= 0 ? changeColors.up : changeColors.down)
 
   return {
@@ -88,7 +86,7 @@ export function createBasketDumbbellPlotOptions(
           x: 'to',
           y: 'label',
           title: (row: BasketDumbbellRow) =>
-            `${row.label}\n${fromYear}: ${pct(row.from)}\n${toYear}: ${pct(row.to)}\nDiferença: ${formatPointChange(row.change)}`,
+            `${row.label}\n${fromYear}: ${formatPct(row.from)}\n${toYear}: ${formatPct(row.to)}\nDiferença: ${formatPointChange(row.change)}`,
         }),
       ),
     ],

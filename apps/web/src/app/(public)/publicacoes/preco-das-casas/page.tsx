@@ -1,7 +1,7 @@
 import Image from 'next/image'
 
 import { TabNote } from '@/components/article/TabNote'
-import { formatNumber, formatPercent } from '@/lib/charts/format'
+import { formatNumber, formatPercent, formatDecimal, formatRate } from '@/lib/format'
 
 import { AffordabilityCalculator } from './AffordabilityCalculator'
 import { housingPost, housingSources, keyFigures, yearsOfMedianEarnings } from './article-data'
@@ -13,9 +13,7 @@ import { SalesDumbbellChart } from './SalesDumbbellChart'
 import { TransactionsChart } from './TransactionsChart'
 import styles from '../../page.module.css'
 
-const pct = (value: number) => `${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`
 const euros = (value: number) => `${formatNumber(value, { maximumFractionDigits: 0 })} euros`
-const years = (value: number) => formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
 export default function PrecoDasCasasPage() {
   const salary2013 = yearsOfMedianEarnings.find((row) => row.year === 2013)
@@ -56,17 +54,17 @@ export default function PrecoDasCasasPage() {
         <ul>
           <li>
             Descontada a inflação, os preços da habitação estão hoje {formatNumber(keyFigures.realMultipleSinceTrough)}{' '}
-            vezes o valor do mínimo do 2.º trimestre de 2013 e {pct(keyFigures.realAbovePreviousPeak)} acima do pico anterior, de
+            vezes o valor do mínimo do 2.º trimestre de 2013 e {formatRate(keyFigures.realAbovePreviousPeak, 0)} acima do pico anterior, de
             2000. Na série mais longa disponível, que recua a 1988, nunca estiveram tão altos.
           </li>
           <li>
             O Porto foi o que mais subiu: o preço do m² vendido passou de {euros(keyFigures.salesPorto.from.nominal)} para{' '}
-            {euros(keyFigures.salesPorto.to.nominal)} em dez anos (+{pct(keyFigures.portoChange)}). Lisboa
+            {euros(keyFigures.salesPorto.to.nominal)} em dez anos (+{formatRate(keyFigures.portoChange, 0)}). Lisboa
             continua a mais cara, com {euros(keyFigures.lisbonLatest.nominal)} por m² nos 12 meses até março de 2026.
           </li>
           <li>
             Desde 2019, o país no seu conjunto sobe mais depressa do que a capital: a avaliação bancária aumentou{' '}
-            {pct(keyFigures.bankSince2019.Portugal)} no país e {pct(keyFigures.bankSince2019.Lisboa)} em Lisboa.
+            {formatRate(keyFigures.bankSince2019.Portugal, 0)} no país e {formatRate(keyFigures.bankSince2019.Lisboa, 0)} em Lisboa.
           </li>
         </ul>
       </section>
@@ -94,14 +92,14 @@ export default function PrecoDasCasasPage() {
         <p>
           Em parte, sim. Entre 1988 e 2000 os preços também subiram mais depressa do que a inflação: o índice
           real ganhou cerca de 24%. Depois vieram uma década morna, a crise financeira e a troika. No
-          2.º trimestre de 2013, o preço real das casas estava {pct(1 - keyFigures.realTrough.real / keyFigures.realPreviousPeak.real)}{' '}
+          2.º trimestre de 2013, o preço real das casas estava {formatRate(1 - keyFigures.realTrough.real / keyFigures.realPreviousPeak.real, 0)}{' '}
           abaixo do pico de 2000.
         </p>
         <p>
           O que se passou a seguir não tem paralelo na série. Do mínimo de 2013 ao 1.º trimestre de 2026, o índice
           nominal multiplicou-se por {formatNumber(keyFigures.nominalMultipleSinceTrough)}. Descontada a inflação,
           por {formatNumber(keyFigures.realMultipleSinceTrough)}. O valor real atual está{' '}
-          {pct(keyFigures.realAbovePreviousPeak)} acima do antigo máximo de 2000. O INE já publicou o 2.º trimestre
+          {formatRate(keyFigures.realAbovePreviousPeak, 0)} acima do antigo máximo de 2000. O INE já publicou o 2.º trimestre
           de 2026, com uma subida homóloga de 16,5%, mas a série do BIS ainda não o inclui.
         </p>
       </div>
@@ -150,7 +148,7 @@ export default function PrecoDasCasasPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Mesmo descontando a inflação, o m² vendido no Porto subiu {pct(keyFigures.portoRealChange)} em dez anos.
+          Mesmo descontando a inflação, o m² vendido no Porto subiu {formatRate(keyFigures.portoRealChange, 0)} em dez anos.
           O Porto deixou de ser «barato»: em 2016 vendia-se 31% acima da mediana do país; hoje vende-se 62% acima.
           Coimbra fez o caminho inverso. Os preços duplicaram (+111%), mas cresceram menos do que no país
           (+161%), e o prémio de 26% sobre a mediana nacional quase desapareceu: hoje é de 2%.
@@ -192,11 +190,11 @@ export default function PrecoDasCasasPage() {
         <h2 className={styles.sectionHeading} id="tu">4. E isto mexe contigo porquê?</h2>
         <p>
           Porque os salários não acompanharam. Em 2013, pagar 100 m² ao valor da avaliação bancária em Lisboa
-          custava {years(salary2013?.Lisboa ?? 0)} anos de ganho mediano bruto (o valor a meio da distribuição
+          custava {formatDecimal(salary2013?.Lisboa ?? 0)} anos de ganho mediano bruto (o valor a meio da distribuição
           dos salários dos trabalhadores por conta de outrem a tempo completo no continente, com 14 pagamentos por ano). Em
-          2024 eram precisos {years(salary2024?.Lisboa ?? 0)} anos. No Porto, de {years(salary2013?.Porto ?? 0)}{' '}
-          para {years(salary2024?.Porto ?? 0)}. No país, de {years(salary2013?.Portugal ?? 0)} para{' '}
-          {years(salary2024?.Portugal ?? 0)}. Nem um cêntimo para comer, claro, e antes de impostos: é só uma
+          2024 eram precisos {formatDecimal(salary2024?.Lisboa ?? 0)} anos. No Porto, de {formatDecimal(salary2013?.Porto ?? 0)}{' '}
+          para {formatDecimal(salary2024?.Porto ?? 0)}. No país, de {formatDecimal(salary2013?.Portugal ?? 0)} para{' '}
+          {formatDecimal(salary2024?.Portugal ?? 0)}. Nem um cêntimo para comer, claro, e antes de impostos: é só uma
           ordem de grandeza.
         </p>
 

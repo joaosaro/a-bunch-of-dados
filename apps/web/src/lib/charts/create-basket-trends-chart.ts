@@ -4,7 +4,7 @@ import { max } from 'd3'
 import { availableYears } from '@/lib/cabaz/basket'
 import { coicopCodes, coicopShortNames, type ClassWeight } from '@/lib/cabaz/types'
 
-import { formatPct } from './basket-theme'
+import { formatPct } from '../format'
 import { chartColors } from './theme'
 import type { ChartSize } from './types'
 

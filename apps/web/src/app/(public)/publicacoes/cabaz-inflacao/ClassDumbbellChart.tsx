@@ -4,8 +4,7 @@ import { useCallback } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
-import { formatPointChange } from '@/lib/charts/basket-theme'
-import { formatNumber } from '@/lib/charts/format'
+import { formatNumber, formatPointChange } from '@/lib/format'
 import { createBasketDumbbellPlotOptions, prepareBasketDumbbell } from '@/lib/charts/create-basket-dumbbell-chart'
 
 import { firstYear, lastCoicopYear } from './article-data'

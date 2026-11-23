@@ -4,9 +4,8 @@ import { max } from 'd3'
 import { findMedianSale, formatQuarter, relativeChange } from '@/lib/housing/series'
 import { housingPlaces, type HousingPlace, type MedianSaleDatum } from '@/lib/housing/types'
 
-import { formatCurrency, formatNumber } from './format'
-import { placeColors } from './housing-theme'
-import { chartColors, chartMargins } from './theme'
+import { formatCurrency, formatNumber } from '../format'
+import { chartColors, chartMargins, placeColors } from './theme'
 import type { ChartSize } from './types'
 
 const formatChange = (value: number) => `+${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`

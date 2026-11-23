@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { formatPct, formatShare } from '@/lib/charts/basket-theme'
+import { formatPct, formatShare } from '@/lib/format'
 
 import styles from '../../page.module.css'
 

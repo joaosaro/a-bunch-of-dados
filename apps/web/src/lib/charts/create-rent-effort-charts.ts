@@ -1,10 +1,9 @@
 import * as Plot from '@observablehq/plot'
 
-import { formatNumber } from './format'
+import { formatRate } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
-const pct = (value: number) => `${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`
 
 export type RentShareRow = { year: number; share: number; estimate: boolean }
 
@@ -59,7 +58,7 @@ export function createRentSharesPlotOptions(
       Plot.text(stockPoints, {
         x: 'date',
         y: (point: RentPoint) => point.share * 100,
-        text: (point: RentPoint) => pct(point.share),
+        text: (point: RentPoint) => formatRate(point.share, 0),
         dy: 16,
         fill: chartColors.text,
         fontWeight: 700,
@@ -76,7 +75,7 @@ export function createRentSharesPlotOptions(
       Plot.text(lastLease ? [lastLease] : [], {
         x: 'date',
         y: (point: RentPoint) => point.share * 100,
-        text: (point: RentPoint) => `${narrow ? 'Novos' : 'Contratos novos'}: ${pct(point.share)}`,
+        text: (point: RentPoint) => `${narrow ? 'Novos' : 'Contratos novos'}: ${formatRate(point.share, 0)}`,
         dy: -14,
         textAnchor: 'end',
         fill: chartColors.comparison,
@@ -88,7 +87,7 @@ export function createRentSharesPlotOptions(
           x: 'date',
           y: (point: RentPoint) => point.share * 100,
           title: (point: RentPoint) =>
-            `${point.year}${point.estimate ? ' (estimativa)' : ''}\n${rentGroupLabels[point.group]}\n${pct(point.share)} do salário médio`,
+            `${point.year}${point.estimate ? ' (estimativa)' : ''}\n${rentGroupLabels[point.group]}\n${formatRate(point.share, 0)} do salário médio`,
         }),
       ),
     ],

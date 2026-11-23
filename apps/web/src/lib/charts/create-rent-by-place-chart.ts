@@ -2,16 +2,15 @@ import * as Plot from '@observablehq/plot'
 
 import { housingPlaces, type HousingPlace } from '@/lib/housing/types'
 
-import { formatNumber } from './format'
-import { placeColors, placeDash, spreadLabelPositions } from './housing-theme'
-import { chartColors, chartMargins } from './theme'
+import { formatPct } from '../format'
+import { chartColors, chartMargins, placeColors, placeDash } from './theme'
+import { spreadLabelPositions } from './labels'
 import type { ChartSize } from './types'
 
 export type RentByPlaceRow = { year: number; place: HousingPlace; share: number }
 
 type Point = RentByPlaceRow & { date: Date; value: number }
 
-const pct = (value: number) => `${formatNumber(value, { maximumFractionDigits: 0 })}%`
 
 /** Renda mediana de um contrato novo em % do salário mediano, por local e por ano: uma linha por local. */
 export function createRentByPlacePlotOptions(rows: readonly RentByPlaceRow[], { width }: ChartSize): Plot.PlotOptions {
@@ -32,7 +31,7 @@ export function createRentByPlacePlotOptions(rows: readonly RentByPlaceRow[], { 
   const labels = latest.map((point, index) => ({
     ...point,
     labelY: labelY[index] ?? point.value,
-    text: `${point.place} ${pct(point.value)}`,
+    text: `${point.place} ${formatPct(point.value, 0)}`,
   }))
 
   const marks: Plot.Markish[] = [
@@ -57,7 +56,7 @@ export function createRentByPlacePlotOptions(rows: readonly RentByPlaceRow[], { 
         x: 'date',
         y: 'value',
         stroke: (point: Point) => placeColors[point.place],
-        title: (point: Point) => `${point.place}, ${point.year}\n${pct(point.value)} do salário mediano`,
+        title: (point: Point) => `${point.place}, ${point.year}\n${formatPct(point.value, 0)} do salário mediano`,
       }),
     ),
   )

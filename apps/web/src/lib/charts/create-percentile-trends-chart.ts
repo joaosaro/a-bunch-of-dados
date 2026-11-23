@@ -1,7 +1,7 @@
 import * as Plot from '@observablehq/plot'
 import { extent, group, max } from 'd3'
 
-import { formatCurrency, formatNumber } from './format'
+import { formatCurrency, formatNumber } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 

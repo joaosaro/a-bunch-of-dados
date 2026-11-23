@@ -5,7 +5,7 @@ import { useCallback, useId, useMemo, useState } from 'react'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { basketInflation, setShare, sharesFromWeights } from '@/lib/cabaz/basket'
 import { createBasketDonutPlotOptions } from '@/lib/charts/create-basket-donut-chart'
-import { formatCurrency, formatNumber } from '@/lib/charts/format'
+import { formatCurrency, formatNumber } from '@/lib/format'
 import { ecoicopCodes, ecoicopExamples, ecoicopShortNames } from '@/lib/cabaz/types'
 
 import { averageSpending2025, keyFigures, priceChanges } from './article-data'

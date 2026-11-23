@@ -1,5 +1,5 @@
 import { isEvictionProcedure } from '@/lib/rentlaw/rentlaw'
-import { formatCountWord, formatNumber } from '@/lib/charts/format'
+import { formatCountWord, formatNumber } from '@/lib/format'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
 import { churn, lei79, mechanismStatus, proposalStatus, rentFigures, rentLawPost, sensitivity, survival } from '../article-data'

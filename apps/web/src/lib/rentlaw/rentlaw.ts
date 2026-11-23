@@ -2,7 +2,7 @@
  * Regras e contas da série «Lei das rendas». Sem React: servem o artigo, os gráficos e os testes.
  */
 
-import { formatCountWord, formatDate } from '../charts/format'
+import { formatCountWord, formatDate, formatList } from '../format'
 
 export type ArticleStatus = 'igual' | 'alterado' | 'muito alterado' | 'revogado'
 
@@ -260,13 +260,12 @@ export function ruleAtStage(mechanism: StagedMechanism, stage: LawStage): RuleAt
   }
 }
 
-const listPt = (items: readonly string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items.at(-1)}`)
 
 /** A frase que resume um momento, com as contagens tiradas das regras. */
 export function describeStage(mechanisms: readonly StagedMechanism[], stage: LawStage): string {
   const count = (value: number, capitalize = false) => formatCountWord(value, { feminine: true, capitalize })
   const parts = (pieces: ReadonlyArray<[number, string]>) =>
-    listPt(pieces.filter(([value]) => value > 0).map(([value, text]) => `${count(value)} ${text}`))
+    formatList(pieces.filter(([value]) => value > 0).map(([value, text]) => `${count(value)} ${text}`))
   const total = mechanisms.length
 
   switch (stage) {

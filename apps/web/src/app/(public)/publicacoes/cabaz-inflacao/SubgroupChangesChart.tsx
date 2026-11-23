@@ -4,7 +4,7 @@ import { useCallback } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
-import { formatPointChange } from '@/lib/charts/basket-theme'
+import { formatPointChange } from '@/lib/format'
 import { createSubgroupChangesPlotOptions, prepareSubgroupChanges } from '@/lib/charts/create-subgroup-changes-chart'
 
 import { ecoicopFrom, ecoicopTo, subgroupLabels } from './article-data'

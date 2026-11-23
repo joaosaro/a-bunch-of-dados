@@ -3,8 +3,8 @@ import { max } from 'd3'
 
 import type { SubgroupChange } from '@/lib/cabaz/types'
 
-import { changeColors, formatPct, formatPointChange } from './basket-theme'
-import { chartColors, chartMargins } from './theme'
+import { changeColors, chartColors, chartMargins } from './theme'
+import { formatPct, formatPointChange } from '../format'
 import type { ChartSize } from './types'
 
 export type SubgroupRow = SubgroupChange & { label: string; change: number }

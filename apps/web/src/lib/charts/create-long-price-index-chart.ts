@@ -4,7 +4,7 @@ import { max, maxIndex, minIndex } from 'd3'
 import { formatQuarter } from '@/lib/housing/series'
 import type { LongPriceIndexDatum } from '@/lib/housing/types'
 
-import { formatNumber } from './format'
+import { formatNumber } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 

@@ -3,10 +3,9 @@ import { max, min } from 'd3'
 
 import type { EverydayChange } from '@/lib/cabaz/everyday'
 
-import { changeColors } from './basket-theme'
-import { formatRate } from './create-monthly-inflation-chart'
-import { chartColors, chartMargins } from './theme'
+import { changeColors, chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
+import { formatRate } from '../format'
 
 /** «+89%», «−0,8%» ou «0%»: com sinal, sem «-0%» quando o valor arredonda a zero. */
 export function signedRate(value: number, digits: number) {

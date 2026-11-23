@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import { signedRate } from './create-everyday-prices-chart'
-import { formatRate, prepareInflationSeries, tickStep } from './create-monthly-inflation-chart'
+import { formatRate } from '../format'
+import { prepareInflationSeries, tickStep } from './create-monthly-inflation-chart'
 
 test('formats rates as Portuguese percentages', () => {
   assert.equal(formatRate(0.0234), '2,3%')

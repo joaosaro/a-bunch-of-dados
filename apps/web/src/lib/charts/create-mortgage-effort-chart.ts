@@ -2,7 +2,7 @@ import * as Plot from '@observablehq/plot'
 
 import type { EffortYear } from '@/lib/housing/effort'
 
-import { formatNumber } from './format'
+import { formatNumber, formatPct } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
@@ -10,8 +10,8 @@ export type MortgageMode = 'share' | 'rate'
 
 type Point = { year: number; date: Date; value: number; estimate: boolean }
 
-const pct = (value: number) => `${formatNumber(value, { maximumFractionDigits: 0 })}%`
-const rate = (value: number) => `${formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+const pct = (value: number) => formatPct(value, 0)
+const rate = (value: number) => formatPct(value)
 
 /** Prestação em % do salário médio (ou a taxa de juro), só nos anos com juros dos 12 meses. */
 export function prepareMortgageEffort(series: readonly EffortYear[], mode: MortgageMode): Point[] {
