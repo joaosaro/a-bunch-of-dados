@@ -1,7 +1,7 @@
 # Estado: Lei das rendas, parte 2 — os despejos
 
 - **Slug:** lei-das-rendas-despejos
-- **Etapa atual:** 6. Publicação (commit, push e PR)
+- **Etapa atual:** 7. Arquivo feito — PR aberto (https://github.com/joaosaro/a-bunch-of-dados/pull/21); falta o merge, que é do editor
 - **Ramo:** joaosaro/lei-cristas-part-2 (já criado; a skill sugere `joaosaro/<slug>` — decidir na publicação)
 - **Atualizado em:** 2026-11-24
 
@@ -21,6 +21,7 @@ secção «Tribunais e BAS».
 - 2026-11-21 (herdada da parte 1) — Tribunais e despejos ficam para a parte 2; rendas antigas para a parte 3.
 
 ## Pendente
+- **Merge:** é do editor (https://github.com/joaosaro/a-bunch-of-dados/pull/21).
 - **Pedido à DGPJ** (apoio.siej@dgpj.mj.pt), por enviar pelo editor: ações de despejo findas por objeto da ação × escalão de duração, 2007–2025. Se responderem, atualizar o artigo com mediana e percentis do despejo em tribunal.
 - **Distribuição do tempo das ações de despejo em tribunal (para ter mediana e percentis, não só a média).** Os dados
   abertos da DGPJ só têm escalões de duração por espécie («ações declarativas comuns»), não por objeto da ação. Duas
@@ -73,7 +74,8 @@ secção «Tribunais e BAS».
 | 2026-11-23 | 4. Implementação | Opus (sessão principal) | Pedido do editor: V1 simplificado (2 barras, sem legenda, legenda de texto mais curta). Sem números novos. Testes 121/121, lint e typecheck ok; visto a 1280 e 360 px |
 | 2026-11-23 | 4. Implementação | Opus / alto (sub-agente) | Pedido do editor: V3 simplificado (título «A duração média caiu de 21 meses em 2008 para 8 em 2019; em 2025, estava em 12», sem losangos nem círculos de revistos, legenda mais curta) e caixa lateral de contraditório com a medida da DGAJ (`aside` com `aria-expanded`/`aria-controls`; ao lado do gráfico a partir de 900 px, por baixo no telemóvel). Novos: `courtMeasurePairs` e `courtMeasureChange` em `lib/evictions`, `create-court-measures-chart.ts`, `CourtMeasuresChart.tsx`; `createCourtDurationDrawIt` deixa de aceitar `revised` e `secondMeasure`. Rascunho (bloco V3, texto da caixa, parágrafo do §3) e `mapa-numeros.md` atualizados; só N34, N36, N52 e diferenças calculadas (−7 e −0,01 meses, 2012–2017). Testes 123/123, lint e typecheck ok; visto no `next dev` a 1280 e 360 px, caixa fechada e aberta, sem scroll horizontal nem erros na consola |
 | 2026-11-24 | ⏸ Paragem 3 | Opus | O editor diz «publica». Testes 123/123, lint e typecheck ok depois do V1 e do V3; `npm run build` não repetido (o `next dev` do editor estava a correr na porta 3000; o último build, antes destas duas mudanças, passou) |
-| 2026-11-24 | 6. Publicação | Opus (sessão principal) | Commit, push e PR |
+| 2026-11-24 | 6. Publicação | Opus (sessão principal) | Commit `71ad1ee`, push e PR: https://github.com/joaosaro/a-bunch-of-dados/pull/21 |
+| 2026-11-24 | 7. Arquivo | Opus (sessão principal) | Estado «PR aberto» e linha em editorial/README.md |
 
 ## Verificação final
 **Refeita em 2026-11-23 por «Opus / alto (sub-agente)», depois das correções da revisão 3:** `npm run test --workspace @a-bunch-of-dados/web` 121/121 (2 testes novos: «outros procedimentos» do BNA, encaminhamentos de 2024 e 2025, todas as entradas de 2025; período dos 293 dias no CSV); `npm run lint` e `npm run typecheck` sem erros; `npm run build` concluído (antes, `pgrep -fl "next dev"` sem processos). Texto do artigo e do Método no HTML gerado comparado com o rascunho v4: subtítulo, §1 (RTP; «o mesmo artigo conta registos desde 2013»; «a nosso ver»), §2, legenda de V2, BAS «vai sempre a um juiz», §4 (idealista; «passou a ir sempre»), §5 (mora), caixa, «Em resumo» e Método (16% a 22%; 27% a 30%) batem, sem diferenças de valor. Não se repetiu a verificação no `next dev` a 1280/360 px (só mudou texto).
