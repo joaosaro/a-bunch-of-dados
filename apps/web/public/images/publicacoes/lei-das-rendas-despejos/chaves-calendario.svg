@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 727" width="1600" height="727" role="img" aria-label="Um molho de chaves pendurado num calendário de parede, com as folhas dos meses a voar">
+<rect width="1600" height="727" fill="#fcfbf7"/>
+<!-- Folhas a voar (esquerda), dentro da zona segura -->
+<g transform="translate(540 300) rotate(-18)">
+  <rect x="-58" y="-46" width="116" height="92" rx="4" fill="#ffffff" stroke="#202124" stroke-width="3"/>
+  <rect x="-58" y="-46" width="116" height="18" rx="4" fill="#d75f4b"/>
+  <g fill="#e1ddd4"><rect x="-46" y="-18" width="16" height="12" rx="2"/><rect x="-24" y="-18" width="16" height="12" rx="2"/><rect x="-2" y="-18" width="16" height="12" rx="2"/><rect x="20" y="-18" width="16" height="12" rx="2"/><rect x="-46" y="0" width="16" height="12" rx="2"/><rect x="-24" y="0" width="16" height="12" rx="2"/><rect x="-2" y="0" width="16" height="12" rx="2"/><rect x="20" y="0" width="16" height="12" rx="2"/><rect x="-46" y="18" width="16" height="12" rx="2"/><rect x="-24" y="18" width="16" height="12" rx="2"/></g>
+</g>
+<g transform="translate(560 480) rotate(14)">
+  <rect x="-50" y="-40" width="100" height="80" rx="4" fill="#ffffff" stroke="#202124" stroke-width="3"/>
+  <rect x="-50" y="-40" width="100" height="16" rx="4" fill="#d75f4b" fill-opacity="0.7"/>
+  <g fill="#e1ddd4"><rect x="-40" y="-14" width="14" height="10" rx="2"/><rect x="-20" y="-14" width="14" height="10" rx="2"/><rect x="0" y="-14" width="14" height="10" rx="2"/><rect x="20" y="-14" width="14" height="10" rx="2"/><rect x="-40" y="2" width="14" height="10" rx="2"/><rect x="-20" y="2" width="14" height="10" rx="2"/><rect x="0" y="2" width="14" height="10" rx="2"/><rect x="-40" y="18" width="14" height="10" rx="2"/></g>
+</g>
+<!-- Folhas a voar (direita) -->
+<g transform="translate(1065 220) rotate(22)">
+  <rect x="-52" y="-42" width="104" height="84" rx="4" fill="#ffffff" stroke="#202124" stroke-width="3"/>
+  <rect x="-52" y="-42" width="104" height="16" rx="4" fill="#d75f4b" fill-opacity="0.85"/>
+  <g fill="#e1ddd4"><rect x="-42" y="-16" width="14" height="10" rx="2"/><rect x="-22" y="-16" width="14" height="10" rx="2"/><rect x="-2" y="-16" width="14" height="10" rx="2"/><rect x="18" y="-16" width="14" height="10" rx="2"/><rect x="-42" y="0" width="14" height="10" rx="2"/><rect x="-22" y="0" width="14" height="10" rx="2"/><rect x="-2" y="0" width="14" height="10" rx="2"/><rect x="18" y="0" width="14" height="10" rx="2"/><rect x="-42" y="16" width="14" height="10" rx="2"/></g>
+</g>
+<g transform="translate(1080 420) rotate(-10)">
+  <rect x="-44" y="-36" width="88" height="72" rx="4" fill="#ffffff" stroke="#202124" stroke-width="3"/>
+  <rect x="-44" y="-36" width="88" height="14" rx="4" fill="#d75f4b" fill-opacity="0.55"/>
+  <g fill="#e1ddd4"><rect x="-34" y="-12" width="12" height="9" rx="2"/><rect x="-16" y="-12" width="12" height="9" rx="2"/><rect x="2" y="-12" width="12" height="9" rx="2"/><rect x="20" y="-12" width="12" height="9" rx="2"/><rect x="-34" y="3" width="12" height="9" rx="2"/><rect x="-16" y="3" width="12" height="9" rx="2"/><rect x="2" y="3" width="12" height="9" rx="2"/></g>
+</g>
+<!-- Linhas de movimento -->
+<g stroke="#8a9099" stroke-width="3" stroke-linecap="round" fill="none">
+  <path d="M612 250 q20 -8 34 -2"/><path d="M606 272 q22 -6 38 0"/>
+  <path d="M1000 186 q-20 -6 -34 2"/><path d="M1004 206 q-22 -4 -38 4"/>
+  <path d="M620 520 q18 6 30 2"/><path d="M1020 452 q-18 4 -30 -2"/>
+</g>
+<!-- Calendário de parede -->
+<rect x="652" y="138" width="310" height="500" rx="8" fill="#202124" fill-opacity="0.06"/>
+<rect x="640" y="126" width="310" height="500" rx="8" fill="#ffffff" stroke="#202124" stroke-width="3"/>
+<rect x="640" y="126" width="310" height="92" rx="8" fill="#2b756e"/>
+<rect x="640" y="198" width="310" height="20" fill="#2b756e"/>
+<g fill="#e1ddd4">
+  <rect x="664" y="242" width="32" height="28" rx="4"/><rect x="704" y="242" width="32" height="28" rx="4"/><rect x="744" y="242" width="32" height="28" rx="4"/><rect x="784" y="242" width="32" height="28" rx="4"/><rect x="824" y="242" width="32" height="28" rx="4"/><rect x="864" y="242" width="32" height="28" rx="4"/><rect x="904" y="242" width="22" height="28" rx="4"/>
+  <rect x="664" y="282" width="32" height="28" rx="4"/><rect x="704" y="282" width="32" height="28" rx="4"/><rect x="744" y="282" width="32" height="28" rx="4"/><rect x="784" y="282" width="32" height="28" rx="4"/><rect x="824" y="282" width="32" height="28" rx="4"/><rect x="864" y="282" width="32" height="28" rx="4"/><rect x="904" y="282" width="22" height="28" rx="4"/>
+  <rect x="664" y="322" width="32" height="28" rx="4"/><rect x="704" y="322" width="32" height="28" rx="4"/><rect x="744" y="322" width="32" height="28" rx="4"/><rect x="784" y="322" width="32" height="28" rx="4"/><rect x="824" y="322" width="32" height="28" rx="4"/><rect x="864" y="322" width="32" height="28" rx="4"/><rect x="904" y="322" width="22" height="28" rx="4"/>
+  <rect x="664" y="362" width="32" height="28" rx="4"/><rect x="704" y="362" width="32" height="28" rx="4"/><rect x="744" y="362" width="32" height="28" rx="4"/><rect x="784" y="362" width="32" height="28" rx="4"/><rect x="824" y="362" width="32" height="28" rx="4"/><rect x="864" y="362" width="32" height="28" rx="4"/><rect x="904" y="362" width="22" height="28" rx="4"/>
+  <rect x="664" y="402" width="32" height="28" rx="4"/><rect x="704" y="402" width="32" height="28" rx="4"/><rect x="744" y="402" width="32" height="28" rx="4"/>
+</g>
+<!-- Dias riscados: o tempo a passar -->
+<g stroke="#d75f4b" stroke-width="4" stroke-linecap="round">
+  <path d="M668 246 l24 20 M692 246 l-24 20"/><path d="M708 246 l24 20 M732 246 l-24 20"/><path d="M748 246 l24 20 M772 246 l-24 20"/><path d="M788 246 l24 20 M812 246 l-24 20"/><path d="M828 246 l24 20 M852 246 l-24 20"/><path d="M868 246 l24 20 M892 246 l-24 20"/>
+  <path d="M668 286 l24 20 M692 286 l-24 20"/><path d="M708 286 l24 20 M732 286 l-24 20"/><path d="M748 286 l24 20 M772 286 l-24 20"/><path d="M788 286 l24 20 M812 286 l-24 20"/><path d="M828 286 l24 20 M852 286 l-24 20"/>
+</g>
+<!-- Folhas por baixo, a sair -->
+<path d="M640 600 L950 600 L950 626 Q795 650 640 626 Z" fill="#f5f2eb" stroke="#202124" stroke-width="3"/>
+<!-- Argolas do calendário -->
+<g fill="none" stroke="#202124" stroke-width="5" stroke-linecap="round">
+  <path d="M690 140 v-26 a8 8 0 0 1 16 0 v26"/><path d="M884 140 v-26 a8 8 0 0 1 16 0 v26"/>
+</g>
+<!-- Prego e cordão -->
+<path d="M698 112 L795 66 L892 112" fill="none" stroke="#8a9099" stroke-width="3"/>
+<circle cx="795" cy="64" r="9" fill="#202124"/>
+<!-- Molho de chaves pendurado no prego -->
+<circle cx="795" cy="104" r="30" fill="none" stroke="#c99a1e" stroke-width="7"/>
+<g transform="translate(775 128) rotate(14)">
+  <circle cx="0" cy="22" r="20" fill="#c99a1e" stroke="#202124" stroke-width="3"/><circle cx="0" cy="22" r="7" fill="#fcfbf7" stroke="#202124" stroke-width="2"/>
+  <rect x="-6" y="40" width="12" height="120" rx="3" fill="#c99a1e" stroke="#202124" stroke-width="3"/>
+  <path d="M6 112 h14 v10 h-8 v10 h10 v10 h-16" fill="#c99a1e" stroke="#202124" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g transform="translate(818 130) rotate(-20)">
+  <rect x="-20" y="2" width="40" height="34" rx="10" fill="#466eb6" stroke="#202124" stroke-width="3"/><circle cx="0" cy="12" r="5" fill="#fcfbf7" stroke="#202124" stroke-width="2"/>
+  <rect x="-5" y="36" width="10" height="92" rx="3" fill="#d9d4c7" stroke="#202124" stroke-width="3"/>
+  <path d="M5 94 h12 v8 h-7 v8 h9 v8 h-14" fill="#d9d4c7" stroke="#202124" stroke-width="3" stroke-linejoin="round"/>
+</g>
+</svg>

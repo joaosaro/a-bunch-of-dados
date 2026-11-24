@@ -342,7 +342,7 @@ export default function LeiDasRendasPage() {
           <h2 id="parte-dois-title">Continua na parte 2</h2>
           <p>
             Desde 2012, a lei tem um procedimento para despejar sem uma ação em tribunal. Quanto tempo demoram os despejos, de
-            facto? Na parte 2 vamos aos tribunais e ao balcão dos despejos, e vamos ler acórdãos para ver sobre o que litigam senhorios e inquilinos. Na parte
+            facto? Na <Link href="/publicacoes/lei-das-rendas-despejos">parte 2</Link> vamos aos tribunais e ao balcão dos despejos: quantos despejos há e quanto tempo demoram. Na parte
             3, as rendas antigas: quantos contratos como o da D. Amélia ainda existem e quanto pagam.
           </p>
         </aside>
