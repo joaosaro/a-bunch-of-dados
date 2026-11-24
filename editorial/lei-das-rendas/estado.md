@@ -28,6 +28,8 @@ modelo diferente do que escreveu o rascunho). Último commit da página: `192951
 - 2026-11-22 — O artigo diz logo no início que é o primeiro de três (nota de abertura antes do primeiro parágrafo); o título não muda.
 - 2026-11-21 — Notas antigas em `docs/lei-das-rendas-investigacao.md` ficam, com aviso no topo (parte 1 no dossier; o resto serve as partes 2 e 3) e as correções do dossier assinaladas.
 
+- 2026-11-23 — Caixa «Continua na parte 2»: sai a promessa de ler acórdãos (a parte 2 não os tem); passa a «quantos despejos há e quanto tempo demoram». Ligação para a parte 2 acrescentada. Sem números novos.
+
 ## Pendente
 - **Merge:** é do editor (https://github.com/joaosaro/a-bunch-of-dados/pull/14). O deploy segue a configuração Vercel do projeto.
 

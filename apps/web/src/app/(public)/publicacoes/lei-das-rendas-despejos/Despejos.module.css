@@ -1,0 +1,329 @@
+.seriesNote {
+  color: var(--muted, #68707a);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0 0 28px;
+}
+
+.characters {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin: 24px 0;
+}
+
+.character {
+  background: var(--surface, #f5f2eb);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+}
+
+.character strong {
+  font-size: 1.05rem;
+}
+
+.character span {
+  color: var(--muted, #68707a);
+  line-height: 1.45;
+}
+
+/* Legendas escritas por cima dos gráficos: o traço e o padrão dizem o mesmo que a cor. */
+.legend {
+  color: var(--muted, #68707a);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 12px 18px 0;
+}
+
+.legendItem {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.legendItem svg {
+  flex: none;
+}
+
+.status {
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0;
+  min-height: 2.9em;
+  padding: 10px 18px 0;
+}
+
+.comparisonNote {
+  background: var(--surface, #f5f2eb);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 10px 18px 0;
+  padding: 8px 12px;
+}
+
+.panelTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 16px 18px 0;
+}
+
+/* «Desenha tu»: a mesma forma do desenho da casa em anos de salário. */
+.drawArea {
+  min-height: 300px;
+  user-select: none;
+}
+
+.drawArea svg:focus-visible {
+  outline: 3px solid var(--teal, #2b756e);
+  outline-offset: 2px;
+}
+
+.drawActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 0 18px;
+}
+
+.drawHelp {
+  color: var(--muted, #68707a);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.revealButton {
+  background: var(--ink, #202124);
+  border: 1px solid var(--ink, #202124);
+  border-radius: 999px;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 10px 18px;
+}
+
+.revealButton:disabled {
+  background: transparent;
+  color: var(--muted, #68707a);
+  cursor: default;
+}
+
+.revealButton:focus-visible {
+  outline: 3px solid var(--teal, #2b756e);
+  outline-offset: 2px;
+}
+
+.drawResult {
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 12px 0 0;
+  min-height: 1.5em;
+  padding: 0 18px 16px;
+}
+
+.drawMain {
+  min-width: 0;
+}
+
+/* V3: caixa do contraditório. Por baixo do gráfico no telemóvel; ao lado dele em ecrã largo. */
+.alternativeButton {
+  align-items: center;
+  background: var(--panel, #ffffff);
+  border: 2px solid var(--ink, #202124);
+  border-radius: 999px;
+  color: var(--ink, #202124);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 800;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.alternativeButton[aria-expanded='true'] {
+  background: var(--surface, #f5f2eb);
+}
+
+.alternativeButton:focus-visible,
+.alternativeClose:focus-visible {
+  outline: 3px solid var(--teal, #2b756e);
+  outline-offset: 2px;
+}
+
+.alternativeIcon {
+  font-size: 1.15rem;
+  line-height: 1;
+  width: 1ch;
+}
+
+.alternative {
+  background: var(--surface, #f5f2eb);
+  border-top: 1px solid var(--line, #e1ddd4);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  min-width: 0;
+  padding: 16px 18px 18px;
+}
+
+.alternative[hidden] {
+  display: none;
+}
+
+.alternativeTitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+
+.alternative p {
+  margin: 10px 0 0;
+}
+
+.alternative ul {
+  margin: 10px 0 0;
+  padding-left: 1.1em;
+}
+
+.alternative li + li {
+  margin-top: 6px;
+}
+
+.alternativeTable {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.alternativeTable caption {
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.alternativeTable th,
+.alternativeTable td {
+  border-bottom: 1px solid var(--line, #e1ddd4);
+  padding: 4px 6px;
+  text-align: right;
+}
+
+.alternativeTable th:first-child,
+.alternativeTable td:first-child {
+  text-align: left;
+}
+
+.alternativeSources {
+  color: var(--muted, #68707a);
+  font-size: 0.82rem;
+}
+
+.alternativeClose {
+  background: transparent;
+  border: 1px solid var(--muted, #68707a);
+  border-radius: 999px;
+  color: var(--ink, #202124);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  margin-top: 14px;
+  padding: 6px 14px;
+}
+
+@media (min-width: 900px) {
+  .drawLayout[data-open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 34%);
+  }
+
+  /* A caixa não estica a figura: fica com a altura da coluna do gráfico e desliza por dentro. */
+  .drawLayout[data-open] .alternative {
+    border-left: 1px solid var(--line, #e1ddd4);
+    border-top: 0;
+    box-sizing: border-box;
+    height: 0;
+    min-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .drawLayout[data-open] .alternative:focus-visible {
+    outline: 3px solid var(--teal, #2b756e);
+    outline-offset: -3px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drawLayout[data-open] .alternative {
+    animation: alternativeIn 220ms ease-out;
+  }
+}
+
+@keyframes alternativeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .drawLayout[data-open] .alternative {
+    animation-name: alternativeSlide;
+  }
+}
+
+@keyframes alternativeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.waffle {
+  min-height: 200px;
+}
+
+.srOnly {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Tabelas dos Dados: a legenda acompanha a largura visível, não a da tabela. */
+.captionFit {
+  container-type: inline-size;
+}
+
+.captionFit caption {
+  max-width: 100cqi;
+}
