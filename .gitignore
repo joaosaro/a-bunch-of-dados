@@ -11,3 +11,6 @@ test-results
 .DS_Store
 .vercel
 graphify-out/
+
+*storybook.log
+storybook-static

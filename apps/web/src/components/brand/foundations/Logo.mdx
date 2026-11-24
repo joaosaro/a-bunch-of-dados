@@ -1,0 +1,46 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Logo } from '../Logo'
+
+<Meta title="Foundations/Logo" />
+
+# Logo
+
+<div style={{ display: 'flex', gap: 'var(--space-8)', alignItems: 'end', flexWrap: 'wrap', margin: 'var(--space-6) 0' }}>
+  <Logo variant="symbol" height={120} />
+  <Logo variant="stacked" height={150} />
+</div>
+
+<Logo variant="horizontal" height={64} />
+
+## Construction
+
+- Pip radius 4, gap 3.5, so one **pip step** (centre to centre) is 11.5. Block 41 × 41, corner radius 3.5 (equal to the gap).
+- The escaped dot sits on the die's own diagonal, exactly one step past the empty top-right slot.
+- The bite is a circle centred on the dot with radius dot + gap, so the dot keeps the same gap to the block as the pips keep to each other.
+- The dot is drawn about 7% larger than a pip so it looks the same size (optical correction).
+- At 24 px and below the small drawing is used: bigger pips, wider gaps.
+
+## On colour
+
+<div style={{ display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap', margin: 'var(--space-4) 0' }}>
+  <div style={{ background: 'var(--color-neutral-0)', padding: 'var(--space-6)', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border-default)' }}><Logo variant="symbol" height={72} title="Logo on white" /></div>
+  <div style={{ background: 'var(--color-neutral-50)', padding: 'var(--space-6)', borderRadius: 'var(--radius-md)' }}><Logo variant="symbol" height={72} title="Logo on light grey" /></div>
+  <div style={{ background: 'var(--color-blue-800)', padding: 'var(--space-6)', borderRadius: 'var(--radius-md)' }}><Logo variant="symbol" tone="reversed" height={72} title="Logo reversed on blue" /></div>
+  <div style={{ padding: 'var(--space-6)', color: 'var(--color-text-default)' }}><Logo variant="symbol" tone="mono" height={72} title="One-colour logo" /></div>
+</div>
+
+## Clear space and minimum size
+
+- Keep one pip step clear on every side of any version.
+- Symbol: 16 px on screen, 5 mm in print. Horizontal lockup: 120 px, 30 mm. Stacked lockup: 80 px, 20 mm.
+
+## Don't
+
+- Recolour the dot. Coral is the outlier; nothing else in the logo gets it.
+- Stretch, rotate or redraw any part. The diagonal is the idea.
+- Place it on coral or on busy photos. Use white, light grey or brand blue.
+
+## Downloads
+
+SVG and PNG files are served by this Storybook from `brand/logo/`:
+[symbol](/brand-v2/symbol.svg) · [small symbol](/brand-v2/symbol-small.svg) · [horizontal](/brand-v2/lockup-horizontal.svg) · [stacked](/brand-v2/lockup-stacked.svg) · [wordmark](/brand-v2/wordmark.svg) · [app icon](/brand-v2/app-icon-512.png) · [favicon](/brand-v2/favicon.ico)

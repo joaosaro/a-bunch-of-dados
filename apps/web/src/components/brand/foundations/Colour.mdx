@@ -1,0 +1,30 @@
+import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks'
+import { colourScales, SemanticTable, ContrastTable } from './FoundationBlocks'
+
+<Meta title="Foundations/Colour" />
+
+# Colour
+
+One brand ink and one accent, on white and light grey.
+
+- **Blue 800 `#1F3C6E`** is the die: logo, headings in the brand colour, primary actions.
+- **Coral 500 `#E0654C`** is the escaped pip: outliers and highlights only, never text (3.4:1 on white).
+- **White and Neutral 50 `#F4F5F7`** are the grounds. Neutrals are tinted very slightly toward the brand blue.
+- **Status colours** are separate from coral, so an error never looks like a highlight.
+
+Scales are built in OKLCH, so the steps look even. The brand values are pinned exactly at blue 800 and coral 500.
+
+<ColorPalette>
+  <ColorItem title="Blue" subtitle="Brand ink" colors={colourScales.blue} />
+  <ColorItem title="Coral" subtitle="The outlier" colors={colourScales.coral} />
+  <ColorItem title="Neutral" subtitle="Grounds, borders, text" colors={colourScales.neutral} />
+  <ColorItem title="Status" subtitle="Feedback only" colors={colourScales.status} />
+</ColorPalette>
+
+## Semantic tokens
+
+<SemanticTable />
+
+## Contrast
+
+<ContrastTable />
