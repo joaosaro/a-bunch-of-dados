@@ -1,0 +1,139 @@
+<title>A Bunch of Dados: logo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+/* Layout: a single reading column of sections (idea, construction, refinements, family, sizes, rules), each a white card on light grey. */
+:root { --bg:#f4f5f7; --card:#ffffff; --fg:#1b1d22; --muted:#5f636c; --line:#e3e5ea; --ink:#1f3c6e; --acc:#e0654c; --guide:#8a94a8;
+  --font:"Inter Tight", ui-sans-serif, system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#15171b; --card:#1d2026; --fg:#eceef2; --muted:#a3a8b2; --line:#30343c; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#15171b; --card:#1d2026; --fg:#eceef2; --muted:#a3a8b2; --line:#30343c; color-scheme:dark }
+body { background:var(--bg); color:var(--fg); font:15px/1.6 var(--font); }
+.wrap { max-width:1040px; margin:0 auto; padding-block:56px 96px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); display:grid; gap:20px; }
+.eyebrow { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+h1 { font-weight:600; font-size:clamp(30px,4.6vw,46px); line-height:1.05; letter-spacing:-.03em; margin:10px 0 12px; text-wrap:balance; }
+.lede { margin:0; color:var(--muted); max-width:64ch; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:28px; display:grid; gap:18px; min-width:0; }
+.card h2 { margin:0; font-size:22px; font-weight:600; letter-spacing:-.02em; }
+.card p { margin:0; max-width:66ch; } .muted { color:var(--muted); }
+.two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:center; }
+@media (max-width:760px) { .two { grid-template-columns:1fr; } }
+svg { display:block; max-width:100%; height:auto; }
+.plate { background:#fff; border-radius:8px; padding:24px; display:grid; place-items:center; border:1px solid #eceef2; }
+.plate.grey { background:#f4f5f7; } .plate.ink { background:var(--ink); border-color:var(--ink); }
+.gd { stroke:var(--guide); stroke-width:.25; stroke-dasharray:1 1; } .dg { stroke:var(--acc); stroke-width:.35; stroke-dasharray:1.5 1; }
+.slot { fill:none; stroke:#fff; stroke-width:.4; stroke-dasharray:1 .8; } .bite { fill:none; stroke:var(--acc); stroke-width:.35; stroke-dasharray:1 .8; }
+.lb { font:500 2.6px var(--font); fill:var(--muted); }
+ul.rules { margin:0; padding-left:18px; display:grid; gap:6px; } ul.rules b { font-weight:600; }
+.fam { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+@media (max-width:760px) { .fam { grid-template-columns:1fr; } }
+.fam figure { margin:0; display:grid; gap:8px; } .fam figcaption { font-size:12.5px; color:var(--muted); }
+.w-sym svg { width:120px; } .w-h svg { width:100%; max-width:420px; } .w-st svg { width:200px; } .w-app svg { width:110px; }
+.sizes { display:flex; gap:22px; align-items:end; flex-wrap:wrap; }
+.sizes figure { margin:0; display:grid; gap:6px; justify-items:start; } .sizes figcaption { font-size:11.5px; color:var(--muted); }
+.clear { position:relative; padding:28px; background:#fff; border-radius:8px; border:1px solid #eceef2; }
+.clear .box { outline:1.5px dashed var(--acc); outline-offset:0; padding:clamp(14px,3.2vw,30px); display:inline-block; max-width:100%; }
+.clear .box svg { width:min(420px, 100%); }
+.donts { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+@media (max-width:760px) { .donts { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+.donts figure { margin:0; display:grid; gap:8px; } .donts .plate { aspect-ratio:1; padding:16px; } .donts svg { width:70%; }
+.donts figcaption { font-size:12.5px; color:var(--muted); } .donts figcaption b { color:#b42318; font-weight:600; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .donts figcaption b { color:#ff8a7a; } }
+:root[data-theme="dark"] .donts figcaption b { color:#ff8a7a; }
+.d1 svg { width:70%; } .d2 svg { width:92%; transform:scaleX(1.35); } .d3 svg { width:70%; transform:rotate(-14deg); } .d4 { background:#e0654c !important; }
+table { border-collapse:collapse; width:100%; font-size:14px; } th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-weight:600; } td { font-variant-numeric:tabular-nums; }
+.tw { overflow-x:auto; }
+code { font-size:13px; }
+</style>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">A Bunch of Dados · logo family · v1</div>
+    <h1>Fora da caixa</h1>
+    <p class="lede">A die's five face with one pip escaped. It moved exactly one step further along the die's diagonal, and the block keeps a bite where it broke out. The outlier is the story, and coral is reserved for it everywhere in the brand.</p>
+  </header>
+
+  <section class="card" aria-labelledby="c1">
+    <h2 id="c1">Construction</h2>
+    <div class="two">
+      <div class="plate grey">{{CONSTRUCTION}}</div>
+      <ul class="rules">
+        <li><b>One rule set.</b> Pip radius r = 4, gap g = 3.5, so one pip step s = 2r + g = 11.5. Block B = 41 with padding 5 and corner radius 3.5 (= g). The numbers live in <code>build_logo.py</code>.</li>
+        <li><b>The dot belongs to the die.</b> It sits on the die's own diagonal (bottom-left, centre, empty slot), exactly one step past the empty slot.</li>
+        <li><b>The bite comes from the dot.</b> A circle centred on the dot with radius dot + g, so the gap between dot and block equals the gap between pips.</li>
+        <li><b>Optical correction.</b> The lone dot is drawn ~7% larger (r 4.3) so it looks the same size as the pips set into the block.</li>
+        <li><b>Square composition.</b> Block plus dot fill a perfect square (47.8 × 47.8), so the symbol centres cleanly in avatars and icons.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="card" aria-labelledby="c3">
+    <h2 id="c3">Family</h2>
+    <div class="fam">
+      <figure><div class="plate w-sym">{{SYM}}</div><figcaption>Symbol (≥ 32 px)</figcaption></figure>
+      <figure><div class="plate w-sym">{{SYMS}}</div><figcaption>Small symbol (≤ 24 px): bigger pips, wider gaps</figcaption></figure>
+      <figure><div class="plate w-app grey">{{APP}}</div><figcaption>App icon on white tile</figcaption></figure>
+    </div>
+    <div class="plate w-h" style="padding:36px">{{H}}</div>
+    <div class="fam">
+      <figure><div class="plate w-st">{{ST}}</div><figcaption>Stacked lockup</figcaption></figure>
+      <figure><div class="plate ink w-sym">{{REV}}</div><figcaption>Reversed on blue (dot stays coral)</figcaption></figure>
+      <figure><div class="plate w-sym">{{MONO}}</div><figcaption>One colour: the dot still reads by position</figcaption></figure>
+    </div>
+    <div class="plate ink w-h" style="padding:36px">{{HREV}}</div>
+    <div class="plate w-h" style="padding:36px">{{HMONO}}</div>
+    <p class="muted">Wordmark: Inter Tight SemiBold, lowercase, converted to outlines. The font's kerning is kept, tracking is −1%, and word spaces are tightened by eye. In the lockup the wordmark sits on the block's baseline, its ascender at 85% of the block height, so the dot rises above everything.</p>
+  </section>
+
+  <section class="card" aria-labelledby="c4">
+    <h2 id="c4">Sizes</h2>
+    <div class="sizes">
+      <figure><div style="width:16px">{{F16}}</div><figcaption>16 px · small</figcaption></figure>
+      <figure><div style="width:24px">{{F16}}</div><figcaption>24 px · small</figcaption></figure>
+      <figure><div style="width:32px">{{F32}}</div><figcaption>32 px</figcaption></figure>
+      <figure><div style="width:48px">{{F32}}</div><figcaption>48 px</figcaption></figure>
+      <figure><div style="width:120px">{{H}}</div><figcaption>Lockup minimum: 120 px wide</figcaption></figure>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Item</th><th>Screen minimum</th><th>Print minimum</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Symbol</td><td>16 px</td><td>5 mm</td><td>Use the small symbol at 24 px and below.</td></tr>
+        <tr><td>Horizontal lockup</td><td>120 px wide</td><td>30 mm wide</td><td>Below that, use the symbol alone.</td></tr>
+        <tr><td>Stacked lockup</td><td>80 px wide</td><td>20 mm wide</td><td>For square spaces: avatars, merch, covers.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" aria-labelledby="c5">
+    <h2 id="c5">Clear space</h2>
+    <p>Keep one pip step (s, the distance between two pip centres) clear on every side. The dashed line shows the minimum.</p>
+    <div class="clear"><span class="box">{{CLEAR}}</span></div>
+  </section>
+
+  <section class="card" aria-labelledby="c6">
+    <h2 id="c6">Colour</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Use</th><th>Colour</th><th>Contrast</th></tr></thead>
+      <tbody>
+        <tr><td>Die, wordmark, text in the brand ink</td><td>Deep blue #1F3C6E</td><td>10.9:1 on white · 10.0:1 on light grey</td></tr>
+        <tr><td>The escaped dot, and only outliers or highlights in charts</td><td>Coral #E0654C</td><td>3.4:1 on white · 3.2:1 on blue, so graphics only, never text</td></tr>
+        <tr><td>Backgrounds</td><td>White #FFFFFF · light grey #F4F5F7</td><td>n/a</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="card" aria-labelledby="c7">
+    <h2 id="c7">Don't</h2>
+    <div class="donts">
+      <figure><div class="plate d1">{{DONT1}}</div><figcaption><b>Don't recolour the dot.</b> Coral is the outlier; nothing else gets it.</figcaption></figure>
+      <figure><div class="plate d2" style="overflow:hidden">{{DONT2}}</div><figcaption><b>Don't stretch</b> or squash any part of the family.</figcaption></figure>
+      <figure><div class="plate d3">{{DONT3}}</div><figcaption><b>Don't rotate</b> the die; the diagonal is the idea.</figcaption></figure>
+      <figure><div class="plate d4">{{DONT4}}</div><figcaption><b>Don't place it on coral</b> or busy photos; use white, light grey or blue.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="c8">
+    <h2 id="c8">Files</h2>
+    <p class="muted">All in <code>brand/logo/</code>: symbol and small symbol (colour, one-colour <code>currentColor</code>, reversed), wordmark, horizontal and stacked lockups, app icon (SVG plus 180/192/512 PNG), favicon (SVG, 16/32/48 PNG, .ico). Everything is generated from <code>brand/scripts/build_logo.py</code>, so the geometry rules live in one place.</p>
+  </section>
+</div>

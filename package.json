@@ -10,7 +10,9 @@
     "build": "npm --workspace @a-bunch-of-dados/web run build",
     "lint": "npm --workspace @a-bunch-of-dados/web run lint",
     "test": "npm --workspace @a-bunch-of-dados/web run test",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "storybook": "npm --workspace @a-bunch-of-dados/web run storybook",
+    "build-storybook": "npm --workspace @a-bunch-of-dados/web run build-storybook"
   },
   "devDependencies": {
     "@types/node": "22.20.1",

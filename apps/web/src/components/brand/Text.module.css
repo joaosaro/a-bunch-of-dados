@@ -1,0 +1,20 @@
+.text { color: inherit; margin: 0; }
+.muted { color: var(--color-text-muted); }
+.brand { color: var(--color-text-brand); }
+.balance { text-wrap: balance; }
+
+.display, .heading-1, .heading-2, .heading-3, .heading-4, .body-lg, .body, .label, .caption, .overline, .code {
+  font-variant-numeric: tabular-nums;
+}
+
+.display { font-family: var(--type-display-family); font-size: var(--type-display-size); line-height: var(--type-display-line-height); font-weight: var(--type-display-weight); letter-spacing: var(--type-display-tracking); }
+.heading-1 { font-family: var(--type-heading-1-family); font-size: var(--type-heading-1-size); line-height: var(--type-heading-1-line-height); font-weight: var(--type-heading-1-weight); letter-spacing: var(--type-heading-1-tracking); }
+.heading-2 { font-family: var(--type-heading-2-family); font-size: var(--type-heading-2-size); line-height: var(--type-heading-2-line-height); font-weight: var(--type-heading-2-weight); letter-spacing: var(--type-heading-2-tracking); }
+.heading-3 { font-family: var(--type-heading-3-family); font-size: var(--type-heading-3-size); line-height: var(--type-heading-3-line-height); font-weight: var(--type-heading-3-weight); letter-spacing: var(--type-heading-3-tracking); }
+.heading-4 { font-family: var(--type-heading-4-family); font-size: var(--type-heading-4-size); line-height: var(--type-heading-4-line-height); font-weight: var(--type-heading-4-weight); letter-spacing: var(--type-heading-4-tracking); }
+.body-lg { font-family: var(--type-body-lg-family); font-size: var(--type-body-lg-size); line-height: var(--type-body-lg-line-height); font-weight: var(--type-body-lg-weight); letter-spacing: var(--type-body-lg-tracking); }
+.body { font-family: var(--type-body-family); font-size: var(--type-body-size); line-height: var(--type-body-line-height); font-weight: var(--type-body-weight); letter-spacing: var(--type-body-tracking); }
+.label { font-family: var(--type-label-family); font-size: var(--type-label-size); line-height: var(--type-label-line-height); font-weight: var(--type-label-weight); letter-spacing: var(--type-label-tracking); }
+.caption { font-family: var(--type-caption-family); font-size: var(--type-caption-size); line-height: var(--type-caption-line-height); font-weight: var(--type-caption-weight); letter-spacing: var(--type-caption-tracking); }
+.overline { font-family: var(--type-overline-family); font-size: var(--type-overline-size); line-height: var(--type-overline-line-height); font-weight: var(--type-overline-weight); letter-spacing: var(--type-overline-tracking); text-transform: uppercase; }
+.code { font-family: var(--type-code-family); font-size: var(--type-code-size); line-height: var(--type-code-line-height); font-weight: var(--type-code-weight); letter-spacing: var(--type-code-tracking); }

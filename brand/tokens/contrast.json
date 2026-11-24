@@ -1,0 +1,370 @@
+[
+  {
+    "theme": "light",
+    "fg": "text.default",
+    "bg": "bg.default",
+    "ratio": 14.06,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "text.default",
+    "bg": "bg.subtle",
+    "ratio": 12.88,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "text.muted",
+    "bg": "bg.default",
+    "ratio": 5.52,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "text.muted",
+    "bg": "bg.subtle",
+    "ratio": 5.06,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "text.brand",
+    "bg": "bg.default",
+    "ratio": 10.88,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "text.brand",
+    "bg": "bg.subtle",
+    "ratio": 9.98,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "text.link",
+    "bg": "bg.default",
+    "ratio": 7.8,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "text.inverse",
+    "bg": "bg.inverse",
+    "ratio": 10.88,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "action.on-primary",
+    "bg": "action.primary",
+    "ratio": 10.88,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "action.on-primary",
+    "bg": "action.primary-hover",
+    "ratio": 14.3,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "action.on-secondary",
+    "bg": "action.secondary",
+    "ratio": 10.12,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "action.on-secondary",
+    "bg": "action.secondary-hover",
+    "ratio": 9.24,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "focus.ring",
+    "bg": "bg.default",
+    "ratio": 5.52,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "border.strong",
+    "bg": "bg.default",
+    "ratio": 3.81,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "outlier.default",
+    "bg": "bg.default",
+    "ratio": 3.42,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "outlier.default",
+    "bg": "bg.subtle",
+    "ratio": 3.14,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "chart.base",
+    "bg": "bg.default",
+    "ratio": 10.88,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "chart.highlight",
+    "bg": "bg.default",
+    "ratio": 3.42,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "chart.highlight",
+    "bg": "chart.base",
+    "ratio": 3.18,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "status.success",
+    "bg": "bg.default",
+    "ratio": 5.32,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "status.warning",
+    "bg": "bg.default",
+    "ratio": 5.43,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "status.danger",
+    "bg": "bg.default",
+    "ratio": 6.57,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "light",
+    "fg": "status.info",
+    "bg": "bg.default",
+    "ratio": 5.52,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "text.default",
+    "bg": "bg.default",
+    "ratio": 15.86,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "text.default",
+    "bg": "bg.subtle",
+    "ratio": 12.88,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "text.muted",
+    "bg": "bg.default",
+    "ratio": 9.58,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "text.muted",
+    "bg": "bg.subtle",
+    "ratio": 7.78,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "text.brand",
+    "bg": "bg.default",
+    "ratio": 12.46,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "text.brand",
+    "bg": "bg.subtle",
+    "ratio": 10.12,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "text.link",
+    "bg": "bg.default",
+    "ratio": 12.46,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "text.inverse",
+    "bg": "bg.inverse",
+    "ratio": 14.85,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "action.on-primary",
+    "bg": "action.primary",
+    "ratio": 12.59,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "action.on-primary",
+    "bg": "action.primary-hover",
+    "ratio": 14.85,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "action.on-secondary",
+    "bg": "action.secondary",
+    "ratio": 12.14,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "action.on-secondary",
+    "bg": "action.secondary-hover",
+    "ratio": 9.24,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "focus.ring",
+    "bg": "bg.default",
+    "ratio": 9.57,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "border.strong",
+    "bg": "bg.default",
+    "ratio": 4.54,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "outlier.default",
+    "bg": "bg.default",
+    "ratio": 6.35,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "outlier.default",
+    "bg": "bg.subtle",
+    "ratio": 5.16,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "chart.base",
+    "bg": "bg.default",
+    "ratio": 3.13,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "chart.highlight",
+    "bg": "bg.default",
+    "ratio": 10.09,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "chart.highlight",
+    "bg": "chart.base",
+    "ratio": 3.22,
+    "min": 3.0,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "status.success",
+    "bg": "bg.default",
+    "ratio": 8.93,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "status.warning",
+    "bg": "bg.default",
+    "ratio": 9.37,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "status.danger",
+    "bg": "bg.default",
+    "ratio": 7.55,
+    "min": 4.5,
+    "pass": true
+  },
+  {
+    "theme": "dark",
+    "fg": "status.info",
+    "bg": "bg.default",
+    "ratio": 9.57,
+    "min": 4.5,
+    "pass": true
+  }
+]
