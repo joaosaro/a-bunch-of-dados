@@ -2,7 +2,7 @@ import type { Post } from "@/lib/article/post";
 import type { WageDatum } from "@/lib/charts/create-wage-trends-chart";
 
 export const wagesPost = {
-  category: "Economia",
+  category: "Trabalho",
   title: "Quanto ganha um trabalhador? A média e a mediana contam histórias diferentes",
   summary:
     "Em 2024, o ganho médio mensal estava 391,70 euros acima da mediana. As duas medidas contam histórias diferentes sobre os salários.",

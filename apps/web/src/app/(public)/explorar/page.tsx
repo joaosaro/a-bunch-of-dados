@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { categories, collections, recentPosts } from "../content";
+import { categories, playlists, recentPosts } from "../content";
 import styles from "../page.module.css";
 
 export default function ExplorarPage() {
@@ -20,7 +20,7 @@ export default function ExplorarPage() {
               {category.name}
             </Link>
           ))}
-          {collections.map((collection) => (
+          {playlists.map((collection) => (
             <Link href={`/colecoes/${collection.slug}`} key={collection.slug}>
               {collection.title}
             </Link>

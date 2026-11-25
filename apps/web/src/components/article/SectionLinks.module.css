@@ -23,7 +23,7 @@
 .link:hover,
 .link:focus-visible,
 .link[data-copied] {
-  color: var(--teal, #2b756e);
+  color: var(--color-blue-800, var(--teal, #2b756e));
   opacity: 1;
 }
 

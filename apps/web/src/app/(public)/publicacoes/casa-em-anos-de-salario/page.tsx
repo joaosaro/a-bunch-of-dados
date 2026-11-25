@@ -1,6 +1,5 @@
 import Link from 'next/link'
 
-import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatInteger, formatDecimal, formatPct, formatRate } from '@/lib/format'
@@ -69,11 +68,6 @@ export default function CasaEmAnosDeSalarioPage() {
 
   return (
     <>
-      <ArticlePhoto alt={affordabilityPost.image.alt} height={727} src={affordabilityPost.image.src} width={1600}>
-        Ilustração: a altura de cada casa segue os anos de salário médio que a mesma casa custava em 2013 e em{' '}
-        {estimate.year} (estimativa). E em 1990? Mais abaixo, desenhas tu.
-      </ArticlePhoto>
-
       <HeroCounter
         label={`de salário médio bruto para pagar a casa média vendida em ${lastFullYear}, sem crédito e sem gastar um cêntimo em mais nada. Em ${trough.year}, a mesma casa custava ${years(trough.yearsOfMeanWage)}; em ${estimate.year}, estimamos ${years(estimate.yearsOfMeanWage)}.`}
         source="Preço: INE e BIS. Salário: Quadros de Pessoal. Cálculos nossos."

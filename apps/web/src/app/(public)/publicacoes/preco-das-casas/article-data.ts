@@ -8,7 +8,7 @@ import { bankValuations, longPriceIndex, medianSales, transactionsByYear } from 
 import { formatCurrency, formatRate } from '@/lib/format'
 
 export const housingPost = {
-  category: 'Economia',
+  category: 'Habitação',
   title: 'Descontada a inflação, as casas custam 2,5 vezes o que custavam em 2013',
   summary:
     'Juntámos as principais séries oficiais de preços de compra e venda, de 1988 a 2026, para Portugal, Lisboa, Porto e Coimbra. O Porto triplicou, Lisboa continua no topo e o país no seu conjunto está a subir mais depressa do que a capital.',

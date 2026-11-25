@@ -1,0 +1,39 @@
+.end { width: min(1200px, 100% - 2 * var(--gutter, 20px)); margin: 72px auto 0; font-family: var(--font-inter), var(--font-text); color: var(--color-neutral-900); }
+.block + .block { margin-top: 72px; }
+.eyebrow { margin: 0 0 6px; color: var(--color-neutral-600); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.heading { margin: 0; font-family: var(--font-inter-tight), var(--font-display); font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.link { flex: none; color: var(--color-blue-800); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+.link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.seriesGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 24px; }
+.neighbour { position: relative; display: grid; grid-template-columns: minmax(120px, 0.45fr) 1fr; overflow: hidden; border-radius: var(--radius-xl); background: var(--color-neutral-50); }
+.neighbourCover { position: relative; min-height: 140px; }
+.neighbourText { display: flex; flex-direction: column; gap: 8px; padding: 20px; min-width: 0; }
+.neighbourLabel { margin: 0; color: var(--color-blue-800); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.neighbour h3 { margin: 0; font-family: var(--font-inter-tight), var(--font-display); font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.neighbour h3 a { color: inherit; text-decoration: none; }
+.neighbour h3 a::after { content: ''; position: absolute; inset: 0; }
+.neighbour:hover h3 a { text-decoration: underline; text-underline-offset: 3px; }
+.neighbour h3 a:focus-visible::after { outline: 3px solid var(--color-focus-ring); outline-offset: -3px; border-radius: var(--radius-xl); }
+
+.allCard { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; overflow: hidden; min-height: 140px; padding: 24px 28px; border-radius: var(--radius-xl); background: var(--color-blue-800); color: var(--color-neutral-0); text-decoration: none; }
+.allCard:hover { background: var(--color-blue-900); }
+.allCard:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 3px; }
+.allDie { position: absolute; right: -30px; bottom: -40px; width: 200px; color: var(--color-neutral-0); opacity: 0.08; }
+.allLabel { position: relative; color: var(--color-blue-300); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.allTitle { position: relative; font-family: var(--font-inter-tight), var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.allMeta { position: relative; margin-top: 8px; font-size: 0.9375rem; font-weight: 600; }
+
+.moreGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 40px 24px; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 719px) {
+  .end { margin-top: 48px; }
+  .block + .block { margin-top: 48px; }
+  .heading { font-size: 1.375rem; }
+  .seriesGrid { grid-template-columns: 1fr; gap: 16px; }
+  .neighbour { grid-template-columns: 120px 1fr; }
+  .moreGrid { display: flex; gap: 16px; margin-inline: calc(-1 * var(--gutter, 20px)); padding: 0 var(--gutter, 20px) 4px; overflow-x: auto; position: relative; scroll-padding-inline: var(--gutter, 20px); scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .moreGrid::-webkit-scrollbar { display: none; }
+  .moreGrid > li { flex: none; width: min(236px, 68vw); scroll-snap-align: start; }
+}

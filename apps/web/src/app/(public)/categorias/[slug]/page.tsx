@@ -1,39 +1,54 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { allPosts, categories } from '../../content'
-import styles from '../../page.module.css'
+import { PostCard } from '@/components/home/Cards'
+import { categoryVars, DieFace } from '@/components/home/Die'
+import { SiteShell } from '@/components/home/SiteChrome'
 
-export default async function CategoriaPage({ params }: { params: Promise<{ slug: string }> }) {
+import { categories, isNewPost, postsInCategory, seriesTitleOf, shellData } from '../../content'
+import styles from '../../home.module.css'
+
+type Params = { params: Promise<{ slug: string }> }
+
+const activeCategories = categories.filter((category) => category.count > 0)
+
+export const generateStaticParams = () => activeCategories.map((category) => ({ slug: category.slug }))
+
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
-  const category = categories.find((item) => item.slug === slug)
+  const category = activeCategories.find((item) => item.slug === slug)
+  return { title: category?.name ?? 'Categoria' }
+}
 
-  if (!category) {
-    notFound()
-  }
-
-  const posts = allPosts.filter((post) => post.category === category.name)
+export default async function CategoriaPage({ params }: Params) {
+  const { slug } = await params
+  const category = activeCategories.find((item) => item.slug === slug)
+  if (!category) notFound()
 
   return (
-    <main className={styles.page}>
-      <section className={styles.simplePage}>
-        <Link href="/categorias">Voltar a categorias</Link>
-        <p className={styles.kicker}>Categoria</p>
-        <h1>{category.name}</h1>
-        <p>{category.count} publicações nesta área editorial.</p>
-        <div className={styles.listStack}>
-          {posts.map((post) => (
-            <Link className={styles.listItem} href={post.slug} key={post.title}>
-              <p className={styles.meta}>
-                <span>{post.category}</span>
-                <span>{post.date}</span>
-              </p>
-              <h2>{post.title}</h2>
-              <p>{post.summary}</p>
-            </Link>
-          ))}
+    <SiteShell active="categorias" currentCategory={category.slug} {...shellData}>
+      <div className={styles.container}>
+        <div className={styles.listHead}>
+          <Link className={styles.back} href="/categorias">
+            ← Todas as categorias
+          </Link>
+          <p className={styles.eyebrow} style={{ ...categoryVars(category), color: 'var(--cat-ink)', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <DieFace face={category.face} size={20} /> Categoria
+          </p>
+          <h1 className={styles.pageTitle}>{category.name}</h1>
+          <p className={styles.listLead}>
+            {category.description} {category.count === 1 ? '1 artigo.' : `${category.count} artigos.`}
+          </p>
         </div>
-      </section>
-    </main>
+        <ul className={styles.listGrid}>
+          {postsInCategory(category.name).map((post) => (
+            <li key={post.slug}>
+              <PostCard headingLevel={2} isNew={isNewPost(post)} post={post} seriesTitle={seriesTitleOf(post)} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </SiteShell>
   )
 }

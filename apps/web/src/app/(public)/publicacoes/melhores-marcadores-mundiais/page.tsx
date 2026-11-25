@@ -5,7 +5,6 @@ import { articleMetadata } from "@/lib/social/metadata";
 import { TopScorersChart, TopScorersMode } from "./TopScorersChart";
 import { featuredPost } from "../../content";
 import { topScorersPost, worldCupTopScorers } from "./article-data";
-import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import styles from "../../page.module.css";
 
 const maxGoals = Math.max(...worldCupTopScorers.map((item) => item.goals));
@@ -63,14 +62,6 @@ export default async function MelhoresMarcadoresPage({
 
   return (
     <>
-      <ArticlePhoto alt="Mural com Pelé de costas a abraçar a Mona Lisa" height={1365} src={topScorersPost.image.src} width={2048}>
-        Foto:{" "}
-        <a href="https://unsplash.com/@jontyson" rel="noreferrer" target="_blank">
-          Jon Tyson
-        </a>{" "}
-        / Unsplash
-      </ArticlePhoto>
-
       <TopScorersChart initialMode={chartMode} />
 
       <div className={styles.articleBody}>

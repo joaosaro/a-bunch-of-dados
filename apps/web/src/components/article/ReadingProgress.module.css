@@ -7,7 +7,7 @@
 }
 
 .bar {
-  background: var(--teal, #2b756e);
+  background: var(--color-blue-800, var(--teal, #2b756e));
   height: 100%;
   transform: scaleX(0);
   transform-origin: left;
