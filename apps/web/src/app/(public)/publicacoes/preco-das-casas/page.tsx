@@ -1,4 +1,3 @@
-import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatPercent, formatDecimal, formatRate } from '@/lib/format'
@@ -22,17 +21,6 @@ export default function PrecoDasCasasPage() {
 
   return (
     <>
-      <ArticlePhoto alt={housingPost.image.alt} height={1365} src={housingPost.image.src} width={2048}>
-        Foto de{' '}
-        <a href={housingPost.image.creditUrl} rel="noreferrer" target="_blank">
-          {housingPost.image.credit}
-        </a>{' '}
-        na{' '}
-        <a href={housingPost.image.photoUrl} rel="noreferrer" target="_blank">
-          Unsplash
-        </a>
-      </ArticlePhoto>
-
       <HeroCounter
         label="o preço das casas em Portugal face ao mínimo de 2013, já descontada a inflação."
         prefix="×"

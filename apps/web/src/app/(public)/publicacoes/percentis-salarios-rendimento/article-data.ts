@@ -1,7 +1,7 @@
 import type { Post } from '@/lib/article/post'
 
 export const percentilesPost = {
-  category: "Economia",
+  category: "Trabalho",
   title: "Do P10 ao P90: como mudou a distribuição dos salários e do rendimento das famílias",
   summary:
     "Entre 2014 e 2024, em grande parte puxado pelo salário mínimo, o P10 dos salários cresceu 34,6% descontada a inflação, e o P90 12,3%. No rendimento das famílias, a base também se aproximou do topo.",
@@ -10,6 +10,7 @@ export const percentilesPost = {
   image: {
     alt: "Ilustração de dez pessoas sobre pedestais de altura crescente, com etiquetas P10, P50 e P90",
     src: "/images/publicacoes/percentis-salarios-rendimento/percentis-pessoas.svg",
+    caption: "Ilustração: dez pessoas, uma por cada 10% da população, ordenadas do menor para o maior rendimento.",
   },
   slug: "/publicacoes/percentis-salarios-rendimento",
   tabs: ["dados", "metodo"] as const,

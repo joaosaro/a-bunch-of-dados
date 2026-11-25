@@ -1,29 +1,30 @@
-import Link from 'next/link'
+import type { Metadata } from 'next'
 
-import { allPosts } from '../content'
-import styles from '../page.module.css'
+import { PostCard } from '@/components/home/Cards'
+import { SiteShell } from '@/components/home/SiteChrome'
+
+import { allPosts, isNewPost, seriesTitleOf, shellData } from '../content'
+import styles from '../home.module.css'
+
+export const metadata: Metadata = { title: 'Arquivo' }
 
 export default function RecentesPage() {
   return (
-    <main className={styles.page}>
-      <section className={styles.simplePage}>
-        <Link href="/">Voltar ao início</Link>
-        <p className={styles.kicker}>Arquivo</p>
-        <h1>Publicações recentes</h1>
-        <p>Arquivo cronológico das leituras visuais publicadas.</p>
-        <div className={styles.listStack}>
-          {allPosts.map((post) => (
-            <Link className={styles.listItem} href={post.slug} key={post.title}>
-              <p className={styles.meta}>
-                <span>{post.category}</span>
-                <span>{post.date}</span>
-              </p>
-              <h2>{post.title}</h2>
-              <p>{post.summary}</p>
-            </Link>
-          ))}
+    <SiteShell active="arquivo" {...shellData}>
+      <div className={styles.container}>
+        <div className={styles.listHead}>
+          <p className={styles.eyebrow}>Arquivo</p>
+          <h1 className={styles.pageTitle}>Todos os artigos</h1>
+          <p className={styles.listLead}>Do mais recente para o mais antigo. {allPosts.length} artigos até hoje.</p>
         </div>
-      </section>
-    </main>
+        <ul className={styles.listGrid}>
+          {allPosts.map((post) => (
+            <li key={post.slug}>
+              <PostCard headingLevel={2} isNew={isNewPost(post)} post={post} seriesTitle={seriesTitleOf(post)} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </SiteShell>
   )
 }

@@ -19,7 +19,7 @@ import { everydayItems } from './price-examples'
 import { formatPct, formatShare } from '@/lib/format'
 
 export const basketPost = {
-  category: 'Economia',
+  category: 'Preços',
   title: 'Mais para a comida, menos para os transportes: como mudou o cabaz da inflação',
   summary:
     'A inflação mede-se com um cabaz de compras que o INE pesa todos os anos. Juntámos esses pesos desde 2002: a comida andou entre 18% e 22% durante quase 20 anos e saltou para o topo com a pandemia; os transportes caíram sobretudo entre 2008 e 2014.',
@@ -29,6 +29,7 @@ export const basketPost = {
   image: {
     alt: 'Ilustração de um cesto de compras com caixas coloridas cuja largura segue o peso de cada classe no IPC de 2025: comida a coral, a maior, e transportes a azul',
     src: '/images/publicacoes/cabaz-inflacao/cabaz-ilustracao.svg',
+    caption: 'Ilustração: a largura de cada caixa segue o peso da classe no IPC de 2025; o tracejado mostra o tamanho da comida e dos transportes em 2002.',
   },
   slug: '/publicacoes/cabaz-inflacao',
   tabs: ['dados', 'metodo'] as const,

@@ -1,179 +1,170 @@
 import Link from 'next/link'
-import Image from 'next/image'
 
-import type { Post } from '@/lib/article/post'
+import { CategoryPanel, NewBadge, PlaylistCard, PostCard, PostMeta, SoonCategories } from '@/components/home/Cards'
+import { CategoryTag } from '@/components/home/Die'
+import { PostCover } from '@/components/home/PostCover'
+import { SiteShell } from '@/components/home/SiteChrome'
+import { isoDate } from '@/lib/catalog/catalog'
+import { longDate } from '@/lib/catalog/dates'
 
-import { categories, collections, highlightPost, recentPosts } from './content'
-import styles from './page.module.css'
-
-/** O destaque pode ser uma foto com crédito ou uma ilustração própria, sem crédito. */
-const highlightImage: Post['image'] = highlightPost.image
+import { categories, highlightPost, isNewPost, numberOfTheWeek, playlists, postBySlug, postsInCategory, recentPosts, seriesTitleOf, shellData } from './content'
+import styles from './home.module.css'
 
 export default function HomePage() {
-  return (
-    <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/">
-          <Image src="/brand/logo.svg" alt="A Bunch of Dados" width={149} height={60} priority />
-        </Link>
-        <nav className={styles.nav} aria-label="Navegação principal">
-          <Link href="/recentes">Recentes</Link>
-          <Link href="/explorar">Explorar</Link>
-          <Link href="/categorias">Categorias</Link>
-          <Link href="/colecoes">Coleções</Link>
-          <Link href="/sobre">Sobre</Link>
-        </nav>
-        <form className={styles.search} action="/pesquisar">
-          <label className={styles.srOnly} htmlFor="site-search">
-            Pesquisar publicações
-          </label>
-          <input id="site-search" name="q" placeholder="Pesquisar" type="search" />
-          <button type="submit">Ir</button>
-        </form>
-      </header>
+  const lead = highlightPost
+  // A série do destaque, se tiver uma; senão a primeira que houver.
+  const series = playlists.find((playlist) => playlist.kind === 'serie' && playlist.postSlugs.includes(lead.slug)) ?? playlists.find((playlist) => playlist.kind === 'serie')
+  const seriesPosts = series?.postSlugs.map(postBySlug) ?? []
+  const shown = playlists.slice(0, 4)
+  const active = categories.filter((category) => category.count > 0)
+  const soon = categories.filter((category) => category.count === 0).map((category) => category.name)
 
-      <section className={styles.hero} aria-labelledby="home-title">
-        <div className={styles.heroCopy}>
-          <p className={styles.kicker}>Notas visuais sobre dados</p>
-          <h1 id="home-title">A Bunch of Dados</h1>
-          <p>
-            Um caderno português de pequenas histórias visuais: economia, desporto,
-            sociedade e cultura explicados com gráficos claros, contexto e fontes à vista.
-          </p>
-          <div className={styles.heroLinks}>
-            <Link href="/recentes">Ler notas recentes</Link>
-            <Link href="/explorar">Explorar temas</Link>
-          </div>
+  return (
+    <SiteShell active="inicio" {...shellData}>
+      <div className={styles.container}>
+        <div className={styles.top}>
+          <p className={styles.eyebrow}>Atualizado a {longDate(isoDate(lead))}</p>
+          <h1 className={styles.pageTitle}>O que há de novo</h1>
         </div>
-        <article className={styles.featured}>
-          <div className={styles.featuredVisual}>
-            <Link className={styles.featuredImageLink} href={highlightPost.slug}>
-              <Image
-                alt={highlightPost.image.alt}
-                className={styles.featuredImage}
-                height={1365}
-                priority
-                src={highlightPost.image.src}
-                width={2048}
-              />
-            </Link>
-            {highlightImage.credit ? (
+
+        <div className={styles.lead}>
+          <article className={styles.leadMain}>
+            <div className={styles.leadCover}>
+              <PostCover post={lead} priority />
+              {isNewPost(lead) ? <NewBadge /> : null}
+            </div>
+            {lead.image.credit ? (
               <p className={styles.photoCredit}>
                 Foto de{' '}
-                <a href={highlightImage.creditUrl} rel="noreferrer" target="_blank">
-                  {highlightImage.credit}
+                <a href={lead.image.creditUrl} rel="noreferrer" target="_blank">
+                  {lead.image.credit}
                 </a>{' '}
                 na{' '}
-                <a href={highlightImage.photoUrl} rel="noreferrer" target="_blank">
+                <a href={lead.image.photoUrl} rel="noreferrer" target="_blank">
                   Unsplash
                 </a>
               </p>
             ) : null}
-          </div>
-          <div className={styles.featuredContent}>
-            <p className={styles.meta}>
-              <span>{highlightPost.category}</span>
-              <span>{highlightPost.date}</span>
-            </p>
-            <p className={styles.eyebrow}>Em destaque</p>
-            <h2>
-              <Link className={styles.featuredTitleLink} href={highlightPost.slug}>
-                {highlightPost.title}
-              </Link>
+            <CategoryTag name={lead.category} />
+            <PostMeta post={lead} seriesTitle={seriesTitleOf(lead)} />
+            <h2 className={styles.leadTitle}>
+              <Link href={lead.slug}>{lead.title}</Link>
             </h2>
-            <p>{highlightPost.summary}</p>
-            <dl className={styles.facts}>
-              <div>
-                <dt>Período</dt>
-                <dd>{highlightPost.dataPeriod}</dd>
-              </div>
-            </dl>
-            <Link className={styles.primaryAction} href={highlightPost.slug}>
-              Ler artigo
-            </Link>
-          </div>
-        </article>
-      </section>
+            <p className={styles.leadSummary}>{lead.summary}</p>
+            <span aria-hidden="true" className={styles.cta}>
+              Ler artigo <span>→</span>
+            </span>
+          </article>
 
-      <section className={styles.section} aria-labelledby="recent-title">
-        <div className={styles.sectionHeader}>
-          <div>
-            <p className={styles.kicker}>Do caderno</p>
-            <h2 id="recent-title">Mais notas recentes</h2>
-          </div>
-          <Link href="/recentes">Ver todas</Link>
-        </div>
-        <div className={styles.cardGrid}>
-          {recentPosts.map((post) => {
-            const postTitle = post.title
+          <div className={styles.side}>
+            {series ? (
+              <section aria-labelledby="serie-titulo" className={styles.seriesCard}>
+                <p className={styles.cardEyebrow}>Série</p>
+                <h2 className={styles.seriesTitle} id="serie-titulo">
+                  <Link href={`/colecoes/${series.slug}`}>{series.title}</Link>
+                </h2>
+                <p className={styles.seriesDescription}>{series.description}</p>
+                <ol aria-hidden="true" className={styles.bar}>
+                  {seriesPosts.map((post) => (
+                    <li key={post.slug} />
+                  ))}
+                </ol>
+                <p className={styles.barLabel}>{seriesPosts.length} {seriesPosts.length === 1 ? 'parte publicada' : 'partes publicadas'}</p>
+                <ol className={styles.parts}>
+                  {seriesPosts.map((post) => (
+                    <li className={`${styles.part} ${isNewPost(post) ? styles.partNew : ''}`} key={post.slug}>
+                      <span aria-hidden="true" className={styles.partNumber}>
+                        {post.series?.part}
+                      </span>
+                      <Link className={styles.partTitle} href={post.slug}>
+                        <span className={styles.srOnly}>Parte {post.series?.part}: </span>
+                        {post.title}
+                      </Link>
+                      {isNewPost(post) ? <span className={styles.partBadge}>Nova</span> : null}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ) : null}
 
-            return (
-              <article className={styles.postCard} key={postTitle}>
-                <Link className={styles.postImageLink} href={post.slug}>
-                  <Image
-                    alt={post.image.alt}
-                    className={styles.postImage}
-                    height={1365}
-                    src={post.image.src}
-                    width={2048}
-                  />
-                </Link>
-                <div className={styles.postBody}>
-                  <p className={styles.meta}>
-                    <span>{post.category}</span>
-                    <span>{post.date}</span>
-                  </p>
-                  <h3>{postTitle}</h3>
-                  <p>{post.summary}</p>
-                  <Link className={styles.postLink} href={post.slug}>
-                    Ler artigo
-                  </Link>
-                </div>
-              </article>
-            )
-          })}
-        </div>
-      </section>
-
-      <section className={styles.discovery} aria-labelledby="explore-title">
-        <div>
-          <p className={styles.kicker}>Explorar</p>
-          <h2 id="explore-title">Seguir uma curiosidade</h2>
-          <p>
-            Os temas continuam abertos. Alguns textos nascem de perguntas sérias,
-            outros de comparações simples que ajudam a pôr números em escala.
-          </p>
-        </div>
-        <div className={styles.categoryList}>
-          {categories.map((category) => (
-            <Link href={`/categorias/${category.slug}`} key={category.name}>
-              <span>{category.name}</span>
-              <strong>{category.count}</strong>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="collections-title">
-        <div className={styles.sectionHeader}>
-          <div>
-            <p className={styles.kicker}>Séries</p>
-            <h2 id="collections-title">Coleções para voltar</h2>
-          </div>
-          <Link href="/colecoes">Abrir índice</Link>
-        </div>
-        <div className={styles.collectionGrid}>
-          {collections.map((collection) => (
-            <article className={styles.collectionCard} key={collection.title}>
-              <h3>{collection.title}</h3>
-              <p>{collection.description}</p>
-              <Link href={`/colecoes/${collection.slug}`}>
-                Abrir coleção
+            <section aria-labelledby="numero-titulo" className={styles.numberCard}>
+              <p className={styles.cardEyebrow} id="numero-titulo">
+                O número
+              </p>
+              <p className={styles.bigNumber}>{numberOfTheWeek.value}</p>
+              <p className={styles.numberCaption}>{numberOfTheWeek.caption}</p>
+              <Link className={styles.numberLink} href={numberOfTheWeek.post.slug}>
+                {numberOfTheWeek.post.category} · Ler artigo <span aria-hidden="true">→</span>
               </Link>
-            </article>
-          ))}
+            </section>
+          </div>
+        </div>
+
+        <section aria-labelledby="recentes-titulo" className={styles.section}>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.sectionTitle} id="recentes-titulo">
+              Mais recentes
+            </h2>
+            <Link className={styles.sectionLink} href="/recentes">
+              Ver arquivo <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ul className={`${styles.grid4} ${styles.scroller}`}>
+            {recentPosts.map((post) => (
+              <li key={post.slug}>
+                <PostCard isNew={isNewPost(post)} post={post} seriesTitle={seriesTitleOf(post)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section aria-labelledby="series-titulo" className={styles.band}>
+        <div className={styles.container}>
+          <div className={styles.sectionHead}>
+            <div>
+              <p className={styles.bandEyebrow}>Para ler por ordem ou por tema</p>
+              <h2 className={styles.sectionTitle} id="series-titulo">
+                Séries e coleções
+              </h2>
+            </div>
+            <Link className={styles.sectionLink} href="/colecoes">
+              Todas <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ul className={`${styles.grid4} ${styles.scroller}`}>
+            {shown.map((playlist) => (
+              <li key={playlist.slug}>
+                <PlaylistCard playlist={playlist} posts={playlist.postSlugs.map(postBySlug)} />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
-    </main>
+
+      <div className={styles.container}>
+        <section aria-labelledby="categorias-titulo" className={styles.section}>
+          <div className={styles.sectionHead}>
+            <div>
+              <p className={styles.eyebrow}>Seis faces do dado, seis categorias</p>
+              <h2 className={styles.sectionTitle} id="categorias-titulo">
+                Por categoria
+              </h2>
+            </div>
+            <Link className={styles.sectionLink} href="/categorias">
+              Todas <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ul className={styles.panels}>
+            {active.map((category) => (
+              <li key={category.slug}>
+                <CategoryPanel category={category} count={category.count} posts={postsInCategory(category.name).slice(0, 3)} seriesTitleOf={seriesTitleOf} />
+              </li>
+            ))}
+          </ul>
+          <SoonCategories names={soon} />
+        </section>
+      </div>
+    </SiteShell>
   )
 }

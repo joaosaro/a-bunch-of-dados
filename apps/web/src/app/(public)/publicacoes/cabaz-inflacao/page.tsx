@@ -1,5 +1,4 @@
 import { formatList, formatNumber, formatPct, formatPointChange, formatRate, formatShare as share } from '@/lib/format'
-import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { articleMetadata } from '@/lib/social/metadata'
@@ -55,11 +54,6 @@ export default function CabazInflacaoPage() {
 
   return (
     <>
-      <ArticlePhoto alt={basketPost.image.alt} height={900} src={basketPost.image.src} width={1600}>
-        Ilustração: a largura de cada caixa segue o peso da classe no IPC de 2025; o tracejado mostra o tamanho da
-        comida e dos transportes em 2002.
-      </ArticlePhoto>
-
       <HeroCounter
         label={`do cabaz da inflação foi para comida e bebidas não alcoólicas em 2025. Em 2002 era ${share(food.from)}.`}
         suffix="%"

@@ -1,6 +1,5 @@
 import Link from 'next/link'
 
-import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { GuessQuiz } from '@/components/article/GuessQuiz'
 import { HeroCounter } from '@/components/article/HeroCounter'
 import { TabNote } from '@/components/article/TabNote'
@@ -145,10 +144,6 @@ const reasonRows: (ReasonYear | ReasonGap)[] = [
 export default function DespejosPage() {
   return (
     <>
-      <ArticlePhoto alt={evictionsPost.image.alt} height={727} src={evictionsPost.image.src} width={1600}>
-        Ilustração: quanto tempo demora a devolver as chaves de uma casa arrendada?
-      </ArticlePhoto>
-
       <HeroCounter
         fractionDigits={0}
         label={`é quanto demora, em média, um procedimento de despejo no balcão, do pedido ao fim (que pode ser a entrega da casa ou outro motivo de extinção do procedimento). Em tribunal, a média foi de ${f.courtLast} meses em ${y}, e só até à sentença. São médias; não encontrámos nenhuma fonte oficial que publique a mediana.`}

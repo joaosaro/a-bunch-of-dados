@@ -1,4 +1,3 @@
-import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { articleMetadata } from '@/lib/social/metadata'
@@ -21,14 +20,6 @@ export default function SalarioMinimoMedianaMediaPage() {
           <li><a href="#relative">Relações relativas</a></li>
         </ol>
       </nav>
-
-      <ArticlePhoto alt={wagesPost.image.alt} height={981} src={wagesPost.image.src} width={1470}>
-        Foto:{' '}
-        <a href={wagesPost.image.creditUrl} rel="noreferrer" target="_blank">
-          {wagesPost.image.credit}
-        </a>{' '}
-        / Unsplash
-      </ArticlePhoto>
 
       <h2 className={styles.sectionHeading} id="global-nominal">1. Visão global nominal</h2>
       <WageTrendsChart basis="nominal" />

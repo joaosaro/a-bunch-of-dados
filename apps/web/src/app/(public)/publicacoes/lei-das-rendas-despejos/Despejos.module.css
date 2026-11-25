@@ -1,5 +1,5 @@
 .seriesNote {
-  color: var(--muted, #68707a);
+  color: var(--muted, var(--muted, #68707a));
   font-size: 0.9rem;
   font-style: italic;
   line-height: 1.5;
@@ -14,7 +14,7 @@
 }
 
 .character {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface, var(--surface, #f5f2eb));
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -27,13 +27,13 @@
 }
 
 .character span {
-  color: var(--muted, #68707a);
+  color: var(--muted, var(--muted, #68707a));
   line-height: 1.45;
 }
 
 /* Legendas escritas por cima dos gráficos: o traço e o padrão dizem o mesmo que a cor. */
 .legend {
-  color: var(--muted, #68707a);
+  color: var(--muted, var(--muted, #68707a));
   display: flex;
   flex-wrap: wrap;
   font-size: 0.85rem;
@@ -61,7 +61,7 @@
 }
 
 .comparisonNote {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface, var(--surface, #f5f2eb));
   border-radius: 6px;
   font-size: 0.88rem;
   line-height: 1.45;
@@ -82,7 +82,7 @@
 }
 
 .drawArea svg:focus-visible {
-  outline: 3px solid var(--teal, #2b756e);
+  outline: 3px solid var(--teal, var(--teal, #2b756e));
   outline-offset: 2px;
 }
 
@@ -96,15 +96,15 @@
 }
 
 .drawHelp {
-  color: var(--muted, #68707a);
+  color: var(--muted, var(--muted, #68707a));
   font-size: 0.85rem;
   line-height: 1.4;
   margin: 0;
 }
 
 .revealButton {
-  background: var(--ink, #202124);
-  border: 1px solid var(--ink, #202124);
+  background: var(--ink, var(--ink, #202124));
+  border: 1px solid var(--ink, var(--ink, #202124));
   border-radius: 999px;
   color: #ffffff;
   cursor: pointer;
@@ -115,12 +115,12 @@
 
 .revealButton:disabled {
   background: transparent;
-  color: var(--muted, #68707a);
+  color: var(--muted, var(--muted, #68707a));
   cursor: default;
 }
 
 .revealButton:focus-visible {
-  outline: 3px solid var(--teal, #2b756e);
+  outline: 3px solid var(--teal, var(--teal, #2b756e));
   outline-offset: 2px;
 }
 
@@ -140,9 +140,9 @@
 .alternativeButton {
   align-items: center;
   background: var(--panel, #ffffff);
-  border: 2px solid var(--ink, #202124);
+  border: 2px solid var(--ink, var(--ink, #202124));
   border-radius: 999px;
-  color: var(--ink, #202124);
+  color: var(--ink, var(--ink, #202124));
   cursor: pointer;
   display: inline-flex;
   font: inherit;
@@ -152,12 +152,12 @@
 }
 
 .alternativeButton[aria-expanded='true'] {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface, var(--surface, #f5f2eb));
 }
 
 .alternativeButton:focus-visible,
 .alternativeClose:focus-visible {
-  outline: 3px solid var(--teal, #2b756e);
+  outline: 3px solid var(--teal, var(--teal, #2b756e));
   outline-offset: 2px;
 }
 
@@ -168,8 +168,8 @@
 }
 
 .alternative {
-  background: var(--surface, #f5f2eb);
-  border-top: 1px solid var(--line, #e1ddd4);
+  background: var(--surface, var(--surface, #f5f2eb));
+  border-top: 1px solid var(--line, var(--line, #e1ddd4));
   font-size: 0.92rem;
   line-height: 1.5;
   min-width: 0;
@@ -217,7 +217,7 @@
 
 .alternativeTable th,
 .alternativeTable td {
-  border-bottom: 1px solid var(--line, #e1ddd4);
+  border-bottom: 1px solid var(--line, var(--line, #e1ddd4));
   padding: 4px 6px;
   text-align: right;
 }
@@ -228,15 +228,15 @@
 }
 
 .alternativeSources {
-  color: var(--muted, #68707a);
+  color: var(--muted, var(--muted, #68707a));
   font-size: 0.82rem;
 }
 
 .alternativeClose {
   background: transparent;
-  border: 1px solid var(--muted, #68707a);
+  border: 1px solid var(--muted, var(--muted, #68707a));
   border-radius: 999px;
-  color: var(--ink, #202124);
+  color: var(--ink, var(--ink, #202124));
   cursor: pointer;
   font: inherit;
   font-size: 0.85rem;
@@ -252,7 +252,7 @@
 
   /* A caixa não estica a figura: fica com a altura da coluna do gráfico e desliza por dentro. */
   .drawLayout[data-open] .alternative {
-    border-left: 1px solid var(--line, #e1ddd4);
+    border-left: 1px solid var(--line, var(--line, #e1ddd4));
     border-top: 0;
     box-sizing: border-box;
     height: 0;
@@ -262,7 +262,7 @@
   }
 
   .drawLayout[data-open] .alternative:focus-visible {
-    outline: 3px solid var(--teal, #2b756e);
+    outline: 3px solid var(--teal, var(--teal, #2b756e));
     outline-offset: -3px;
   }
 }

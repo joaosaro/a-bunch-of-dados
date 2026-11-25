@@ -73,8 +73,8 @@
 
 .search button,
 .primaryAction {
-  background: #2f3437;
-  border: 1px solid #2f3437;
+  background: var(--action, #2f3437);
+  border: 1px solid var(--action, #2f3437);
   border-radius: 0 999px 999px 0;
   color: #ffffff;
   cursor: pointer;
@@ -137,8 +137,8 @@
 }
 
 .heroLinks a:first-child {
-  background: #2f3437;
-  border-color: #2f3437;
+  background: var(--action, #2f3437);
+  border-color: var(--action, #2f3437);
   color: #ffffff;
 }
 
@@ -603,7 +603,7 @@
 }
 
 .exampleBox {
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   border-left: 4px solid var(--yellow);
   border-radius: 0 8px 8px 0;
   margin: 26px 0;
@@ -611,7 +611,7 @@
 }
 
 .scopeAside {
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   border-left: 4px solid var(--yellow);
   border-radius: 0 8px 8px 0;
   margin: 34px 0;
@@ -704,43 +704,13 @@
 
 .chartToggle button:hover,
 .chartToggle .activeMode {
-  background: #2f3437;
-  border-color: #2f3437;
+  background: var(--action, #2f3437);
+  border-color: var(--action, #2f3437);
   color: #ffffff;
 }
 
-.articlePhoto {
-  background: #ffffff;
-  border: 1px solid rgba(32, 33, 36, 0.1);
-  border-radius: 8px;
-  margin: 34px 0;
-  overflow: hidden;
-}
-
-.articlePhoto img {
-  aspect-ratio: 2.2 / 1;
-  display: block;
-  height: auto;
-  object-fit: cover;
-  width: 100%;
-}
-
-.articlePhoto figcaption {
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.5;
-  margin: 0;
-  padding: 12px 14px;
-}
-
-.articlePhoto a {
-  color: var(--link-color);
-  font-weight: 800;
-  text-decoration: none;
-}
-
 .tableOfContents {
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   border: 1px solid rgba(32, 33, 36, 0.1);
   border-radius: 8px;
   box-shadow: none;
@@ -784,7 +754,7 @@
 }
 
 .relatedBox {
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   border: 1px solid rgba(32, 33, 36, 0.1);
   border-radius: 8px;
   margin-top: 30px;
@@ -842,8 +812,8 @@
 
 .chartToolbar button:hover,
 .chartToolbar .activeMode {
-  background: #2f3437;
-  border-color: #2f3437;
+  background: var(--action, #2f3437);
+  border-color: var(--action, #2f3437);
   color: #ffffff;
 }
 
@@ -958,7 +928,7 @@
 }
 
 .chartTooltip rect {
-  fill: #2f3437;
+  fill: var(--action, #2f3437);
   stroke: rgb(255 255 255 / 82%);
   stroke-width: 1;
 }
@@ -1061,7 +1031,7 @@
 
 .dataTable thead th,
 .dataTable tfoot th {
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   color: var(--ink);
   font-size: 0.86rem;
 }
@@ -1133,7 +1103,7 @@
 .tableBadge {
   background: var(--yellow);
   border-radius: 999px;
-  color: #2f3437;
+  color: var(--action, #2f3437);
   font-size: 0.68rem;
   font-weight: 900;
   line-height: 1;
@@ -1414,7 +1384,7 @@
 }
 
 .quizOptions button {
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -1495,7 +1465,7 @@
 }
 
 .calculatorResult > div {
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -1571,7 +1541,7 @@
 
 .budgetField {
   align-items: center;
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   border-radius: 8px;
   display: flex;
   flex-wrap: wrap;
@@ -1795,7 +1765,7 @@
 
 .dataTable tbody .historyTotal th,
 .dataTable tbody .historyTotal td {
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   font-weight: 800;
 }
 
@@ -1924,7 +1894,7 @@
   }
 
   .tableOfContents {
-    background: #f5f2eb;
+    background: var(--surface, #f5f2eb);
     border: 1px solid rgba(32, 33, 36, 0.1);
     border-radius: 8px;
     margin: 24px 0;
@@ -2029,7 +1999,7 @@ p.tabNote {
 }
 
 .verifyBox {
-  background: #f5f2eb;
+  background: var(--surface, #f5f2eb);
   border: 1px solid rgba(32, 33, 36, 0.1);
   border-radius: 8px;
   margin-top: 40px;

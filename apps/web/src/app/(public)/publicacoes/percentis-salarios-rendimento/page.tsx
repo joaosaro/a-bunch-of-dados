@@ -5,7 +5,6 @@ import {
   withGroupsAverage,
 } from '@/lib/charts/create-group-inflation-chart'
 
-import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { SourceList } from '@/components/article/SourceList'
 import { TabNote } from '@/components/article/TabNote'
 import { articleMetadata } from '@/lib/social/metadata'
@@ -55,8 +54,6 @@ export default function PercentisSalariosRendimentoPage() {
           <li><a href="#diferencas">Porque são diferentes</a></li>
         </ol>
       </nav>
-
-      <ArticlePhoto alt={percentilesPost.image.alt} height={900} src={percentilesPost.image.src} width={1600}>Ilustração: dez pessoas, uma por cada 10% da população, ordenadas do menor para o maior rendimento.</ArticlePhoto>
 
       <div className={styles.articleBody}>
         <p>

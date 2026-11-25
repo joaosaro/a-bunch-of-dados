@@ -1,6 +1,5 @@
 import Link from 'next/link'
 
-import { ArticlePhoto } from '@/components/article/ArticlePhoto'
 import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatCountWord, formatOrdinalWord, formatInteger, formatList } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
@@ -65,11 +64,6 @@ export default function LeiDasRendasPage() {
 
   return (
     <>
-      <ArticlePhoto alt={rentLawPost.image.alt} height={727} src={rentLawPost.image.src} width={1600}>
-        Ilustração: os {survival.total} artigos que a Lei Cristas escreveu em 2012. Os que continuam iguais ou quase estão a
-        verde-azulado; os outros foram reescritos ou revogados depois.
-      </ArticlePhoto>
-
       <HeroCounter
         fractionDigits={0}
         label={`artigos a que a Lei Cristas deu texto em 2012 mantêm hoje 90% ou mais desse texto. Os outros foram reescritos ou revogados; os ${words(mostChangedArticles.length)} que mais mudaram, ambos das rendas antigas (arts. ${mostChangedArticles.map((row) => articleNumber(row.article)).join(' e ')} do NRAU), mudaram ${mostChangedTimes} vezes.`}

@@ -35,16 +35,18 @@ export const survival = summarizeSurvival(cristasArticles)
 const rewritten = survival.byStatus.alterado + survival.byStatus['muito alterado']
 
 export const rentLawPost = {
-  category: 'Economia',
+  category: 'Habitação',
   title: 'Quase metade dos artigos da Lei Cristas mantém o texto de 2012. O núcleo caiu.',
   summary: `Fomos buscar todas as versões dos artigos da lei das rendas no Código Civil, no RAU e no NRAU, desde 1966. Dos ${survival.total} artigos que a Lei Cristas escreveu em 2012, ${survival.surviving} mantêm quase todo o texto, depois de uma revisão do próprio Governo PSD/CDS em 2014 e de oito anos de governos PS. Mas caíram regras centrais: o fim do prazo mínimo, as renovações sem mínimo, a mora de dois meses e a passagem das rendas antigas ao regime novo. A proposta do Governo que está no Parlamento volta a mexer em quase tudo o que caiu.`,
   date: '21 de novembro de 2026',
   dataPeriod: '1948–2026',
   byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
   image: {
-    alt: `Ilustração de uma página de lei com ${survival.total} parágrafos: ${survival.surviving} continuam a verde-azulado, ${rewritten} foram reescritos (a coral) e ${survival.byStatus.revogado} revogados (a cinzento)`,
+    alt: `Ilustração de uma página de lei com ${survival.total} parágrafos: ${survival.surviving} continuam a azul-escuro, ${rewritten} foram reescritos (a coral) e ${survival.byStatus.revogado} revogados (a cinzento)`,
     src: '/images/publicacoes/lei-das-rendas/lei-cristas.svg',
+    caption: `Ilustração: os ${survival.total} artigos que a Lei Cristas escreveu em 2012. Os que continuam iguais ou quase estão a azul-escuro; os outros foram reescritos ou revogados depois.`,
   },
+  series: { slug: 'lei-das-rendas', part: 1 },
   slug: '/publicacoes/lei-das-rendas',
   tabs: ['dados', 'metodo'] as const,
 } satisfies Post
