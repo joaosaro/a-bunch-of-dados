@@ -117,4 +117,4 @@ npm run typecheck
 npm run build
 ```
 
-The only environment variable is the optional `NEXT_PUBLIC_SITE_URL` (see `.env.example`).
+The only environment variable to set is the optional `NEXT_PUBLIC_SITE_URL` (see `.env.example`). Without it, a Vercel build uses the production domain from the `VERCEL_PROJECT_PRODUCTION_URL` system variable.
