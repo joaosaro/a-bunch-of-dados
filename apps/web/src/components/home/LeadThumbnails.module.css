@@ -1,0 +1,244 @@
+/* Destaque com miniaturas por baixo: o artigo escolhido em grande, os outros em capas pequenas que o substituem ao clicar. */
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.main {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-auto-rows: min-content;
+  align-content: center;
+  gap: 12px 28px;
+  min-width: 0;
+}
+
+.main > :not(.cover) {
+  grid-column: 2;
+}
+
+.cover {
+  position: relative;
+  grid-row: 1 / span 6;
+  align-self: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-neutral-50);
+}
+
+.credit {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  color: var(--color-neutral-600);
+  font-size: 0.75rem;
+}
+
+.credit a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-inter-tight), var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.title a {
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
+.title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 20px;
+}
+
+.main:hover .cover img {
+  transform: scale(1.04);
+}
+
+.main:hover .title a {
+  color: var(--color-blue-800);
+}
+
+.title a:focus-visible {
+  outline: none;
+}
+
+.title a:focus-visible::after {
+  outline: var(--stroke-focus, 3px) solid var(--color-focus-ring);
+  outline-offset: 6px;
+}
+
+.summary {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-neutral-600);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.cta {
+  justify-self: start;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-md);
+  background: var(--color-blue-800);
+  color: var(--color-neutral-0);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.main:hover .cta {
+  background: var(--color-blue-900);
+}
+
+/* Miniaturas */
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-neutral-200);
+}
+
+.thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-default);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.thumbCover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 12px);
+  background: var(--color-neutral-50);
+}
+
+.thumbTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--font-inter-tight), var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.thumbCategory {
+  margin-bottom: -4px;
+  color: var(--color-neutral-600);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.newDot {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-neutral-0);
+  border-radius: 50%;
+  background: var(--color-coral-500);
+}
+
+.thumb:hover .thumbCover img {
+  transform: scale(1.04);
+}
+
+.thumb:hover .thumbTitle {
+  color: var(--color-blue-800);
+}
+
+.thumb:focus-visible {
+  outline: none;
+}
+
+.thumb:focus-visible .thumbCover {
+  outline: var(--stroke-focus, 3px) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (max-width: 719px) {
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cover {
+    align-self: stretch;
+    aspect-ratio: 350 / 200;
+    border-radius: 14px;
+  }
+
+  .summary {
+    -webkit-line-clamp: 2;
+  }
+
+  .cta {
+    display: none;
+  }
+
+  /* As miniaturas deslizam na horizontal; a seguinte espreita para mostrar que há mais. */
+  .thumbs {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter, 20px));
+    padding: 16px var(--gutter, 20px) 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thumb {
+    flex: none;
+    width: min(190px, 52vw);
+    scroll-snap-align: start;
+  }
+}

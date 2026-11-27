@@ -1,2 +1,18 @@
-.image { object-fit: cover; }
-.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.image {
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Ao passar o rato num cartão, a imagem aproxima-se um pouco dentro da moldura (quem a aplica é o cartão). */
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transition: none;
+  }
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
