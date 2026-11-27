@@ -31,7 +31,9 @@ export function monthlyEquivalent(monthlyWage: number) {
 export function mortgagePayment(principal: number, annualRatePercent: number, years: number) {
   const months = years * 12
   const monthlyRate = annualRatePercent / 100 / 12
-  if (monthlyRate === 0) return principal / months
+  if (monthlyRate === 0) {
+    return principal / months
+  }
   return (principal * monthlyRate) / (1 - (1 + monthlyRate) ** -months)
 }
 
@@ -47,7 +49,11 @@ export function annualIndex(data: readonly LongPriceIndexDatum[]) {
 
   return [...byYear]
     .filter(([, entry]) => entry.values.length === 4)
-    .map(([year, entry]) => ({ year, index: entry.values.reduce((sum, value) => sum + value, 0) / 4, basis: entry.basis }))
+    .map(([year, entry]) => ({
+      year,
+      index: entry.values.reduce((sum, value) => sum + value, 0) / 4,
+      basis: entry.basis,
+    }))
     .sort((a, b) => a.year - b.year)
 }
 
@@ -70,24 +76,35 @@ export function estimateDeedIndex(
 ): AnnualIndexRow[] {
   const at = <T extends { year: number }>(rows: readonly T[], year: number, label: string) => {
     const row = rows.find((datum) => datum.year === year)
-    if (!row) throw new Error(`Sem ${label} para ${year}`)
+    if (!row) {
+      throw new Error(`Sem ${label} para ${year}`)
+    }
     return row
   }
   const [c0, c1] = calibration
   const [b0, b1] = bridge
   const drift =
-    (at(deeds, c1, 'escrituras').value / at(deeds, c0, 'escrituras').value / (at(index, c1, 'índice').index / at(index, c0, 'índice').index)) **
+    (at(deeds, c1, 'escrituras').value /
+      at(deeds, c0, 'escrituras').value /
+      (at(index, c1, 'índice').index / at(index, c0, 'índice').index)) **
       (1 / (c1 - c0)) -
     1
   const linked = at(index, b1, 'índice').index
   const deedLinked = at(deeds, b1, 'escrituras').value
-  const bridged = (year: number) => linked * (at(deeds, year, 'escrituras').value / deedLinked) * (1 + drift) ** (b1 - year)
+  const bridged = (year: number) =>
+    linked * (at(deeds, year, 'escrituras').value / deedLinked) * (1 + drift) ** (b1 - year)
   const start = bridged(b0)
   const indexStart = at(index, b0, 'índice').index
+  const indexFor = (row: AnnualIndexRow) => {
+    if (row.year >= b1) {
+      return row.index
+    }
+    return row.year >= b0 ? bridged(row.year) : (start * row.index) / indexStart
+  }
 
   return index.map((row) => ({
     ...row,
-    index: row.year >= b1 ? row.index : row.year >= b0 ? bridged(row.year) : (start * row.index) / indexStart,
+    index: indexFor(row),
   }))
 }
 
@@ -100,8 +117,14 @@ export function constantQualityPrices(
   anchor: { year: number; value: number },
 ) {
   const base = index.find((row) => row.year === anchor.year)
-  if (!base) throw new Error(`Sem índice para o ano de referência ${anchor.year}`)
-  return index.map((row) => ({ year: row.year, price: (anchor.value * row.index) / base.index, basis: row.basis }))
+  if (!base) {
+    throw new Error(`Sem índice para o ano de referência ${anchor.year}`)
+  }
+  return index.map((row) => ({
+    year: row.year,
+    price: (anchor.value * row.index) / base.index,
+    basis: row.basis,
+  }))
 }
 
 export type EffortYear = {
@@ -130,10 +153,14 @@ export function buildEffortSeries(
 ): EffortYear[] {
   return prices.flatMap(({ year, price, basis }) => {
     const wage = wages.find((row) => row.year === year)
-    if (!wage?.mean) return []
+    if (!wage?.mean) {
+      return []
+    }
     const rate = rates.find((row) => row.year === year && row.months === 12)?.rate ?? null
-    const payment = rate === null ? null : mortgagePayment(price * loan.loanToValue, rate, loan.years)
-    const share = (monthly: number | null) => (payment === null || !monthly ? null : payment / monthlyEquivalent(monthly))
+    const payment =
+      rate === null ? null : mortgagePayment(price * loan.loanToValue, rate, loan.years)
+    const share = (monthly: number | null) =>
+      payment === null || !monthly ? null : payment / monthlyEquivalent(monthly)
 
     return [
       {
@@ -159,9 +186,13 @@ export function fastestRise(rows: ReadonlyArray<{ year: number; value: number }>
   let best: { from: number; to: number; change: number } | null = null
   for (const start of rows) {
     const end = rows.find((row) => row.year === start.year + span)
-    if (!end) continue
+    if (!end) {
+      continue
+    }
     const change = end.value / start.value - 1
-    if (!best || change > best.change) best = { from: start.year, to: end.year, change }
+    if (!best || change > best.change) {
+      best = { from: start.year, to: end.year, change }
+    }
   }
   return best
 }
@@ -180,7 +211,19 @@ export type RentVsBuy = {
 
 /** Arrendar ou comprar a mesma área: renda de um contrato novo contra a prestação e a entrada de uma compra. */
 export function rentVsBuy(
-  { rentPerM2, pricePerM2, area, rate, monthlyWage }: { rentPerM2: number; pricePerM2: number; area: number; rate: number; monthlyWage: number | null },
+  {
+    rentPerM2,
+    pricePerM2,
+    area,
+    rate,
+    monthlyWage,
+  }: {
+    rentPerM2: number
+    pricePerM2: number
+    area: number
+    rate: number
+    monthlyWage: number | null
+  },
   loan: LoanTerms = defaultLoan,
 ): RentVsBuy {
   const rent = rentPerM2 * area

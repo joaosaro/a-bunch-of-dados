@@ -37,7 +37,11 @@ const proposalText: Record<ProposalStatus, string> = {
   'vai além': 'Vai além de 2012',
 }
 
-const steps: ReadonlyArray<{ stage: LawStage; label: string; text: (mechanism: (typeof mechanisms)[number]) => string }> = [
+const steps: ReadonlyArray<{
+  stage: LawStage
+  label: string
+  text: (mechanism: (typeof mechanisms)[number]) => string
+}> = [
   { stage: 'antes', label: 'Antes (2006)', text: (mechanism) => mechanism.before },
   { stage: 'cristas', label: 'Lei Cristas (2012)', text: (mechanism) => mechanism.cristas },
   { stage: 'hoje', label: 'Depois', text: (mechanism) => mechanism.after },
@@ -61,7 +65,12 @@ export function RuleSwingChart() {
 
   const controls = (
     <div className={local.swingControls}>
-      <ModeToggle label="Escolher o momento" onChange={choose} options={stageOptions} value={stage} />
+      <ModeToggle
+        label="Escolher o momento"
+        onChange={choose}
+        options={stageOptions}
+        value={stage}
+      />
       <p aria-live="polite" className={local.swingStatus}>
         {describeStage(mechanisms, stage)}
       </p>
@@ -105,7 +114,11 @@ export function RuleSwingChart() {
           } as CSSProperties
 
           return (
-            <li className={local.swingRow} data-same={stage !== 'antes' && !rule.changed ? 'true' : undefined} key={mechanism.id}>
+            <li
+              className={local.swingRow}
+              data-same={stage !== 'antes' && !rule.changed ? 'true' : undefined}
+              key={mechanism.id}
+            >
               <details>
                 <summary className={local.swingSummary}>
                   <span className={local.swingName}>{mechanism.name}</span>
@@ -123,26 +136,37 @@ export function RuleSwingChart() {
                   </span>
                   <span className={local.swingText}>
                     <span className={local.srOnly}>
-                      Da mudança de 2012 aplica-se: {cristasShareLabels[rule.share].toLowerCase()}.{' '}
+                      Da mudança de 2012 aplica-se: {cristasShareLabels[rule.share].toLowerCase()}
+                      .{' '}
                     </span>
                     {stage === 'hoje' ? (
                       <span className={`${local.chip} ${status.className}`}>
                         <span aria-hidden="true">{status.icon}</span> {status.text}
                       </span>
                     ) : null}
-                    {stage === 'proposta' ? <span className={`${local.chip} ${local.chipProposal}`}>{proposalText[mechanism.pl103Status]}</span> : null}
+                    {stage === 'proposta' ? (
+                      <span className={`${local.chip} ${local.chipProposal}`}>
+                        {proposalText[mechanism.pl103Status]}
+                      </span>
+                    ) : null}
                     <span>{rule.text}</span>
                   </span>
                 </summary>
                 <div className={local.swingDetails}>
                   <dl className={local.mechanismSteps}>
                     {steps.map((step) => (
-                      <div className={step.stage === stage ? local.stepCurrent : undefined} key={step.stage}>
+                      <div
+                        className={step.stage === stage ? local.stepCurrent : undefined}
+                        key={step.stage}
+                      >
                         <dt>{step.label}</dt>
                         <dd>
                           {step.text(mechanism)}
                           {step.stage === 'proposta' ? (
-                            <span className={local.proposalNote}> ({proposalText[mechanism.pl103Status].toLowerCase()})</span>
+                            <span className={local.proposalNote}>
+                              {' '}
+                              ({proposalText[mechanism.pl103Status].toLowerCase()})
+                            </span>
                           ) : null}
                         </dd>
                       </div>

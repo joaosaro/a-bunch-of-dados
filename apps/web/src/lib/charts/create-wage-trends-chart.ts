@@ -18,6 +18,14 @@ export type WageDatum = {
 export type WageBasis = 'nominal' | 'real'
 export type WageFrequency = 'monthly' | 'annual14'
 
+const yAxisLabels: Record<WageBasis, Record<WageFrequency, string>> = {
+  nominal: { monthly: 'Euros por mês', annual14: 'Euros por ano (14×)' },
+  real: {
+    monthly: 'Euros, a preços de outubro de 2024',
+    annual14: 'Euros por ano, a preços de outubro de 2024 (14×)',
+  },
+}
+
 type WageMeasure = 'Salário mínimo' | 'Ganho mediano' | 'Ganho médio'
 
 export type PreparedWageDatum = {
@@ -59,7 +67,14 @@ export function prepareWageTrends(
 
       return value === null
         ? []
-        : [{ measure: measure.label, shortLabel: measure.shortLabel, value: value * multiplier, year: datum.year }]
+        : [
+            {
+              measure: measure.label,
+              shortLabel: measure.shortLabel,
+              value: value * multiplier,
+              year: datum.year,
+            },
+          ]
     }),
   )
 }
@@ -200,14 +215,7 @@ export function createWageTrendsPlotOptions(
     y: {
       domain: [0, Math.ceil(maxValue / 200) * 200],
       grid: false,
-      label:
-        frequency === 'annual14'
-          ? basis === 'real'
-            ? 'Euros por ano, a preços de outubro de 2024 (14×)'
-            : 'Euros por ano (14×)'
-          : basis === 'real'
-            ? 'Euros, a preços de outubro de 2024'
-            : 'Euros por mês',
+      label: yAxisLabels[basis][frequency],
       tickFormat: (value) => formatCurrency(Number(value)),
       ticks: 6,
     },

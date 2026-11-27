@@ -10,16 +10,19 @@ import styles from '../../page.module.css'
 const totals = worldCupGoals.reduce(
   (accumulator, edition) => ({
     matches: accumulator.matches + edition.matches,
-    goals: accumulator.goals + edition.goals
+    goals: accumulator.goals + edition.goals,
   }),
-  { matches: 0, goals: 0 }
+  { matches: 0, goals: 0 },
 )
 
 const average = totals.goals / totals.matches
-const maxGoalsEdition = worldCupGoals.reduce((max, edition) => (edition.goals > max.goals ? edition : max), worldCupGoals[0])
+const maxGoalsEdition = worldCupGoals.reduce(
+  (max, edition) => (edition.goals > max.goals ? edition : max),
+  worldCupGoals[0],
+)
 const maxAverageEdition = worldCupGoals.reduce(
   (max, edition) => (edition.goalsPerMatch > max.goalsPerMatch ? edition : max),
-  worldCupGoals[0]
+  worldCupGoals[0],
 )
 
 function getChartMode(mode?: string): ChartMode {
@@ -37,7 +40,7 @@ function getChartMode(mode?: string): ChartMode {
 export const metadata = articleMetadata(featuredPost)
 
 export default async function PublicacaoPage({
-  searchParams
+  searchParams,
 }: {
   searchParams: Promise<{ modo?: string }>
 }) {
@@ -49,13 +52,13 @@ export default async function PublicacaoPage({
 
       <div className={styles.articleBody}>
         <p>
-          O total de golos por edição cresce sobretudo quando o Mundial passa a ter mais jogos.
-          O salto de 2026 é o exemplo mais claro: com 104 partidas, a edição chega aos 308 golos.
+          O total de golos por edição cresce sobretudo quando o Mundial passa a ter mais jogos. O
+          salto de 2026 é o exemplo mais claro: com 104 partidas, a edição chega aos 308 golos.
         </p>
         <p>
-          A linha dos golos por jogo mostra uma leitura diferente. O pico continua a estar em
-          1954, com 5,38 golos por partida. Desde 1990, a média estabiliza num intervalo mais
-          baixo, entre 2,21 e 2,96 golos por jogo.
+          A linha dos golos por jogo mostra uma leitura diferente. O pico continua a estar em 1954,
+          com 5,38 golos por partida. Desde 1990, a média estabiliza num intervalo mais baixo, entre
+          2,21 e 2,96 golos por jogo.
         </p>
       </div>
 
@@ -84,7 +87,11 @@ export default async function PublicacaoPage({
 
               return (
                 <tr key={edition.edition}>
-                  <td className={hasMostGoals || hasBestAverage ? styles.highlightYearCell : undefined}>
+                  <td
+                    className={
+                      hasMostGoals || hasBestAverage ? styles.highlightYearCell : undefined
+                    }
+                  >
                     {edition.edition}
                   </td>
                   <td>{edition.matches}</td>
@@ -118,9 +125,9 @@ export default async function PublicacaoPage({
       <div className={styles.articleBody}>
         <h2 id="como-contamos">Como contámos</h2>
         <p>
-          Contam os golos marcados no tempo regulamentar e no prolongamento, incluindo
-          autogolos. Os desempates por grandes penalidades não contam. Os golos por jogo
-          são o total de golos a dividir pelo número de jogos de cada edição.
+          Contam os golos marcados no tempo regulamentar e no prolongamento, incluindo autogolos. Os
+          desempates por grandes penalidades não contam. Os golos por jogo são o total de golos a
+          dividir pelo número de jogos de cada edição.
         </p>
       </div>
 

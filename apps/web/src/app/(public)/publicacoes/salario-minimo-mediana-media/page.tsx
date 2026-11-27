@@ -15,28 +15,34 @@ export default function SalarioMinimoMedianaMediaPage() {
       <nav className={styles.tableOfContents} aria-label="Índice do artigo">
         <p className={styles.kicker}>Neste artigo</p>
         <ol>
-          <li><a href="#global-nominal">Visão global nominal</a></li>
-          <li><a href="#median">A mediana e o poder de compra</a></li>
-          <li><a href="#relative">Relações relativas</a></li>
+          <li>
+            <a href="#global-nominal">Visão global nominal</a>
+          </li>
+          <li>
+            <a href="#median">A mediana e o poder de compra</a>
+          </li>
+          <li>
+            <a href="#relative">Relações relativas</a>
+          </li>
         </ol>
       </nav>
 
-      <h2 className={styles.sectionHeading} id="global-nominal">1. Visão global nominal</h2>
+      <h2 className={styles.sectionHeading} id="global-nominal">
+        1. Visão global nominal
+      </h2>
       <WageTrendsChart basis="nominal" />
 
       <div className={styles.articleBody}>
         <p>
-          Em 2024, o ganho médio mensal era de 1 582,70 euros. Mas metade dos
-          trabalhadores recebia menos de 1 191 euros, o ganho mediano. A diferença
-          entre os dois valores era de 391,70 euros: a média estava 32,9% acima da
-          mediana.
+          Em 2024, o ganho médio mensal era de 1 582,70 euros. Mas metade dos trabalhadores recebia
+          menos de 1 191 euros, o ganho mediano. A diferença entre os dois valores era de 391,70
+          euros: a média estava 32,9% acima da mediana.
         </p>
         <p>
-          A diferença não é uma contradição. Média e mediana resumem a mesma
-          distribuição de formas diferentes. Para perceber quanto ganha um
-          trabalhador no centro da distribuição, a mediana é normalmente mais
-          informativa. Para medir o volume global dos ganhos, a média continua a ser
-          útil.
+          A diferença não é uma contradição. Média e mediana resumem a mesma distribuição de formas
+          diferentes. Para perceber quanto ganha um trabalhador no centro da distribuição, a mediana
+          é normalmente mais informativa. Para medir o volume global dos ganhos, a média continua a
+          ser útil.
         </p>
 
         <h3>Duas medidas, duas perguntas</h3>
@@ -45,18 +51,16 @@ export default function SalarioMinimoMedianaMediaPage() {
             <p className={styles.metricValue}>1 191 €</p>
             <h3>Ganho mediano</h3>
             <p>
-              Se ordenássemos os trabalhadores do que ganha menos para o que ganha
-              mais, seria o valor da pessoa a meio da fila. Metade ganha menos e
-              metade ganha mais.
+              Se ordenássemos os trabalhadores do que ganha menos para o que ganha mais, seria o
+              valor da pessoa a meio da fila. Metade ganha menos e metade ganha mais.
             </p>
           </section>
           <section className={styles.metricCard}>
             <p className={styles.metricValue}>1 582,70 €</p>
             <h3>Ganho médio</h3>
             <p>
-              Soma o ganho de todos os trabalhadores e divide-o pelo número de
-              pessoas. Utiliza toda a distribuição, mas é sensível aos valores muito
-              altos.
+              Soma o ganho de todos os trabalhadores e divide-o pelo número de pessoas. Utiliza toda
+              a distribuição, mas é sensível aos valores muito altos.
             </p>
           </section>
         </div>
@@ -64,51 +68,52 @@ export default function SalarioMinimoMedianaMediaPage() {
         <div className={styles.exampleBox}>
           <p className={styles.kicker}>Um exemplo simples</p>
           <p>
-            Num grupo com ganhos de 800, 900, 1 000, 1 100 e 6 200 euros, a mediana
-            seria 1 000 euros, enquanto a média seria 2 000 euros. Nenhuma está
-            errada: respondem a perguntas diferentes.
+            Num grupo com ganhos de 800, 900, 1 000, 1 100 e 6 200 euros, a mediana seria 1 000
+            euros, enquanto a média seria 2 000 euros. Nenhuma está errada: respondem a perguntas
+            diferentes.
           </p>
         </div>
 
         <aside className={styles.scopeAside} aria-labelledby="scope-title">
           <h2 id="scope-title">Quem entra nestes valores?</h2>
           <p>
-            Estes números não representam toda a população portuguesa, nem sequer
-            todas as pessoas que trabalham. A média e a mediana referem-se apenas a
-            <strong> trabalhadores por conta de outrem, a tempo completo, que receberam
-            uma remuneração completa em outubro</strong>.
+            Estes números não representam toda a população portuguesa, nem sequer todas as pessoas
+            que trabalham. A média e a mediana referem-se apenas a
+            <strong>
+              {' '}
+              trabalhadores por conta de outrem, a tempo completo, que receberam uma remuneração
+              completa em outubro
+            </strong>
+            .
           </p>
           <p>Ficam excluídos:</p>
           <ul>
             <li>desempregados e pessoas inativas;</li>
             <li>
-              trabalhadores independentes, incluindo quem trabalha exclusivamente a
-              recibos verdes ou como freelancer;
+              trabalhadores independentes, incluindo quem trabalha exclusivamente a recibos verdes
+              ou como freelancer;
             </li>
             <li>trabalhadores por conta de outrem a tempo parcial;</li>
             <li>quem não recebeu a remuneração completa no período de referência;</li>
-            <li>
-              grande parte dos funcionários públicos com uma relação jurídica de
-              nomeação.
-            </li>
+            <li>grande parte dos funcionários públicos com uma relação jurídica de nomeação.</li>
           </ul>
           <p>
-            Se uma pessoa acumular atividade independente com um emprego por conta de
-            outrem abrangido pelos <em>Quadros de Pessoal</em>, o ganho desse emprego
-            pode entrar na estatística, mas o rendimento obtido como freelancer não
-            entra. Estes dados devem ser descritos como <strong>ganhos de trabalhadores
-            por conta de outrem</strong>, não como rendimento de todos os residentes ou
-            de todos os trabalhadores em Portugal.
+            Se uma pessoa acumular atividade independente com um emprego por conta de outrem
+            abrangido pelos <em>Quadros de Pessoal</em>, o ganho desse emprego pode entrar na
+            estatística, mas o rendimento obtido como freelancer não entra. Estes dados devem ser
+            descritos como <strong>ganhos de trabalhadores por conta de outrem</strong>, não como
+            rendimento de todos os residentes ou de todos os trabalhadores em Portugal.
           </p>
         </aside>
 
-        <h2 className={styles.sectionHeading} id="median">2. A mediana e o poder de compra</h2>
+        <h2 className={styles.sectionHeading} id="median">
+          2. A mediana e o poder de compra
+        </h2>
         <h3>A mediana cresceu mais do que a média</h3>
         <p>
-          Entre 2002 e 2024, o ganho mediano passou de 589 para 1 191 euros, uma
-          subida nominal de 102,2%. O ganho médio aumentou de 819,70 para 1 582,70
-          euros, ou 93,1%. Depois de descontada a inflação, os crescimentos foram de
-          33,3% e 27,3%, respetivamente.
+          Entre 2002 e 2024, o ganho mediano passou de 589 para 1 191 euros, uma subida nominal de
+          102,2%. O ganho médio aumentou de 819,70 para 1 582,70 euros, ou 93,1%. Depois de
+          descontada a inflação, os crescimentos foram de 33,3% e 27,3%, respetivamente.
         </p>
 
         <div className={styles.statGrid} aria-label="Crescimento dos ganhos entre 2002 e 2024">
@@ -125,65 +130,60 @@ export default function SalarioMinimoMedianaMediaPage() {
         </div>
 
         <p>
-          Em termos relativos, a distância também diminuiu. A média estava 39,2%
-          acima da mediana em 2002 e 32,9% acima em 2024. Isto não significa que
-          cada trabalhador tenha tido aquele aumento: entradas e saídas do mercado
-          de trabalho e mudanças na composição do emprego também alteram as duas
-          medidas.
+          Em termos relativos, a distância também diminuiu. A média estava 39,2% acima da mediana em
+          2002 e 32,9% acima em 2024. Isto não significa que cada trabalhador tenha tido aquele
+          aumento: entradas e saídas do mercado de trabalho e mudanças na composição do emprego
+          também alteram as duas medidas.
         </p>
 
         <h3>Valores nominais e poder de compra</h3>
         <p>
-          Um salário pode ser lido em euros do ano em que foi pago ou em euros com o
-          mesmo poder de compra. Os valores publicados são nominais, isto é, mostram
-          os euros daquele ano. Para comparar anos diferentes, atualizámos cada
-          montante com o Índice de Preços no Consumidor de outubro, no continente, e
-          convertêmo-lo em euros de outubro de 2024.
+          Um salário pode ser lido em euros do ano em que foi pago ou em euros com o mesmo poder de
+          compra. Os valores publicados são nominais, isto é, mostram os euros daquele ano. Para
+          comparar anos diferentes, atualizámos cada montante com o Índice de Preços no Consumidor
+          de outubro, no continente, e convertêmo-lo em euros de outubro de 2024.
         </p>
         <p>
-          A queda dos valores reais em 2022 não significa que os salários nominais
-          tenham diminuído. Significa que, nesse ano, os preços cresceram mais
-          depressa do que os ganhos.
+          A queda dos valores reais em 2022 não significa que os salários nominais tenham diminuído.
+          Significa que, nesse ano, os preços cresceram mais depressa do que os ganhos.
         </p>
         <WageTrendsChart basis="real" />
 
         <h3>Qual das duas medidas devemos usar?</h3>
         <p>
-          A mediana descreve melhor o centro da distribuição e aproxima-nos da
-          experiência de um trabalhador «típico». Não é muito afetada por um pequeno
-          grupo de rendimentos extremamente altos.
+          A mediana descreve melhor o centro da distribuição e aproxima-nos da experiência de um
+          trabalhador «típico». Não é muito afetada por um pequeno grupo de rendimentos extremamente
+          altos.
         </p>
         <p>
-          A média responde melhor a perguntas sobre o valor total pago por
-          trabalhador e utiliza toda a informação da distribuição. Mas pode subir
-          quando os ganhos no topo aumentam, mesmo que a situação da maioria pouco
-          mude. Por isso, quando a pergunta é «quanto ganha normalmente um
-          trabalhador?», a mediana deve aparecer em primeiro plano; a média ajuda a
+          A média responde melhor a perguntas sobre o valor total pago por trabalhador e utiliza
+          toda a informação da distribuição. Mas pode subir quando os ganhos no topo aumentam, mesmo
+          que a situação da maioria pouco mude. Por isso, quando a pergunta é «quanto ganha
+          normalmente um trabalhador?», a mediana deve aparecer em primeiro plano; a média ajuda a
           completar a leitura.
         </p>
 
-        <h2 className={styles.sectionHeading} id="relative">3. Relações relativas</h2>
+        <h2 className={styles.sectionHeading} id="relative">
+          3. Relações relativas
+        </h2>
         <h3>O salário mínimo como referência</h3>
         <p>
-          O gráfico mantém o salário mínimo nacional para dar escala ao centro da
-          distribuição. Entre 2002 e 2024, o SMN passou de 348 para 820 euros e
-          aumentou mais depressa do que a média e a mediana. Equivalia a 59,1% da
-          mediana em 2002 e a 68,8% em 2024.
+          O gráfico mantém o salário mínimo nacional para dar escala ao centro da distribuição.
+          Entre 2002 e 2024, o SMN passou de 348 para 820 euros e aumentou mais depressa do que a
+          média e a mediana. Equivalia a 59,1% da mediana em 2002 e a 68,8% em 2024.
         </p>
         <p>
-          Ainda assim, não é uma terceira medida equivalente. O SMN é um piso legal
-          de remuneração base; a média e a mediana são estatísticas dos ganhos
-          efetivamente observados e incluem suplementos regulares e trabalho
-          suplementar.
+          Ainda assim, não é uma terceira medida equivalente. O SMN é um piso legal de remuneração
+          base; a média e a mediana são estatísticas dos ganhos efetivamente observados e incluem
+          suplementos regulares e trabalho suplementar.
         </p>
 
         <h3>Três relações para comparar os patamares</h3>
         <p>
-          As três relações ajudam a separar níveis diferentes. A primeira pergunta
-          quão perto está o piso legal do centro da distribuição. A segunda mostra
-          quanto representa o centro face ao conjunto dos ganhos, que inclui os
-          valores mais altos e por isso tem uma média maior. A terceira coloca o
-          próprio piso legal em relação à média.
+          As três relações ajudam a separar níveis diferentes. A primeira pergunta quão perto está o
+          piso legal do centro da distribuição. A segunda mostra quanto representa o centro face ao
+          conjunto dos ganhos, que inclui os valores mais altos e por isso tem uma média maior. A
+          terceira coloca o próprio piso legal em relação à média.
         </p>
         <WageRatiosChart />
         <div className={styles.statGrid} aria-label="Relações em 2002 e 2024">
@@ -205,8 +205,8 @@ export default function SalarioMinimoMedianaMediaPage() {
         </div>
 
         <TabNote slug={wagesPost.slug} tab="metodo">
-          Os valores são ganhos brutos de outubro, sem subsídios de férias e de Natal, e a comparação termina em 2024.
-          O porquê destas escolhas está no método.
+          Os valores são ganhos brutos de outubro, sem subsídios de férias e de Natal, e a
+          comparação termina em 2024. O porquê destas escolhas está no método.
         </TabNote>
       </div>
 

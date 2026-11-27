@@ -29,8 +29,8 @@
   display: grid;
   gap: 10px 18px;
   grid-template-areas:
-    "toggle legend"
-    "status status";
+    'toggle legend'
+    'status status';
   grid-template-columns: auto 1fr;
   width: 100%;
 }
@@ -88,7 +88,7 @@
 .swingSummary {
   display: grid;
   gap: 6px 18px;
-  grid-template-areas: "name track text mark";
+  grid-template-areas: 'name track text mark';
   grid-template-columns: minmax(0, 1fr) minmax(200px, 1fr) minmax(0, 1.3fr) 14px;
   padding: 0 18px;
 }
@@ -162,7 +162,7 @@
 .swingSummary::after {
   border-bottom: 2px solid var(--muted, var(--muted, #68707a));
   border-right: 2px solid var(--muted, var(--muted, #68707a));
-  content: "";
+  content: '';
   grid-area: mark;
   height: 7px;
   justify-self: center;
@@ -190,7 +190,7 @@ details[open] > .swingSummary::after {
 
 .swingTrack::before {
   background: var(--chart-grid);
-  content: "";
+  content: '';
   height: 2px;
   left: 12.5%;
   position: absolute;
@@ -204,7 +204,7 @@ details[open] > .swingSummary::after {
     linear-gradient(var(--chart-grid), var(--chart-grid)) 37.5% 0 / 2px 100% no-repeat,
     linear-gradient(var(--chart-grid), var(--chart-grid)) 62.5% 0 / 2px 100% no-repeat,
     linear-gradient(var(--chart-grid), var(--chart-grid)) 87.5% 0 / 2px 100% no-repeat;
-  content: "";
+  content: '';
   inset: 7px 0;
   position: absolute;
 }
@@ -256,7 +256,7 @@ details[open] > .swingSummary::after {
   transform-origin: left center;
 }
 
-.swingList[data-animate] [data-direction="back"] .swingPath {
+.swingList[data-animate] [data-direction='back'] .swingPath {
   transform-origin: right center;
 }
 
@@ -332,9 +332,9 @@ details[open] > .swingSummary::after {
 @media (max-width: 640px) {
   .swingControls {
     grid-template-areas:
-      "toggle"
-      "legend"
-      "status";
+      'toggle'
+      'legend'
+      'status';
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -343,11 +343,11 @@ details[open] > .swingSummary::after {
   }
 
   /* Os quatro momentos cabem numa linha a 360 px. */
-  .swingControls [role="group"] {
+  .swingControls [role='group'] {
     gap: 5px;
   }
 
-  .swingControls [role="group"] button {
+  .swingControls [role='group'] button {
     flex: 1 1 auto;
     padding: 8px 7px;
   }
@@ -355,17 +355,17 @@ details[open] > .swingSummary::after {
   .swingScale,
   .swingSummary {
     grid-template-areas:
-      "name mark"
-      "track track"
-      "text text";
+      'name mark'
+      'track track'
+      'text text';
     grid-template-columns: minmax(0, 1fr) 14px;
     padding: 0 16px;
   }
 
   .swingScale {
     grid-template-areas:
-      "name"
-      "track";
+      'name'
+      'track';
     grid-template-columns: minmax(0, 1fr);
     padding-bottom: 8px;
     padding-top: 12px;
@@ -535,10 +535,10 @@ details[open] > .swingSummary::after {
   display: grid;
   gap: 8px 16px;
   grid-template-areas:
-    "play now buttons"
-    "input input input"
-    "ticks ticks ticks"
-    "status status status";
+    'play now buttons'
+    'input input input'
+    'ticks ticks ticks'
+    'status status status';
   grid-template-columns: auto 1fr auto;
   margin-top: 8px;
   padding: 14px 16px 4px;
@@ -617,7 +617,7 @@ details[open] > .swingSummary::after {
 
 .timeSliderTicks span::before {
   background: currentColor;
-  content: "";
+  content: '';
   height: 6px;
   left: 50%;
   position: absolute;
@@ -630,13 +630,13 @@ details[open] > .swingSummary::after {
   font-weight: 700;
 }
 
-.timeSlider [role="group"] {
+.timeSlider [role='group'] {
   align-self: center;
   grid-area: buttons;
   justify-self: end;
 }
 
-.timeSlider [role="group"] button:disabled {
+.timeSlider [role='group'] button:disabled {
   cursor: default;
   opacity: 0.45;
 }
@@ -651,12 +651,12 @@ details[open] > .swingSummary::after {
 @media (max-width: 560px) {
   .timeSlider {
     grid-template-areas:
-      "now"
-      "play"
-      "input"
-      "ticks"
-      "buttons"
-      "status";
+      'now'
+      'play'
+      'input'
+      'ticks'
+      'buttons'
+      'status';
     grid-template-columns: 1fr;
   }
 
@@ -664,7 +664,7 @@ details[open] > .swingSummary::after {
     justify-self: start;
   }
 
-  .timeSlider [role="group"] {
+  .timeSlider [role='group'] {
     justify-self: stretch;
   }
 

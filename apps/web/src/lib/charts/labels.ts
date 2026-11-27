@@ -3,7 +3,9 @@
  * e devolve novas posições com pelo menos `gap` píxeis entre vizinhas, mantendo a ordem.
  */
 export function spreadLabelPositions(positions: readonly number[], gap: number): number[] {
-  const order = positions.map((value, index) => ({ value, index })).sort((a, b) => a.value - b.value)
+  const order = positions
+    .map((value, index) => ({ value, index }))
+    .sort((a, b) => a.value - b.value)
   const placed: number[] = []
 
   for (const item of order) {
@@ -12,7 +14,10 @@ export function spreadLabelPositions(positions: readonly number[], gap: number):
   }
 
   // Centra o bloco empurrado para não o deixar todo a descair para um lado.
-  const shift = (order.reduce((sum, item) => sum + item.value, 0) - placed.reduce((sum, value) => sum + value, 0)) / order.length
+  const shift =
+    (order.reduce((sum, item) => sum + item.value, 0) -
+      placed.reduce((sum, value) => sum + value, 0)) /
+    order.length
   const result = new Array<number>(positions.length)
   order.forEach((item, rank) => {
     result[item.index] = (placed[rank] ?? item.value) + shift

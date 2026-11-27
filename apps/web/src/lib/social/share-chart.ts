@@ -30,7 +30,15 @@ export type ShareLineLayout = {
   width: number
   height: number
   baseline: number
-  series: Array<{ label: string; color: string; path: string; endX: number; endY: number; labelY: number; value: string }>
+  series: Array<{
+    label: string
+    color: string
+    path: string
+    endX: number
+    endY: number
+    labelY: number
+    value: string
+  }>
   ticks: ShareTick[]
 }
 
@@ -57,19 +65,28 @@ function isDefined(point: SharePoint): point is { x: number; y: number } {
 
 function edgeTicks(xs: readonly number[], toPixel: (x: number) => number): ShareTick[] {
   const [first, last] = extent(xs)
-  if (first === undefined || last === undefined) return []
+  if (first === undefined || last === undefined) {
+    return []
+  }
   return [first, last].map((x) => ({ x: toPixel(x), label: String(x) }))
 }
 
 // Pushes end labels apart so they never overlap, keeping them inside the chart.
-export function dodgeLabels(positions: readonly number[], gap: number, minY: number, maxY: number): number[] {
+export function dodgeLabels(
+  positions: readonly number[],
+  gap: number,
+  minY: number,
+  maxY: number,
+): number[] {
   const order = positions.map((y, index) => ({ y, index })).sort((a, b) => a.y - b.y)
 
   for (let i = 1; i < order.length; i++) {
     order[i].y = Math.max(order[i].y, order[i - 1].y + gap)
   }
   const overflow = order.length ? order[order.length - 1].y - maxY : 0
-  if (overflow > 0) order.forEach((item) => (item.y -= overflow))
+  if (overflow > 0) {
+    order.forEach((item) => (item.y -= overflow))
+  }
   for (let i = order.length - 2; i >= 0; i--) {
     order[i].y = Math.min(order[i].y, order[i + 1].y - gap)
   }
@@ -80,7 +97,11 @@ export function dodgeLabels(positions: readonly number[], gap: number, minY: num
   return result
 }
 
-function layoutLines(spec: ShareLineSpec, { width, height }: Size, labelWidth: number): ShareLineLayout {
+function layoutLines(
+  spec: ShareLineSpec,
+  { width, height }: Size,
+  labelWidth: number,
+): ShareLineLayout {
   const all = spec.series.flatMap((series) => series.values.filter(isDefined))
   const [minX = 0, maxX = 1] = extent(all, (point) => point.x)
   const plotRight = width - labelWidth
@@ -167,6 +188,10 @@ function layoutBars(spec: ShareBarSpec, { width, height }: Size): ShareBarLayout
   }
 }
 
-export function layoutShareChart(spec: ShareChartSpec, size: Size, labelWidth = 150): ShareChartLayout {
+export function layoutShareChart(
+  spec: ShareChartSpec,
+  size: Size,
+  labelWidth = 150,
+): ShareChartLayout {
   return spec.kind === 'lines' ? layoutLines(spec, size, labelWidth) : layoutBars(spec, size)
 }

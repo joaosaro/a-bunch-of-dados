@@ -13,7 +13,8 @@ type Params = { params: Promise<{ slug: string }> }
 
 const activeCategories = categories.filter((category) => category.count > 0)
 
-export const generateStaticParams = () => activeCategories.map((category) => ({ slug: category.slug }))
+export const generateStaticParams = () =>
+  activeCategories.map((category) => ({ slug: category.slug }))
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
@@ -24,7 +25,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function CategoriaPage({ params }: Params) {
   const { slug } = await params
   const category = activeCategories.find((item) => item.slug === slug)
-  if (!category) notFound()
+  if (!category) {
+    notFound()
+  }
 
   return (
     <SiteShell active="categorias" currentCategory={category.slug} {...shellData}>
@@ -33,18 +36,33 @@ export default async function CategoriaPage({ params }: Params) {
           <Link className={styles.back} href="/categorias">
             ← Todas as categorias
           </Link>
-          <p className={styles.eyebrow} style={{ ...categoryVars(category), color: 'var(--cat-ink)', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <p
+            className={styles.eyebrow}
+            style={{
+              ...categoryVars(category),
+              color: 'var(--cat-ink)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+            }}
+          >
             <DieFace face={category.face} size={20} /> Categoria
           </p>
           <h1 className={styles.pageTitle}>{category.name}</h1>
           <p className={styles.listLead}>
-            {category.description} {category.count === 1 ? '1 artigo.' : `${category.count} artigos.`}
+            {category.description}{' '}
+            {category.count === 1 ? '1 artigo.' : `${category.count} artigos.`}
           </p>
         </div>
         <ul className={styles.listGrid}>
           {postsInCategory(category.name).map((post) => (
             <li key={post.slug}>
-              <PostCard headingLevel={2} isNew={isNewPost(post)} post={post} seriesTitle={seriesTitleOf(post)} />
+              <PostCard
+                headingLevel={2}
+                isNew={isNewPost(post)}
+                post={post}
+                seriesTitle={seriesTitleOf(post)}
+              />
             </li>
           ))}
         </ul>

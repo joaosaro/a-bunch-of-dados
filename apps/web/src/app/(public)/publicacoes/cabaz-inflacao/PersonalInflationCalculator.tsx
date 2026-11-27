@@ -20,9 +20,15 @@ const periodOptions: ReadonlyArray<{ label: string; value: Period }> = [
 ]
 
 /** Fatias do cabaz médio de 2025, só das 13 classes: o ponto de partida. */
-const averageShares = sharesFromWeights(Object.fromEntries(ecoicopCodes.map((code) => [code, averageSpending2025[code] ?? 0])))
+const averageShares = sharesFromWeights(
+  Object.fromEntries(ecoicopCodes.map((code) => [code, averageSpending2025[code] ?? 0])),
+)
 /** Ordem das classes na lista e no bolo: os restaurantes logo a seguir à comida e bebida, onde se procuram. */
-const order = [...ecoicopCodes.slice(0, 2), '11', ...ecoicopCodes.slice(2).filter((code) => code !== '11')] as const
+const order = [
+  ...ecoicopCodes.slice(0, 2),
+  '11',
+  ...ecoicopCodes.slice(2).filter((code) => code !== '11'),
+] as const
 
 /** Orçamento de referência: só serve para mostrar euros ao lado das percentagens. */
 const defaultBudget = 1000
@@ -32,10 +38,14 @@ const budgetLimits = { min: 100, max: 20000 }
 const maxShare = 60
 
 const pct = (value: number | null) =>
-  value === null ? '—' : `${formatNumber(value * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+  value === null
+    ? '—'
+    : `${formatNumber(value * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
 /** Fatia do orçamento, sem casas decimais a partir de 10%: «18%», «2,5%». */
-const share = (value: number) => `${formatNumber(value * 100, { maximumFractionDigits: value >= 0.1 ? 0 : 1 })}%`
-const signedPct = (value: number | null) => (value === null ? '—' : `${value > 0 ? '+' : ''}${pct(value)}`)
+const share = (value: number) =>
+  `${formatNumber(value * 100, { maximumFractionDigits: value >= 0.1 ? 0 : 1 })}%`
+const signedPct = (value: number | null) =>
+  value === null ? '—' : `${value > 0 ? '+' : ''}${pct(value)}`
 
 export function PersonalInflationCalculator() {
   const id = useId()
@@ -48,21 +58,39 @@ export function PersonalInflationCalculator() {
   const [active, setActive] = useState<string | null>(null)
   const changes = priceChanges[period]
   const mine = basketInflation(shares, changes)
-  const average = period === 'lastYear' ? keyFigures.averageBasketLastYear : keyFigures.averageBasketSinceFifteen
-  const official = period === 'lastYear' ? keyFigures.officialLastYear : keyFigures.officialSinceFifteen
-  const changed = ecoicopCodes.some((code) => Math.abs((shares[code] ?? 0) - (averageShares[code] ?? 0)) > 0.0005)
+  const average =
+    period === 'lastYear' ? keyFigures.averageBasketLastYear : keyFigures.averageBasketSinceFifteen
+  const official =
+    period === 'lastYear' ? keyFigures.officialLastYear : keyFigures.officialSinceFifteen
+  const changed = ecoicopCodes.some(
+    (code) => Math.abs((shares[code] ?? 0) - (averageShares[code] ?? 0)) > 0.0005,
+  )
 
   const slices = useMemo(
-    () => order.map((code) => ({ code, label: ecoicopShortNames[code], share: shares[code] ?? 0, change: changes.get(code) ?? null })),
+    () =>
+      order.map((code) => ({
+        code,
+        label: ecoicopShortNames[code],
+        share: shares[code] ?? 0,
+        change: changes.get(code) ?? null,
+      })),
     [changes, shares],
   )
   const options = useCallback(
     ({ width }: { width: number }) =>
-      createBasketDonutPlotOptions(slices, { width }, {
-        active,
-        budget,
-        centre: { label: 'A tua inflação', value: pct(mine), note: `cabaz médio: ${pct(average)}` },
-      }),
+      createBasketDonutPlotOptions(
+        slices,
+        { width },
+        {
+          active,
+          budget,
+          centre: {
+            label: 'A tua inflação',
+            value: pct(mine),
+            note: `cabaz médio: ${pct(average)}`,
+          },
+        },
+      ),
     [active, average, budget, mine, slices],
   )
 
@@ -71,9 +99,9 @@ export function PersonalInflationCalculator() {
       <p className={styles.kicker}>Calculadora</p>
       <h3 id={`${id}-title`}>E a tua inflação, qual foi?</h3>
       <p className={styles.calculatorNote}>
-        O bolo começa no cabaz médio. Mexe nas classes que forem diferentes na tua vida (transportes a zero se não tens
-        carro nem passe, habitação para cima se pagas renda): as outras ajustam-se para o total dar sempre 100%. Passa
-        o rato ou toca numa fatia para ver a classe.
+        O bolo começa no cabaz médio. Mexe nas classes que forem diferentes na tua vida (transportes
+        a zero se não tens carro nem passe, habitação para cima se pagas renda): as outras
+        ajustam-se para o total dar sempre 100%. Passa o rato ou toca numa fatia para ver a classe.
       </p>
       <div className={styles.budgetField}>
         <label htmlFor={`${id}-budget`}>Orçamento mensal</label>
@@ -85,21 +113,27 @@ export function PersonalInflationCalculator() {
           onBlur={() => {
             if (budgetDraft !== null) {
               const next = Math.round(Number(budgetDraft))
-              if (next > 0) setBudget(Math.min(budgetLimits.max, Math.max(budgetLimits.min, next)))
+              if (next > 0) {
+                setBudget(Math.min(budgetLimits.max, Math.max(budgetLimits.min, next)))
+              }
             }
             setBudgetDraft(null)
           }}
           // Aplica-se ao sair do campo ou com Enter, não a cada tecla: ao escrever 1500, não se passa por 150.
           onChange={(event) => setBudgetDraft(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === 'Enter') event.currentTarget.blur()
+            if (event.key === 'Enter') {
+              event.currentTarget.blur()
+            }
           }}
           step={50}
           type="number"
           value={budgetDraft ?? budget}
         />
         <span>€</span>
-        <small>Só para veres as fatias em euros: a inflação depende das percentagens, não do total.</small>
+        <small>
+          Só para veres as fatias em euros: a inflação depende das percentagens, não do total.
+        </small>
       </div>
       <ModeToggle label="Período" onChange={setPeriod} options={periodOptions} value={period} />
 
@@ -116,7 +150,8 @@ export function PersonalInflationCalculator() {
           </p>
           <p className={styles.shareDonutLegend}>
             <span className={styles.shareDonutScale} aria-hidden="true" />
-            Cor da fatia: quanto mudaram os preços da classe, de azul (desceram) a coral escuro (subiram mais).
+            Cor da fatia: quanto mudaram os preços da classe, de azul (desceram) a coral escuro
+            (subiram mais).
           </p>
         </div>
 
@@ -139,14 +174,22 @@ export function PersonalInflationCalculator() {
                   max={maxShare}
                   min={0}
                   onBlur={() => setActive(null)}
-                  onChange={(event) => setShares((current) => setShare(current, code, Number(event.target.value) / 100, averageShares))}
+                  onChange={(event) =>
+                    setShares((current) =>
+                      setShare(current, code, Number(event.target.value) / 100, averageShares),
+                    )
+                  }
                   onFocus={() => setActive(code)}
                   onPointerDown={() => setActive(code)}
                   step={0.5}
                   type="range"
                   value={Math.round(value * 1000) / 10}
                 />
-                <output className={Math.abs(value - base) > 0.0005 ? styles.basketFieldChanged : undefined}>
+                <output
+                  className={
+                    Math.abs(value - base) > 0.0005 ? styles.basketFieldChanged : undefined
+                  }
+                >
                   {share(value)}
                   <small>{euros(value)}</small>
                 </output>
@@ -157,13 +200,19 @@ export function PersonalInflationCalculator() {
       </div>
 
       <p className={styles.calculatorNote}>
-        <button className={styles.textButton} disabled={!changed} onClick={() => setShares(averageShares)} type="button">
+        <button
+          className={styles.textButton}
+          disabled={!changed}
+          onClick={() => setShares(averageShares)}
+          type="button"
+        >
           Repor o cabaz médio
         </button>
       </p>
       <p className={styles.calculatorNote}>
-        IPC oficial do INE no mesmo período: {pct(official)}; a diferença para o cabaz médio vem do método (ver «Como
-        fizemos isto»). É uma aproximação: mantém o teu cabaz fixo e usa as médias nacionais de cada classe.
+        IPC oficial do INE no mesmo período: {pct(official)}; a diferença para o cabaz médio vem do
+        método (ver «Como fizemos isto»). É uma aproximação: mantém o teu cabaz fixo e usa as médias
+        nacionais de cada classe.
       </p>
     </section>
   )

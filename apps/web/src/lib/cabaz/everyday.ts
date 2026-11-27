@@ -22,18 +22,30 @@ export function annualIndexAt(set: AnnualIndexSet, code: string, year: number): 
 }
 
 /** Variação de preço entre dois anos (0,1 = 10%), ou null se faltar algum índice. */
-export function annualChange(set: AnnualIndexSet, code: string, from: number, to: number): number | null {
+export function annualChange(
+  set: AnnualIndexSet,
+  code: string,
+  from: number,
+  to: number,
+): number | null {
   const start = annualIndexAt(set, code, from)
   const end = annualIndexAt(set, code, to)
   return start && end ? end / start - 1 : null
 }
 
 /** Variação de cada coisa da lista entre dois anos, da que mais subiu para a que mais desceu. Ignora as que não têm dados. */
-export function everydayChanges(set: AnnualIndexSet, items: readonly EverydayItem[], from: number, to: number): EverydayChange[] {
+export function everydayChanges(
+  set: AnnualIndexSet,
+  items: readonly EverydayItem[],
+  from: number,
+  to: number,
+): EverydayChange[] {
   return items
     .flatMap((item) => {
       const change = annualChange(set, item.code, from, to)
-      return change === null ? [] : [{ ...item, change, officialName: set.items[item.code]?.name ?? item.label }]
+      return change === null
+        ? []
+        : [{ ...item, change, officialName: set.items[item.code]?.name ?? item.label }]
     })
     .sort((a, b) => b.change - a.change)
 }

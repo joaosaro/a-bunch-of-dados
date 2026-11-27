@@ -12,8 +12,24 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   loading?: boolean
 }
 
-export function Button({ variant = 'primary', size = 'md', loading = false, className, children, onClick, type = 'button', ...rest }: ButtonProps) {
-  const classes = [styles.button, variant !== 'primary' && styles[variant], size !== 'md' && styles[size], className].filter(Boolean).join(' ')
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  loading = false,
+  className,
+  children,
+  onClick,
+  type = 'button',
+  ...rest
+}: ButtonProps) {
+  const classes = [
+    styles.button,
+    variant !== 'primary' && styles[variant],
+    size !== 'md' && styles[size],
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
   return (
     <button
       {...rest}

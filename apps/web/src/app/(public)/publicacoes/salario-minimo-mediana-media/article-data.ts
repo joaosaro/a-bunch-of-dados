@@ -1,22 +1,22 @@
-import type { Post } from "@/lib/article/post";
-import type { WageDatum } from "@/lib/charts/create-wage-trends-chart";
+import type { Post } from '@/lib/article/post'
+import type { WageDatum } from '@/lib/charts/create-wage-trends-chart'
 
 export const wagesPost = {
-  category: "Trabalho",
-  title: "Quanto ganha um trabalhador? A média e a mediana contam histórias diferentes",
+  category: 'Trabalho',
+  title: 'Quanto ganha um trabalhador? A média e a mediana contam histórias diferentes',
   summary:
-    "Em 2024, o ganho médio mensal estava 391,70 euros acima da mediana. As duas medidas contam histórias diferentes sobre os salários.",
-  date: "22 de setembro de 2026",
-  dataPeriod: "2000–2024",
+    'Em 2024, o ganho médio mensal estava 391,70 euros acima da mediana. As duas medidas contam histórias diferentes sobre os salários.',
+  date: '22 de setembro de 2026',
+  dataPeriod: '2000–2024',
   image: {
-    alt: "Calculadora e gráficos impressos numa mesa de trabalho",
-    credit: "Jakub Żerdzicki",
-    creditUrl: "https://unsplash.com/@jakubzerdzicki",
-    src: "/images/publicacoes/salario-minimo-mediana-media/wage-analysis-jakub-zerdzicki.png",
+    alt: 'Calculadora e gráficos impressos numa mesa de trabalho',
+    credit: 'Jakub Żerdzicki',
+    creditUrl: 'https://unsplash.com/@jakubzerdzicki',
+    src: '/images/publicacoes/salario-minimo-mediana-media/wage-analysis-jakub-zerdzicki.png',
   },
-  slug: "/publicacoes/salario-minimo-mediana-media",
-  tabs: ["dados", "metodo"] as const,
-} satisfies Post;
+  slug: '/publicacoes/salario-minimo-mediana-media',
+  tabs: ['dados', 'metodo'] as const,
+} satisfies Post
 
 export const wageData: readonly WageDatum[] = [
   {
@@ -244,39 +244,44 @@ export const wageData: readonly WageDatum[] = [
     medianReal: 1191,
     meanReal: 1583,
   },
-];
+]
 
 export const wageSources = [
   {
-    label: "DGCP/MTSSS, Quadros de Pessoal 2014–2024 (ganho médio e mediano; SMN desde 2014, nota do quadro 21)",
-    url: "https://www.dgcp.mtsss.gov.pt/documents/10182/10928/serieqp_2014_2024.pdf/cf5306a5-4dbf-4eb6-b6c2-548326d670e6",
+    label:
+      'DGCP/MTSSS, Quadros de Pessoal 2014–2024 (ganho médio e mediano; SMN desde 2014, nota do quadro 21)',
+    url: 'https://www.dgcp.mtsss.gov.pt/documents/10182/10928/serieqp_2014_2024.pdf/cf5306a5-4dbf-4eb6-b6c2-548326d670e6',
   },
   {
-    label: "DGCP/MTSSS, Quadros de Pessoal 2002–2014",
-    url: "https://www.dgcp.mtsss.gov.pt/documents/10182/10928/seriesqp_2002_2014.pdf/6c4c40c4-45ad-40c7-b4f9-7b541c69c14f",
+    label: 'DGCP/MTSSS, Quadros de Pessoal 2002–2014',
+    url: 'https://www.dgcp.mtsss.gov.pt/documents/10182/10928/seriesqp_2002_2014.pdf/6c4c40c4-45ad-40c7-b4f9-7b541c69c14f',
   },
   {
-    label: "DataLABOR, metadados do ganho médio mensal",
-    url: "https://datalabor.pt/data/kbA_a88JIzm?vizmode=meta",
+    label: 'DataLABOR, metadados do ganho médio mensal',
+    url: 'https://datalabor.pt/data/kbA_a88JIzm?vizmode=meta',
   },
   {
-    label: "DataLABOR, metadados do ganho mediano mensal",
-    url: "https://datalabor.pt/data/WgOvMY06m?vizmode=meta",
+    label: 'DataLABOR, metadados do ganho mediano mensal',
+    url: 'https://datalabor.pt/data/WgOvMY06m?vizmode=meta',
   },
   {
-    label: "Pordata, evolução do salário mínimo nacional (valores até 2013)",
-    url: "https://www.pordata.pt/portugal/evolucao%2Bdo%2Bsalario%2Bminimo%2Bnacional-74-7895",
+    label: 'Pordata, evolução do salário mínimo nacional (valores até 2013)',
+    url: 'https://www.pordata.pt/portugal/evolucao%2Bdo%2Bsalario%2Bminimo%2Bnacional-74-7895',
   },
   {
-    label: "INE, série mensal do IPC, base 2025",
-    url: "https://www.ine.pt/xurl/indx/0014640/PT",
+    label: 'INE, série mensal do IPC, base 2025',
+    url: 'https://www.ine.pt/xurl/indx/0014640/PT',
   },
   {
-    label: "INE, Desporto em Números 2025, figura 10: remuneração bruta mensal média provisória de 2025 (Segurança Social e CGA)",
-    url: "https://www.ine.pt/ine_novidades/Desporto_Numeros_2025/20/",
+    label:
+      'INE, Desporto em Números 2025, figura 10: remuneração bruta mensal média provisória de 2025 (Segurança Social e CGA)',
+    url: 'https://www.ine.pt/ine_novidades/Desporto_Numeros_2025/20/',
   },
-] as const;
+] as const
 
 export const wageDownloads = [
-  { label: "SMN, ganho mediano e ganho médio, 2000–2024", href: "/data/salario-minimo-mediana-media/smn-ganho-mediano-medio-2000-2024.csv" },
-] as const;
+  {
+    label: 'SMN, ganho mediano e ganho médio, 2000–2024',
+    href: '/data/salario-minimo-mediana-media/smn-ganho-mediano-medio-2000-2024.csv',
+  },
+] as const

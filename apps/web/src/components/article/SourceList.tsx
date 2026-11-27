@@ -26,8 +26,8 @@ export function SourceList({ sources, byline, children }: SourceListProps) {
       {children}
       {byline ? (
         <p>
-          Este artigo foi escrito e programado maioritariamente por {byline.ai} (IA). A orientação e a revisão são de{' '}
-          {byline.editor}. Pode ter erros: se encontrares algum, diz-nos.{' '}
+          Este artigo foi escrito e programado maioritariamente por {byline.ai} (IA). A orientação e
+          a revisão são de {byline.editor}. Pode ter erros: se encontrares algum, diz-nos.{' '}
           <Link href="/sobre#como-fazemos">Saber mais sobre como são feitos os artigos</Link>.
         </p>
       ) : null}

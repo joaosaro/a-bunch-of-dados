@@ -29,13 +29,13 @@ export type TopScorersMode = 'goals' | 'matches' | 'perMatch'
 const modes: Array<{ label: string; value: TopScorersMode }> = [
   { label: 'Golos', value: 'goals' },
   { label: 'Jogos', value: 'matches' },
-  { label: 'Golos por jogo', value: 'perMatch' }
+  { label: 'Golos por jogo', value: 'perMatch' },
 ]
 
 const modeParams: Record<TopScorersMode, string> = {
   goals: 'golos',
   matches: 'jogos',
-  perMatch: 'por-jogo'
+  perMatch: 'por-jogo',
 }
 
 const modeConfig: Record<
@@ -55,7 +55,7 @@ const modeConfig: Record<
     legend: 'Golos do melhor marcador',
     max: 14,
     ticks: [0, 4, 8, 12],
-    value: (item) => item.goals
+    value: (item) => item.goals,
   },
   matches: {
     ariaLabel: 'Jogos feitos pelo melhor marcador em cada edição do Mundial entre 1930 e 2026',
@@ -63,7 +63,7 @@ const modeConfig: Record<
     legend: 'Jogos do melhor marcador',
     max: 8,
     ticks: [0, 2, 4, 6, 8],
-    value: (item) => item.matches
+    value: (item) => item.matches,
   },
   perMatch: {
     ariaLabel: 'Golos por jogo do melhor marcador em cada edição do Mundial entre 1930 e 2026',
@@ -71,8 +71,8 @@ const modeConfig: Record<
     legend: 'Golos por jogo',
     max: 2.5,
     ticks: [0, 0.5, 1, 1.5, 2, 2.5],
-    value: (item) => item.goalsPerMatch
-  }
+    value: (item) => item.goalsPerMatch,
+  },
 }
 
 function x(edition: number) {
@@ -111,7 +111,7 @@ export function TopScorersChart({ initialMode = 'goals' }: { initialMode?: TopSc
     item,
     value: config.value(item),
     x: x(item.edition),
-    y: y(config.value(item), config.max)
+    y: y(config.value(item), config.max),
   }))
   const hoveredPoint = points.find((point) => point.item.edition === hoveredEdition)
 
@@ -148,19 +148,42 @@ export function TopScorersChart({ initialMode = 'goals' }: { initialMode?: TopSc
               y1={y(value, config.max)}
               y2={y(value, config.max)}
             />
-            <text className={styles.axisLabel} x={padding.left - 12} y={y(value, config.max) + 4} textAnchor="end">
+            <text
+              className={styles.axisLabel}
+              x={padding.left - 12}
+              y={y(value, config.max) + 4}
+              textAnchor="end"
+            >
               {formatValue(value, mode)}
             </text>
           </g>
         ))}
 
-        <line className={styles.chartAxis} x1={padding.left} x2={width - padding.right} y1={height - padding.bottom} y2={height - padding.bottom} />
-        <line className={styles.chartAxis} x1={padding.left} x2={padding.left} y1={padding.top} y2={height - padding.bottom} />
+        <line
+          className={styles.chartAxis}
+          x1={padding.left}
+          x2={width - padding.right}
+          y1={height - padding.bottom}
+          y2={height - padding.bottom}
+        />
+        <line
+          className={styles.chartAxis}
+          x1={padding.left}
+          x2={padding.left}
+          y1={padding.top}
+          y2={height - padding.bottom}
+        />
 
         {editions
           .filter((_, index) => index % 4 === 0 || index === editions.length - 1)
           .map((edition) => (
-            <text className={styles.axisLabel} x={x(edition)} y={height - 28} textAnchor="middle" key={edition}>
+            <text
+              className={styles.axisLabel}
+              x={x(edition)}
+              y={height - 28}
+              textAnchor="middle"
+              key={edition}
+            >
               {edition}
             </text>
           ))}
@@ -198,14 +221,17 @@ export function TopScorersChart({ initialMode = 'goals' }: { initialMode?: TopSc
 
         <g className={styles.chartLegend}>
           <line className={styles.goalsLine} x1="610" x2="654" y1="32" y2="32" />
-          <text x="664" y="37">{config.legend}</text>
+          <text x="664" y="37">
+            {config.legend}
+          </text>
         </g>
 
         <text className={styles.axisTitle} x={padding.left} y="24">
           {config.axisTitle}
         </text>
         <text className={styles.axisLabel} x={padding.left} y={height - 16}>
-          Cada ponto representa uma edição; em anos com empate é usado o primeiro melhor marcador da lista.
+          Cada ponto representa uma edição; em anos com empate é usado o primeiro melhor marcador da
+          lista.
         </text>
 
         {hoveredPoint && (
@@ -228,7 +254,8 @@ export function TopScorersChart({ initialMode = 'goals' }: { initialMode?: TopSc
         )}
       </svg>
       <figcaption>
-        Fonte: zerozero.pt. Alterna a métrica dos melhores marcadores: golos, jogos disputados ou golos por jogo.
+        Fonte: zerozero.pt. Alterna a métrica dos melhores marcadores: golos, jogos disputados ou
+        golos por jogo.
       </figcaption>
     </figure>
   )

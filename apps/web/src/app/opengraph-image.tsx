@@ -1,4 +1,8 @@
-import { renderSiteShareImage, shareImageContentType, shareImageSize } from '@/components/social/share-image'
+import {
+  renderSiteShareImage,
+  shareImageContentType,
+  shareImageSize,
+} from '@/components/social/share-image'
 import { siteDescription, siteName } from '@/lib/social/metadata'
 
 export const alt = siteName

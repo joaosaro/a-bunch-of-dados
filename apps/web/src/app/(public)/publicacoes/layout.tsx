@@ -38,7 +38,10 @@ const endings: Record<string, ReactNode> = Object.fromEntries(
       <ArticleEnd
         key={post.slug}
         more={moreInCategory(post, allPosts)}
-        neighbours={{ previous: series?.previous && postBySlug(series.previous.slug), next: series?.next && postBySlug(series.next.slug) }}
+        neighbours={{
+          previous: series?.previous && postBySlug(series.previous.slug),
+          next: series?.next && postBySlug(series.next.slug),
+        }}
         post={post}
         series={series}
         seriesTitleOf={seriesTitleOf}

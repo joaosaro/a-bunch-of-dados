@@ -38,7 +38,9 @@ function NeighbourCard({ post, label }: { post: Post; label: string }) {
 /** O fim de um artigo: continuar a série e mais da categoria. Sem série, só o segundo bloco; sem nada, não desenha nada. */
 export function ArticleEnd({ post, series, neighbours, more, seriesTitleOf }: Props) {
   const category = categoryByName(post.category)
-  if (!series && more.length === 0) return null
+  if (!series && more.length === 0) {
+    return null
+  }
 
   return (
     <div className={styles.end}>
@@ -49,14 +51,30 @@ export function ArticleEnd({ post, series, neighbours, more, seriesTitleOf }: Pr
             Continua a ler a série
           </h2>
           <div className={styles.seriesGrid}>
-            {neighbours.previous ? <NeighbourCard label={`← Parte anterior · ${series.previous?.part}`} post={neighbours.previous} /> : null}
-            {neighbours.next ? <NeighbourCard label={`Parte seguinte · ${series.next?.part} →`} post={neighbours.next} /> : null}
+            {neighbours.previous ? (
+              <NeighbourCard
+                label={`← Parte anterior · ${series.previous?.part}`}
+                post={neighbours.previous}
+              />
+            ) : null}
+            {neighbours.next ? (
+              <NeighbourCard
+                label={`Parte seguinte · ${series.next?.part} →`}
+                post={neighbours.next}
+              />
+            ) : null}
             <Link className={styles.allCard} href={`/colecoes/${series.slug}`}>
-              <svg aria-hidden="true" className={styles.allDie} focusable="false" viewBox="0 0 100 100">
+              <svg
+                aria-hidden="true"
+                className={styles.allDie}
+                focusable="false"
+                viewBox="0 0 100 100"
+              >
                 <DieShapes face={category.face} strokeWidth={5} />
               </svg>
               <span className={styles.allLabel}>
-                {series.parts.length} {series.parts.length === 1 ? 'parte publicada' : 'partes publicadas'}
+                {series.parts.length}{' '}
+                {series.parts.length === 1 ? 'parte publicada' : 'partes publicadas'}
               </span>
               <span className={styles.allTitle}>Ver a série completa</span>
               <span className={styles.allMeta}>

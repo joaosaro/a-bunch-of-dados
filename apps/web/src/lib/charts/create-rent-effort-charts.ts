@@ -4,12 +4,14 @@ import { formatRate } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
 
-
 export type RentShareRow = { year: number; share: number; estimate: boolean }
 
 type RentPoint = RentShareRow & { group: 'stock' | 'newLease'; date: Date }
 
-export const rentGroupLabels = { stock: 'Quem já arrendava (todos os contratos)', newLease: 'Quem assina um contrato novo' } as const
+export const rentGroupLabels = {
+  stock: 'Quem já arrendava (todos os contratos)',
+  newLease: 'Quem assina um contrato novo',
+} as const
 
 /**
  * Renda em % do salário médio: todos os contratos (Censos, de dez em dez anos) e os contratos novos (desde 2020).
@@ -21,7 +23,9 @@ export function createRentSharesPlotOptions(
   { width }: ChartSize,
 ): Plot.PlotOptions {
   const narrow = width < 560
-  const toPoint = (group: RentPoint['group']) => (row: RentShareRow): RentPoint => ({ ...row, group, date: new Date(Date.UTC(row.year, 6, 1)) })
+  const toPoint =
+    (group: RentPoint['group']) =>
+    (row: RentShareRow): RentPoint => ({ ...row, group, date: new Date(Date.UTC(row.year, 6, 1)) })
   const stockPoints = stock.map(toPoint('stock'))
   const leasePoints = newLease.map(toPoint('newLease'))
   const all = [...stockPoints, ...leasePoints]
@@ -35,23 +39,52 @@ export function createRentSharesPlotOptions(
     ...chartMargins(width),
     marginRight: narrow ? 24 : 40,
     x: {
-      domain: [new Date(Date.UTC((all[0]?.year ?? 2000) - 1, 0, 1)), new Date(Date.UTC((all.at(-1)?.year ?? 2025) + 1, 0, 1))],
+      domain: [
+        new Date(Date.UTC((all[0]?.year ?? 2000) - 1, 0, 1)),
+        new Date(Date.UTC((all.at(-1)?.year ?? 2025) + 1, 0, 1)),
+      ],
       label: null,
       ticks: narrow ? 4 : 8,
       tickFormat: (value: Date) => String(value.getUTCFullYear()),
     },
-    y: { domain: [0, yMax], label: 'Renda, % do salário médio bruto', ticks: 5, tickFormat: (value: number) => `${value}%` },
+    y: {
+      domain: [0, yMax],
+      label: 'Renda, % do salário médio bruto',
+      ticks: 5,
+      tickFormat: (value: number) => `${value}%`,
+    },
     marks: [
       Plot.gridY({ stroke: chartColors.grid }),
       Plot.ruleY([0], { stroke: chartColors.muted }),
-      Plot.lineY(stockPoints, { x: 'date', y: (point: RentPoint) => point.share * 100, stroke: chartColors.primary, strokeWidth: 2, strokeDasharray: '5,4' }),
-      Plot.dot(stockPoints, { x: 'date', y: (point: RentPoint) => point.share * 100, r: 6, fill: chartColors.primary, symbol: 'square' }),
-      Plot.lineY(leasePoints.filter((point) => !point.estimate), { x: 'date', y: (point: RentPoint) => point.share * 100, stroke: chartColors.comparison, strokeWidth: 2.5 }),
+      Plot.lineY(stockPoints, {
+        x: 'date',
+        y: (point: RentPoint) => point.share * 100,
+        stroke: chartColors.primary,
+        strokeWidth: 2,
+        strokeDasharray: '5,4',
+      }),
+      Plot.dot(stockPoints, {
+        x: 'date',
+        y: (point: RentPoint) => point.share * 100,
+        r: 6,
+        fill: chartColors.primary,
+        symbol: 'square',
+      }),
+      Plot.lineY(
+        leasePoints.filter((point) => !point.estimate),
+        {
+          x: 'date',
+          y: (point: RentPoint) => point.share * 100,
+          stroke: chartColors.comparison,
+          strokeWidth: 2.5,
+        },
+      ),
       Plot.dot(leasePoints, {
         x: 'date',
         y: (point: RentPoint) => point.share * 100,
         r: 4.5,
-        fill: (point: RentPoint) => (point.estimate ? 'var(--panel, #fff)' : chartColors.comparison),
+        fill: (point: RentPoint) =>
+          point.estimate ? 'var(--panel, #fff)' : chartColors.comparison,
         stroke: chartColors.comparison,
         strokeWidth: 2,
       }),
@@ -75,7 +108,8 @@ export function createRentSharesPlotOptions(
       Plot.text(lastLease ? [lastLease] : [], {
         x: 'date',
         y: (point: RentPoint) => point.share * 100,
-        text: (point: RentPoint) => `${narrow ? 'Novos' : 'Contratos novos'}: ${formatRate(point.share, 0)}`,
+        text: (point: RentPoint) =>
+          `${narrow ? 'Novos' : 'Contratos novos'}: ${formatRate(point.share, 0)}`,
         dy: -14,
         textAnchor: 'end',
         fill: chartColors.comparison,

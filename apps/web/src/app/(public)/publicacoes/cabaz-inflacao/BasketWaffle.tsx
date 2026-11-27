@@ -18,15 +18,22 @@ type Mode = 'per100' | 'budget'
 
 const years = [firstYear, lastCoicopYear] as const
 
-const counts = Object.fromEntries(years.map((year) => [year, cellCounts(coicopWeights, year)])) as Record<number, Map<string, number>>
-const weights = Object.fromEntries(years.map((year) => [year, weightsForYear(coicopWeights, year)])) as Record<number, Map<string, number>>
+const counts = Object.fromEntries(
+  years.map((year) => [year, cellCounts(coicopWeights, year)]),
+) as Record<number, Map<string, number>>
+const weights = Object.fromEntries(
+  years.map((year) => [year, weightsForYear(coicopWeights, year)]),
+) as Record<number, Map<string, number>>
 const count = (year: number, code: string) => counts[year]?.get(code) ?? 0
 /** Peso conjunto das classes num ano, em ‰. */
-const permille = (year: number, codes: readonly string[]) => codes.reduce((total, code) => total + (weights[year]?.get(code) ?? 0), 0)
+const permille = (year: number, codes: readonly string[]) =>
+  codes.reduce((total, code) => total + (weights[year]?.get(code) ?? 0), 0)
 
 /** Em cada 100 €, os quadrados (somam sempre 100); no cabaz de 1000 €, a fatia do orçamento desse ano. */
 function euros(mode: Mode, year: number, codes: readonly string[]) {
-  if (mode === 'per100') return codes.reduce((total, code) => total + count(year, code), 0)
+  if (mode === 'per100') {
+    return codes.reduce((total, code) => total + count(year, code), 0)
+  }
   return Math.round((permille(year, codes) / 1000) * (basketBudgets[year] ?? 0))
 }
 
@@ -43,17 +50,26 @@ const modeOptions: ReadonlyArray<{ label: string; value: Mode }> = [
 
 function chartTitle(mode: Mode, selected: readonly CoicopCode[]) {
   const intro =
-    mode === 'per100' ? 'Se o cabaz fossem 100 euros' : `Num cabaz de ${budget(lastCoicopYear)} (${budget(firstYear)} em ${firstYear})`
-  if (selected.length === 0) return intro
+    mode === 'per100'
+      ? 'Se o cabaz fossem 100 euros'
+      : `Num cabaz de ${budget(lastCoicopYear)} (${budget(firstYear)} em ${firstYear})`
+  if (selected.length === 0) {
+    return intro
+  }
   const unit = mode === 'per100' ? String : money
   const [before, after] = years.map((year) => unit(euros(mode, year, selected)))
-  const who = selected.length === 1 ? coicopShortNames[selected[0] as CoicopCode].toLowerCase() : `estas ${selected.length} classes juntas`
+  const who =
+    selected.length === 1
+      ? coicopShortNames[selected[0] as CoicopCode].toLowerCase()
+      : `estas ${selected.length} classes juntas`
   return `${intro}: ${who} ${before === after ? `ficou nos ${after}` : `passou de ${before} para ${after}`}`
 }
 
 /** «129 € (20,1%) → 225 € (22,5%)». */
 function change(mode: Mode, codes: readonly string[]) {
-  return years.map((year) => `${money(euros(mode, year, codes))} (${formatShare(permille(year, codes))})`).join(' → ')
+  return years
+    .map((year) => `${money(euros(mode, year, codes))} (${formatShare(permille(year, codes))})`)
+    .join(' → ')
 }
 
 export function BasketWaffle() {
@@ -66,12 +82,16 @@ export function BasketWaffle() {
         years,
         selected,
         { width },
-        mode === 'budget' ? (year) => `${year}: ${money(euros(mode, year, selected))} em ${budget(year)}` : undefined,
+        mode === 'budget'
+          ? (year) => `${year}: ${money(euros(mode, year, selected))} em ${budget(year)}`
+          : undefined,
       ),
     [mode, selected],
   )
   const toggle = (code: CoicopCode) =>
-    setSelected((current) => (current.includes(code) ? current.filter((item) => item !== code) : [...current, code]))
+    setSelected((current) =>
+      current.includes(code) ? current.filter((item) => item !== code) : [...current, code],
+    )
   const list = selected.map((code) => `${coicopShortNames[code]} ${change(mode, [code])}`)
   const together = selected.length > 1 ? ` · Juntas: ${change(mode, selected)}` : ''
   const note =
@@ -86,7 +106,11 @@ export function BasketWaffle() {
         <>
           <ModeToggle label="Ver o cabaz" onChange={setMode} options={modeOptions} value={mode} />
           <div className={styles.explorerControls}>
-            <div aria-label="Juntar classes ao gráfico" className={styles.percentileChips} role="group">
+            <div
+              aria-label="Juntar classes ao gráfico"
+              className={styles.percentileChips}
+              role="group"
+            >
               {coicopCodes.map((code) => {
                 const on = selected.includes(code)
                 return (
@@ -103,7 +127,12 @@ export function BasketWaffle() {
                 )
               })}
             </div>
-            <button className={styles.textButton} disabled={selected.length === 0} onClick={() => setSelected([])} type="button">
+            <button
+              className={styles.textButton}
+              disabled={selected.length === 0}
+              onClick={() => setSelected([])}
+              type="button"
+            >
               Limpar
             </button>
           </div>
@@ -114,14 +143,18 @@ export function BasketWaffle() {
     >
       <PlotChart
         aria-description={
-          selected.length === 0 ? 'Nenhuma classe escolhida.' : `${list.join('; ')}${together.replace(' · ', '; ')} (${note}).`
+          selected.length === 0
+            ? 'Nenhuma classe escolhida.'
+            : `${list.join('; ')}${together.replace(' · ', '; ')} (${note}).`
         }
         aria-label={`Gráfico de quadrados: peso das classes escolhidas no cabaz do IPC em ${years[0]} e ${years[1]}`}
         minHeight={260}
         options={chartOptions}
       />
       <p aria-live="polite" className={styles.waffleLegend}>
-        {selected.length === 0 ? 'Escolhe uma classe acima para começar.' : `${list.join(' · ')}${together} (${note})`}
+        {selected.length === 0
+          ? 'Escolhe uma classe acima para começar.'
+          : `${list.join(' · ')}${together} (${note})`}
       </p>
     </ChartContainer>
   )

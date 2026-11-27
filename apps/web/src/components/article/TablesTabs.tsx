@@ -37,7 +37,13 @@ const keySteps: Record<string, (index: number, count: number) => number> = {
  * Separadores com as tabelas de dados de um artigo. As tabelas chegam já calculadas do servidor; aqui só se
  * escolhe qual mostrar. Setas, Home e End mudam de separador (padrão WAI-ARIA de separadores).
  */
-export function TablesTabs({ tables, label = 'Tabelas com os dados do artigo', scroll = true, wrapClassName, note }: TablesTabsProps) {
+export function TablesTabs({
+  tables,
+  label = 'Tabelas com os dados do artigo',
+  scroll = true,
+  wrapClassName,
+  note,
+}: TablesTabsProps) {
   const [active, setActive] = useState(tables[0]?.key)
   const id = useId()
   const tabRefs = useRef(new Map<string, HTMLButtonElement>())
@@ -47,24 +53,37 @@ export function TablesTabs({ tables, label = 'Tabelas com os dados do artigo', s
   )
   const table = tables[activeIndex]
 
-  if (!table) return null
+  if (!table) {
+    return null
+  }
 
   const panelId = `${id}-${table.key}`
-  const wrapClasses = [styles.tableWrap, scroll ? styles.scrollTable : null, wrapClassName].filter(Boolean).join(' ')
+  const wrapClasses = [styles.tableWrap, scroll ? styles.scrollTable : null, wrapClassName]
+    .filter(Boolean)
+    .join(' ')
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const step = keySteps[event.key]
-    if (!step) return
+    if (!step) {
+      return
+    }
     event.preventDefault()
     const next = tables[step(activeIndex, tables.length)]
-    if (!next) return
+    if (!next) {
+      return
+    }
     setActive(next.key)
     tabRefs.current.get(next.key)?.focus()
   }
 
   return (
     <section aria-label={label} className={styles.tableTabs}>
-      <div aria-label="Escolher tabela" className={styles.tabList} onKeyDown={onKeyDown} role="tablist">
+      <div
+        aria-label="Escolher tabela"
+        className={styles.tabList}
+        onKeyDown={onKeyDown}
+        role="tablist"
+      >
         {tables.map((tab) => {
           const isActive = tab.key === table.key
 
@@ -77,8 +96,11 @@ export function TablesTabs({ tables, label = 'Tabelas com os dados do artigo', s
               key={tab.key}
               onClick={() => setActive(tab.key)}
               ref={(element) => {
-                if (element) tabRefs.current.set(tab.key, element)
-                else tabRefs.current.delete(tab.key)
+                if (element) {
+                  tabRefs.current.set(tab.key, element)
+                } else {
+                  tabRefs.current.delete(tab.key)
+                }
               }}
               role="tab"
               tabIndex={isActive ? 0 : -1}
@@ -89,9 +111,18 @@ export function TablesTabs({ tables, label = 'Tabelas com os dados do artigo', s
           )
         })}
       </div>
-      <div aria-labelledby={`${id}-tab-${table.key}`} className={styles.tabPanel} id={panelId} role="tabpanel">
+      <div
+        aria-labelledby={`${id}-tab-${table.key}`}
+        className={styles.tabPanel}
+        id={panelId}
+        role="tabpanel"
+      >
         <div className={wrapClasses} tabIndex={scroll ? 0 : undefined}>
-          <table className={table.className ? `${styles.dataTable} ${table.className}` : styles.dataTable}>
+          <table
+            className={
+              table.className ? `${styles.dataTable} ${table.className}` : styles.dataTable
+            }
+          >
             <caption>{table.caption}</caption>
             <thead>
               <tr>

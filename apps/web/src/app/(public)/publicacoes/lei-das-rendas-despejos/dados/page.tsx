@@ -12,9 +12,10 @@ export default function DespejosDadosPage() {
       <EvictionsTablesTabs />
       <DownloadList downloads={evictionsDownloads}>
         <p>
-          Cada linha dos CSV tem a fonte indicada. Os números do balcão de 2019 em diante vêm da imprensa e são provisórios. O
-          script que descarrega os dados abertos e faz todas as contas está no repositório do site, em
-          scripts/build-lei-das-rendas-despejos.py. Dados consultados a 23 de novembro de 2026.
+          Cada linha dos CSV tem a fonte indicada. Os números do balcão de 2019 em diante vêm da
+          imprensa e são provisórios. O script que descarrega os dados abertos e faz todas as contas
+          está no repositório do site, em scripts/build-lei-das-rendas-despejos.py. Dados
+          consultados a 23 de novembro de 2026.
         </p>
       </DownloadList>
     </>

@@ -8,18 +8,38 @@ import type { DrawAnnotation } from '@/lib/charts/create-court-duration-draw-it-
 import type { ReasonGap, ReasonYear } from '@/lib/charts/create-reason-shift-chart'
 import type { StreetGroup } from '@/lib/charts/create-rented-street-waffle'
 import { chartBlue, chartColors } from '@/lib/charts/theme'
-import { bandLabel, describeBands, fiveBandLabels, fiveBandShares, reasonSplit, round, shareInWords } from '@/lib/evictions/evictions'
+import {
+  bandLabel,
+  describeBands,
+  fiveBandLabels,
+  fiveBandShares,
+  reasonSplit,
+  round,
+  shareInWords,
+} from '@/lib/evictions/evictions'
 import { formatCountWord, formatDate, formatDecimal, formatInteger, formatList } from '@/lib/format'
 import { articleMetadata } from '@/lib/social/metadata'
 
-import { courtSeriesBreak, evictionsPost, evictionsSources, figures, legal, pressClaims } from './article-data'
+import {
+  courtSeriesBreak,
+  evictionsPost,
+  evictionsSources,
+  figures,
+  legal,
+  pressClaims,
+} from './article-data'
 import { CourtDurationDrawIt } from './CourtDurationDrawIt'
 import { CourtMeasuresChart } from './CourtMeasuresChart'
 import local from './Despejos.module.css'
 import { DurationBandsChart, type BandState } from './DurationBandsChart'
 import { EvictionCountsChart } from './EvictionCountsChart'
 import { EvictionRoutesChart } from './EvictionRoutesChart'
-import { counterReasons, courtEvictionDuration, courtEvictions, lastFullYear } from './evictions-data'
+import {
+  counterReasons,
+  courtEvictionDuration,
+  courtEvictions,
+  lastFullYear,
+} from './evictions-data'
 import { ReasonShiftChart } from './ReasonShiftChart'
 import { RentedStreetWaffle } from './RentedStreetWaffle'
 import styles from '../../page.module.css'
@@ -38,8 +58,11 @@ function yearRuns(list: readonly number[]) {
   const runs: Array<[number, number]> = []
   for (const year of list) {
     const lastRun = runs.at(-1)
-    if (lastRun && year === lastRun[1] + 1) lastRun[1] = year
-    else runs.push([year, year])
+    if (lastRun && year === lastRun[1] + 1) {
+      lastRun[1] = year
+    } else {
+      runs.push([year, year])
+    }
   }
   return formatList(runs.map(([from, to]) => (from === to ? `em ${from}` : `de ${from} a ${to}`)))
 }
@@ -84,10 +107,19 @@ const routes: EvictionRoute[] = [
 const routesDomain = Math.ceil((f.courtLast + 3) / 5) * 5
 
 // V2: os quatro estados do gráfico dos escalões.
-const bandState = (key: string, label: string, row: typeof bnaBefore, lead: string, comparison = false): BandState => ({
+const bandState = (
+  key: string,
+  label: string,
+  row: typeof bnaBefore,
+  lead: string,
+  comparison = false,
+): BandState => ({
   key,
   label,
-  columns: fiveBandShares(row.bands).map((share, index) => ({ label: fiveBandLabels[index]!, share })),
+  columns: fiveBandShares(row.bands).map((share, index) => ({
+    label: fiveBandLabels[index]!,
+    share,
+  })),
   medianBand: [row.p50Band[0] ?? 0, row.p50Band[1] ?? 0],
   mean: row.meanOfficial ?? 0,
   rulerMax: comparison ? 40 : 24,
@@ -95,20 +127,58 @@ const bandState = (key: string, label: string, row: typeof bnaBefore, lead: stri
   comparison,
 })
 const bandStates: BandState[] = [
-  bandState(String(f.bandYears.before), String(f.bandYears.before), bnaBefore, String(f.bandYears.before)),
-  bandState(String(f.bandYears.pandemic), String(f.bandYears.pandemic), bnaPandemic, String(f.bandYears.pandemic)),
-  bandState(String(f.bandYears.recent), String(f.bandYears.recent), bnaRecent, String(f.bandYears.recent)),
-  bandState('comuns', `Ações cíveis comuns, ${y} (comparação)`, common, `Para comparar, todas as ações cíveis comuns, não só despejos, ${y}`, true),
+  bandState(
+    String(f.bandYears.before),
+    String(f.bandYears.before),
+    bnaBefore,
+    String(f.bandYears.before),
+  ),
+  bandState(
+    String(f.bandYears.pandemic),
+    String(f.bandYears.pandemic),
+    bnaPandemic,
+    String(f.bandYears.pandemic),
+  ),
+  bandState(
+    String(f.bandYears.recent),
+    String(f.bandYears.recent),
+    bnaRecent,
+    String(f.bandYears.recent),
+  ),
+  bandState(
+    'comuns',
+    `Ações cíveis comuns, ${y} (comparação)`,
+    common,
+    `Para comparar, todas as ações cíveis comuns, não só despejos, ${y}`,
+    true,
+  ),
 ]
-const bandsYMax = Math.ceil(Math.max(...bandStates.flatMap((state) => state.columns.map((column) => column.share))) / 10) * 10 + 10
+const bandsYMax =
+  Math.ceil(
+    Math.max(...bandStates.flatMap((state) => state.columns.map((column) => column.share))) / 10,
+  ) *
+    10 +
+  10
 const beforePandemicWords = shareInWords((f.beforePandemicUpTo3[0] + f.beforePandemicUpTo3[1]) / 2)
 
 // V3: a série, com o troço conhecido até à Lei Cristas.
 const drawData = courtEvictionDuration.map((row) => ({ year: row.year, value: row.months }))
 const drawRevised = courtEvictionDuration.filter((row) => row.revised).map((row) => row.year)
 const drawAnnotations: DrawAnnotation[] = [
-  { from: courtSeriesBreak, to: courtSeriesBreak, label: `${courtSeriesBreak}: nova recolha (Citius)`, short: 'Citius', beforeReveal: true },
-  { from: 2014, to: 2015, label: '2014–2015: reorganização dos tribunais', short: 'reorganização', beforeReveal: false },
+  {
+    from: courtSeriesBreak,
+    to: courtSeriesBreak,
+    label: `${courtSeriesBreak}: nova recolha (Citius)`,
+    short: 'Citius',
+    beforeReveal: true,
+  },
+  {
+    from: 2014,
+    to: 2015,
+    label: '2014–2015: reorganização dos tribunais',
+    short: 'reorganização',
+    beforeReveal: false,
+  },
   { from: 2020, to: 2021, label: '2020–2021: pandemia', short: 'pandemia', beforeReveal: false },
 ]
 const drawYMax = Math.ceil(f.courtPeak.months / 6) * 6
@@ -120,15 +190,37 @@ const months2 = (value: number) => formatDecimal(value, 2)
 
 // V4
 const switchMonth = new Date(`${f.basStart}T12:00:00Z`)
-const switchAt = switchMonth.getUTCFullYear() - 0.5 + (switchMonth.getUTCMonth() + switchMonth.getUTCDate() / 30) / 12
-const courtYears = courtEvictions.map((row) => ({ year: row.year, total: row.total, totalMax: row.totalMax }))
+const switchAt =
+  switchMonth.getUTCFullYear() -
+  0.5 +
+  (switchMonth.getUTCMonth() + switchMonth.getUTCDate() / 30) / 12
+const courtYears = courtEvictions.map((row) => ({
+  year: row.year,
+  total: row.total,
+  totalMax: row.totalMax,
+}))
 const tenYears = y - f.requestsPeak.year
 
 // V5
 const streetGroups: StreetGroup[] = [
-  { value: f.per1000.requests, label: `${dec(f.per1000.requests)} pedidos no balcão`, kind: 'solid', color: chartColors.comparison },
-  { value: f.per1000.vacated, label: `${dec(f.per1000.vacated)} desocupações pelo balcão`, kind: 'hatch', color: chartColors.primary },
-  { value: f.per1000.court, label: `${dec(f.per1000.court)} ações de habitação findas em tribunal`, kind: 'dots', color: chartBlue },
+  {
+    value: f.per1000.requests,
+    label: `${dec(f.per1000.requests)} pedidos no balcão`,
+    kind: 'solid',
+    color: chartColors.comparison,
+  },
+  {
+    value: f.per1000.vacated,
+    label: `${dec(f.per1000.vacated)} desocupações pelo balcão`,
+    kind: 'hatch',
+    color: chartColors.primary,
+  },
+  {
+    value: f.per1000.court,
+    label: `${dec(f.per1000.court)} ações de habitação findas em tribunal`,
+    kind: 'dots',
+    color: chartBlue,
+  },
 ]
 const street = 1000
 const below = (value: number) => Math.ceil(value)
@@ -155,65 +247,96 @@ export default function DespejosPage() {
       <nav aria-label="Índice do artigo" className={styles.tableOfContents}>
         <p className={styles.kicker}>Neste artigo</p>
         <ol>
-          <li><a href="#quanto-tempo">Quanto tempo demora um despejo?</a></li>
-          <li><a href="#media">Porque é que a média engana?</a></li>
-          <li><a href="#sempre">Sempre demorou isto?</a></li>
-          <li><a href="#quantos">Quantos despejos há, afinal?</a></li>
-          <li><a href="#porque">Porque se despeja?</a></li>
-          <li><a href="#limites">O que estes números não dizem</a></li>
-          <li><a href="#tu">E isto mexe contigo porquê?</a></li>
+          <li>
+            <a href="#quanto-tempo">Quanto tempo demora um despejo?</a>
+          </li>
+          <li>
+            <a href="#media">Porque é que a média engana?</a>
+          </li>
+          <li>
+            <a href="#sempre">Sempre demorou isto?</a>
+          </li>
+          <li>
+            <a href="#quantos">Quantos despejos há, afinal?</a>
+          </li>
+          <li>
+            <a href="#porque">Porque se despeja?</a>
+          </li>
+          <li>
+            <a href="#limites">O que estes números não dizem</a>
+          </li>
+          <li>
+            <a href="#tu">E isto mexe contigo porquê?</a>
+          </li>
         </ol>
       </nav>
 
       <div className={styles.articleBody}>
         <p className={local.seriesNote}>
           Este é o segundo de três artigos sobre a lei das rendas. O primeiro foi sobre{' '}
-          <Link href="/publicacoes/lei-das-rendas">o que sobrou da Lei Cristas</Link>. Hoje: quantos despejos há e quanto tempo
-          demoram. Por fim, as rendas antigas.
+          <Link href="/publicacoes/lei-das-rendas">o que sobrou da Lei Cristas</Link>. Hoje: quantos
+          despejos há e quanto tempo demoram. Por fim, as rendas antigas.
         </p>
         <p>
-          Pergunta a um senhorio quanto tempo demora despejar um inquilino que não paga e a resposta vem em anos.{' '}
+          Pergunta a um senhorio quanto tempo demora despejar um inquilino que não paga e a resposta
+          vem em anos.{' '}
           <a href={evictionsSources.dn2024a.url} rel="noreferrer" target="_blank">
             «Três, quatro e cinco anos»
           </a>
-          , disse a Associação Lisbonense de Proprietários ao DN em 2024, sobre os processos em tribunal;{' '}
+          , disse a Associação Lisbonense de Proprietários ao DN em 2024, sobre os processos em
+          tribunal;{' '}
           <a href={evictionsSources.cnn.url} rel="noreferrer" target="_blank">
             «dois ou três anos»
           </a>
           , contaram senhorios à CNN Portugal em maio de 2026.
         </p>
         <p>
-          Do outro lado está a promessa da lei. Em {f.promiseYear}, a Lei Cristas criou o procedimento especial de despejo e um
-          balcão para despejar sem uma ação em tribunal, para que a desocupação da casa fosse, nas palavras da Direção-Geral da
-          Administração da Justiça (DGAJ), «célere e eficaz». {formatCountWord(promiseAge, { capitalize: true })} anos depois, a
-          promessa voltou: o acordo entre o PSD e o Chega fala em despejo «rápido e eficaz» (
+          Do outro lado está a promessa da lei. Em {f.promiseYear}, a Lei Cristas criou o
+          procedimento especial de despejo e um balcão para despejar sem uma ação em tribunal, para
+          que a desocupação da casa fosse, nas palavras da Direção-Geral da Administração da Justiça
+          (DGAJ), «célere e eficaz». {formatCountWord(promiseAge, { capitalize: true })} anos
+          depois, a promessa voltou: o acordo entre o PSD e o Chega fala em despejo «rápido e
+          eficaz» (
           <a href={evictionsSources.rtp.url} rel="noreferrer" target="_blank">
             RTP, 30 de setembro de 2026
           </a>
-          ), e a proposta de lei do Governo que está no Parlamento volta a simplificar o procedimento, como contámos na{' '}
+          ), e a proposta de lei do Governo que está no Parlamento volta a simplificar o
+          procedimento, como contámos na{' '}
           <Link href="/publicacoes/lei-das-rendas#agora">parte 1</Link>.
         </p>
         <p>
-          Então, é rápido ou impossível? Os números oficiais dizem que nem uma coisa nem outra. Mas dizem menos do que parece:
-          são quase todos médias, e cada um mede um percurso diferente. Vamos por partes.
+          Então, é rápido ou impossível? Os números oficiais dizem que nem uma coisa nem outra. Mas
+          dizem menos do que parece: são quase todos médias, e cada um mede um percurso diferente.
+          Vamos por partes.
         </p>
-        <p>Para não nos perdermos, vamos acompanhar dois senhorios. São inventados; os tempos que lhes aplicamos são os dos dados.</p>
+        <p>
+          Para não nos perdermos, vamos acompanhar dois senhorios. São inventados; os tempos que
+          lhes aplicamos são os dos dados.
+        </p>
         <div className={local.characters}>
           <p className={local.character}>
             <strong>Joaquim</strong>
             <span>
-              Tem uma casa arrendada em Sintra. Em {y}, o inquilino deixa de pagar. Ao fim de {formatCountWord(mora)} meses de rendas
-              em atraso, pode pôr fim ao contrato e pedir o despejo no balcão.
+              Tem uma casa arrendada em Sintra. Em {y}, o inquilino deixa de pagar. Ao fim de{' '}
+              {formatCountWord(mora)} meses de rendas em atraso, pode pôr fim ao contrato e pedir o
+              despejo no balcão.
             </span>
           </p>
           <p className={local.character}>
             <strong>Fernanda</strong>
-            <span>Tem uma casa em Lisboa e vai pelo outro caminho: uma ação de despejo em tribunal.</span>
+            <span>
+              Tem uma casa em Lisboa e vai pelo outro caminho: uma ação de despejo em tribunal.
+            </span>
           </p>
         </div>
 
-        <h2 className={styles.sectionHeading} id="quanto-tempo">1. Quanto tempo demora um despejo?</h2>
-        <p>Comecemos pelo caminho da Fernanda. Uma ação de despejo entra no tribunal. Quanto tempo demora, em média, até à sentença?</p>
+        <h2 className={styles.sectionHeading} id="quanto-tempo">
+          1. Quanto tempo demora um despejo?
+        </h2>
+        <p>
+          Comecemos pelo caminho da Fernanda. Uma ação de despejo entra no tribunal. Quanto tempo
+          demora, em média, até à sentença?
+        </p>
       </div>
 
       <GuessQuiz
@@ -222,43 +345,60 @@ export default function DespejosPage() {
         options={[
           { label: `${firstBand} meses`, value: firstBand },
           { label: 'Cerca de um ano', value: monthsYear },
-          { label: `${claimFromYears} a ${claimToYears} anos`, value: ((claimFromYears + claimToYears) / 2) * monthsYear },
+          {
+            label: `${claimFromYears} a ${claimToYears} anos`,
+            value: ((claimFromYears + claimToYears) / 2) * monthsYear,
+          },
         ]}
         question={`Quanto tempo demorou, em média, uma ação de despejo nos tribunais de 1.ª instância em ${y}, da entrada à sentença?`}
       />
 
       <div className={styles.articleBody}>
         <p>
-          {formatCountWord(f.courtLast, { capitalize: true })} meses em {y}; {formatCountWord(f.court2021to2024[0])} em cada ano de
-          2021 a {y - 1}. Longe dos {formatCountWord(claimFromYears)} a {formatCountWord(claimToYears)} anos, mas com dois cuidados.
-          Primeiro, é uma média: casos de {formatCountWord(claimFromYears)} a {formatCountWord(claimToYears)} anos podem existir, só
-          que a distribuição não é publicada e não sabemos quantos são. Segundo, o relógio do tribunal para na sentença da 1.ª
-          instância. A Direção-Geral da Política de Justiça (DGPJ) conta da entrada do processo à decisão final, mesmo que ainda
-          haja recurso, e não conta a execução, ou seja, a entrega da casa. Para a Fernanda, a sentença não é o fim.
+          {formatCountWord(f.courtLast, { capitalize: true })} meses em {y};{' '}
+          {formatCountWord(f.court2021to2024[0])} em cada ano de 2021 a {y - 1}. Longe dos{' '}
+          {formatCountWord(claimFromYears)} a {formatCountWord(claimToYears)} anos, mas com dois
+          cuidados. Primeiro, é uma média: casos de {formatCountWord(claimFromYears)} a{' '}
+          {formatCountWord(claimToYears)} anos podem existir, só que a distribuição não é publicada
+          e não sabemos quantos são. Segundo, o relógio do tribunal para na sentença da 1.ª
+          instância. A Direção-Geral da Política de Justiça (DGPJ) conta da entrada do processo à
+          decisão final, mesmo que ainda haja recurso, e não conta a execução, ou seja, a entrega da
+          casa. Para a Fernanda, a sentença não é o fim.
         </p>
         <p>
-          E o Joaquim? No balcão, o Instituto de Gestão Financeira e Equipamentos da Justiça (IGFEJ) dá uma média de{' '}
-          {f.counterDays} dias, cerca de {dec(f.counterMonths)} meses, do pedido ao fim do procedimento. O fim pode ser a
-          desocupação da casa ou outro motivo de extinção do procedimento (por exemplo, uma desistência, que o mesmo
-          levantamento regista à parte). O{' '}
+          E o Joaquim? No balcão, o Instituto de Gestão Financeira e Equipamentos da Justiça (IGFEJ)
+          dá uma média de {f.counterDays} dias, cerca de {dec(f.counterMonths)} meses, do pedido ao
+          fim do procedimento. O fim pode ser a desocupação da casa ou outro motivo de extinção do
+          procedimento (por exemplo, uma desistência, que o mesmo levantamento regista à parte). O{' '}
           <a href={evictionsSources.dn2026.url} rel="noreferrer" target="_blank">
             DN, que publicou o número
           </a>
-          , fala do novo balcão e não diz a que anos se refere a média nem se conta os pedidos recusados; o mesmo artigo conta
-          registos desde {f.bnaStartYear}, mas não diz que a média os cubra. Serve de referência para o percurso inteiro, não de
-          previsão para o caso do Joaquim.
+          , fala do novo balcão e não diz a que anos se refere a média nem se conta os pedidos
+          recusados; o mesmo artigo conta registos desde {f.bnaStartYear}, mas não diz que a média
+          os cubra. Serve de referência para o percurso inteiro, não de previsão para o caso do
+          Joaquim.
         </p>
         <p>
-          Os dois números não se somam nem se comparam a direito, porque começam e acabam em sítios diferentes. Mas, a nosso
-          ver, comparados com a promessa de uma desocupação «célere», nenhum destes dois números é rápido; adiante vemos os
-          troços em que o tempo é bem mais curto.
+          Os dois números não se somam nem se comparam a direito, porque começam e acabam em sítios
+          diferentes. Mas, a nosso ver, comparados com a promessa de uma desocupação «célere»,
+          nenhum destes dois números é rápido; adiante vemos os troços em que o tempo é bem mais
+          curto.
         </p>
       </div>
 
       <EvictionRoutesChart
-        ariaDescription={routes.map((route) => `${route.label}: ${route.valueLabel}${route.open ? '; depois ainda falta a entrega da casa, que nenhum número mede' : ''}.`).join(' ')}
+        ariaDescription={routes
+          .map(
+            (route) =>
+              `${route.label}: ${route.valueLabel}${route.open ? '; depois ainda falta a entrega da casa, que nenhum número mede' : ''}.`,
+          )
+          .join(' ')}
         caption={`São médias. No balcão, os ${f.counterDays} dias contam do pedido até à saída da casa ou a outro motivo que encerre o procedimento; a fonte não diz que anos cobrem. Em tribunal, conta-se da entrada do processo até à sentença da 1.ª instância; a entrega da casa vem depois e não entra. Os valores, incluindo os do balcão com e sem oposição do inquilino, estão nas tabelas «Duração no balcão» e «Duração em tribunal» do separador Dados. Fontes: IGFEJ via DN (29/09/2026); Ministério da Justiça via CNN Portugal (12/05/2026).`}
-        claim={{ from: claimFromYears * monthsYear, to: claimToYears * monthsYear, label: 'o que dizem alguns proprietários (DN, 2024)' }}
+        claim={{
+          from: claimFromYears * monthsYear,
+          to: claimToYears * monthsYear,
+          label: 'o que dizem alguns proprietários (DN, 2024)',
+        }}
         claimNote={`A faixa amarela vai de ${formatCountWord(claimFromYears)} a ${formatCountWord(claimToYears)} anos: o que dizem alguns proprietários (DN, 2024). Casos assim podem existir; a distribuição em tribunal não é publicada.`}
         description="Duração média, em meses. A tracejado, o que ainda falta e nenhum número mede."
         domainMax={routesDomain}
@@ -268,47 +408,58 @@ export default function DespejosPage() {
 
       <div className={styles.articleBody}>
         <p>
-          O balcão foi desenhado para ser mais rápido, mas os dados não o provam. Entre {reportFirst} e {reportLast}, quando o
-          inquilino não se opunha, o título de desocupação saía em média em {dec(f.noOpposition[0])} a {dec(f.noOpposition[1])}{' '}
-          meses; quando se opunha, em {dec(f.withOpposition[0])} a {dec(f.withOpposition[1])}. E o título ainda não é a entrega da
-          casa.
+          O balcão foi desenhado para ser mais rápido, mas os dados não o provam. Entre{' '}
+          {reportFirst} e {reportLast}, quando o inquilino não se opunha, o título de desocupação
+          saía em média em {dec(f.noOpposition[0])} a {dec(f.noOpposition[1])} meses; quando se
+          opunha, em {dec(f.withOpposition[0])} a {dec(f.withOpposition[1])}. E o título ainda não é
+          a entrega da casa.
         </p>
         <p>
-          Em 2016 e 2017, a própria DGAJ comparou os dois caminhos, com dados da mesma origem: {dec(dgaj2016.counter)} e{' '}
-          {dec(dgaj2017.counter)} meses no balcão até ao título, contra {dec(dgaj2016.court)} e {dec(dgaj2017.court)} meses em
-          tribunal até à decisão. O balcão aparece abaixo nos dois anos, por {dec(Math.abs(dgaj2016.difference))} e{' '}
-          {dec(Math.abs(dgaj2017.difference))} meses, mas a DGAJ avisa que não conseguiu separar os casos com contestação. A
-          série longa do tribunal, a da PORDATA, dá valores mais altos para esses anos, e não sabemos qual das duas medidas está
-          mais perto da realidade; voltamos a isto mais à frente.
+          Em 2016 e 2017, a própria DGAJ comparou os dois caminhos, com dados da mesma origem:{' '}
+          {dec(dgaj2016.counter)} e {dec(dgaj2017.counter)} meses no balcão até ao título, contra{' '}
+          {dec(dgaj2016.court)} e {dec(dgaj2017.court)} meses em tribunal até à decisão. O balcão
+          aparece abaixo nos dois anos, por {dec(Math.abs(dgaj2016.difference))} e{' '}
+          {dec(Math.abs(dgaj2017.difference))} meses, mas a DGAJ avisa que não conseguiu separar os
+          casos com contestação. A série longa do tribunal, a da PORDATA, dá valores mais altos para
+          esses anos, e não sabemos qual das duas medidas está mais perto da realidade; voltamos a
+          isto mais à frente.
         </p>
         <p>
-          E isto só para os pedidos que chegavam ao título: nesses anos, o balcão recusou definitivamente entre{' '}
-          {pctRange(f.refusedRange)} dos pedidos por falhas formais.
+          E isto só para os pedidos que chegavam ao título: nesses anos, o balcão recusou
+          definitivamente entre {pctRange(f.refusedRange)} dos pedidos por falhas formais.
         </p>
 
-        <h2 className={styles.sectionHeading} id="media">2. Porque é que a média engana?</h2>
+        <h2 className={styles.sectionHeading} id="media">
+          2. Porque é que a média engana?
+        </h2>
         <p>
-          Se o tempo médio é de {f.courtLast} meses, isso quer dizer que metade dos despejos em tribunal demora mais de um ano? Não
-          necessariamente. Isso seria a mediana, e é aqui que a média costuma enganar.
+          Se o tempo médio é de {f.courtLast} meses, isso quer dizer que metade dos despejos em
+          tribunal demora mais de um ano? Não necessariamente. Isso seria a mediana, e é aqui que a
+          média costuma enganar.
         </p>
         <p>
-          Quando a maior parte dos processos acaba depressa e uns poucos se arrastam durante anos, os poucos puxam a média para
-          cima. A mediana, o valor que deixa metade dos casos de cada lado, quase não se mexe. Para as ações de despejo em
-          tribunal e para o balcão, não encontrámos nenhuma fonte oficial que publique mais do que médias. Mas há um pedaço do
+          Quando a maior parte dos processos acaba depressa e uns poucos se arrastam durante anos,
+          os poucos puxam a média para cima. A mediana, o valor que deixa metade dos casos de cada
+          lado, quase não se mexe. Para as ações de despejo em tribunal e para o balcão, não
+          encontrámos nenhuma fonte oficial que publique mais do que médias. Mas há um pedaço do
           caminho do Joaquim onde conseguimos ver a forma da distribuição.
         </p>
         <p>
-          Se o inquilino do Joaquim se opuser ao despejo, o balcão manda o processo para um juiz. A DGPJ publica quantos destes
-          processos acabam em cada escalão de duração: até {f.bandEdgesMonths[0]} meses, de {f.bandEdgesMonths[0]} a{' '}
-          {f.bandEdgesMonths[1]}, de {f.bandEdgesMonths[1]} a {f.bandEdgesMonths[2]}, e por aí fora. Não dá para saber o valor
-          exato da mediana, mas dá para ver a forma da distribuição. Em {reportSpan}, {pctRange(f.oppositionRange)} dos pedidos
-          tiveram oposição; com os incidentes, os processos de ação especial que o balcão enviava a tribunal foram{' '}
-          {pctRange(f.courtActionRange)} dos pedidos, na altura uma minoria. Com o novo balcão, o juiz decide sempre a entrada na
-          casa quando não há oposição; no balcão antigo, só era chamado se o inquilino não saísse de livre vontade.
+          Se o inquilino do Joaquim se opuser ao despejo, o balcão manda o processo para um juiz. A
+          DGPJ publica quantos destes processos acabam em cada escalão de duração: até{' '}
+          {f.bandEdgesMonths[0]} meses, de {f.bandEdgesMonths[0]} a {f.bandEdgesMonths[1]}, de{' '}
+          {f.bandEdgesMonths[1]} a {f.bandEdgesMonths[2]}, e por aí fora. Não dá para saber o valor
+          exato da mediana, mas dá para ver a forma da distribuição. Em {reportSpan},{' '}
+          {pctRange(f.oppositionRange)} dos pedidos tiveram oposição; com os incidentes, os
+          processos de ação especial que o balcão enviava a tribunal foram{' '}
+          {pctRange(f.courtActionRange)} dos pedidos, na altura uma minoria. Com o novo balcão, o
+          juiz decide sempre a entrada na casa quando não há oposição; no balcão antigo, só era
+          chamado se o inquilino não saísse de livre vontade.
         </p>
         <p>
-          Antes de veres o gráfico: em {f.bandYears.pandemic}, em plena pandemia, a média destes processos foi de{' '}
-          {dec(f.bnaMean(f.bandYears.pandemic))} meses. Quantos achas que acabaram em {firstBand} meses ou menos?
+          Antes de veres o gráfico: em {f.bandYears.pandemic}, em plena pandemia, a média destes
+          processos foi de {dec(f.bnaMean(f.bandYears.pandemic))} meses. Quantos achas que acabaram
+          em {firstBand} meses ou menos?
         </p>
       </div>
 
@@ -323,45 +474,58 @@ export default function DespejosPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Quase metade. Em {f.bandYears.pandemic}, {formatDecimal(bnaPandemic.shareUpTo3Months)}% destes processos acabaram em{' '}
-          {firstBand} meses ou menos, mas {shareInWords(bnaPandemic.shareOver1Year)} passou de um ano, e são esses que puxam a média
-          para {dec(bnaPandemic.meanOfficial ?? 0)} meses. Em {f.bandYears.before}, antes da pandemia, {pct(bnaBefore.shareUpTo3Months)}{' '}
-          acabaram em {firstBand} meses ou menos, só {pct(bnaBefore.shareOver1Year)} passaram de um ano e a média foi de{' '}
-          {dec(bnaBefore.meanOfficial ?? 0)} meses. Em todos os anos {yearRuns(f.typicalBnaYears)}, mais de metade acabou em{' '}
-          {firstBand} meses ou menos e nunca mais de {pct(Math.ceil(f.typicalMaxOver1Year))} passou de um ano.
+          Quase metade. Em {f.bandYears.pandemic}, {formatDecimal(bnaPandemic.shareUpTo3Months)}%
+          destes processos acabaram em {firstBand} meses ou menos, mas{' '}
+          {shareInWords(bnaPandemic.shareOver1Year)} passou de um ano, e são esses que puxam a média
+          para {dec(bnaPandemic.meanOfficial ?? 0)} meses. Em {f.bandYears.before}, antes da
+          pandemia, {pct(bnaBefore.shareUpTo3Months)} acabaram em {firstBand} meses ou menos, só{' '}
+          {pct(bnaBefore.shareOver1Year)} passaram de um ano e a média foi de{' '}
+          {dec(bnaBefore.meanOfficial ?? 0)} meses. Em todos os anos {yearRuns(f.typicalBnaYears)},
+          mais de metade acabou em {firstBand} meses ou menos e nunca mais de{' '}
+          {pct(Math.ceil(f.typicalMaxOver1Year))} passou de um ano.
         </p>
         <p>
-          Em 2020 e 2021, a fatia dos que passaram de um ano foi maior, e a média subiu para {dec(f.bnaMean(2020))} e{' '}
-          {dec(f.bnaMean(2021))} meses. Coincide com a pandemia: as leis desse tempo suspendiam despejos e entregas de casas,
-          embora não de forma automática, porque dependia de o tribunal reconhecer que o inquilino ficaria em situação frágil.
-          Mas os dados não medem esse efeito, e há outra explicação possível. Estes números são dos processos que acabaram em
-          cada ano. Em 2020 entraram {int(f.bnaEntered(2020))}, contra {int(f.bnaEntered(2019))} em 2019, e em 2021 só{' '}
-          {int(f.bnaEntered(2021))}; com poucas entradas e entregas suspensas, os que acabam são sobretudo os mais antigos, e a
-          média sobe sem que um caso novo tenha de demorar mais. Em {y} a fatia acima de um ano voltou a crescer (
-          {pct(bnaLast.shareOver1Year)}), mas esse ano não serve de retrato: os processos novos passaram para o novo balcão, e na
-          categoria antiga só ficaram os mais antigos.
+          Em 2020 e 2021, a fatia dos que passaram de um ano foi maior, e a média subiu para{' '}
+          {dec(f.bnaMean(2020))} e {dec(f.bnaMean(2021))} meses. Coincide com a pandemia: as leis
+          desse tempo suspendiam despejos e entregas de casas, embora não de forma automática,
+          porque dependia de o tribunal reconhecer que o inquilino ficaria em situação frágil. Mas
+          os dados não medem esse efeito, e há outra explicação possível. Estes números são dos
+          processos que acabaram em cada ano. Em 2020 entraram {int(f.bnaEntered(2020))}, contra{' '}
+          {int(f.bnaEntered(2019))} em 2019, e em 2021 só {int(f.bnaEntered(2021))}; com poucas
+          entradas e entregas suspensas, os que acabam são sobretudo os mais antigos, e a média sobe
+          sem que um caso novo tenha de demorar mais. Em {y} a fatia acima de um ano voltou a
+          crescer ({pct(bnaLast.shareOver1Year)}), mas esse ano não serve de retrato: os processos
+          novos passaram para o novo balcão, e na categoria antiga só ficaram os mais antigos.
         </p>
         <p>
-          Com o novo balcão, o Balcão do Arrendatário e do Senhorio (BAS), que abriu em {basStart}, há mais um caminho. Desde a
-          Lei n.º 56/2023, quando o inquilino não se opõe, o processo vai sempre a um juiz para autorizar a entrada na casa. Em{' '}
-          {y},{' '}
-          {pct(f.basAuthorization.shareUpTo3Months)} dessas autorizações ficaram decididas em {firstBand} meses ou menos, contados
-          da entrada em tribunal. Se o inquilino do Joaquim se opuser, {pct(f.basAction.shareUpTo3Months)} destes processos
-          fecharam em {firstBand} meses ou menos e {pct(f.basAction.shareUpTo6Months)} em {f.bandEdgesMonths[1]} meses ou menos,
-          contados da entrada em tribunal. Com um cuidado: {y} é o primeiro ano com volume nestas categorias, e os processos mais
-          demorados ainda não tiveram tempo de acabar. Para o Joaquim, isto é só um troço do caminho: antes há o balcão, depois a
-          entrega da casa.
+          Com o novo balcão, o Balcão do Arrendatário e do Senhorio (BAS), que abriu em {basStart},
+          há mais um caminho. Desde a Lei n.º 56/2023, quando o inquilino não se opõe, o processo
+          vai sempre a um juiz para autorizar a entrada na casa. Em {y},{' '}
+          {pct(f.basAuthorization.shareUpTo3Months)} dessas autorizações ficaram decididas em{' '}
+          {firstBand} meses ou menos, contados da entrada em tribunal. Se o inquilino do Joaquim se
+          opuser, {pct(f.basAction.shareUpTo3Months)} destes processos fecharam em {firstBand} meses
+          ou menos e {pct(f.basAction.shareUpTo6Months)} em {f.bandEdgesMonths[1]} meses ou menos,
+          contados da entrada em tribunal. Com um cuidado: {y} é o primeiro ano com volume nestas
+          categorias, e os processos mais demorados ainda não tiveram tempo de acabar. Para o
+          Joaquim, isto é só um troço do caminho: antes há o balcão, depois a entrega da casa.
         </p>
         <p>
-          E a Fernanda, no tribunal? Para as ações de despejo, a DGPJ não publica escalões: estão misturadas com todas as «ações
-          declarativas comuns». Nessas, em {y}, a média foi de {dec(common.meanOfficial ?? 0)} meses, mas só{' '}
-          {pct(common.shareOver1Year)} passaram de um ano ({pct(common.shareOver2Years)} de dois), e a mediana fica{' '}
-          {bandLabel(common.p50Band)}. Nas ações comuns, a média fica acima do processo do meio. Se as ações de despejo forem
-          parecidas, o mesmo vale para elas; mas a DGPJ não publica a distribuição, e não o podemos confirmar.
+          E a Fernanda, no tribunal? Para as ações de despejo, a DGPJ não publica escalões: estão
+          misturadas com todas as «ações declarativas comuns». Nessas, em {y}, a média foi de{' '}
+          {dec(common.meanOfficial ?? 0)} meses, mas só {pct(common.shareOver1Year)} passaram de um
+          ano ({pct(common.shareOver2Years)} de dois), e a mediana fica {bandLabel(common.p50Band)}.
+          Nas ações comuns, a média fica acima do processo do meio. Se as ações de despejo forem
+          parecidas, o mesmo vale para elas; mas a DGPJ não publica a distribuição, e não o podemos
+          confirmar.
         </p>
 
-        <h2 className={styles.sectionHeading} id="sempre">3. Sempre demorou isto?</h2>
-        <p>Os {f.courtLast} meses de {y} parecem muito ou pouco? Depende do ano com que se compara. Antes de veres a série, tenta tu.</p>
+        <h2 className={styles.sectionHeading} id="sempre">
+          3. Sempre demorou isto?
+        </h2>
+        <p>
+          Os {f.courtLast} meses de {y} parecem muito ou pouco? Depende do ano com que se compara.
+          Antes de veres a série, tenta tu.
+        </p>
       </div>
 
       <CourtDurationDrawIt
@@ -371,9 +535,10 @@ export default function DespejosPage() {
           content: (
             <>
               <p>
-                A linha do gráfico é a série da PORDATA, com dados da DGPJ. Para {formatCountWord(f.courtMeasures.length)} anos há uma
-                segunda medida oficial, de uma extração feita para a Direção-Geral da Administração da Justiça (DGAJ), e dá durações
-                mais curtas.
+                A linha do gráfico é a série da PORDATA, com dados da DGPJ. Para{' '}
+                {formatCountWord(f.courtMeasures.length)} anos há uma segunda medida oficial, de uma
+                extração feita para a Direção-Geral da Administração da Justiça (DGAJ), e dá
+                durações mais curtas.
               </p>
               <CourtMeasuresChart
                 ariaLabel={`Duração média das ações de despejo em tribunal em ${measureYears}, nas duas medidas oficiais: PORDATA, círculo cheio, e DGAJ, losango vazio`}
@@ -383,28 +548,36 @@ export default function DespejosPage() {
               <p>O que conta cada uma:</p>
               <ul>
                 <li>
-                  <strong>PORDATA (DGPJ):</strong> todas as ações de despejo findas na 1.ª instância, da entrada do processo à decisão
-                  final, mesmo que o processo passe por outro tribunal.
+                  <strong>PORDATA (DGPJ):</strong> todas as ações de despejo findas na 1.ª
+                  instância, da entrada do processo à decisão final, mesmo que o processo passe por
+                  outro tribunal.
                 </li>
                 <li>
-                  <strong>DGAJ:</strong> uma extração do Citius feita pelo IGFEJ para o relatório de 2018 da DGAJ sobre o
-                  Balcão Nacional do Arrendamento. Só conta despejos de prédio urbano (habitação e profissão liberal), sem comércio
-                  ou indústria nem prédios rústicos, da entrada à decisão final. A DGAJ deixou de fora 2014 e 2015, por causa dos
-                  problemas no Citius com a reorganização dos tribunais, e avisa que estes dados não estão consolidados.
+                  <strong>DGAJ:</strong> uma extração do Citius feita pelo IGFEJ para o relatório de
+                  2018 da DGAJ sobre o Balcão Nacional do Arrendamento. Só conta despejos de prédio
+                  urbano (habitação e profissão liberal), sem comércio ou indústria nem prédios
+                  rústicos, da entrada à decisão final. A DGAJ deixou de fora 2014 e 2015, por causa
+                  dos problemas no Citius com a reorganização dos tribunais, e avisa que estes dados
+                  não estão consolidados.
                 </li>
               </ul>
               <p>
-                Entre {trend.from.year} e {trend.to.year}, a série da PORDATA desce de {int(trend.from.main)} para {int(trend.to.main)}{' '}
-                meses: menos {formatDecimal(Math.abs(trend.main), 0)}. A da DGAJ fica praticamente igual: {months2(trend.from.other)} meses
-                em {trend.from.year}, {months2(trend.to.other)} em {trend.to.year}. Não se sabe qual das duas está mais perto da
-                realidade. Foi com esta medida que a DGAJ comparou o balcão com o tribunal em {years(Object.keys(f.dgajCompare).map(Number))}.
+                Entre {trend.from.year} e {trend.to.year}, a série da PORDATA desce de{' '}
+                {int(trend.from.main)} para {int(trend.to.main)} meses: menos{' '}
+                {formatDecimal(Math.abs(trend.main), 0)}. A da DGAJ fica praticamente igual:{' '}
+                {months2(trend.from.other)} meses em {trend.from.year}, {months2(trend.to.other)} em{' '}
+                {trend.to.year}. Não se sabe qual das duas está mais perto da realidade. Foi com
+                esta medida que a DGAJ comparou o balcão com o tribunal em{' '}
+                {years(Object.keys(f.dgajCompare).map(Number))}.
               </p>
               <p>
-                <strong>O que fica:</strong> o nível e o tamanho da descida dependem da medida. As duas são médias de processos que já
-                acabaram, e nenhuma inclui a entrega da casa.
+                <strong>O que fica:</strong> o nível e o tamanho da descida dependem da medida. As
+                duas são médias de processos que já acabaram, e nenhuma inclui a entrega da casa.
               </p>
               <table className={local.alternativeTable}>
-                <caption>Os {formatCountWord(f.courtMeasures.length)} anos com as duas medidas, em meses</caption>
+                <caption>
+                  Os {formatCountWord(f.courtMeasures.length)} anos com as duas medidas, em meses
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">Ano</th>
@@ -423,8 +596,8 @@ export default function DespejosPage() {
                 </tbody>
               </table>
               <p className={local.alternativeSources}>
-                Fontes: PORDATA, com dados da DGPJ; DGAJ, Relatório 2018 do Balcão Nacional do Arrendamento (dados do
-                IGFEJ, não consolidados).
+                Fontes: PORDATA, com dados da DGPJ; DGAJ, Relatório 2018 do Balcão Nacional do
+                Arrendamento (dados do IGFEJ, não consolidados).
               </p>
             </>
           ),
@@ -441,26 +614,31 @@ export default function DespejosPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Nos anos 1990, uma ação de despejo demorava em média {f.court1990s[0]} a {f.court1990s[1]} meses; em {f.courtPeak.year}{' '}
-          chegou aos {f.courtPeak.months}. Depois caiu: {f.courtAt(2016)} meses em 2016, {f.courtAt(2019)} em 2019. Em 2020, o ano da
-          pandemia, foram {f.courtAt(2020)} meses; de 2021 a {y - 1}, {f.court2021to2024[0]}; em {y}, {f.courtLast}, segundo o
-          Ministério da Justiça, que dá o valor em meses inteiros, por isso a passagem de {f.court2021to2024[0]} para {f.courtLast}{' '}
-          pode ser só arredondamento.
+          Nos anos 1990, uma ação de despejo demorava em média {f.court1990s[0]} a {f.court1990s[1]}{' '}
+          meses; em {f.courtPeak.year} chegou aos {f.courtPeak.months}. Depois caiu:{' '}
+          {f.courtAt(2016)} meses em 2016, {f.courtAt(2019)} em 2019. Em 2020, o ano da pandemia,
+          foram {f.courtAt(2020)} meses; de 2021 a {y - 1}, {f.court2021to2024[0]}; em {y},{' '}
+          {f.courtLast}, segundo o Ministério da Justiça, que dá o valor em meses inteiros, por isso
+          a passagem de {f.court2021to2024[0]} para {f.courtLast} pode ser só arredondamento.
         </p>
         <p>
-          Os números de 2014 e 2015 devem ser lidos com cuidado: a DGAJ deixou-os de fora das suas contas por causa dos problemas
-          no sistema informático dos tribunais na reorganização de 2014. E há uma segunda medida oficial, com valores mais baixos
-          e uma descida muito menor: explicamos a diferença na caixa «E se medirmos de outra forma?», junto ao gráfico. O tamanho
-          da queda depende da série que se escolhe.
+          Os números de 2014 e 2015 devem ser lidos com cuidado: a DGAJ deixou-os de fora das suas
+          contas por causa dos problemas no sistema informático dos tribunais na reorganização de
+          2014. E há uma segunda medida oficial, com valores mais baixos e uma descida muito menor:
+          explicamos a diferença na caixa «E se medirmos de outra forma?», junto ao gráfico. O
+          tamanho da queda depende da série que se escolhe.
         </p>
         <p>
-          Nas ações que terminaram em 2019, a duração média foi de {f.courtAt(2019)} meses; nas de {y}, de {f.courtLast}. A
-          Fernanda não pode contar com nenhum dos dois: são médias de processos que já acabaram, não uma previsão para um caso
-          novo. As descidas e subidas coincidem com mudanças da lei, com a reorganização dos tribunais e com a pandemia, mas os
+          Nas ações que terminaram em 2019, a duração média foi de {f.courtAt(2019)} meses; nas de{' '}
+          {y}, de {f.courtLast}. A Fernanda não pode contar com nenhum dos dois: são médias de
+          processos que já acabaram, não uma previsão para um caso novo. As descidas e subidas
+          coincidem com mudanças da lei, com a reorganização dos tribunais e com a pandemia, mas os
           dados não permitem dizer qual pesou o quê.
         </p>
 
-        <h2 className={styles.sectionHeading} id="quantos">4. Quantos despejos há, afinal?</h2>
+        <h2 className={styles.sectionHeading} id="quantos">
+          4. Quantos despejos há, afinal?
+        </h2>
         <p>
           <a href={evictionsSources.idealista.url} rel="noreferrer" target="_blank">
             O idealista noticiou
@@ -470,7 +648,8 @@ export default function DespejosPage() {
           <a href={evictionsSources.dn2024a.url} rel="noreferrer" target="_blank">
             «Pedidos de despejo aumentam {pressClaims.dnRisePct}%»
           </a>
-          , escreveu o DN/Dinheiro Vivo em 2024. Cada notícia compara um ano com o anterior. Com a série toda, a história muda.
+          , escreveu o DN/Dinheiro Vivo em 2024. Cada notícia compara um ano com o anterior. Com a
+          série toda, a história muda.
         </p>
       </div>
 
@@ -503,37 +682,47 @@ export default function DespejosPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Em {y} entraram {int(f.requests(y))} pedidos de despejo no balcão: {pct(f.requestsVsPeak)} abaixo de {f.requestsPeak.year},
-          o ano mais alto dos que têm dados, {pct(f.requestsVs2019[1])} a {pct(f.requestsVs2019[0])} abaixo de 2019 e só{' '}
-          {formatDecimal(f.requestsVsLastYear)}% acima de {y - 1}. Faltam anos à série ({years(f.missingRequestYears)}) e, de 2019 em
-          diante, os números vêm de jornais que citam o Ministério da Justiça, a DGAJ ou o IGFEJ; para {y}, outra fonte dá{' '}
+          Em {y} entraram {int(f.requests(y))} pedidos de despejo no balcão: {pct(f.requestsVsPeak)}{' '}
+          abaixo de {f.requestsPeak.year}, o ano mais alto dos que têm dados,{' '}
+          {pct(f.requestsVs2019[1])} a {pct(f.requestsVs2019[0])} abaixo de 2019 e só{' '}
+          {formatDecimal(f.requestsVsLastYear)}% acima de {y - 1}. Faltam anos à série (
+          {years(f.missingRequestYears)}) e, de 2019 em diante, os números vêm de jornais que citam
+          o Ministério da Justiça, a DGAJ ou o IGFEJ; para {y}, outra fonte dá{' '}
           {int(f.requestsAlt(y))}.
         </p>
         <p>
-          O que subiu foram as desocupações pelo balcão: {int(f.vacated(y))} em {y}, mais {formatDecimal(f.vacatedChange)}% do que em{' '}
-          {y - 1}. Mas partiram de um valor baixo, o de {y - 1}, ano em que o novo balcão começou a funcionar, e as desocupações de{' '}
-          {y} ficaram {pct(f.vacatedVsTitlesPeak)} abaixo dos títulos de desocupação de {f.titlesPeak.year}, o ano com mais
-          títulos dos que têm dados. Com o BAS, o caso sem oposição passou a ir sempre a um juiz (antes, só se o inquilino não
-          saísse de livre vontade), por isso as «desocupações» de agora e os «títulos» de antes podem não medir a mesma coisa.
+          O que subiu foram as desocupações pelo balcão: {int(f.vacated(y))} em {y}, mais{' '}
+          {formatDecimal(f.vacatedChange)}% do que em {y - 1}. Mas partiram de um valor baixo, o de{' '}
+          {y - 1}, ano em que o novo balcão começou a funcionar, e as desocupações de {y} ficaram{' '}
+          {pct(f.vacatedVsTitlesPeak)} abaixo dos títulos de desocupação de {f.titlesPeak.year}, o
+          ano com mais títulos dos que têm dados. Com o BAS, o caso sem oposição passou a ir sempre
+          a um juiz (antes, só se o inquilino não saísse de livre vontade), por isso as
+          «desocupações» de agora e os «títulos» de antes podem não medir a mesma coisa.
         </p>
         <p>
-          Nos tribunais, o retrato é parecido. Antes de {courtSeriesBreak} terminavam perto de {int(f.courtEndedBeforeBreak)} ações de
-          despejo por ano; em {y}, cerca de {int(f.courtEnded2025About)}. A conta atravessa uma mudança na recolha dos dados, por
-          isso vale a ordem de grandeza, não o número exato. Desde 2013, os casos sem oposição podem ir ao balcão; e, segundo{' '}
+          Nos tribunais, o retrato é parecido. Antes de {courtSeriesBreak} terminavam perto de{' '}
+          {int(f.courtEndedBeforeBreak)} ações de despejo por ano; em {y}, cerca de{' '}
+          {int(f.courtEnded2025About)}. A conta atravessa uma mudança na recolha dos dados, por isso
+          vale a ordem de grandeza, não o número exato. Desde 2013, os casos sem oposição podem ir
+          ao balcão; e, segundo{' '}
           <a href={evictionsSources.dn2024b.url} rel="noreferrer" target="_blank">
             as associações de proprietários
           </a>
-          , muitos senhorios optam por ir direto a tribunal. Por isso, as duas contagens não se somam, e menos ações em tribunal não
-          quer dizer menos despejos. Desde 2021, as ações findas andam entre cerca de {int(f.courtEndedSince2021[0])} e{' '}
-          {int(f.courtEndedSince2021[1])} por ano. As ações pendentes, as que ficam por decidir no fim do ano, estavam em{' '}
-          {int(f.pending(2021))} em 2021, desceram para {int(f.pending(2022))} em 2022 e têm subido desde então, até{' '}
-          {int(f.pending(y))} em {y}, mais {pct(f.pendingChange)} do que em 2022.
+          , muitos senhorios optam por ir direto a tribunal. Por isso, as duas contagens não se
+          somam, e menos ações em tribunal não quer dizer menos despejos. Desde 2021, as ações
+          findas andam entre cerca de {int(f.courtEndedSince2021[0])} e{' '}
+          {int(f.courtEndedSince2021[1])} por ano. As ações pendentes, as que ficam por decidir no
+          fim do ano, estavam em {int(f.pending(2021))} em 2021, desceram para{' '}
+          {int(f.pending(2022))} em 2022 e têm subido desde então, até {int(f.pending(y))} em {y},
+          mais {pct(f.pendingChange)} do que em 2022.
         </p>
         <p>
-          E muitos pedidos nunca chegam a título. Entre {reportFirst} e {reportLast}, o balcão emitiu, em cada ano, títulos de
-          desocupação em número igual a {pctRange(f.titlesRange)} dos pedidos que entraram; os recusados definitivamente, como
-          vimos, foram {pctRange(f.refusedRange)}. O inquilino opôs-se em {pctRange(f.oppositionRange)} dos pedidos. Quantas casas
-          foram de facto entregues, o balcão não sabe: quem executa o despejo não é obrigado a comunicar a entrega.
+          E muitos pedidos nunca chegam a título. Entre {reportFirst} e {reportLast}, o balcão
+          emitiu, em cada ano, títulos de desocupação em número igual a {pctRange(f.titlesRange)}{' '}
+          dos pedidos que entraram; os recusados definitivamente, como vimos, foram{' '}
+          {pctRange(f.refusedRange)}. O inquilino opôs-se em {pctRange(f.oppositionRange)} dos
+          pedidos. Quantas casas foram de facto entregues, o balcão não sabe: quem executa o despejo
+          não é obrigado a comunicar a entrega.
         </p>
         <p>É muito ou pouco? Imagina uma rua com {int(street)} casas arrendadas.</p>
       </div>
@@ -548,17 +737,21 @@ export default function DespejosPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Nessa rua, num ano, há menos de {below(f.per1000.requests)} pedidos de despejo no balcão, {between(f.per1000.vacated)}{' '}
-          desocupações pelo balcão e {between(f.per1000.court)} ações de despejo de habitação acabadas em tribunal. E os pedidos
-          ainda incluem arrendamentos que não são de habitação, cerca de um quarto em {reportSpan}; só com casas, seriam menos. A
-          conta usa as {int(f.rented)} casas arrendadas dos Censos 2021, o número mais recente que há.
+          Nessa rua, num ano, há menos de {below(f.per1000.requests)} pedidos de despejo no balcão,{' '}
+          {between(f.per1000.vacated)} desocupações pelo balcão e {between(f.per1000.court)} ações
+          de despejo de habitação acabadas em tribunal. E os pedidos ainda incluem arrendamentos que
+          não são de habitação, cerca de um quarto em {reportSpan}; só com casas, seriam menos. A
+          conta usa as {int(f.rented)} casas arrendadas dos Censos 2021, o número mais recente que
+          há.
         </p>
 
-        <h2 className={styles.sectionHeading} id="porque">5. Porque se despeja?</h2>
+        <h2 className={styles.sectionHeading} id="porque">
+          5. Porque se despeja?
+        </h2>
         <p>
-          Pensa na Ana, também inventada. Tem um contrato de um ano e paga a renda a tempo. No fim do contrato, o senhorio diz-lhe
-          que não o quer renovar. Se a Ana não sair, o senhorio também pode pedir o despejo no balcão. Quantos pedidos achas que
-          são como o dela?
+          Pensa na Ana, também inventada. Tem um contrato de um ano e paga a renda a tempo. No fim
+          do contrato, o senhorio diz-lhe que não o quer renovar. Se a Ana não sair, o senhorio
+          também pode pedir o despejo no balcão. Quantos pedidos achas que são como o dela?
         </p>
       </div>
 
@@ -578,96 +771,112 @@ export default function DespejosPage() {
       />
 
       <div className={styles.articleBody}>
-        <p>Mais de {shareInWords(f.reasonsLast.nonRenewal)} pedidos, em {y}, é como o da Ana.</p>
         <p>
-          Em {f.reasonYears.first}, a falta de pagamento era o fundamento de {pct(f.reasonsFirst.nonPayment)} dos pedidos de
-          despejo no balcão e a oposição do senhorio à renovação de {formatDecimal(f.reasonsFirst.nonRenewal)}%. Em {y}, eram{' '}
-          {pct(f.reasonsLast.nonPayment)} e {pct(f.reasonsLast.nonRenewal)}. Nos tribunais vê-se o mesmo sentido: nas ações de
-          despejo de habitação, as que não eram por falta de pagamento passaram de {pct(f.courtOtherReason[2007])} em 2007 para{' '}
-          {pct(f.courtOtherReason[2025])} em {y}.
+          Mais de {shareInWords(f.reasonsLast.nonRenewal)} pedidos, em {y}, é como o da Ana.
         </p>
         <p>
-          A mudança coincide com as leis de 2017 e 2019 e com a pandemia. Em 2017, a lei voltou a exigir{' '}
-          {formatCountWord(legal.moraMonths)} meses de rendas em atraso para pôr fim ao contrato (antes eram{' '}
-          {formatCountWord(legal.moraMonthsBefore2017)}), e em 2019 mudou os prazos dos contratos e da renovação. Os dados não
-          permitem dizer que foram elas a causar a mudança. A subida do prazo de mora de{' '}
-          {formatCountWord(legal.moraMonthsBefore2017)} para {formatCountWord(legal.moraMonths)} meses, por si só, deixa de fora
-          alguns atrasos que antes davam direito a pedir o despejo.
+          Em {f.reasonYears.first}, a falta de pagamento era o fundamento de{' '}
+          {pct(f.reasonsFirst.nonPayment)} dos pedidos de despejo no balcão e a oposição do senhorio
+          à renovação de {formatDecimal(f.reasonsFirst.nonRenewal)}%. Em {y}, eram{' '}
+          {pct(f.reasonsLast.nonPayment)} e {pct(f.reasonsLast.nonRenewal)}. Nos tribunais vê-se o
+          mesmo sentido: nas ações de despejo de habitação, as que não eram por falta de pagamento
+          passaram de {pct(f.courtOtherReason[2007])} em 2007 para {pct(f.courtOtherReason[2025])}{' '}
+          em {y}.
+        </p>
+        <p>
+          A mudança coincide com as leis de 2017 e 2019 e com a pandemia. Em 2017, a lei voltou a
+          exigir {formatCountWord(legal.moraMonths)} meses de rendas em atraso para pôr fim ao
+          contrato (antes eram {formatCountWord(legal.moraMonthsBefore2017)}), e em 2019 mudou os
+          prazos dos contratos e da renovação. Os dados não permitem dizer que foram elas a causar a
+          mudança. A subida do prazo de mora de {formatCountWord(legal.moraMonthsBefore2017)} para{' '}
+          {formatCountWord(legal.moraMonths)} meses, por si só, deixa de fora alguns atrasos que
+          antes davam direito a pedir o despejo.
         </p>
 
         <aside aria-labelledby="limites-title" className={styles.scopeAside} id="limites">
           <h2 id="limites-title">O que estes números não dizem</h2>
           <ul>
             <li>
-              <strong>Não há mediana do despejo.</strong> Para o balcão e para as ações de despejo em tribunal, não encontrámos
-              nenhuma fonte oficial que publique a mediana: só médias.
+              <strong>Não há mediana do despejo.</strong> Para o balcão e para as ações de despejo
+              em tribunal, não encontrámos nenhuma fonte oficial que publique a mediana: só médias.
             </li>
             <li>
-              <strong>Não calculamos medianas exatas.</strong> Os escalões de duração da DGPJ só dizem em que intervalo cai a
-              mediana, e só para os processos de ação especial (oposições e incidentes) que o balcão leva a tribunal (em{' '}
-              {reportSpan}, uma minoria dos pedidos). Por isso
-              usamos percentagens (quantos acabam em {firstBand} meses, quantos passam de um ano), que vêm diretamente dos dados.
+              <strong>Não calculamos medianas exatas.</strong> Os escalões de duração da DGPJ só
+              dizem em que intervalo cai a mediana, e só para os processos de ação especial
+              (oposições e incidentes) que o balcão leva a tribunal (em {reportSpan}, uma minoria
+              dos pedidos). Por isso usamos percentagens (quantos acabam em {firstBand} meses,
+              quantos passam de um ano), que vêm diretamente dos dados.
             </li>
             <li>
-              <strong>Os tempos são de processos que acabaram.</strong> Uma média de processos findos num ano não é uma previsão
-              para um caso que começa nesse ano; num ano com poucas entradas, os que acabam são sobretudo os mais antigos.
+              <strong>Os tempos são de processos que acabaram.</strong> Uma média de processos
+              findos num ano não é uma previsão para um caso que começa nesse ano; num ano com
+              poucas entradas, os que acabam são sobretudo os mais antigos.
             </li>
             <li>
-              <strong>Os dois tempos medem percursos diferentes.</strong> Os {f.counterDays} dias do balcão vão do pedido à
-              desocupação ou a outro fim do procedimento; não se sabe que anos cobrem nem se contam os pedidos recusados. Os{' '}
-              {courtAverageText} do tribunal acabam na sentença, antes da entrega da casa.
+              <strong>Os dois tempos medem percursos diferentes.</strong> Os {f.counterDays} dias do
+              balcão vão do pedido à desocupação ou a outro fim do procedimento; não se sabe que
+              anos cobrem nem se contam os pedidos recusados. Os {courtAverageText} do tribunal
+              acabam na sentença, antes da entrega da casa.
             </li>
             <li>
-              <strong>Há duas medidas oficiais da duração em tribunal</strong>, e dão valores diferentes para os mesmos anos (por
-              exemplo, {f.courtAt(2016)} ou {formatInteger(round(f.dgaj.find((row) => row.year === 2016)!.months, 0))} meses em 2016).
-              Usamos a série longa, da PORDATA.
+              <strong>Há duas medidas oficiais da duração em tribunal</strong>, e dão valores
+              diferentes para os mesmos anos (por exemplo, {f.courtAt(2016)} ou{' '}
+              {formatInteger(round(f.dgaj.find((row) => row.year === 2016)!.months, 0))} meses em
+              2016). Usamos a série longa, da PORDATA.
             </li>
             <li>
-              <strong>Não se sabe quantos despejos se concretizam.</strong> O balcão nem sempre recebe a comunicação da entrega
-              da casa. O DN somou registos do balcão e escreveu «{pressClaims.dnThousandsPerYear} mil despejos por ano»; esses
-              registos não são despejos concretizados e a soma pode contar o mesmo caso duas vezes.
+              <strong>Não se sabe quantos despejos se concretizam.</strong> O balcão nem sempre
+              recebe a comunicação da entrega da casa. O DN somou registos do balcão e escreveu «
+              {pressClaims.dnThousandsPerYear} mil despejos por ano»; esses registos não são
+              despejos concretizados e a soma pode contar o mesmo caso duas vezes.
             </li>
             <li>
-              <strong>À série do balcão faltam anos</strong> ({years(f.missingRequestYears)}), e de 2019 em diante os números vêm
-              da imprensa.
+              <strong>À série do balcão faltam anos</strong> ({years(f.missingRequestYears)}), e de
+              2019 em diante os números vêm da imprensa.
             </li>
             <li>
-              <strong>As fontes nem sempre batem certo.</strong> Em {y}, {int(f.requests(y))} ou {int(f.requestsAlt(y))} pedidos no
-              balcão; {int(f.courtEndedMj)} ações findas em tribunal, segundo o Ministério da Justiça, ou {int(f.courtEnded2025[0])} a{' '}
+              <strong>As fontes nem sempre batem certo.</strong> Em {y}, {int(f.requests(y))} ou{' '}
+              {int(f.requestsAlt(y))} pedidos no balcão; {int(f.courtEndedMj)} ações findas em
+              tribunal, segundo o Ministério da Justiça, ou {int(f.courtEnded2025[0])} a{' '}
               {int(f.courtEnded2025[1])}, segundo os dados abertos.
             </li>
             <li>
-              <strong>Não se pode atribuir as subidas e descidas às leis nem à pandemia.</strong> Coincidem no tempo; os dados
-              não isolam nenhum efeito.
+              <strong>Não se pode atribuir as subidas e descidas às leis nem à pandemia.</strong>{' '}
+              Coincidem no tempo; os dados não isolam nenhum efeito.
             </li>
             <li>
-              <strong>O arrendamento informal fica de fora.</strong> As associações de inquilinos dizem que há um mercado ilegal
-              e contratos em falta, e que esses casos não entram nestes números; não há dados sobre isso.
+              <strong>O arrendamento informal fica de fora.</strong> As associações de inquilinos
+              dizem que há um mercado ilegal e contratos em falta, e que esses casos não entram
+              nestes números; não há dados sobre isso.
             </li>
           </ul>
         </aside>
 
-        <h2 className={styles.sectionHeading} id="tu">6. E isto mexe contigo porquê?</h2>
+        <h2 className={styles.sectionHeading} id="tu">
+          6. E isto mexe contigo porquê?
+        </h2>
         <p>
-          Porque a lei pode mudar outra vez, e a promessa é a mesma de {f.promiseYear}: despejar mais depressa. A nosso ver, para
-          saber se uma lei nova encurta os despejos, é preciso medir o tempo até à entrega da casa, e não só a média: também a
-          mediana e a cauda dos casos mais longos. Hoje, nas fontes oficiais que encontrámos, só há médias, e só uma delas chega à
-          desocupação, misturada com outros finais.
+          Porque a lei pode mudar outra vez, e a promessa é a mesma de {f.promiseYear}: despejar
+          mais depressa. A nosso ver, para saber se uma lei nova encurta os despejos, é preciso
+          medir o tempo até à entrega da casa, e não só a média: também a mediana e a cauda dos
+          casos mais longos. Hoje, nas fontes oficiais que encontrámos, só há médias, e só uma delas
+          chega à desocupação, misturada com outros finais.
         </p>
         <p>
-          Para o Joaquim, o número que interessa é o dia em que volta a ter a chave, e nenhuma fonte o isola: os {f.counterDays}{' '}
-          dias do balcão vão até à desocupação ou a outro fim do procedimento. Para a Fernanda, os {f.courtLast} meses são só até
-          à sentença. Para a Ana, o despejo não vem de uma dívida: vem do fim do contrato, como {shareInWords(f.reasonsLast.nonRenewal)}{' '}
-          pedidos no balcão. E para quem ouve dizer que despejar é impossível: em {y}, o balcão registou {int(f.vacated(y))}{' '}
-          desocupações.
+          Para o Joaquim, o número que interessa é o dia em que volta a ter a chave, e nenhuma fonte
+          o isola: os {f.counterDays} dias do balcão vão até à desocupação ou a outro fim do
+          procedimento. Para a Fernanda, os {f.courtLast} meses são só até à sentença. Para a Ana, o
+          despejo não vem de uma dívida: vem do fim do contrato, como{' '}
+          {shareInWords(f.reasonsLast.nonRenewal)} pedidos no balcão. E para quem ouve dizer que
+          despejar é impossível: em {y}, o balcão registou {int(f.vacated(y))} desocupações.
         </p>
 
         <aside aria-labelledby="parte-tres-title" className={styles.scopeAside}>
           <h2 id="parte-tres-title">Continua na parte 3</h2>
           <p>
-            Na <Link href="/publicacoes/lei-das-rendas">parte 1</Link> vimos o que sobrou da Lei Cristas; aqui, quantos despejos
-            há e quanto demoram. Na parte 3, as rendas antigas: quantos contratos anteriores a 1990, como o da D. Amélia, ainda
-            existem e quanto pagam.
+            Na <Link href="/publicacoes/lei-das-rendas">parte 1</Link> vimos o que sobrou da Lei
+            Cristas; aqui, quantos despejos há e quanto demoram. Na parte 3, as rendas antigas:
+            quantos contratos anteriores a 1990, como o da D. Amélia, ainda existem e quanto pagam.
           </p>
         </aside>
 
@@ -675,26 +884,29 @@ export default function DespejosPage() {
           <h2 id="summary-title">Em resumo</h2>
           <ul>
             <li>
-              Despejar demora, em média, cerca de {counterMonthsRounded} meses pelo balcão ({f.counterDays} dias, do pedido ao fim do
-              procedimento) e cerca de um ano em tribunal ({courtAverageText}, só até à sentença). São médias e medem percursos
-              diferentes; não encontrámos nenhuma fonte oficial que publique a mediana.
+              Despejar demora, em média, cerca de {counterMonthsRounded} meses pelo balcão (
+              {f.counterDays} dias, do pedido ao fim do procedimento) e cerca de um ano em tribunal
+              ({courtAverageText}, só até à sentença). São médias e medem percursos diferentes; não
+              encontrámos nenhuma fonte oficial que publique a mediana.
             </li>
             <li>
-              Numa parte do caminho, os processos de ação especial (oposições e incidentes) que o balcão envia a tribunal (em{' '}
-              {reportSpan}, uma minoria dos pedidos), mais
-              de metade acaba em {firstBand} meses ou menos na maioria dos anos; em 2020 e 2021, a fatia dos que passam de um ano
-              foi maior, e os dados não dizem porquê.
+              Numa parte do caminho, os processos de ação especial (oposições e incidentes) que o
+              balcão envia a tribunal (em {reportSpan}, uma minoria dos pedidos), mais de metade
+              acaba em {firstBand} meses ou menos na maioria dos anos; em 2020 e 2021, a fatia dos
+              que passam de um ano foi maior, e os dados não dizem porquê.
             </li>
             <li>
-              Há cerca de {int(Math.round(f.requests(y) / 100) * 100)} pedidos de despejo por ano no balcão e outras tantas ações
-              nos tribunais: menos do que em {f.requestsPeak.year} no balcão e muito menos do que antes de {courtSeriesBreak} nos
-              tribunais, menos de {below(f.per1000.requests)} pedidos por cada {int(street)} casas arrendadas.
+              Há cerca de {int(Math.round(f.requests(y) / 100) * 100)} pedidos de despejo por ano no
+              balcão e outras tantas ações nos tribunais: menos do que em {f.requestsPeak.year} no
+              balcão e muito menos do que antes de {courtSeriesBreak} nos tribunais, menos de{' '}
+              {below(f.per1000.requests)} pedidos por cada {int(street)} casas arrendadas.
             </li>
           </ul>
         </section>
 
         <TabNote slug={evictionsPost.slug} tab="metodo">
-          Que números usámos, o que mede cada um, como lemos os escalões de duração e o que os dados não permitem dizer.
+          Que números usámos, o que mede cada um, como lemos os escalões de duração e o que os dados
+          não permitem dizer.
         </TabNote>
       </div>
 
@@ -715,8 +927,9 @@ export default function DespejosPage() {
         </ul>
         <p>Dados consultados a 23 de novembro de 2026.</p>
         <p>
-          Este artigo foi escrito e programado maioritariamente por {evictionsPost.byline.ai} (IA). A orientação e a revisão são
-          de {evictionsPost.byline.editor}. Não é aconselhamento jurídico e pode ter erros: se encontrares algum, diz-nos.{' '}
+          Este artigo foi escrito e programado maioritariamente por {evictionsPost.byline.ai} (IA).
+          A orientação e a revisão são de {evictionsPost.byline.editor}. Não é aconselhamento
+          jurídico e pode ter erros: se encontrares algum, diz-nos.{' '}
           <Link href="/sobre#como-fazemos">Saber mais sobre como são feitos os artigos</Link>.
         </p>
       </section>

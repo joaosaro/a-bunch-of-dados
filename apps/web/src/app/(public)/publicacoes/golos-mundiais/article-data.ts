@@ -11,12 +11,12 @@ export const featuredPost = {
     alt: 'Estádio cheio durante a final do Mundial 2022',
     credit: 'Igor Batista',
     creditUrl: 'https://unsplash.com/@igorvw',
-    src: '/images/publicacoes/golos-mundiais/world-cup-stadium-igor-batista.jpg'
+    src: '/images/publicacoes/golos-mundiais/world-cup-stadium-igor-batista.jpg',
   },
   source: 'zerozero.pt',
   sourceUrl: 'https://www.zerozero.pt/competicao/mundial',
   slug: '/publicacoes/golos-mundiais',
-  narrow: true
+  narrow: true,
 } satisfies Post
 
 export const worldCupGoals = [
@@ -42,5 +42,5 @@ export const worldCupGoals = [
   { edition: 2014, matches: 64, goals: 171, goalsPerMatch: 2.67 },
   { edition: 2018, matches: 64, goals: 169, goalsPerMatch: 2.64 },
   { edition: 2022, matches: 64, goals: 172, goalsPerMatch: 2.69 },
-  { edition: 2026, matches: 104, goals: 308, goalsPerMatch: 2.96 }
+  { edition: 2026, matches: 104, goals: 308, goalsPerMatch: 2.96 },
 ]

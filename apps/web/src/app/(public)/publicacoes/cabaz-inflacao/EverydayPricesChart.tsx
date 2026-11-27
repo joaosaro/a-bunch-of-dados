@@ -5,7 +5,10 @@ import { useCallback, useMemo, useState } from 'react'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { annualChange, everydayChanges } from '@/lib/cabaz/everyday'
-import { createEverydayPricesPlotOptions, signedRate } from '@/lib/charts/create-everyday-prices-chart'
+import {
+  createEverydayPricesPlotOptions,
+  signedRate,
+} from '@/lib/charts/create-everyday-prices-chart'
 
 import { everydayItems } from './price-examples'
 import { productIndices } from './everyday-prices-data'
@@ -40,7 +43,14 @@ export function EverydayPricesChart() {
   return (
     <ChartContainer
       caption={`Variação do preço médio entre ${from} e ${endYear}, a partir dos índices anuais do IPC (médias do ano, Portugal). Cada barra é uma categoria do INE com um nome simplificado: passa o cursor para ver o nome oficial. Linha tracejada: o cabaz todo (IPC total). Fonte: INE, IPC base 2025, indicador 0014641. Consulta: 23 de outubro de 2026.`}
-      controls={<ModeToggle label="Ano de partida" onChange={setStart} options={startOptions} value={start} />}
+      controls={
+        <ModeToggle
+          label="Ano de partida"
+          onChange={setStart}
+          options={startOptions}
+          value={start}
+        />
+      }
       description={`${above} das ${rows.length} coisas da lista subiram mais do que o cabaz todo (${signed(total)}).`}
       title={
         top && bottom

@@ -17,13 +17,37 @@ type TextProps = {
 }
 
 const DEFAULT_ELEMENT: Record<TypeRole, ElementType> = {
-  display: 'h1', 'heading-1': 'h1', 'heading-2': 'h2', 'heading-3': 'h3', 'heading-4': 'h4',
-  'body-lg': 'p', body: 'p', label: 'span', caption: 'span', overline: 'span', code: 'code',
+  display: 'h1',
+  'heading-1': 'h1',
+  'heading-2': 'h2',
+  'heading-3': 'h3',
+  'heading-4': 'h4',
+  'body-lg': 'p',
+  body: 'p',
+  label: 'span',
+  caption: 'span',
+  overline: 'span',
+  code: 'code',
 }
 
-export function Text({ variant = 'body', as, tone = 'default', balance, className, children }: TextProps) {
+export function Text({
+  variant = 'body',
+  as,
+  tone = 'default',
+  balance,
+  className,
+  children,
+}: TextProps) {
   const Element = as ?? DEFAULT_ELEMENT[variant]
-  const classes = [styles.text, styles[variant], tone !== 'default' && styles[tone], balance && styles.balance, className].filter(Boolean).join(' ')
+  const classes = [
+    styles.text,
+    styles[variant],
+    tone !== 'default' && styles[tone],
+    balance && styles.balance,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
   return <Element className={classes}>{children}</Element>
 }
 
@@ -31,5 +55,12 @@ type HeadingProps = Omit<TextProps, 'variant' | 'as'> & { level: 1 | 2 | 3 | 4; 
 
 /** A heading whose visual size follows its level, unless `display` asks for the largest role. */
 export function Heading({ level, display = false, balance = true, ...rest }: HeadingProps) {
-  return <Text {...rest} as={`h${level}`} balance={balance} variant={display ? 'display' : `heading-${level}`} />
+  return (
+    <Text
+      {...rest}
+      as={`h${level}`}
+      balance={balance}
+      variant={display ? 'display' : `heading-${level}`}
+    />
+  )
 }

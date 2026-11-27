@@ -26,8 +26,14 @@ const principles = [
 export default function SobrePage() {
   const stats = [
     { value: allPosts.length, label: allPosts.length === 1 ? 'artigo' : 'artigos' },
-    { value: categories.filter((category) => category.count > 0).length, label: 'categorias com artigos' },
-    { value: playlists.length, label: playlists.length === 1 ? 'série ou coleção' : 'séries e coleções' },
+    {
+      value: categories.filter((category) => category.count > 0).length,
+      label: 'categorias com artigos',
+    },
+    {
+      value: playlists.length,
+      label: playlists.length === 1 ? 'série ou coleção' : 'séries e coleções',
+    },
   ]
 
   return (
@@ -40,7 +46,10 @@ export default function SobrePage() {
           <p className={styles.eyebrow}>Missão</p>
           <h1 className={styles.aboutTitle}>Sobre A Bunch of Dados</h1>
           <p className={styles.aboutLead}>
-            A Bunch of Dados é o caderno de curiosidades de João Saro: perguntas sobre economia, sociedade, desporto e cultura, respondidas com dados públicos e com gráficos que dão vontade de explorar. Cada publicação parte de uma pergunta concreta, mostra de onde vêm os números e deixa os dados disponíveis para descarregar.
+            A Bunch of Dados é o caderno de curiosidades de João Saro: perguntas sobre economia,
+            sociedade, desporto e cultura, respondidas com dados públicos e com gráficos que dão
+            vontade de explorar. Cada publicação parte de uma pergunta concreta, mostra de onde vêm
+            os números e deixa os dados disponíveis para descarregar.
           </p>
           <ul aria-label="O caderno em números" className={styles.stats}>
             {stats.map((stat) => (
@@ -56,7 +65,9 @@ export default function SobrePage() {
       <div className={styles.aboutBody}>
         <h2 id="como-fazemos">Como são feitos os artigos</h2>
         <p>
-          Os artigos são escritos e programados por inteligência artificial. João Saro escolhe o tema e a pergunta, orienta a investigação, decide o que entra e o que fica de fora, e revê cada artigo antes de ser publicado. Cada artigo indica o modelo de IA usado.
+          Os artigos são escritos e programados por inteligência artificial. João Saro escolhe o
+          tema e a pergunta, orienta a investigação, decide o que entra e o que fica de fora, e revê
+          cada artigo antes de ser publicado. Cada artigo indica o modelo de IA usado.
         </p>
         <ul className={styles.principles}>
           {principles.map((principle, index) => (
@@ -73,7 +84,10 @@ export default function SobrePage() {
         </ul>
         <div className={styles.caveat}>
           <p>
-            Mesmo assim, há erros. A IA pode ler mal uma fonte ou tirar uma conclusão que os dados não sustentam, e a revisão humana não apanha tudo. Imprecisões são possíveis e prováveis; o compromisso é ser objetivo, mostrar de onde vem cada número para que possa ser verificado e corrigir o que estiver errado.
+            Mesmo assim, há erros. A IA pode ler mal uma fonte ou tirar uma conclusão que os dados
+            não sustentam, e a revisão humana não apanha tudo. Imprecisões são possíveis e
+            prováveis; o compromisso é ser objetivo, mostrar de onde vem cada número para que possa
+            ser verificado e corrigir o que estiver errado.
           </p>
         </div>
 

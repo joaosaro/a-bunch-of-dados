@@ -1,7 +1,7 @@
-import Link from "next/link";
+import Link from 'next/link'
 
-import { categories, playlists, recentPosts } from "../content";
-import styles from "../page.module.css";
+import { categories, playlists, recentPosts } from '../content'
+import styles from '../page.module.css'
 
 export default function ExplorarPage() {
   return (
@@ -10,10 +10,7 @@ export default function ExplorarPage() {
         <Link href="/">Voltar ao início</Link>
         <p className={styles.kicker}>Explorar</p>
         <h1>Encontrar uma história</h1>
-        <p>
-          Primeira versão da descoberta editorial por tema, coleção e publicação
-          recente.
-        </p>
+        <p>Primeira versão da descoberta editorial por tema, coleção e publicação recente.</p>
         <div className={styles.filterRow}>
           {categories.map((category) => (
             <Link href={`/categorias/${category.slug}`} key={category.slug}>
@@ -40,5 +37,5 @@ export default function ExplorarPage() {
         </div>
       </section>
     </main>
-  );
+  )
 }

@@ -10,9 +10,23 @@ import type { HousingPlace } from '@/lib/housing/types'
 import { calculatorInputs, latestRentQuarter, latestSaleQuarter, rentArea } from './article-data'
 import styles from '../../page.module.css'
 
-const pct = (value: number | null) => (value === null ? '—' : `${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`)
+const pct = (value: number | null) =>
+  value === null ? '—' : `${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`
 const [rateYear, rateMonth] = calculatorInputs.rate.month.split('-')
-const monthNames = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+const monthNames = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+]
 const rateLabel = `${formatNumber(calculatorInputs.rate.rate, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}% (${monthNames[Number(rateMonth) - 1]} de ${rateYear})`
 
 export function RentVsBuyCalculator() {
@@ -21,7 +35,13 @@ export function RentVsBuyCalculator() {
   const [area, setArea] = useState(rentArea)
   const [salary, setSalary] = useState(1300)
   const inputs = calculatorInputs.places.find((row) => row.place === place)!
-  const result = rentVsBuy({ rentPerM2: inputs.rentPerM2, pricePerM2: inputs.pricePerM2, area, rate: calculatorInputs.rate.rate, monthlyWage: salary })
+  const result = rentVsBuy({
+    rentPerM2: inputs.rentPerM2,
+    pricePerM2: inputs.pricePerM2,
+    area,
+    rate: calculatorInputs.rate.rate,
+    monthlyWage: salary,
+  })
   const cheaper = result.rent > result.payment ? 'comprar' : 'arrendar'
 
   return (
@@ -41,7 +61,14 @@ export function RentVsBuyCalculator() {
         </label>
         <label>
           <span>Área: {area} m²</span>
-          <input max={150} min={30} onChange={(event) => setArea(Number(event.target.value))} step={5} type="range" value={area} />
+          <input
+            max={150}
+            min={30}
+            onChange={(event) => setArea(Number(event.target.value))}
+            step={5}
+            type="range"
+            value={area}
+          />
         </label>
         <label>
           <span>Salário bruto mensal (€)</span>
@@ -61,18 +88,24 @@ export function RentVsBuyCalculator() {
           <span>Arrendar</span>
           <strong>{formatCurrency(result.rent)}</strong>
           <small>
-            por mês, {pct(result.rentShare)} do teu salário. Contrato novo a {formatNumber(inputs.rentPerM2, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €/m².
+            por mês, {pct(result.rentShare)} do teu salário. Contrato novo a{' '}
+            {formatNumber(inputs.rentPerM2, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}{' '}
+            €/m².
           </small>
         </div>
         <div>
           <span>Comprar</span>
           <strong>{formatCurrency(result.payment)}</strong>
           <small>
-            por mês, {pct(result.paymentShare)} do teu salário. Casa de {formatCurrency(result.price)}, crédito a {defaultLoan.years} anos a {rateLabel}.
+            por mês, {pct(result.paymentShare)} do teu salário. Casa de{' '}
+            {formatCurrency(result.price)}, crédito a {defaultLoan.years} anos a {rateLabel}.
           </small>
         </div>
         <div>
-          <span>Entrada de {formatNumber((1 - defaultLoan.loanToValue) * 100, { maximumFractionDigits: 0 })}%</span>
+          <span>
+            Entrada de{' '}
+            {formatNumber((1 - defaultLoan.loanToValue) * 100, { maximumFractionDigits: 0 })}%
+          </span>
           <strong>{formatCurrency(result.deposit)}</strong>
           <small>
             {result.depositMonths === null
@@ -82,9 +115,11 @@ export function RentVsBuyCalculator() {
         </div>
       </div>
       <p className={styles.calculatorNote}>
-        É uma ordem de grandeza: usa as medianas do concelho inteiro (rendas: 12 meses até ao {formatQuarter(latestRentQuarter, true)}; vendas: 12 meses até ao{' '}
-        {formatQuarter(latestSaleQuarter, true)}) e ignora impostos (IMT e selo), escritura, comissões, seguros, condomínio, obras e a diferença entre o salário bruto e o líquido. A percentagem
-        divide pelo salário mensal com subsídios repartidos (14 ÷ 12). Fontes: INE; BCE.
+        É uma ordem de grandeza: usa as medianas do concelho inteiro (rendas: 12 meses até ao{' '}
+        {formatQuarter(latestRentQuarter, true)}; vendas: 12 meses até ao{' '}
+        {formatQuarter(latestSaleQuarter, true)}) e ignora impostos (IMT e selo), escritura,
+        comissões, seguros, condomínio, obras e a diferença entre o salário bruto e o líquido. A
+        percentagem divide pelo salário mensal com subsídios repartidos (14 ÷ 12). Fontes: INE; BCE.
       </p>
     </section>
   )

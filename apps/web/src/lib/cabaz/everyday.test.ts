@@ -32,7 +32,10 @@ test('sorts everyday items from the biggest rise to the biggest fall and skips m
     2017,
   )
 
-  assert.deepEqual(rows.map((row) => row.label), ['Pão', 'Roupa de homem'])
+  assert.deepEqual(
+    rows.map((row) => row.label),
+    ['Pão', 'Roupa de homem'],
+  )
   assert.equal(rows[0]?.officialName, 'Pão e produtos de padaria')
   assert.ok((rows[1]?.change ?? 0) < 0)
 })

@@ -1,6 +1,11 @@
 import { rollup } from 'd3'
 
-import { renderPostShareImage, shareImageAlt, shareImageContentType, shareImageSize } from '@/components/social/share-image'
+import {
+  renderPostShareImage,
+  shareImageAlt,
+  shareImageContentType,
+  shareImageSize,
+} from '@/components/social/share-image'
 import { shareColors } from '@/components/social/ShareCard'
 import type { ShareChartSpec } from '@/lib/social/share-chart'
 

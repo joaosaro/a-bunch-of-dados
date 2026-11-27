@@ -8,19 +8,31 @@ export type Bounds = { low: number; high: number }
  * «Menos de 30 m²» → 0–30; «200 m² ou mais» → 200–∞.
  */
 export function bracketBounds(label: string): Bounds {
-  const numbers = (label.match(/\d+(?:,\d+)?/g) ?? []).map((value) => Number(value.replace(',', '.')))
-  if (/^menos/i.test(label)) return { low: 0, high: numbers[0] ?? 0 }
-  if (/ou mais/i.test(label)) return { low: numbers[0] ?? 0, high: Infinity }
+  const numbers = (label.match(/\d+(?:,\d+)?/g) ?? []).map((value) =>
+    Number(value.replace(',', '.')),
+  )
+  if (/^menos/i.test(label)) {
+    return { low: 0, high: numbers[0] ?? 0 }
+  }
+  if (/ou mais/i.test(label)) {
+    return { low: numbers[0] ?? 0, high: Infinity }
+  }
   return { low: numbers[0] ?? 0, high: numbers[1] ?? numbers[0] ?? 0 }
 }
 
 /** Escalão onde fica a mediana (o INE só publica escalões). Junta linhas repetidas do mesmo escalão. */
 export function medianBracket(rows: readonly BracketCount[]): (Bounds & { label: string }) | null {
   const totals = new Map<string, number>()
-  for (const row of rows) totals.set(row.bracket, (totals.get(row.bracket) ?? 0) + row.count)
-  const sorted = [...totals].map(([label, count]) => ({ label, count, ...bracketBounds(label) })).sort((a, b) => a.low - b.low)
+  for (const row of rows) {
+    totals.set(row.bracket, (totals.get(row.bracket) ?? 0) + row.count)
+  }
+  const sorted = [...totals]
+    .map(([label, count]) => ({ label, count, ...bracketBounds(label) }))
+    .sort((a, b) => a.low - b.low)
   const total = sorted.reduce((sum, row) => sum + row.count, 0)
-  if (total === 0) return null
+  if (total === 0) {
+    return null
+  }
 
   let cumulative = 0
   const median = sorted.find((row) => (cumulative += row.count) >= total / 2)
@@ -37,10 +49,16 @@ export type RentComparison = {
 }
 
 /** Põe na mesma unidade (€/mês) o stock dos Censos e a mediana por m² dos novos contratos do mesmo ano. */
-export function compareRents2021(rents: readonly BracketCount[], areas: readonly BracketCount[], perM2: number): RentComparison | null {
+export function compareRents2021(
+  rents: readonly BracketCount[],
+  areas: readonly BracketCount[],
+  perM2: number,
+): RentComparison | null {
   const stock = medianBracket(rents)
   const area = medianBracket(areas)
-  if (!stock || !area || !Number.isFinite(area.high)) return null
+  if (!stock || !area || !Number.isFinite(area.high)) {
+    return null
+  }
 
   return {
     stock: { low: stock.low, high: stock.high },
@@ -54,7 +72,11 @@ export function compareRents2021(rents: readonly BracketCount[], areas: readonly
  * estimados com a variação do índice de rendas do IPC (`stockChange`, ex.: 0,21 = +21%); o contrato novo usa a
  * mediana €/m² desse ano, com a mesma área dos Censos.
  */
-export function rollRentComparison(comparison: RentComparison, perM2: number, stockChange: number): RentComparison {
+export function rollRentComparison(
+  comparison: RentComparison,
+  perM2: number,
+  stockChange: number,
+): RentComparison {
   const { stock, area } = comparison
   return {
     stock: { low: stock.low * (1 + stockChange), high: stock.high * (1 + stockChange) },

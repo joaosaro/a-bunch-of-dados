@@ -17,15 +17,19 @@ const tabs: ReadonlyArray<{ label: string; value: TableKey }> = [
 
 const euro = (value: number | null) => (value === null ? '—' : formatCurrency(value))
 const decimal = (value: number | null, digits = 1) =>
-  value === null ? '—' : formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits })
-const pct = (value: number | null) => (value === null ? '—' : `${formatNumber(value * 100, { maximumFractionDigits: 1 })}%`)
-const wageMark = (kind: string) => (kind === 'estimativa' ? ' (est.)' : kind === 'interpolado' ? ' (interp.)' : '')
+  value === null
+    ? '—'
+    : formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits })
+const pct = (value: number | null) =>
+  value === null ? '—' : `${formatNumber(value * 100, { maximumFractionDigits: 1 })}%`
+const wageMarks: Record<string, string> = { estimativa: ' (est.)', interpolado: ' (interp.)' }
+const wageMark = (kind: string) => wageMarks[kind] ?? ''
 
 const rentQuarters = [...new Set(newLeaseRents.map((row) => row.quarter))]
 
 function renderTable(key: TableKey): { caption: string; head: string[]; rows: string[][] } {
   switch (key) {
-    case 'effort':
+    case 'effort': {
       return {
         caption: `A mesma casa (a média vendida em ${anchorYear}, levada a cada ano com o índice de preços do BIS), salários dos Quadros de Pessoal e prestação de um crédito de 90% a 30 anos. Antes de 2008, o índice usa preços anunciados (Confidencial Imobiliário); as duas últimas colunas usam a estimativa de preços de escritura`,
         head: [
@@ -44,52 +48,83 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: st
           '% salário médio, escrituras estimadas',
         ],
         rows: [...effortSeries].reverse().map((row) => {
-          const deeds = row.year < 2008 ? effortSeriesDeeds.find((datum) => datum.year === row.year) : undefined
+          const deeds =
+            row.year < 2008 ? effortSeriesDeeds.find((datum) => datum.year === row.year) : undefined
           return [
-          `${row.year}${row.wageKind === 'estimativa' ? '*' : ''}`,
-          euro(row.price),
-          row.basis === 'oferta' ? 'Confidencial Imobiliário' : 'INE',
-          `${euro(row.meanWage)}${wageMark(row.wageKind)}`,
-          euro(row.medianWage),
-          decimal(row.yearsOfMeanWage),
-          decimal(row.yearsOfMedianWage),
-          row.rate === null ? '—' : `${decimal(row.rate, 2)}%`,
-          euro(row.payment),
-          pct(row.paymentShareOfMean),
-          pct(row.paymentShareOfMedian),
-          decimal(deeds?.yearsOfMeanWage ?? null),
-          pct(deeds?.paymentShareOfMean ?? null),
+            `${row.year}${row.wageKind === 'estimativa' ? '*' : ''}`,
+            euro(row.price),
+            row.basis === 'oferta' ? 'Confidencial Imobiliário' : 'INE',
+            `${euro(row.meanWage)}${wageMark(row.wageKind)}`,
+            euro(row.medianWage),
+            decimal(row.yearsOfMeanWage),
+            decimal(row.yearsOfMedianWage),
+            row.rate === null ? '—' : `${decimal(row.rate, 2)}%`,
+            euro(row.payment),
+            pct(row.paymentShareOfMean),
+            pct(row.paymentShareOfMedian),
+            decimal(deeds?.yearsOfMeanWage ?? null),
+            pct(deeds?.paymentShareOfMean ?? null),
           ]
         }),
       }
-    case 'rents':
+    }
+    case 'rents': {
       return {
-        caption: 'Renda mediana por m² dos contratos novos nos 12 meses terminados no trimestre, € (INE, Metodologia 2026)',
+        caption:
+          'Renda mediana por m² dos contratos novos nos 12 meses terminados no trimestre, € (INE, Metodologia 2026)',
         head: ['Trimestre', ...housingPlaces],
-        rows: [...rentQuarters].reverse().map((quarter) => [
-          formatQuarter(quarter),
-          ...housingPlaces.map((place) => decimal(newLeaseRents.find((row) => row.quarter === quarter && row.place === place)?.median ?? null, 2)),
-        ]),
+        rows: [...rentQuarters]
+          .reverse()
+          .map((quarter) => [
+            formatQuarter(quarter),
+            ...housingPlaces.map((place) =>
+              decimal(
+                newLeaseRents.find((row) => row.quarter === quarter && row.place === place)
+                  ?.median ?? null,
+                2,
+              ),
+            ),
+          ]),
       }
-    case 'shares':
+    }
+    case 'shares': {
       return {
         caption: `Renda em % do salário médio: todos os contratos (renda média dos Censos) e contratos novos de ${rentArea} m², Portugal`,
         head: ['Ano', 'Medida', 'Renda por mês', '% do salário médio'],
         rows: [
-          ...rentShares.stock.map((row) => [String(row.year), 'Todos os contratos (Censos)', euro(row.rent), pct(row.share)]),
-          ...rentShares.newLease.map((row) => [`${row.year}${row.estimate ? '*' : ''}`, `Contrato novo, ${rentArea} m²`, euro(row.rent), pct(row.share)]),
+          ...rentShares.stock.map((row) => [
+            String(row.year),
+            'Todos os contratos (Censos)',
+            euro(row.rent),
+            pct(row.share),
+          ]),
+          ...rentShares.newLease.map((row) => [
+            `${row.year}${row.estimate ? '*' : ''}`,
+            `Contrato novo, ${rentArea} m²`,
+            euro(row.rent),
+            pct(row.share),
+          ]),
         ].sort((a, b) => b[0]!.localeCompare(a[0]!)),
       }
+    }
   }
 }
 
 export function AffordabilityTablesTabs() {
-  const tables = tabs.map((tab) => ({ key: tab.value, label: tab.label, ...renderTable(tab.value) }))
+  const tables = tabs.map((tab) => ({
+    key: tab.value,
+    label: tab.label,
+    ...renderTable(tab.value),
+  }))
 
   return (
     <TablesTabs
       tables={tables}
-      note={<p className={styles.sourceNote}>* Estimativa: salário de 2025 = 2024 + 5,6%. (interp.): ano sem inquérito, interpolado.</p>}
+      note={
+        <p className={styles.sourceNote}>
+          * Estimativa: salário de 2025 = 2024 + 5,6%. (interp.): ano sem inquérito, interpolado.
+        </p>
+      }
     />
   )
 }

@@ -65,12 +65,14 @@ export function PercentileExplorer({
     [annotations, basis, breaks, indexBaseYear, phases, selected, yLabel],
   )
   const chartOptions = useCallback(
-    ({ width }: { width: number }) =>
-      createPercentileTrendsPlotOptions(data, config, { width }),
+    ({ width }: { width: number }) => createPercentileTrendsPlotOptions(data, config, { width }),
     [config, data],
   )
   const prepared = useMemo(() => preparePercentileTrends(data, config), [config, data])
-  const years = useMemo(() => [...new Set(prepared.map((datum) => datum.year))].sort((a, b) => b - a), [prepared])
+  const years = useMemo(
+    () => [...new Set(prepared.map((datum) => datum.year))].sort((a, b) => b - a),
+    [prepared],
+  )
   const valueAt = (year: number, percentile: Percentile) =>
     prepared.find((datum) => datum.year === year && datum.percentile === percentile)?.value
 
@@ -120,11 +122,17 @@ export function PercentileExplorer({
                 return (
                   <button
                     aria-pressed={isOn}
-                    className={isOn ? `${styles.percentileChip} ${styles.percentileChipOn}` : styles.percentileChip}
+                    className={
+                      isOn
+                        ? `${styles.percentileChip} ${styles.percentileChipOn}`
+                        : styles.percentileChip
+                    }
                     disabled={isLast}
                     key={percentile}
                     onClick={() => toggle(percentile)}
-                    title={isLast ? 'Mantenha pelo menos um percentil' : percentileLabel(percentile)}
+                    title={
+                      isLast ? 'Mantenha pelo menos um percentil' : percentileLabel(percentile)
+                    }
                     type="button"
                   >
                     <span aria-hidden="true" style={{ background: percentileColors[percentile] }} />
@@ -161,7 +169,9 @@ export function PercentileExplorer({
               <tr>
                 <th scope="col">Ano</th>
                 {selected.map((percentile) => (
-                  <th key={percentile} scope="col">P{percentile}</th>
+                  <th key={percentile} scope="col">
+                    P{percentile}
+                  </th>
                 ))}
               </tr>
             </thead>
@@ -172,7 +182,11 @@ export function PercentileExplorer({
                   {selected.map((percentile) => {
                     const value = valueAt(year, percentile)
 
-                    return <td key={percentile}>{value === undefined ? '—' : formatPercentileValue(value, basis)}</td>
+                    return (
+                      <td key={percentile}>
+                        {value === undefined ? '—' : formatPercentileValue(value, basis)}
+                      </td>
+                    )
                   })}
                 </tr>
               ))}

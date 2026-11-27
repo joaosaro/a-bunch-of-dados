@@ -1,7 +1,9 @@
 import type { ClassIndex, ClassWeight } from './types'
 
 export function weightsForYear(data: readonly ClassWeight[], year: number): Map<string, number> {
-  return new Map(data.filter((datum) => datum.year === year).map((datum) => [datum.code, datum.weight]))
+  return new Map(
+    data.filter((datum) => datum.year === year).map((datum) => [datum.code, datum.weight]),
+  )
 }
 
 export function availableYears(data: readonly ClassWeight[]): number[] {
@@ -16,7 +18,11 @@ export type ClassChange = {
 }
 
 /** Diferença de peso (pontos de ‰) entre dois anos, para as classes presentes nos dois. */
-export function classChanges(data: readonly ClassWeight[], fromYear: number, toYear: number): ClassChange[] {
+export function classChanges(
+  data: readonly ClassWeight[],
+  fromYear: number,
+  toYear: number,
+): ClassChange[] {
   const from = weightsForYear(data, fromYear)
   const to = weightsForYear(data, toYear)
 
@@ -31,17 +37,29 @@ export function classChanges(data: readonly ClassWeight[], fromYear: number, toY
  * restos: cada classe recebe a parte inteira e os quadrados que sobram vão para os maiores restos.
  * Devolve os códigos pela ordem original, um por quadrado.
  */
-export function allocateCells(weights: ReadonlyArray<{ code: string; weight: number }>, cells = 100): string[] {
+export function allocateCells(
+  weights: ReadonlyArray<{ code: string; weight: number }>,
+  cells = 100,
+): string[] {
   const total = weights.reduce((sum, item) => sum + item.weight, 0)
-  if (total <= 0) return []
+  if (total <= 0) {
+    return []
+  }
 
   const shares = weights.map((item, order) => {
     const exact = (item.weight / total) * cells
-    return { code: item.code, order, count: Math.floor(exact), remainder: exact - Math.floor(exact) }
+    return {
+      code: item.code,
+      order,
+      count: Math.floor(exact),
+      remainder: exact - Math.floor(exact),
+    }
   })
   let left = cells - shares.reduce((sum, item) => sum + item.count, 0)
   for (const item of [...shares].sort((a, b) => b.remainder - a.remainder || a.order - b.order)) {
-    if (left <= 0) break
+    if (left <= 0) {
+      break
+    }
     item.count += 1
     left -= 1
   }
@@ -50,8 +68,14 @@ export function allocateCells(weights: ReadonlyArray<{ code: string; weight: num
 }
 
 /** Variação de preços de cada classe entre dois anos (0,1 = 10%), a partir dos índices anuais. */
-export function classPriceChanges(indices: readonly ClassIndex[], fromYear: number, toYear: number): Map<string, number> {
-  const from = new Map(indices.filter((datum) => datum.year === fromYear).map((datum) => [datum.code, datum.index]))
+export function classPriceChanges(
+  indices: readonly ClassIndex[],
+  fromYear: number,
+  toYear: number,
+): Map<string, number> {
+  const from = new Map(
+    indices.filter((datum) => datum.year === fromYear).map((datum) => [datum.code, datum.index]),
+  )
 
   return new Map(
     indices
@@ -64,13 +88,18 @@ export function classPriceChanges(indices: readonly ClassIndex[], fromYear: numb
  * Inflação de um cabaz pessoal: média das variações de preço de cada classe, ponderada pela despesa.
  * É uma aproximação de cabaz fixo, não o índice encadeado do INE. Devolve null sem despesa.
  */
-export function basketInflation(spending: Readonly<Record<string, number>>, priceChanges: ReadonlyMap<string, number>): number | null {
+export function basketInflation(
+  spending: Readonly<Record<string, number>>,
+  priceChanges: ReadonlyMap<string, number>,
+): number | null {
   let total = 0
   let weighted = 0
 
   for (const [code, amount] of Object.entries(spending)) {
     const change = priceChanges.get(code)
-    if (change === undefined || !(amount > 0)) continue
+    if (change === undefined || !(amount > 0)) {
+      continue
+    }
     total += amount
     weighted += amount * change
   }
@@ -79,15 +108,24 @@ export function basketInflation(spending: Readonly<Record<string, number>>, pric
 }
 
 /** Fatias de um cabaz (0–1, somam 1) na proporção dos pesos. */
-export function sharesFromWeights(weights: Readonly<Record<string, number>>): Record<string, number> {
+export function sharesFromWeights(
+  weights: Readonly<Record<string, number>>,
+): Record<string, number> {
   const total = Object.values(weights).reduce((sum, weight) => sum + weight, 0)
-  return Object.fromEntries(Object.entries(weights).map(([code, weight]) => [code, total > 0 ? weight / total : 0]))
+  return Object.fromEntries(
+    Object.entries(weights).map(([code, weight]) => [code, total > 0 ? weight / total : 0]),
+  )
 }
 
 /**
  * Muda a fatia de uma classe (0–1) e reparte o resto pelas outras na proporção em que já estavam, para o total
  * continuar a dar 1. Se as outras estiverem todas a zero, o resto segue a proporção de `fallback`.
  */
+/** A parte de um valor num total, levada a uma nova soma (0 se o total for 0). */
+function scaledShare(value: number, total: number, newTotal: number) {
+  return total > 0 ? (value / total) * newTotal : 0
+}
+
 export function setShare(
   shares: Readonly<Record<string, number>>,
   code: string,
@@ -100,6 +138,9 @@ export function setShare(
   const othersTotal = others.reduce((sum, key) => sum + (from[key] ?? 0), 0)
 
   return Object.fromEntries(
-    Object.keys(shares).map((key) => [key, key === code ? share : othersTotal > 0 ? ((from[key] ?? 0) / othersTotal) * (1 - share) : 0]),
+    Object.keys(shares).map((key) => [
+      key,
+      key === code ? share : scaledShare(from[key] ?? 0, othersTotal, 1 - share),
+    ]),
   )
 }

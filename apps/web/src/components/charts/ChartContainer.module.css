@@ -18,7 +18,7 @@
 }
 
 .heading h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(1.2rem, 3vw, 1.55rem);
   font-weight: 500;
   line-height: 1.2;
@@ -52,4 +52,3 @@
   margin: 0;
   padding: 14px 18px;
 }
-

@@ -9,7 +9,11 @@ function getAbsolutePath(value: string) {
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
-  addons: [getAbsolutePath('@storybook/addon-docs'), getAbsolutePath('@storybook/addon-a11y'), getAbsolutePath('@storybook/addon-vitest')],
+  addons: [
+    getAbsolutePath('@storybook/addon-docs'),
+    getAbsolutePath('@storybook/addon-a11y'),
+    getAbsolutePath('@storybook/addon-vitest'),
+  ],
   framework: getAbsolutePath('@storybook/nextjs-vite'),
   // The site's public folder, plus the brand files (served at /brand-v2) for docs downloads and the Storybook logo.
   staticDirs: ['../public', { from: '../../../brand/logo', to: '/brand-v2' }],

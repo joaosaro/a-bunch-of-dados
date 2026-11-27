@@ -31,7 +31,7 @@
   background: var(--ink, #202124);
   border-radius: 4px;
   color: var(--paper, #fcfbf7);
-  content: "Copiada";
+  content: 'Copiada';
   font-size: 0.75rem;
   left: 100%;
   margin-left: 6px;

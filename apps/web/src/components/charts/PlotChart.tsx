@@ -26,21 +26,27 @@ export function PlotChart({
   useEffect(() => {
     const container = containerRef.current
 
-    if (!container) return
+    if (!container) {
+      return
+    }
 
     let frame = 0
 
     const draw = () => {
       const width = Math.floor(container.getBoundingClientRect().width)
 
-      if (width <= 0) return
+      if (width <= 0) {
+        return
+      }
 
       const chart = createPlotChart(options({ width }))
       chart.classList.add(styles.plot)
       chart.setAttribute('role', 'img')
       chart.setAttribute('aria-label', ariaLabel)
 
-      if (ariaDescription) chart.setAttribute('aria-describedby', descriptionId)
+      if (ariaDescription) {
+        chart.setAttribute('aria-describedby', descriptionId)
+      }
 
       container.replaceChildren(chart)
     }
@@ -74,4 +80,3 @@ export function PlotChart({
     </div>
   )
 }
-

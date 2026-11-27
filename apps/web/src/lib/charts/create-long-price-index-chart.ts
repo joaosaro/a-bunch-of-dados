@@ -17,7 +17,10 @@ type PreparedIndexPoint = {
   basis: LongPriceIndexDatum['basis']
 }
 
-export function prepareLongPriceIndex(data: readonly LongPriceIndexDatum[], basis: LongIndexBasis): PreparedIndexPoint[] {
+export function prepareLongPriceIndex(
+  data: readonly LongPriceIndexDatum[],
+  basis: LongIndexBasis,
+): PreparedIndexPoint[] {
   return data.map((datum) => ({
     date: new Date(datum.date),
     quarter: datum.quarter,
@@ -52,11 +55,14 @@ export function createLongPriceIndexPlotOptions(
   const above = [
     previousPeak && { ...previousPeak, label: `Pico de ${previousPeak.date.getUTCFullYear()}` },
   ].filter((item): item is NonNullable<typeof item> => Boolean(item))
-  const below = [
-    trough && { ...trough, label: `Mínimo, ${formatQuarter(trough.quarter)}` },
-  ].filter((item): item is NonNullable<typeof item> => Boolean(item))
+  const below = [trough && { ...trough, label: `Mínimo, ${formatQuarter(trough.quarter)}` }].filter(
+    (item): item is NonNullable<typeof item> => Boolean(item),
+  )
   const current = [
-    latest && { ...latest, label: `${formatQuarter(latest.quarter)}: ${formatNumber(latest.value, { maximumFractionDigits: 0 })}` },
+    latest && {
+      ...latest,
+      label: `${formatQuarter(latest.quarter)}: ${formatNumber(latest.value, { maximumFractionDigits: 0 })}`,
+    },
   ].filter((item): item is NonNullable<typeof item> => Boolean(item))
   const highlights = [...above, ...below, ...current]
   const narrow = width < 560
@@ -103,10 +109,38 @@ export function createLongPriceIndexPlotOptions(
       strokeDasharray: '4,3',
       strokeWidth: 2,
     }),
-    Plot.lineY(transaction, { x: 'date', y: 'value', stroke: chartColors.primary, strokeWidth: 2.5 }),
-    Plot.dot(highlights, { x: 'date', y: 'value', fill: chartColors.comparison, r: 4.5, stroke: 'var(--panel, #fff)', strokeWidth: 2 }),
-    Plot.text(above, { x: 'date', y: 'value', text: 'label', lineAnchor: 'bottom', dy: -10, fill: chartColors.text, fontWeight: 700 }),
-    Plot.text(below, { x: 'date', y: 'value', text: 'label', lineAnchor: 'top', dy: 10, fill: chartColors.text, fontWeight: 700 }),
+    Plot.lineY(transaction, {
+      x: 'date',
+      y: 'value',
+      stroke: chartColors.primary,
+      strokeWidth: 2.5,
+    }),
+    Plot.dot(highlights, {
+      x: 'date',
+      y: 'value',
+      fill: chartColors.comparison,
+      r: 4.5,
+      stroke: 'var(--panel, #fff)',
+      strokeWidth: 2,
+    }),
+    Plot.text(above, {
+      x: 'date',
+      y: 'value',
+      text: 'label',
+      lineAnchor: 'bottom',
+      dy: -10,
+      fill: chartColors.text,
+      fontWeight: 700,
+    }),
+    Plot.text(below, {
+      x: 'date',
+      y: 'value',
+      text: 'label',
+      lineAnchor: 'top',
+      dy: 10,
+      fill: chartColors.text,
+      fontWeight: 700,
+    }),
     Plot.text(current, {
       x: 'date',
       y: 'value',
@@ -138,10 +172,17 @@ export function createLongPriceIndexPlotOptions(
     height: narrow ? 340 : 420,
     ...chartMargins(width),
     marginRight: narrow ? 16 : 24,
-    x: { label: null, ticks: narrow ? 5 : 10, tickFormat: (value: Date) => String(value.getUTCFullYear()) },
+    x: {
+      label: null,
+      ticks: narrow ? 5 : 10,
+      tickFormat: (value: Date) => String(value.getUTCFullYear()),
+    },
     y: {
       domain: [0, yMax],
-      label: basis === 'real' ? 'Índice real (2010 = 100), descontada a inflação' : 'Índice nominal (2010 = 100)',
+      label:
+        basis === 'real'
+          ? 'Índice real (2010 = 100), descontada a inflação'
+          : 'Índice nominal (2010 = 100)',
       ticks: 6,
     },
     marks,

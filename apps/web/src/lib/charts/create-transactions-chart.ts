@@ -22,7 +22,9 @@ export function completeYears(data: readonly TransactionsYearDatum[]) {
   return data.filter((datum) => datum.quarters === 4)
 }
 
-export function prepareTransactionSegments(data: readonly TransactionsYearDatum[]): TransactionSegment[] {
+export function prepareTransactionSegments(
+  data: readonly TransactionsYearDatum[],
+): TransactionSegment[] {
   return completeYears(data).flatMap((datum) => [
     { year: datum.year, segment: 'Existentes' as const, value: datum.existentes },
     { year: datum.year, segment: 'Novos' as const, value: datum.novos },
@@ -38,7 +40,9 @@ export function createTransactionsPlotOptions(
   const narrow = width < 560
   const yearDomain = years.map((datum) => datum.year)
   const record = years.reduce((best, datum) =>
-    (measure === 'count' ? datum.total > best.total : datum.valueMillions > best.valueMillions) ? datum : best,
+    (measure === 'count' ? datum.total > best.total : datum.valueMillions > best.valueMillions)
+      ? datum
+      : best,
   )
   const xAxis = {
     domain: yearDomain,
@@ -68,7 +72,8 @@ export function createTransactionsPlotOptions(
         Plot.barY(years, {
           x: 'year',
           y: 'valueMillions',
-          fill: (datum: TransactionsYearDatum) => (datum === record ? chartColors.comparison : chartBlue),
+          fill: (datum: TransactionsYearDatum) =>
+            datum === record ? chartColors.comparison : chartBlue,
           rx: 4,
           tip: true,
           title: (datum: TransactionsYearDatum) =>
@@ -77,7 +82,8 @@ export function createTransactionsPlotOptions(
         Plot.text([record], {
           x: 'year',
           y: 'valueMillions',
-          text: (datum: TransactionsYearDatum) => `${formatNumber(datum.valueMillions / 1000)} mil M€`,
+          text: (datum: TransactionsYearDatum) =>
+            `${formatNumber(datum.valueMillions / 1000)} mil M€`,
           dy: -10,
           fill: chartColors.text,
           fontWeight: 800,
@@ -102,7 +108,11 @@ export function createTransactionsPlotOptions(
       tickFormat: (value: number) => formatCompactNumber(value),
       grid: true,
     },
-    color: { domain: ['Existentes', 'Novos'], range: [segmentColors.Existentes, segmentColors.Novos], legend: true },
+    color: {
+      domain: ['Existentes', 'Novos'],
+      range: [segmentColors.Existentes, segmentColors.Novos],
+      legend: true,
+    },
     marks: [
       Plot.barY(
         prepareTransactionSegments(data),
@@ -115,14 +125,17 @@ export function createTransactionsPlotOptions(
           insetTop: 1,
           insetBottom: 1,
           tip: true,
-          title: (datum: TransactionSegment) => `${datum.year}\n${datum.segment}: ${formatNumber(datum.value, { maximumFractionDigits: 0 })}`,
+          title: (datum: TransactionSegment) =>
+            `${datum.year}\n${datum.segment}: ${formatNumber(datum.value, { maximumFractionDigits: 0 })}`,
         }),
       ),
       Plot.text([record], {
         x: 'year',
         y: 'total',
         text: (datum: TransactionsYearDatum) =>
-          narrow ? formatCompactNumber(datum.total) : formatNumber(datum.total, { maximumFractionDigits: 0 }),
+          narrow
+            ? formatCompactNumber(datum.total)
+            : formatNumber(datum.total, { maximumFractionDigits: 0 }),
         dx: -4,
         dy: -10,
         fill: chartColors.text,

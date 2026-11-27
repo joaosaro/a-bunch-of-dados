@@ -4,7 +4,10 @@ import { useCallback, useState } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
-import { createLongPriceIndexPlotOptions, type LongIndexBasis } from '@/lib/charts/create-long-price-index-chart'
+import {
+  createLongPriceIndexPlotOptions,
+  type LongIndexBasis,
+} from '@/lib/charts/create-long-price-index-chart'
 
 import { longPriceIndex } from './housing-data'
 import { ModeToggle } from '@/components/article/ModeToggle'
@@ -26,13 +29,19 @@ export function LongPriceIndexChart() {
   return (
     <ChartContainer
       caption="Índice trimestral, 2010 = 100, sem ajustamento sazonal. Até ao 4.º trim. 2007, preços pedidos em anúncios (Confidencial Imobiliário); desde 2008, preços de transação (INE). Real: deflacionado com o IPC do INE. Fontes: BIS; INE. Consulta: 20 de outubro de 2026."
-      controls={<ModeToggle label="Valores" onChange={setBasis} options={basisOptions} value={basis} />}
+      controls={
+        <ModeToggle label="Valores" onChange={setBasis} options={basisOptions} value={basis} />
+      }
       description={
         isReal
           ? 'Mesmo descontando a inflação, o índice está 67% acima do pico de 2000 e vale 2,5 vezes o mínimo de 2013.'
           : 'Em euros correntes, os preços mais do que triplicaram desde o mínimo de 2013.'
       }
-      title={isReal ? 'Desde 1988, a casa nunca foi tão cara — mesmo sem inflação' : 'Em euros de cada ano, a subida parece ainda maior'}
+      title={
+        isReal
+          ? 'Desde 1988, a casa nunca foi tão cara — mesmo sem inflação'
+          : 'Em euros de cada ano, a subida parece ainda maior'
+      }
     >
       <PlotChart
         aria-description={

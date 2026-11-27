@@ -7,7 +7,15 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       description: 'Brand theme',
-      toolbar: { title: 'Theme', icon: 'mirror', items: [{ value: 'light', title: 'Light' }, { value: 'dark', title: 'Dark' }], dynamicTitle: true },
+      toolbar: {
+        title: 'Theme',
+        icon: 'mirror',
+        items: [
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
+        ],
+        dynamicTitle: true,
+      },
     },
   },
   initialGlobals: { theme: 'light' },
@@ -22,7 +30,15 @@ const preview: Preview = {
     layout: 'padded',
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
     a11y: { test: 'error' },
-    options: { storySort: { order: ['Foundations', ['Introduction', 'Logo', 'Colour', 'Typography', 'Space and shape'], 'Components'] } },
+    options: {
+      storySort: {
+        order: [
+          'Foundations',
+          ['Introduction', 'Logo', 'Colour', 'Typography', 'Space and shape'],
+          'Components',
+        ],
+      },
+    },
   },
 }
 

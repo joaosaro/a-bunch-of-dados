@@ -139,7 +139,14 @@ export const groupInflation: readonly GroupInflationDatum[] = [
 ]
 
 /** Share of each quintile's spending (2015 survey, imputed rent excluded), in %. */
-export const spendingShares2015: ReadonlyArray<{ group: Quintile; food: number; rent: number; energy: number; transport: number; restaurants: number }> = [
+export const spendingShares2015: ReadonlyArray<{
+  group: Quintile
+  food: number
+  rent: number
+  energy: number
+  transport: number
+  restaurants: number
+}> = [
   { group: 'q1', food: 22.0, rent: 11.1, energy: 11.4, transport: 10.1, restaurants: 7.5 },
   { group: 'q2', food: 21.2, rent: 5.5, energy: 9.7, transport: 14.9, restaurants: 9.5 },
   { group: 'q3', food: 19.8, rent: 3.2, energy: 8.4, transport: 18.0, restaurants: 9.9 },

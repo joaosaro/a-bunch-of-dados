@@ -3,7 +3,8 @@ import test from 'node:test'
 
 import { addMonths, formatMonth, monthOffset, yearOnYear, type MonthlyIndexSet } from './monthly'
 
-const months = (count: number, first: number, step: number) => Array.from({ length: count }, (_, i) => first + i * step)
+const months = (count: number, first: number, step: number) =>
+  Array.from({ length: count }, (_, i) => first + i * step)
 
 const set: MonthlyIndexSet = {
   start: '2024-01',

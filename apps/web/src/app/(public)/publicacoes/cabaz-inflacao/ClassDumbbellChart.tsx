@@ -5,14 +5,20 @@ import { useCallback } from 'react'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { formatPct, formatPointChange } from '@/lib/format'
-import { createBasketDumbbellPlotOptions, prepareBasketDumbbell } from '@/lib/charts/create-basket-dumbbell-chart'
+import {
+  createBasketDumbbellPlotOptions,
+  prepareBasketDumbbell,
+} from '@/lib/charts/create-basket-dumbbell-chart'
 
 import { firstYear, lastCoicopYear } from './article-data'
 import { coicopWeights } from './basket-data'
 
 const rows = prepareBasketDumbbell(coicopWeights, firstYear, lastCoicopYear)
 const description = rows
-  .map((row) => `${row.label}: ${formatPct(row.from)} para ${formatPct(row.to)} (${formatPointChange(row.change)})`)
+  .map(
+    (row) =>
+      `${row.label}: ${formatPct(row.from)} para ${formatPct(row.to)} (${formatPointChange(row.change)})`,
+  )
   .join('; ')
 
 export function ClassDumbbellChart() {

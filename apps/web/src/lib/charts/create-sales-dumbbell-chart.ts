@@ -8,7 +8,8 @@ import { formatCurrency, formatNumber } from '../format'
 import { chartColors, chartMargins, placeColors } from './theme'
 import type { ChartSize } from './types'
 
-const formatChange = (value: number) => `+${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`
+const formatChange = (value: number) =>
+  `+${formatNumber(value * 100, { maximumFractionDigits: 0 })}%`
 
 export type SalesBasis = 'nominal' | 'real'
 
@@ -29,7 +30,16 @@ export function prepareSalesDumbbell(
     const from = findMedianSale(data, place, fromQuarter)
     const to = findMedianSale(data, place, toQuarter)
 
-    return from && to ? [{ place, from: from[basis], to: to[basis], change: relativeChange(from[basis], to[basis]) }] : []
+    return from && to
+      ? [
+          {
+            place,
+            from: from[basis],
+            to: to[basis],
+            change: relativeChange(from[basis], to[basis]),
+          },
+        ]
+      : []
   })
 }
 
@@ -77,7 +87,8 @@ export function createSalesDumbbellPlotOptions(
         stroke: chartColors.muted,
         strokeWidth: 2,
         tip: true,
-        title: (row: DumbbellRow) => `${row.place}, ${formatQuarter(fromQuarter)}\n${formatCurrency(row.from)}/m²`,
+        title: (row: DumbbellRow) =>
+          `${row.place}, ${formatQuarter(fromQuarter)}\n${formatCurrency(row.from)}/m²`,
       }),
       Plot.dot(rows, {
         x: 'to',

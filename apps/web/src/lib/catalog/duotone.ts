@@ -1,4 +1,5 @@
-const channel = (hex: string, index: 0 | 1 | 2) => parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255
+const channel = (hex: string, index: 0 | 1 | 2) =>
+  parseInt(hex.slice(1 + index * 2, 3 + index * 2), 16) / 255
 
 /** Valores de tabela (0 a 1) por canal para um duotone: do escuro (tinta) ao claro (fundo), com um meio-termo. */
 export function duotoneTable(ink: string, tint: string): { r: string; g: string; b: string } {

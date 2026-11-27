@@ -7,6 +7,7 @@
   display: flex;
   justify-content: flex-start;
   margin-top: 12px;
+
   /* A mesma margem lateral do título e da legenda do ChartContainer. */
   padding: 0 18px;
 }
@@ -65,7 +66,7 @@
 }
 
 .character strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
@@ -107,4 +108,3 @@
 .square {
   background: var(--teal, var(--teal, #2b756e));
 }
-

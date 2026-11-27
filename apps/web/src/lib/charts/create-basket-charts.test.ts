@@ -27,7 +27,10 @@ test('formats shares in percent and differences in percentage points', () => {
 test('sorts dumbbell rows by the latest weight and names them', () => {
   const rows = prepareBasketDumbbell(weights, 2002, 2005)
 
-  assert.deepEqual(rows.map((row) => row.label), ['Restaurantes e hotéis', 'Alimentação', 'Transportes'])
+  assert.deepEqual(
+    rows.map((row) => row.label),
+    ['Restaurantes e hotéis', 'Alimentação', 'Transportes'],
+  )
 })
 
 test('stacks the chosen classes in click order before the rest', () => {
@@ -53,8 +56,14 @@ test('keeps the cell count of a class whatever the selection', () => {
 test('fills missing years with null so the line breaks', () => {
   const points = prepareBasketTrends(weights, 2).filter((point) => point.code === '01')
 
-  assert.deepEqual(points.map((point) => point.year), [2002, 2003, 2004, 2005])
-  assert.deepEqual(points.map((point) => point.weight), [200.8, null, null, 210])
+  assert.deepEqual(
+    points.map((point) => point.year),
+    [2002, 2003, 2004, 2005],
+  )
+  assert.deepEqual(
+    points.map((point) => point.weight),
+    [200.8, null, null, 210],
+  )
 })
 
 test('sorts subgroup changes from gains to losses', () => {
@@ -64,5 +73,8 @@ test('sorts subgroup changes from gains to losses', () => {
   ]
   const rows = prepareSubgroupChanges(data, { '0722': 'Combustíveis' })
 
-  assert.deepEqual(rows.map((row) => row.label), ['Serviços de alojamento', 'Combustíveis'])
+  assert.deepEqual(
+    rows.map((row) => row.label),
+    ['Serviços de alojamento', 'Combustíveis'],
+  )
 })

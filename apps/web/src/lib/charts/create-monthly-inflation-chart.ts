@@ -16,7 +16,14 @@ export type InflationSeries = {
   role: 'reference' | 'focus'
 }
 
-type PreparedPoint = { key: string; label: string; date: Date; month: string; value: number; role: InflationSeries['role'] }
+type PreparedPoint = {
+  key: string
+  label: string
+  date: Date
+  month: string
+  value: number
+  role: InflationSeries['role']
+}
 
 /** Passo das marcas do eixo (em fração: 0,01 = 1 ponto percentual) para um intervalo de taxas. */
 export function tickStep(span: number) {
@@ -57,15 +64,21 @@ export function createMonthlyInflationPlotOptions(
   const [firstDate, lastDate] = extent(points, (point) => point.date)
   const lastPoints = series.flatMap((item) => {
     const last = item.points.at(-1)
-    return last ? [{ ...last, key: item.key, label: item.label, role: item.role, date: toDate(last.month) }] : []
+    return last
+      ? [{ ...last, key: item.key, label: item.label, role: item.role, date: toDate(last.month) }]
+      : []
   })
   const height = narrow ? 320 : 380
   const marginTop = 30
   const marginBottom = 40
   const plotHeight = height - marginTop - marginBottom
   const toPixel = (value: number) => marginTop + ((yMax - value) / (yMax - yMin)) * plotHeight
-  const labelY = spreadLabelPositions(lastPoints.map((point) => toPixel(point.value)), 15)
-  const strokeOf = (role: InflationSeries['role']) => (role === 'focus' ? chartColors.comparison : chartColors.text)
+  const labelY = spreadLabelPositions(
+    lastPoints.map((point) => toPixel(point.value)),
+    15,
+  )
+  const strokeOf = (role: InflationSeries['role']) =>
+    role === 'focus' ? chartColors.comparison : chartColors.text
 
   const marks: Plot.Markish[] = []
 
@@ -73,7 +86,14 @@ export function createMonthlyInflationPlotOptions(
     const from = toDate(band.from)
     const to = new Date(Math.min(toDate(band.to).getTime(), lastDate.getTime()))
     marks.push(
-      Plot.rectX([{ from, to }], { x1: 'from', x2: 'to', y1: yMin, y2: yMax, fill: chartColors.highlight, fillOpacity: 0.18 }),
+      Plot.rectX([{ from, to }], {
+        x1: 'from',
+        x2: 'to',
+        y1: yMin,
+        y2: yMax,
+        fill: chartColors.highlight,
+        fillOpacity: 0.18,
+      }),
       Plot.text([{ from }], {
         x: 'from',
         y: yMax,
@@ -112,11 +132,16 @@ export function createMonthlyInflationPlotOptions(
       strokeWidth: 2,
     }),
     Plot.text(
-      lastPoints.map((point, index) => ({ ...point, labelY: labelY[index] ?? toPixel(point.value) })),
+      lastPoints.map((point, index) => ({
+        ...point,
+        labelY: labelY[index] ?? toPixel(point.value),
+      })),
       {
         x: 'date',
-        y: (point: { labelY: number }) => yMax - ((point.labelY - marginTop) / plotHeight) * (yMax - yMin),
-        text: (point: { label: string; value: number }) => (narrow ? formatRate(point.value) : `${point.label} ${formatRate(point.value)}`),
+        y: (point: { labelY: number }) =>
+          yMax - ((point.labelY - marginTop) / plotHeight) * (yMax - yMin),
+        text: (point: { label: string; value: number }) =>
+          narrow ? formatRate(point.value) : `${point.label} ${formatRate(point.value)}`,
         dx: 8,
         textAnchor: 'start',
         fill: chartColors.text,
@@ -132,7 +157,8 @@ export function createMonthlyInflationPlotOptions(
       Plot.pointerX({
         x: 'date',
         y: 'value',
-        title: (point: PreparedPoint) => `${point.label}\n${formatPeriod(point.month)}: ${formatRate(point.value)}`,
+        title: (point: PreparedPoint) =>
+          `${point.label}\n${formatPeriod(point.month)}: ${formatRate(point.value)}`,
       }),
     ),
   )
@@ -144,7 +170,11 @@ export function createMonthlyInflationPlotOptions(
     marginTop,
     marginBottom,
     marginRight: narrow ? 56 : 190,
-    x: { label: null, ticks: narrow ? 4 : 8, tickFormat: (value: Date) => formatPeriod(value.toISOString().slice(0, 7)) },
+    x: {
+      label: null,
+      ticks: narrow ? 4 : 8,
+      tickFormat: (value: Date) => formatPeriod(value.toISOString().slice(0, 7)),
+    },
     y: {
       domain: [yMin, yMax],
       label: annual ? 'Variação média anual' : 'Variação homóloga',

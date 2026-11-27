@@ -17,8 +17,12 @@ type Params = { searchParams: Promise<{ q?: string; categoria?: string }> }
 /** Endereço da pesquisa com a mesma palavra e (opcionalmente) uma categoria. */
 const searchHref = (query: string, categoria?: string) => {
   const params = new URLSearchParams()
-  if (query) params.set('q', query)
-  if (categoria) params.set('categoria', categoria)
+  if (query) {
+    params.set('q', query)
+  }
+  if (categoria) {
+    params.set('categoria', categoria)
+  }
   const text = params.toString()
   return text ? `/pesquisar?${text}` : '/pesquisar'
 }
@@ -36,15 +40,35 @@ export default async function PesquisarPage({ searchParams }: Params) {
       <div className={styles.container}>
         <div className={styles.searchHead}>
           <p className={styles.eyebrow}>Pesquisa</p>
-          <h1 className={styles.pageTitle}>{query ? `Resultados para “${query}”` : 'Pesquisar artigos'}</h1>
+          <h1 className={styles.pageTitle}>
+            {query ? `Resultados para “${query}”` : 'Pesquisar artigos'}
+          </h1>
           <form action="/pesquisar" className={styles.searchForm} role="search">
             <label className={styles.searchField}>
               <span className={styles.srOnly}>Pesquisar artigos, números e temas</span>
               <svg aria-hidden="true" focusable="false" height="22" viewBox="0 0 24 24" width="22">
-                <circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" strokeWidth="1.8" />
-                <path d="m15.5 15.5 5 5" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
+                <circle
+                  cx="10.5"
+                  cy="10.5"
+                  fill="none"
+                  r="6.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                />
+                <path
+                  d="m15.5 15.5 5 5"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeWidth="1.8"
+                />
               </svg>
-              <input autoComplete="off" defaultValue={query} name="q" placeholder="Pesquisar artigos, números, temas" type="search" />
+              <input
+                autoComplete="off"
+                defaultValue={query}
+                name="q"
+                placeholder="Pesquisar artigos, números, temas"
+                type="search"
+              />
             </label>
             {category ? <input name="categoria" type="hidden" value={category.slug} /> : null}
             <button className={styles.searchButton} type="submit">
@@ -54,7 +78,11 @@ export default async function PesquisarPage({ searchParams }: Params) {
 
           <ul aria-label="Filtrar por categoria" className={styles.filters}>
             <li>
-              <Link aria-current={!category ? 'true' : undefined} className={styles.filter} href={searchHref(query)}>
+              <Link
+                aria-current={!category ? 'true' : undefined}
+                className={styles.filter}
+                href={searchHref(query)}
+              >
                 Todas <span className={styles.filterCount}>{matches.length}</span>
               </Link>
             </li>
@@ -62,7 +90,12 @@ export default async function PesquisarPage({ searchParams }: Params) {
               const count = matches.filter((post) => post.category === item.name).length
               return (
                 <li key={item.slug}>
-                  <Link aria-current={category?.slug === item.slug ? 'true' : undefined} className={styles.filter} href={searchHref(query, item.slug)} style={categoryVars(item)}>
+                  <Link
+                    aria-current={category?.slug === item.slug ? 'true' : undefined}
+                    className={styles.filter}
+                    href={searchHref(query, item.slug)}
+                    style={categoryVars(item)}
+                  >
                     <DieFace face={item.face} size={18} />
                     {item.name} <span className={styles.filterCount}>{count}</span>
                   </Link>
@@ -82,14 +115,22 @@ export default async function PesquisarPage({ searchParams }: Params) {
           <ul className={styles.results}>
             {results.map((post) => (
               <li key={post.slug}>
-                <PostCard headingLevel={2} isNew={isNewPost(post)} post={post} seriesTitle={seriesTitleOf(post)} />
+                <PostCard
+                  headingLevel={2}
+                  isNew={isNewPost(post)}
+                  post={post}
+                  seriesTitle={seriesTitleOf(post)}
+                />
               </li>
             ))}
           </ul>
         ) : (
           <div className={styles.empty}>
             <h2>Nada encontrado</h2>
-            <p>Tenta uma só palavra, sem acentos ou com outro termo (por exemplo «rendas», «salários» ou «Mundial»). Também podes ver tudo por categoria ou por série.</p>
+            <p>
+              Tenta uma só palavra, sem acentos ou com outro termo (por exemplo «rendas», «salários»
+              ou «Mundial»). Também podes ver tudo por categoria ou por série.
+            </p>
           </div>
         )}
 

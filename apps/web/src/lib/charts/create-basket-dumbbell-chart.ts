@@ -11,7 +11,11 @@ import type { ChartSize } from './types'
 export type BasketDumbbellRow = ClassChange & { label: string }
 
 /** Linhas em % do cabaz (os pesos vêm em ‰); a diferença fica em pontos percentuais. */
-export function prepareBasketDumbbell(data: readonly ClassWeight[], fromYear: number, toYear: number): BasketDumbbellRow[] {
+export function prepareBasketDumbbell(
+  data: readonly ClassWeight[],
+  fromYear: number,
+  toYear: number,
+): BasketDumbbellRow[] {
   return classChanges(data, fromYear, toYear)
     .map((row) => ({
       ...row,
@@ -32,7 +36,8 @@ export function createBasketDumbbellPlotOptions(
   const rows = prepareBasketDumbbell(data, fromYear, toYear)
   const narrow = width < 560
   const xMax = Math.ceil((max(rows, (row) => Math.max(row.from, row.to)) ?? 1) / 5) * 5
-  const colorOf = (row: BasketDumbbellRow) => (row.change >= 0 ? changeColors.up : changeColors.down)
+  const colorOf = (row: BasketDumbbellRow) =>
+    row.change >= 0 ? changeColors.up : changeColors.down
 
   return {
     width,
@@ -41,7 +46,13 @@ export function createBasketDumbbellPlotOptions(
     marginLeft: narrow ? 128 : 160,
     marginRight: narrow ? 46 : 64,
     marginTop: 34,
-    x: { domain: [0, xMax], label: '% do cabaz', ticks: narrow ? 4 : 6, grid: true, tickFormat: (value: number) => `${value}%` },
+    x: {
+      domain: [0, xMax],
+      label: '% do cabaz',
+      ticks: narrow ? 4 : 6,
+      grid: true,
+      tickFormat: (value: number) => `${value}%`,
+    },
     y: { domain: rows.map((row) => row.label), label: null, tickSize: 0, padding: 0.4 },
     marks: [
       Plot.link(rows, {

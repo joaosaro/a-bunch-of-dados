@@ -42,9 +42,20 @@ export function prepareBasketTrends(data: readonly ClassWeight[], columns: numbe
   )
 }
 
-export function createBasketTrendsPlotOptions(data: readonly ClassWeight[], { width }: ChartSize): Plot.PlotOptions {
+/** Colunas de pequenos gráficos: 2 em ecrãs estreitos, 3 em médios, 4 em largos. */
+function columnsFor(width: number, narrow: boolean) {
+  if (narrow) {
+    return 2
+  }
+  return width < 820 ? 3 : 4
+}
+
+export function createBasketTrendsPlotOptions(
+  data: readonly ClassWeight[],
+  { width }: ChartSize,
+): Plot.PlotOptions {
   const narrow = width < 560
-  const columns = narrow ? 2 : width < 820 ? 3 : 4
+  const columns = columnsFor(width, narrow)
   // Os pesos vêm em ‰; o gráfico mostra % do cabaz.
   const points = prepareBasketTrends(data, columns).map((point) => ({
     ...point,
@@ -56,12 +67,22 @@ export function createBasketTrendsPlotOptions(data: readonly ClassWeight[], { wi
   const years = availableYears(data)
   const first = years[0] ?? 2002
   const last = years.at(-1) ?? 2025
-  const firstPoints = coicopCodes.flatMap((code) => defined.filter((point) => point.code === code).slice(0, 1))
-  const lastPoints = coicopCodes.flatMap((code) => defined.filter((point) => point.code === code).slice(-1))
+  const firstPoints = coicopCodes.flatMap((code) =>
+    defined.filter((point) => point.code === code).slice(0, 1),
+  )
+  const lastPoints = coicopCodes.flatMap((code) =>
+    defined.filter((point) => point.code === code).slice(-1),
+  )
   const panel = { fx: 'column', fy: 'row' } as const
   // Marcas com fx/fy precisam de dados: uma linha por painel e por valor de referência.
-  const panels = coicopCodes.map((code, index) => ({ code, column: index % columns, row: Math.floor(index / columns) }))
-  const gridLines = panels.flatMap((cell) => [0, 10, 20].filter((y) => y <= yMax).map((y) => ({ ...cell, y })))
+  const panels = coicopCodes.map((code, index) => ({
+    code,
+    column: index % columns,
+    row: Math.floor(index / columns),
+  }))
+  const gridLines = panels.flatMap((cell) =>
+    [0, 10, 20].filter((y) => y <= yMax).map((y) => ({ ...cell, y })),
+  )
 
   return {
     width,
@@ -79,7 +100,12 @@ export function createBasketTrendsPlotOptions(data: readonly ClassWeight[], { wi
       tickFormat: (value: number) => (narrow ? `’${String(value).slice(2)}` : String(value)),
       label: null,
     },
-    y: { domain: [0, yMax], ticks: [0, 10, 20].filter((tick) => tick <= yMax), tickFormat: (value: number) => `${value}%`, label: null },
+    y: {
+      domain: [0, yMax],
+      ticks: [0, 10, 20].filter((tick) => tick <= yMax),
+      tickFormat: (value: number) => `${value}%`,
+      label: null,
+    },
     marks: [
       Plot.ruleY(gridLines, {
         ...panel,
@@ -88,7 +114,13 @@ export function createBasketTrendsPlotOptions(data: readonly ClassWeight[], { wi
       }),
       Plot.ruleX(
         points.filter((point) => (basketBreakYears as readonly number[]).includes(point.year)),
-        { ...panel, x: 'year', stroke: chartColors.muted, strokeOpacity: 0.4, strokeDasharray: '2,3' },
+        {
+          ...panel,
+          x: 'year',
+          stroke: chartColors.muted,
+          strokeOpacity: 0.4,
+          strokeDasharray: '2,3',
+        },
       ),
       Plot.text(panels, {
         ...panel,
@@ -99,7 +131,14 @@ export function createBasketTrendsPlotOptions(data: readonly ClassWeight[], { wi
         fontWeight: 700,
         fontSize: 12,
       }),
-      Plot.lineY(points, { ...panel, x: 'year', y: 'weight', z: 'code', stroke: chartColors.primary, strokeWidth: 2 }),
+      Plot.lineY(points, {
+        ...panel,
+        x: 'year',
+        y: 'weight',
+        z: 'code',
+        stroke: chartColors.primary,
+        strokeWidth: 2,
+      }),
       Plot.dot(defined, { ...panel, x: 'year', y: 'weight', r: 2.2, fill: chartColors.primary }),
       Plot.text(firstPoints, {
         ...panel,
@@ -128,7 +167,8 @@ export function createBasketTrendsPlotOptions(data: readonly ClassWeight[], { wi
           ...panel,
           x: 'year',
           y: 'weight',
-          title: (point: TrendPoint) => `${point.label}, ${point.year}\n${formatPct(point.weight ?? 0)} do cabaz`,
+          title: (point: TrendPoint) =>
+            `${point.label}, ${point.year}\n${formatPct(point.weight ?? 0)} do cabaz`,
         }),
       ),
     ],

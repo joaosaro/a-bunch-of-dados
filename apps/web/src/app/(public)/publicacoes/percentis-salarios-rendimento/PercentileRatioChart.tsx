@@ -23,7 +23,10 @@ const series: RatioSeriesInput[] = [
 
 const annotations: RatioAnnotation[] = [{ series: 'Famílias', year: 2025, label: 'Novo método' }]
 
-const rows = series.map(({ label, data }) => ({ label, values: new Map(percentileRatios(data).map((d) => [d.year, d.value])) }))
+const rows = series.map(({ label, data }) => ({
+  label,
+  values: new Map(percentileRatios(data).map((d) => [d.year, d.value])),
+}))
 const years = [...new Set(rows.flatMap(({ values }) => [...values.keys()]))].sort((a, b) => b - a)
 
 export function PercentileRatioChart() {
@@ -62,7 +65,9 @@ export function PercentileRatioChart() {
               <tr>
                 <th scope="col">Ano</th>
                 {rows.map(({ label }) => (
-                  <th key={label} scope="col">{label}</th>
+                  <th key={label} scope="col">
+                    {label}
+                  </th>
                 ))}
               </tr>
             </thead>

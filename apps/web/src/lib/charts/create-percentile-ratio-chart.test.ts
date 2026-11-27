@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { createPercentileRatioPlotOptions, formatRatio, percentileRatios, prepareRatioSeries } from './create-percentile-ratio-chart'
+import {
+  createPercentileRatioPlotOptions,
+  formatRatio,
+  percentileRatios,
+  prepareRatioSeries,
+} from './create-percentile-ratio-chart'
 import type { PercentileDatum } from './create-percentile-trends-chart'
 
 const data: PercentileDatum[] = [
@@ -22,10 +27,13 @@ test('computes P90/P10 from nominal values, skipping incomplete years', () => {
 test('splits a series into segments at its breaks', () => {
   const prepared = prepareRatioSeries([{ label: 'A', color: 'red', data, breaks: [2001] }])
 
-  assert.deepEqual(prepared.map(({ year, segment }) => ({ year, segment })), [
-    { year: 2000, segment: 0 },
-    { year: 2004, segment: 1 },
-  ])
+  assert.deepEqual(
+    prepared.map(({ year, segment }) => ({ year, segment })),
+    [
+      { year: 2000, segment: 0 },
+      { year: 2004, segment: 1 },
+    ],
+  )
 })
 
 test('formats ratios with two decimals in Portuguese', () => {

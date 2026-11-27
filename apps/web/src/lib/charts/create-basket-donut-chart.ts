@@ -21,7 +21,11 @@ export function donutColorScale(slices: readonly DonutSlice[]) {
   const extent = Math.max(0.01, ...slices.map((slice) => Math.abs(slice.change ?? 0)))
   return scaleDiverging<string>()
     .domain([-extent, 0, extent])
-    .interpolator((t) => (t < 0.5 ? interpolateRgb(changeColors.down, '#ece7dd')(t * 2) : interpolateRgb('#ece7dd', '#d75f4b')((t - 0.5) * 2)))
+    .interpolator((t) =>
+      t < 0.5
+        ? interpolateRgb(changeColors.down, '#ece7dd')(t * 2)
+        : interpolateRgb('#ece7dd', '#d75f4b')((t - 0.5) * 2),
+    )
 }
 
 /**
@@ -54,19 +58,35 @@ export function createBasketDonutPlotOptions(
           .selectAll('path')
           .data(arcs)
           .join('path')
-          .attr('d', (datum) => path.outerRadius(datum.data.code === active ? outer + 6 : outer - 2)(datum))
-          .attr('fill', (datum) => (datum.data.change === null ? chartColors.muted : color(datum.data.change)))
+          .attr('d', (datum) =>
+            path.outerRadius(datum.data.code === active ? outer + 6 : outer - 2)(datum),
+          )
+          .attr('fill', (datum) =>
+            datum.data.change === null ? chartColors.muted : color(datum.data.change),
+          )
           .attr('stroke', (datum) => (datum.data.code === active ? chartColors.text : '#ffffff'))
           .attr('stroke-width', (datum) => (datum.data.code === active ? 2 : 1))
 
-        const text = svg.append('g').attr('text-anchor', 'middle').attr('fill', chartColors.text).attr('pointer-events', 'none')
-        const label = text.append('text').attr('y', -outer * 0.22).attr('font-size', 12).attr('font-weight', 800)
+        const text = svg
+          .append('g')
+          .attr('text-anchor', 'middle')
+          .attr('fill', chartColors.text)
+          .attr('pointer-events', 'none')
+        const label = text
+          .append('text')
+          .attr('y', -outer * 0.22)
+          .attr('font-size', 12)
+          .attr('font-weight', 800)
         const value = text
           .append('text')
           .attr('y', outer * 0.12)
           .attr('font-size', Math.round(outer * 0.3))
           .attr('font-family', 'Georgia, "Times New Roman", serif')
-        const note = text.append('text').attr('y', outer * 0.34).attr('font-size', 12).attr('fill', chartColors.muted)
+        const note = text
+          .append('text')
+          .attr('y', outer * 0.34)
+          .attr('font-size', 12)
+          .attr('fill', chartColors.muted)
         const show = (content: DonutCentre) => {
           label.text(content.label)
           value.text(content.value)
@@ -85,12 +105,18 @@ export function createBasketDonutPlotOptions(
               value: `${formatNumber(share * 100, { maximumFractionDigits: share >= 0.1 ? 0 : 1 })}%`,
               note: [
                 budget ? formatCurrency(share * budget) : null,
-                change === null ? null : `preços ${change > 0 ? '+' : ''}${formatPct(change * 100)}`,
+                change === null
+                  ? null
+                  : `preços ${change > 0 ? '+' : ''}${formatPct(change * 100)}`,
               ]
                 .filter(Boolean)
                 .join(' · '),
             })
-            select(this).attr('d', path.outerRadius(outer + 6)(datum)).attr('stroke', chartColors.text).attr('stroke-width', 2).raise()
+            select(this)
+              .attr('d', path.outerRadius(outer + 6)(datum))
+              .attr('stroke', chartColors.text)
+              .attr('stroke-width', 2)
+              .raise()
           })
           .on('pointerleave', function (_, datum) {
             show(centre)

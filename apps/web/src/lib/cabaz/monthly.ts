@@ -43,17 +43,47 @@ export function yearOnYear(set: MonthlyIndexSet, code: string, from?: string): M
   values.forEach((value, offset) => {
     const before = offset >= 12 ? values[offset - 12] : null
     const month = addMonths(set.start, offset)
-    if (value && before && (!from || month >= from)) points.push({ month, value: value / before - 1 })
+    if (value && before && (!from || month >= from)) {
+      points.push({ month, value: value / before - 1 })
+    }
   })
 
   return points
 }
 
-const monthNames = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.']
-const monthNamesLong = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+const monthNames = [
+  'jan.',
+  'fev.',
+  'mar.',
+  'abr.',
+  'mai.',
+  'jun.',
+  'jul.',
+  'ago.',
+  'set.',
+  'out.',
+  'nov.',
+  'dez.',
+]
+const monthNamesLong = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+]
 
 /** «2026-09» → «set. 2026» ou «setembro de 2026». */
 export function formatMonth(month: string, long = false): string {
   const [year, monthNumber = 1] = month.split('-').map(Number)
-  return long ? `${monthNamesLong[monthNumber - 1]} de ${year}` : `${monthNames[monthNumber - 1]} ${year}`
+  return long
+    ? `${monthNamesLong[monthNumber - 1]} de ${year}`
+    : `${monthNames[monthNumber - 1]} ${year}`
 }

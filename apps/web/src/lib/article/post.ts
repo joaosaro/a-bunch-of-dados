@@ -12,7 +12,14 @@ export type Post = {
   dataPeriod: string
   slug: string
   /** Foto com crédito ou ilustração própria, sem crédito. */
-  image: { src: string; alt: string; credit?: string; creditUrl?: string; photoUrl?: string; /** Legenda de uma ilustração própria (as fotos usam o crédito). */ caption?: string }
+  image: {
+    src: string
+    alt: string
+    credit?: string
+    creditUrl?: string
+    photoUrl?: string
+    /** Legenda de uma ilustração própria (as fotos usam o crédito). */ caption?: string
+  }
   /** Quem escreveu e quem reviu, quando o artigo foi feito sobretudo por IA. */
   byline?: { ai: string; editor: string }
   source?: string

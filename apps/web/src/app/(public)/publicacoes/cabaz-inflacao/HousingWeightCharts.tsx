@@ -23,7 +23,8 @@ const segments = prepareHousingComparison(housingFigures.household, housingWeigh
 
 export function HousingComparisonChart() {
   const options = useCallback(
-    ({ width }: { width: number }) => createHousingComparisonPlotOptions(segments, { width }, publishedTotals),
+    ({ width }: { width: number }) =>
+      createHousingComparisonPlotOptions(segments, { width }, publishedTotals),
     [],
   )
 
@@ -43,7 +44,10 @@ export function HousingComparisonChart() {
       </ul>
       <PlotChart
         aria-description={segments
-          .map((segment) => `${segment.source}, ${housingParts[segment.part].label}: ${formatPct(segment.value)}`)
+          .map(
+            (segment) =>
+              `${segment.source}, ${housingParts[segment.part].label}: ${formatPct(segment.value)}`,
+          )
           .join('; ')}
         aria-label={`Peso da habitação na despesa das famílias e no cabaz do IPC, ${year}`}
         minHeight={200}
@@ -60,7 +64,8 @@ export function TenantsChart() {
   )
   const first = housingTenure[0]
   const last = housingTenure.at(-1)
-  const isRecord = last !== undefined && housingTenure.every((row) => (row.tenant ?? 0) <= (last.tenant ?? 0))
+  const isRecord =
+    last !== undefined && housingTenure.every((row) => (row.tenant ?? 0) <= (last.tenant ?? 0))
 
   return (
     <ChartContainer
@@ -71,7 +76,9 @@ export function TenantsChart() {
       }`}
     >
       <PlotChart
-        aria-description={housingTenure.map((row) => `${row.year}: ${formatPct(row.tenant ?? 0)}`).join('; ')}
+        aria-description={housingTenure
+          .map((row) => `${row.year}: ${formatPct(row.tenant ?? 0)}`)
+          .join('; ')}
         aria-label={`Percentagem da população em casa arrendada, ${first?.year}–${last?.year}`}
         minHeight={220}
         options={options}
@@ -79,4 +86,3 @@ export function TenantsChart() {
     </ChartContainer>
   )
 }
-

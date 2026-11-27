@@ -43,8 +43,15 @@ export function renderPostShareImage(post: SharePost, chart: ShareChartSpec) {
     title: post.title,
     summary: post.summary,
     kicker: post.category,
-    meta: [post.date, `Dados ${post.dataPeriod}`, ...(post.source ? [`Fonte: ${post.source}`] : [])],
-    chart: { caption: chart.caption, layout: layoutShareChart(chart, shareChartSize, chart.kind === 'lines' ? shareLabelWidth : 0) },
+    meta: [
+      post.date,
+      `Dados ${post.dataPeriod}`,
+      ...(post.source ? [`Fonte: ${post.source}`] : []),
+    ],
+    chart: {
+      caption: chart.caption,
+      layout: layoutShareChart(chart, shareChartSize, chart.kind === 'lines' ? shareLabelWidth : 0),
+    },
   })
 }
 
