@@ -10,15 +10,29 @@ import type { ChartSize } from './types'
 
 /** Componentes da despesa com a casa. Cores validadas para daltonismo; cada segmento tem etiqueta com o valor. */
 export const housingParts = {
-  imputedRent: { label: 'Renda imputada a quem vive em casa própria', short: 'Renda imputada', color: chartColors.comparison },
+  imputedRent: {
+    label: 'Renda imputada a quem vive em casa própria',
+    short: 'Renda imputada',
+    color: chartColors.comparison,
+  },
   actualRent: { label: 'Rendas pagas pelos inquilinos', short: 'Rendas', color: chartBlue },
   energy: { label: 'Eletricidade, gás e combustíveis', short: 'Energia', color: chartGold },
-  other: { label: 'Água, esgotos, lixo, condomínio e manutenção', short: 'Água e outros', color: '#9aa3ab' },
+  other: {
+    label: 'Água, esgotos, lixo, condomínio e manutenção',
+    short: 'Água e outros',
+    color: '#9aa3ab',
+  },
 } as const
 
 export type HousingPart = keyof typeof housingParts
 
-export type HousingSegment = { source: string; part: HousingPart; value: number; start: number; end: number }
+export type HousingSegment = {
+  source: string
+  part: HousingPart
+  value: number
+  start: number
+  end: number
+}
 
 type HouseholdRow = {
   year: number
@@ -81,7 +95,11 @@ export function createHousingComparisonPlotOptions(
   const sources = [...new Set(segments.map((segment) => segment.source))]
   const totals = sources.map((source) => {
     const parts = segments.filter((segment) => segment.source === source)
-    return { source, end: parts.at(-1)?.end ?? 0, total: publishedTotals[source] ?? parts.reduce((sum, segment) => sum + segment.value, 0) }
+    return {
+      source,
+      end: parts.at(-1)?.end ?? 0,
+      total: publishedTotals[source] ?? parts.reduce((sum, segment) => sum + segment.value, 0),
+    }
   })
   const xMax = Math.ceil(((max(totals, (row) => row.end) ?? 1) + 4) / 5) * 5
   // Só se escreve o valor dentro do segmento quando cabe.
@@ -94,7 +112,13 @@ export function createHousingComparisonPlotOptions(
     marginLeft: narrow ? 8 : 170,
     marginRight: 16,
     marginTop: narrow ? 36 : 20,
-    x: { domain: [0, xMax], label: '% da despesa de consumo', ticks: narrow ? 4 : 7, grid: true, tickFormat: (value: number) => `${value}%` },
+    x: {
+      domain: [0, xMax],
+      label: '% da despesa de consumo',
+      ticks: narrow ? 4 : 7,
+      grid: true,
+      tickFormat: (value: number) => `${value}%`,
+    },
     y: { domain: sources, label: null, tickSize: 0, padding: 0.35, axis: narrow ? null : 'left' },
     marks: [
       Plot.rectX(segments, {
@@ -108,7 +132,8 @@ export function createHousingComparisonPlotOptions(
         x: (segment: HousingSegment) => (segment.start + segment.end) / 2,
         y: 'source',
         text: (segment: HousingSegment) => formatPct(segment.value),
-        fill: (segment: HousingSegment) => (segment.part === 'energy' || segment.part === 'other' ? chartColors.text : '#ffffff'),
+        fill: (segment: HousingSegment) =>
+          segment.part === 'energy' || segment.part === 'other' ? chartColors.text : '#ffffff',
         fontWeight: 800,
         fontSize: 12,
       }),
@@ -141,7 +166,8 @@ export function createHousingComparisonPlotOptions(
         Plot.pointer({
           x: (segment: HousingSegment) => (segment.start + segment.end) / 2,
           y: 'source',
-          title: (segment: HousingSegment) => `${segment.source}\n${housingParts[segment.part].label}: ${formatPct(segment.value)}`,
+          title: (segment: HousingSegment) =>
+            `${segment.source}\n${housingParts[segment.part].label}: ${formatPct(segment.value)}`,
         }),
       ),
     ],
@@ -150,23 +176,55 @@ export function createHousingComparisonPlotOptions(
 
 export type TenureRow = { year: number; tenant: number | null }
 
-export function createTenantsPlotOptions(rows: readonly TenureRow[], { width }: ChartSize): Plot.PlotOptions {
+export function createTenantsPlotOptions(
+  rows: readonly TenureRow[],
+  { width }: ChartSize,
+): Plot.PlotOptions {
   const narrow = width < 560
   const data = rows.filter((row): row is { year: number; tenant: number } => row.tenant !== null)
-  const ends = [data[0], data.at(-1)].filter((row): row is { year: number; tenant: number } => Boolean(row))
+  const ends = [data[0], data.at(-1)].filter((row): row is { year: number; tenant: number } =>
+    Boolean(row),
+  )
 
   return {
     width,
     height: narrow ? 220 : 240,
     ...chartMargins(width),
     marginRight: 16,
-    x: { label: null, type: 'band', tickFormat: (year: number) => (year % (narrow ? 5 : 3) === 1 || year === data.at(-1)?.year ? String(year) : '') },
+    x: {
+      label: null,
+      type: 'band',
+      tickFormat: (year: number) =>
+        year % (narrow ? 5 : 3) === 1 || year === data.at(-1)?.year ? String(year) : '',
+    },
     y: { domain: [0, 40], label: '% da população', ticks: 4, grid: true },
     marks: [
-      Plot.barY(data, { x: 'year', y: 'tenant', fill: chartBlue, insetLeft: 2, insetRight: 2, rx: 2 }),
-      Plot.text(ends, { x: 'year', y: 'tenant', text: (row: { tenant: number }) => formatPct(row.tenant), dy: -8, fill: chartColors.text, fontWeight: 800 }),
+      Plot.barY(data, {
+        x: 'year',
+        y: 'tenant',
+        fill: chartBlue,
+        insetLeft: 2,
+        insetRight: 2,
+        rx: 2,
+      }),
+      Plot.text(ends, {
+        x: 'year',
+        y: 'tenant',
+        text: (row: { tenant: number }) => formatPct(row.tenant),
+        dy: -8,
+        fill: chartColors.text,
+        fontWeight: 800,
+      }),
       Plot.ruleY([0], { stroke: chartColors.text, strokeOpacity: 0.5 }),
-      Plot.tip(data, Plot.pointerX({ x: 'year', y: 'tenant', title: (row: { year: number; tenant: number }) => `${row.year}\nInquilinos: ${formatPct(row.tenant)}` })),
+      Plot.tip(
+        data,
+        Plot.pointerX({
+          x: 'year',
+          y: 'tenant',
+          title: (row: { year: number; tenant: number }) =>
+            `${row.year}\nInquilinos: ${formatPct(row.tenant)}`,
+        }),
+      ),
     ],
   }
 }

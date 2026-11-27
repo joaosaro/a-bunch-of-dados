@@ -14,7 +14,9 @@ export function ReadingProgress() {
     const bar = barRef.current
     const article = bar?.closest('article')
 
-    if (!bar || !article) return
+    if (!bar || !article) {
+      return
+    }
 
     let frame = 0
 

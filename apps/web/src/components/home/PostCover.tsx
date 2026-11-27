@@ -14,7 +14,11 @@ export function DuotoneFilters() {
         {categories.map((category) => {
           const table = duotoneTable(category.ink, category.tint)
           return (
-            <filter colorInterpolationFilters="sRGB" id={`duotone-${category.slug}`} key={category.slug}>
+            <filter
+              colorInterpolationFilters="sRGB"
+              id={`duotone-${category.slug}`}
+              key={category.slug}
+            >
               <feColorMatrix type="saturate" values="0" />
               <feComponentTransfer>
                 <feFuncR tableValues={table.r} type="table" />
@@ -34,9 +38,27 @@ export function DuotoneFilters() {
  * as fotos (as que têm crédito) levam o duotone da categoria. Decorativa: o título está sempre ao lado.
  * O contentor tem de ser `position: relative` e ter o tamanho que se quer.
  */
-export function PostCover({ post, priority = false, sizes = '(max-width: 719px) 70vw, 340px' }: { post: Post; priority?: boolean; sizes?: string }) {
+export function PostCover({
+  post,
+  priority = false,
+  sizes = '(max-width: 719px) 70vw, 340px',
+}: {
+  post: Post
+  priority?: boolean
+  sizes?: string
+}) {
   const category = categoryByName(post.category)
   const isPhoto = Boolean(post.image.credit)
 
-  return <Image alt="" className={styles.image} fill priority={priority} sizes={sizes} src={post.image.src} style={isPhoto ? { filter: `url(#duotone-${category.slug})` } : undefined} />
+  return (
+    <Image
+      alt=""
+      className={styles.image}
+      fill
+      priority={priority}
+      sizes={sizes}
+      src={post.image.src}
+      style={isPhoto ? { filter: `url(#duotone-${category.slug})` } : undefined}
+    />
+  )
 }

@@ -14,7 +14,8 @@ const pct = (value: number) => `${formatNumber(Math.abs(value), { maximumFractio
 
 export function RealRentChart() {
   const options = useCallback(
-    ({ width }: { width: number }) => createRealRentPlotOptions(realRent, lawMarks, { width }, realRentBase),
+    ({ width }: { width: number }) =>
+      createRealRentPlotOptions(realRent, lawMarks, { width }, realRentBase),
     [],
   )
   const { first, trough, last } = rentFigures
@@ -27,7 +28,9 @@ export function RealRentChart() {
       title={`Entre ${realRentFrom} e ${trough.year}, as rendas perderam ${fall} do valor real. Em ${last.year} ainda estavam abaixo do nível de ${realRentFrom}`}
     >
       <PlotChart
-        aria-description={realRent.map((row) => `${row.year}: ${formatInteger(row.realRent)}`).join('; ')}
+        aria-description={realRent
+          .map((row) => `${row.year}: ${formatInteger(row.realRent)}`)
+          .join('; ')}
         aria-label={`Renda real em Portugal, de ${realRent[0]!.year} a ${last.year}, com as principais leis das rendas`}
         minHeight={340}
         options={options}

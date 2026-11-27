@@ -63,28 +63,32 @@ function chartLabels(layout: ShareChartLayout) {
   }
 
   return layout.series.map((series) => (
-        <div
-          key={series.label}
-          style={{
-            position: 'absolute',
-            left: layout.width - shareLabelWidth + 16,
-            top: series.labelY - 14,
-            display: 'flex',
-            alignItems: 'baseline',
-            gap: 8,
-            fontSize: 19,
-            lineHeight: 1.4,
-          }}
-        >
-          <span style={{ color: series.color, fontWeight: 700 }}>{series.label}</span>
-          <span style={{ color: shareColors.muted }}>{series.value}</span>
-        </div>
+    <div
+      key={series.label}
+      style={{
+        position: 'absolute',
+        left: layout.width - shareLabelWidth + 16,
+        top: series.labelY - 14,
+        display: 'flex',
+        alignItems: 'baseline',
+        gap: 8,
+        fontSize: 19,
+        lineHeight: 1.4,
+      }}
+    >
+      <span style={{ color: series.color, fontWeight: 700 }}>{series.label}</span>
+      <span style={{ color: shareColors.muted }}>{series.value}</span>
+    </div>
   ))
 }
 
 function ChartMarks({ layout }: { layout: ShareChartLayout }) {
   return (
-    <svg width={layout.width} height={layout.height} viewBox={`0 0 ${layout.width} ${layout.height}`}>
+    <svg
+      width={layout.width}
+      height={layout.height}
+      viewBox={`0 0 ${layout.width} ${layout.height}`}
+    >
       {layout.kind === 'bars'
         ? layout.bars.map((bar, index) => (
             <rect
@@ -100,11 +104,32 @@ function ChartMarks({ layout }: { layout: ShareChartLayout }) {
           ))
         : layout.series.map((series) => (
             <g key={series.label}>
-              <path d={series.path} fill="none" stroke={series.color} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx={series.endX} cy={series.endY} r={7} fill={series.color} stroke={shareColors.panel} strokeWidth={3} />
+              <path
+                d={series.path}
+                fill="none"
+                stroke={series.color}
+                strokeWidth={5}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle
+                cx={series.endX}
+                cy={series.endY}
+                r={7}
+                fill={series.color}
+                stroke={shareColors.panel}
+                strokeWidth={3}
+              />
             </g>
           ))}
-      <line x1={0} x2={layout.width} y1={layout.baseline - 1} y2={layout.baseline - 1} stroke={shareColors.line} strokeWidth={2} />
+      <line
+        x1={0}
+        x2={layout.width}
+        y1={layout.baseline - 1}
+        y2={layout.baseline - 1}
+        stroke={shareColors.line}
+        strokeWidth={2}
+      />
     </svg>
   )
 }
@@ -123,12 +148,38 @@ function ChartPanel({ caption, layout }: { caption: string; layout: ShareChartLa
         borderRadius: 24,
       }}
     >
-      <div style={{ display: 'flex', fontSize: 20, fontWeight: 700, lineHeight: 1.3, color: shareColors.muted, marginBottom: 14 }}>{caption}</div>
-      <div style={{ display: 'flex', position: 'relative', width: layout.width, height: layout.height }}>
+      <div
+        style={{
+          display: 'flex',
+          fontSize: 20,
+          fontWeight: 700,
+          lineHeight: 1.3,
+          color: shareColors.muted,
+          marginBottom: 14,
+        }}
+      >
+        {caption}
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          position: 'relative',
+          width: layout.width,
+          height: layout.height,
+        }}
+      >
         <ChartMarks layout={layout} />
         {chartLabels(layout)}
       </div>
-      <div style={{ display: 'flex', position: 'relative', width: layout.width, height: 26, marginTop: 8 }}>
+      <div
+        style={{
+          display: 'flex',
+          position: 'relative',
+          width: layout.width,
+          height: 26,
+          marginTop: 8,
+        }}
+      >
         {layout.ticks.map((tick, index) => (
           <div
             key={tick.label}
@@ -149,9 +200,15 @@ function ChartPanel({ caption, layout }: { caption: string; layout: ShareChartLa
 }
 
 function titleSize(title: string, hasChart: boolean) {
-  if (!hasChart) return 84
-  if (title.length > 72) return 48
-  if (title.length > 52) return 54
+  if (!hasChart) {
+    return 84
+  }
+  if (title.length > 72) {
+    return 48
+  }
+  if (title.length > 52) {
+    return 54
+  }
   return 60
 }
 
@@ -177,7 +234,9 @@ export function ShareCard({ title, summary, kicker, meta = [], chart }: ShareCar
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 18, minHeight: 52 }}>
         {isSiteCard ? null : <BrandMark size={52} />}
-        {isSiteCard ? null : <div style={{ display: 'flex', fontSize: 26, fontWeight: 700 }}>A Bunch of Dados</div>}
+        {isSiteCard ? null : (
+          <div style={{ display: 'flex', fontSize: 26, fontWeight: 700 }}>A Bunch of Dados</div>
+        )}
         {kicker ? (
           <div
             style={{
@@ -213,7 +272,15 @@ export function ShareCard({ title, summary, kicker, meta = [], chart }: ShareCar
             {title}
           </div>
           {summary ? (
-            <div style={{ display: 'block', fontSize: 25, lineHeight: 1.4, color: shareColors.muted, lineClamp: hasChart ? 3 : 2 }}>
+            <div
+              style={{
+                display: 'block',
+                fontSize: 25,
+                lineHeight: 1.4,
+                color: shareColors.muted,
+                lineClamp: hasChart ? 3 : 2,
+              }}
+            >
               {summary}
             </div>
           ) : null}
@@ -222,7 +289,9 @@ export function ShareCard({ title, summary, kicker, meta = [], chart }: ShareCar
         {isSiteCard ? <BrandMark size={220} /> : null}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', fontSize: 21, color: shareColors.muted }}>
+      <div
+        style={{ display: 'flex', alignItems: 'center', fontSize: 21, color: shareColors.muted }}
+      >
         <div style={{ display: 'flex', gap: 14 }}>
           {meta.map((item, index) => (
             <div key={item} style={{ display: 'flex', gap: 14 }}>

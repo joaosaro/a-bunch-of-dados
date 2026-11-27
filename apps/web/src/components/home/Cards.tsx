@@ -4,6 +4,7 @@ import type { Post } from '@/lib/article/post'
 import { categoriesOf, isoDate, type Playlist } from '@/lib/catalog/catalog'
 import { categoryByName, type Category } from '@/lib/catalog/categories'
 import { shortDate } from '@/lib/catalog/dates'
+import { pluralWord } from '@/lib/format'
 
 import { CategoryTag, categoryVars, DieFace } from './Die'
 import { PostCover } from './PostCover'
@@ -35,7 +36,17 @@ export function PostMeta({ post, seriesTitle }: { post: Post; seriesTitle?: stri
 }
 
 /** Cartão de artigo: capa, categoria, título e data. O título é a única ligação; o cartão inteiro clica através dele. */
-export function PostCard({ post, isNew, seriesTitle, headingLevel = 3 }: { post: Post; isNew?: boolean; seriesTitle?: string; headingLevel?: 2 | 3 }) {
+export function PostCard({
+  post,
+  isNew,
+  seriesTitle,
+  headingLevel = 3,
+}: {
+  post: Post
+  isNew?: boolean
+  seriesTitle?: string
+  headingLevel?: 2 | 3
+}) {
   const Heading = `h${headingLevel}` as const
   return (
     <article className={styles.card}>
@@ -64,11 +75,15 @@ export function PlaylistCard({ playlist, posts }: { playlist: Playlist; posts: r
         {shown.map((post, index) => (
           <div className={styles.tile} key={post.slug}>
             <PostCover post={post} />
-            {isSeries ? <span className={styles.part}>{post.series?.part ?? index + 1}</span> : null}
+            {isSeries ? (
+              <span className={styles.part}>{post.series?.part ?? index + 1}</span>
+            ) : null}
           </div>
         ))}
       </div>
-      <span className={isSeries ? styles.kindSeries : styles.kind}>{isSeries ? 'Série' : 'Coleção'}</span>
+      <span className={isSeries ? styles.kindSeries : styles.kind}>
+        {isSeries ? 'Série' : 'Coleção'}
+      </span>
       <h3 className={styles.playlistTitle}>
         <Link href={`/colecoes/${playlist.slug}`}>{playlist.title}</Link>
       </h3>
@@ -81,17 +96,32 @@ export function PlaylistCard({ playlist, posts }: { playlist: Playlist; posts: r
             </span>
           ))}
         </span>
-        {count} {isSeries ? (count === 1 ? 'parte' : 'partes') : count === 1 ? 'artigo' : 'artigos'}
+        {count}{' '}
+        {isSeries ? pluralWord(count, 'parte', 'partes') : pluralWord(count, 'artigo', 'artigos')}
       </p>
     </article>
   )
 }
 
 /** Painel de categoria: cabeçalho na tinta da categoria e os artigos mais recentes; «Ver as N» abre a categoria. */
-export function CategoryPanel({ category, count, posts, seriesTitleOf }: { category: Category; count: number; posts: readonly Post[]; seriesTitleOf: (post: Post) => string | undefined }) {
+export function CategoryPanel({
+  category,
+  count,
+  posts,
+  seriesTitleOf,
+}: {
+  category: Category
+  count: number
+  posts: readonly Post[]
+  seriesTitleOf: (post: Post) => string | undefined
+}) {
   const href = `/categorias/${category.slug}`
   return (
-    <section aria-labelledby={`cat-${category.slug}`} className={styles.panel} style={categoryVars(category)}>
+    <section
+      aria-labelledby={`cat-${category.slug}`}
+      className={styles.panel}
+      style={categoryVars(category)}
+    >
       <Link className={styles.panelHead} href={href}>
         <span className={styles.panelDie}>
           <DieFace face={category.face} filled size={44} />
@@ -116,7 +146,8 @@ export function CategoryPanel({ category, count, posts, seriesTitleOf }: { categ
         ))}
       </ul>
       <Link className={styles.panelMore} href={href}>
-        {count > posts.length ? `Ver as ${count}` : `Ver ${category.name}`} <span aria-hidden="true">→</span>
+        {count > posts.length ? `Ver as ${count}` : `Ver ${category.name}`}{' '}
+        <span aria-hidden="true">→</span>
       </Link>
     </section>
   )
@@ -124,7 +155,9 @@ export function CategoryPanel({ category, count, posts, seriesTitleOf }: { categ
 
 /** Categorias ainda sem artigos: ficam visíveis, mas sem ligação. */
 export function SoonCategories({ names }: { names: readonly string[] }) {
-  if (names.length === 0) return null
+  if (names.length === 0) {
+    return null
+  }
   return (
     <ul className={styles.soon}>
       {names.map((name) => {

@@ -18,7 +18,17 @@ type CourtMeasuresChartProps = {
 
 /** Caixa do V3: as duas medidas oficiais da duração em tribunal, em «haltere». */
 export function CourtMeasuresChart({ pairs, labels, ariaLabel }: CourtMeasuresChartProps) {
-  const options = useCallback(({ width }: { width: number }) => createCourtMeasuresPlotOptions(pairs, labels, { width }), [pairs, labels])
+  const options = useCallback(
+    ({ width }: { width: number }) => createCourtMeasuresPlotOptions(pairs, labels, { width }),
+    [pairs, labels],
+  )
 
-  return <PlotChart aria-description={describeCourtMeasures(pairs, labels)} aria-label={ariaLabel} minHeight={240} options={options} />
+  return (
+    <PlotChart
+      aria-description={describeCourtMeasures(pairs, labels)}
+      aria-label={ariaLabel}
+      minHeight={240}
+      options={options}
+    />
+  )
 }

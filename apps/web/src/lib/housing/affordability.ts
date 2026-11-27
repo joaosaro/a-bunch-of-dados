@@ -21,7 +21,6 @@ export type AffordabilityResult = {
   yearsOfSalary: number | null
 }
 
-
 /**
  * Estima o preço de uma casa a partir do valor mediano de venda por m². É uma ordem de
  * grandeza, não uma avaliação: ignora localização dentro do concelho, estado e tipologia.
@@ -33,7 +32,9 @@ export function estimateAffordability(
   const current = findMedianSale(data, place, quarter)
   const base = findMedianSale(data, place, baseQuarter)
 
-  if (!current || !base || area <= 0) return null
+  if (!current || !base || area <= 0) {
+    return null
+  }
 
   const price = current.nominal * area
   const annualSalary = monthlyGrossSalary * paymentsPerYear

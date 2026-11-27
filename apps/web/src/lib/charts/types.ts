@@ -5,4 +5,3 @@ export type ChartSize = {
 }
 
 export type ResponsivePlotOptions = (size: ChartSize) => PlotOptions
-

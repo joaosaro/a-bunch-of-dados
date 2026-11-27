@@ -69,7 +69,8 @@ export function AffordabilityCalculator() {
             <span>Preço estimado hoje</span>
             <strong>{formatCurrency(result.price)}</strong>
             <small>
-              {formatCurrency(result.pricePerSquareMetre)}/m² × {area} m², {formatQuarter(salesToQuarter)}
+              {formatCurrency(result.pricePerSquareMetre)}/m² × {area} m²,{' '}
+              {formatQuarter(salesToQuarter)}
             </small>
           </div>
           <div>
@@ -82,7 +83,9 @@ export function AffordabilityCalculator() {
           <div>
             <span>Anos de salário bruto</span>
             <strong>
-              {result.yearsOfSalary === null ? '—' : formatNumber(result.yearsOfSalary, { maximumFractionDigits: 1 })}
+              {result.yearsOfSalary === null
+                ? '—'
+                : formatNumber(result.yearsOfSalary, { maximumFractionDigits: 1 })}
             </strong>
             <small>Com 14 salários por ano, sem gastar um cêntimo em mais nada.</small>
           </div>
@@ -90,8 +93,9 @@ export function AffordabilityCalculator() {
       ) : null}
       <p className={styles.calculatorNote}>
         É uma ordem de grandeza, não uma avaliação: usa o preço mediano do concelho inteiro e ignora
-        bairro, estado da casa, impostos, comissões e juros do crédito. Fonte: INE, valor mediano das
-        vendas de alojamentos familiares nos últimos 12 meses (€/m²). Consulta: 20 de outubro de 2026.
+        bairro, estado da casa, impostos, comissões e juros do crédito. Fonte: INE, valor mediano
+        das vendas de alojamentos familiares nos últimos 12 meses (€/m²). Consulta: 20 de outubro de
+        2026.
       </p>
     </section>
   )

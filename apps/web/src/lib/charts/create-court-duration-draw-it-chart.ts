@@ -3,7 +3,13 @@ import { axisBottom, axisLeft, line, pointer, scaleLinear, select } from 'd3'
 import { formatDecimal } from '../format'
 import { fillGuesses, type DrawPoint } from './create-you-draw-it-chart'
 
-export type DrawAnnotation = { from: number; to: number; label: string; short: string; beforeReveal: boolean }
+export type DrawAnnotation = {
+  from: number
+  to: number
+  label: string
+  short: string
+  beforeReveal: boolean
+}
 
 export type CourtDrawItOptions = {
   /** Série verdadeira, ano a ano. */
@@ -43,7 +49,13 @@ export function yearsAfter(data: readonly DrawPoint[], knownUntil: number) {
 }
 
 /** Muda o palpite de um ano com o teclado, sem sair do eixo. */
-export function nudgeGuess(guesses: ReadonlyMap<number, number>, year: number, start: number, step: number, yMax: number) {
+export function nudgeGuess(
+  guesses: ReadonlyMap<number, number>,
+  year: number,
+  start: number,
+  step: number,
+  yMax: number,
+) {
   const next = new Map(guesses)
   next.set(year, Math.min(yMax, Math.max(0, (guesses.get(year) ?? start) + step)))
   return next
@@ -55,14 +67,22 @@ export function nudgeGuess(guesses: ReadonlyMap<number, number>, year: number, s
  * aparece com o ano de outra fonte (quadrado vazio e traço pontilhado) e as anotações de recolha de dados.
  * Não depende de React.
  */
-export function createCourtDurationDrawIt(container: HTMLElement, options: CourtDrawItOptions): CourtDrawItHandle {
-  const { data, knownUntil, width, height, yMax, yLabel, onGuess, onKeyboard, onRequestReveal } = options
+export function createCourtDurationDrawIt(
+  container: HTMLElement,
+  options: CourtDrawItOptions,
+): CourtDrawItHandle {
+  const { data, knownUntil, width, height, yMax, yLabel, onGuess, onKeyboard, onRequestReveal } =
+    options
   const narrow = width < 560
   const margin = { top: 34, right: narrow ? 14 : 24, bottom: 34, left: narrow ? 34 : 44 }
   const first = data[0]?.year ?? knownUntil
   const last = data.at(-1)?.year ?? knownUntil
-  const x = scaleLinear().domain([first, last]).range([margin.left, width - margin.right])
-  const y = scaleLinear().domain([0, yMax]).range([height - margin.bottom, margin.top])
+  const x = scaleLinear()
+    .domain([first, last])
+    .range([margin.left, width - margin.right])
+  const y = scaleLinear()
+    .domain([0, yMax])
+    .range([height - margin.bottom, margin.top])
   const toDraw = yearsAfter(data, knownUntil)
   const known = data.filter((point) => point.year <= knownUntil)
   const anchor = known.at(-1)
@@ -85,15 +105,28 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
   svg
     .append('g')
     .attr('transform', `translate(${margin.left},0)`)
-    .call(axisLeft(y).ticks(4).tickSize(-(width - margin.left - margin.right)))
+    .call(
+      axisLeft(y)
+        .ticks(4)
+        .tickSize(-(width - margin.left - margin.right)),
+    )
     .call((g) => g.select('.domain').remove())
     .call((g) => g.selectAll('.tick line').attr('stroke', palette.grid))
     .call((g) => g.selectAll('.tick text').attr('fill', palette.muted))
-  svg.append('text').attr('x', margin.left).attr('y', 12).attr('fill', palette.muted).text(`↑ ${yLabel}`)
+  svg
+    .append('text')
+    .attr('x', margin.left)
+    .attr('y', 12)
+    .attr('fill', palette.muted)
+    .text(`↑ ${yLabel}`)
   svg
     .append('g')
     .attr('transform', `translate(0,${height - margin.bottom})`)
-    .call(axisBottom(x).ticks(narrow ? 4 : 8).tickFormat((value) => String(value)))
+    .call(
+      axisBottom(x)
+        .ticks(narrow ? 4 : 8)
+        .tickFormat((value) => String(value)),
+    )
     .call((g) => g.selectAll('.tick text').attr('fill', palette.muted))
     .call((g) => g.select('.domain').attr('stroke', palette.muted))
 
@@ -153,10 +186,24 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
     .x((point) => x(point.year))
     .y((point) => y(point.value))
 
-  svg.append('path').datum(known).attr('d', path).attr('fill', 'none').attr('stroke', palette.known).attr('stroke-width', 3)
-  const peak = known.reduce((best, point) => (point.value > best.value ? point : best), known[0] ?? { year: first, value: 0 })
+  svg
+    .append('path')
+    .datum(known)
+    .attr('d', path)
+    .attr('fill', 'none')
+    .attr('stroke', palette.known)
+    .attr('stroke-width', 3)
+  const peak = known.reduce(
+    (best, point) => (point.value > best.value ? point : best),
+    known[0] ?? { year: first, value: 0 },
+  )
   if (anchor) {
-    svg.append('circle').attr('cx', x(anchor.year)).attr('cy', y(anchor.value)).attr('r', 4.5).attr('fill', palette.known)
+    svg
+      .append('circle')
+      .attr('cx', x(anchor.year))
+      .attr('cy', y(anchor.value))
+      .attr('r', 4.5)
+      .attr('fill', palette.known)
     svg
       .append('text')
       .attr('x', x(anchor.year) - 6)
@@ -176,16 +223,34 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
     .text(`${peak.year}: ${formatDecimal(peak.value, 0)}`)
 
   const marks = svg.append('g')
-  const truthPath = svg.append('path').attr('fill', 'none').attr('stroke', palette.known).attr('stroke-width', 3)
-  const otherPath = svg.append('path').attr('fill', 'none').attr('stroke', palette.known).attr('stroke-width', 3).attr('stroke-dasharray', '2,3')
-  const guessPath = svg.append('path').attr('fill', 'none').attr('stroke', palette.guess).attr('stroke-width', 2.5).attr('stroke-dasharray', '6,4')
-  const focusRing = svg.append('circle').attr('r', 7).attr('fill', 'none').attr('stroke', palette.guess).attr('stroke-width', 2).attr('opacity', 0)
+  const truthPath = svg
+    .append('path')
+    .attr('fill', 'none')
+    .attr('stroke', palette.known)
+    .attr('stroke-width', 3)
+  const otherPath = svg
+    .append('path')
+    .attr('fill', 'none')
+    .attr('stroke', palette.known)
+    .attr('stroke-width', 3)
+    .attr('stroke-dasharray', '2,3')
+  const guessPath = svg
+    .append('path')
+    .attr('fill', 'none')
+    .attr('stroke', palette.guess)
+    .attr('stroke-width', 2.5)
+    .attr('stroke-dasharray', '6,4')
+  const focusRing = svg
+    .append('circle')
+    .attr('r', 7)
+    .attr('fill', 'none')
+    .attr('stroke', palette.guess)
+    .attr('stroke-width', 2)
+    .attr('opacity', 0)
   const labels = svg.append('g')
 
   const guessPoints = () =>
-    [...guesses]
-      .map(([year, value]) => ({ year, value }))
-      .sort((a, b) => a.year - b.year)
+    [...guesses].map(([year, value]) => ({ year, value })).sort((a, b) => a.year - b.year)
 
   const renderGuess = () => {
     const points = guessPoints()
@@ -200,7 +265,9 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
   const renderMarks = () => {
     marks.selectAll('*').remove()
     labels.selectAll('*').remove()
-    if (!revealed) return
+    if (!revealed) {
+      return
+    }
     const other = options.otherSource
     const lastPoint = data.at(-1)
     if (lastPoint) {
@@ -220,7 +287,9 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
         .attr('text-anchor', 'end')
         .attr('fill', palette.text)
         .attr('font-weight', 700)
-        .text(`${lastPoint.year}: ${formatDecimal(lastPoint.value, 0)}${other ? ` (${other.label})` : ''}`)
+        .text(
+          `${lastPoint.year}: ${formatDecimal(lastPoint.value, 0)}${other ? ` (${other.label})` : ''}`,
+        )
     }
   }
 
@@ -230,10 +299,14 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
     truthPath.datum(main).attr('d', path)
     const otherPoint = data.find((point) => point.year === otherYear)
     const beforeOther = main.at(-1)
-    otherPath.datum(otherPoint && beforeOther ? [beforeOther, otherPoint] : []).attr('d', otherPoint && beforeOther ? path : null)
+    otherPath
+      .datum(otherPoint && beforeOther ? [beforeOther, otherPoint] : [])
+      .attr('d', otherPoint && beforeOther ? path : null)
     const node = truthPath.node()
     const length = node?.getTotalLength?.() ?? 0
-    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (animate && length > 0 && !reduced) {
       truthPath
         .attr('stroke-dasharray', `${length} ${length}`)
@@ -264,10 +337,16 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
     .style('cursor', 'crosshair')
     .style('touch-action', 'none')
 
-  const notify = () => onGuess?.(guesses, toDraw.every((year) => guesses.has(year)))
+  const notify = () =>
+    onGuess?.(
+      guesses,
+      toDraw.every((year) => guesses.has(year)),
+    )
 
   const handle = (event: PointerEvent) => {
-    if (revealed) return
+    if (revealed) {
+      return
+    }
     const [px, py] = pointer(event, svg.node())
     const year = Math.round(Math.max(knownUntil + 1, Math.min(last, x.invert(px))))
     const value = Math.min(yMax, Math.max(0, y.invert(py)))
@@ -284,7 +363,9 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
       handle(event)
     })
     .on('pointermove', (event: PointerEvent) => {
-      if (event.buttons > 0 || event.pointerType === 'touch') handle(event)
+      if (event.buttons > 0 || event.pointerType === 'touch') {
+        handle(event)
+      }
     })
     .on('pointerup pointercancel', () => {
       previous = null
@@ -292,12 +373,19 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
 
   // Teclado: setas para os lados mudam o ano; para cima e para baixo, o valor (meio mês; com Shift, dois meses).
   svg.on('keydown', (event: KeyboardEvent) => {
-    if (revealed) return
+    if (revealed) {
+      return
+    }
     const index = toDraw.indexOf(focusYear)
     const start = guesses.get(toDraw[index - 1] ?? -1) ?? anchor?.value ?? 0
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      const next = toDraw[Math.min(toDraw.length - 1, Math.max(0, index + (event.key === 'ArrowRight' ? 1 : -1)))]
-      if (next !== undefined) focusYear = next
+      const next =
+        toDraw[
+          Math.min(toDraw.length - 1, Math.max(0, index + (event.key === 'ArrowRight' ? 1 : -1)))
+        ]
+      if (next !== undefined) {
+        focusYear = next
+      }
     } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
       const step = (event.shiftKey ? 2 : 0.5) * (event.key === 'ArrowUp' ? 1 : -1)
       guesses = nudgeGuess(guesses, focusYear, start, step, yMax)
@@ -307,21 +395,29 @@ export function createCourtDurationDrawIt(container: HTMLElement, options: Court
       event.preventDefault()
       onRequestReveal?.()
       return
-    } else return
+    } else {
+      return
+    }
     event.preventDefault()
     showFocus()
     const value = guesses.get(focusYear)
-    onKeyboard?.(`${focusYear}: ${value === undefined ? 'ainda sem palpite' : `${formatDecimal(value)} meses`}`)
+    onKeyboard?.(
+      `${focusYear}: ${value === undefined ? 'ainda sem palpite' : `${formatDecimal(value)} meses`}`,
+    )
   })
   svg.on('focus', showFocus).on('blur', () => focusRing.attr('opacity', 0))
 
   renderGuess()
   renderMarks()
-  if (revealed) renderTruth(false)
+  if (revealed) {
+    renderTruth(false)
+  }
 
   return {
     reveal() {
-      if (revealed) return
+      if (revealed) {
+        return
+      }
       revealed = true
       overlay.style('cursor', 'default')
       focusRing.attr('opacity', 0)

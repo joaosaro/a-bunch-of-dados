@@ -6,7 +6,12 @@ import { formatCountWord, formatDate, formatList } from '../format'
 
 export type ArticleStatus = 'igual' | 'alterado' | 'muito alterado' | 'revogado'
 
-export const articleStatuses: readonly ArticleStatus[] = ['igual', 'alterado', 'muito alterado', 'revogado']
+export const articleStatuses: readonly ArticleStatus[] = [
+  'igual',
+  'alterado',
+  'muito alterado',
+  'revogado',
+]
 
 export const articleStatusLabels: Record<ArticleStatus, string> = {
   igual: 'Igual ou quase (90% ou mais do texto)',
@@ -31,11 +36,16 @@ export type SurvivalSummary = {
 }
 
 export function summarizeSurvival(articles: readonly SurvivalInput[]): SurvivalSummary {
-  const byStatus = Object.fromEntries(articleStatuses.map((status) => [status, 0])) as Record<ArticleStatus, number>
+  const byStatus = Object.fromEntries(articleStatuses.map((status) => [status, 0])) as Record<
+    ArticleStatus,
+    number
+  >
   const changers = new Map<string, number>()
   for (const article of articles) {
     byStatus[article.status] += 1
-    if (article.firstChangedBy) changers.set(article.firstChangedBy, (changers.get(article.firstChangedBy) ?? 0) + 1)
+    if (article.firstChangedBy) {
+      changers.set(article.firstChangedBy, (changers.get(article.firstChangedBy) ?? 0) + 1)
+    }
   }
   const changed = [...changers.values()].reduce((sum, count) => sum + count, 0)
   return {
@@ -57,19 +67,31 @@ export function isEvictionProcedure({ host, article }: ArticleRef): boolean {
   return host === 'NRAU' && /^Artigo 15\.º-[A-Z]+$/.test(article)
 }
 
-export type ChangeHistory = ArticleRef & { firstChangedBy: string | null; lastChangedBy: string | null; changes: number }
+export type ChangeHistory = ArticleRef & {
+  firstChangedBy: string | null
+  lastChangedBy: string | null
+  changes: number
+}
 
 /** Dos artigos que `diploma` mudou primeiro, quantos voltaram a ser mudados depois por outra lei. */
-export function changedAgainAfter(articles: readonly ChangeHistory[], diploma: string): { first: number; again: number } {
+export function changedAgainAfter(
+  articles: readonly ChangeHistory[],
+  diploma: string,
+): { first: number; again: number } {
   const first = articles.filter((article) => article.firstChangedBy === diploma)
-  return { first: first.length, again: first.filter((article) => article.lastChangedBy !== diploma).length }
+  return {
+    first: first.length,
+    again: first.filter((article) => article.lastChangedBy !== diploma).length,
+  }
 }
 
 /** Os artigos mais vezes mudados, do mais para o menos; inclui todos os que empatam com o último. */
 export function mostChanged<T extends ChangeHistory>(articles: readonly T[], limit: number): T[] {
   const sorted = [...articles].sort((a, b) => b.changes - a.changes)
   const cut = sorted[limit - 1]?.changes ?? 0
-  return sorted.filter((article, index) => index < limit || article.changes === cut).filter((article) => article.changes > 0)
+  return sorted
+    .filter((article, index) => index < limit || article.changes === cut)
+    .filter((article) => article.changes > 0)
 }
 
 export type DiplomaCount = { diploma: string; year: number; total: number }
@@ -87,27 +109,48 @@ export function diplomasBetween(rows: readonly DiplomaCount[], from: number, to:
   const inRange = rows.filter((row) => row.year >= from && row.year <= to)
   const years = new Set(inRange.map((row) => row.year))
   const emptyYears: number[] = []
-  for (let year = from; year <= to; year += 1) if (!years.has(year)) emptyYears.push(year)
-  return { total: inRange.length, rectifications: inRange.filter((row) => isRectification(row.diploma)).length, emptyYears }
+  for (let year = from; year <= to; year += 1) {
+    if (!years.has(year)) {
+      emptyYears.push(year)
+    }
+  }
+  return {
+    total: inRange.length,
+    rectifications: inRange.filter((row) => isRectification(row.diploma)).length,
+    emptyYears,
+  }
 }
 
 /** Posição de um diploma pelo número de versões que escreveu (1 = o que escreveu mais). */
 export function rankByVersions(rows: readonly DiplomaCount[], diploma: string): number {
   const own = rows.find((row) => row.diploma === diploma)
-  if (!own) throw new Error(`Diploma em falta: ${diploma}`)
+  if (!own) {
+    throw new Error(`Diploma em falta: ${diploma}`)
+  }
   return rows.filter((row) => row.total > own.total).length + 1
 }
 
 export type IndexYear = { year: number; cpi: number }
 
 /** Anos entre `from` e `to` em que o índice subiu mais de `threshold` % face ao ano anterior. */
-export function yearsWithGrowthAbove(series: readonly IndexYear[], threshold: number, from: number, to: number): number[] {
+export function yearsWithGrowthAbove(
+  series: readonly IndexYear[],
+  threshold: number,
+  from: number,
+  to: number,
+): number[] {
   const byYear = new Map(series.map((point) => [point.year, point.cpi]))
   const years: number[] = []
   for (let year = from; year <= to; year += 1) {
     const current = byYear.get(year)
     const previous = byYear.get(year - 1)
-    if (current !== undefined && previous !== undefined && (current / previous - 1) * 100 > threshold) years.push(year)
+    if (
+      current !== undefined &&
+      previous !== undefined &&
+      (current / previous - 1) * 100 > threshold
+    ) {
+      years.push(year)
+    }
   }
   return years
 }
@@ -118,7 +161,10 @@ export type UnitCell<T> = T & { column: number; row: number; group: number }
  * Dispõe itens num gráfico de unidades: um bloco por grupo, lado a lado, cada bloco com `columns` colunas, preenchido
  * de baixo para cima. Devolve as coordenadas de cada quadrado e o número de linhas do bloco mais alto.
  */
-export function layoutUnits<T>(groups: ReadonlyArray<readonly T[]>, columns: number): { cells: UnitCell<T>[]; rows: number } {
+export function layoutUnits<T>(
+  groups: ReadonlyArray<readonly T[]>,
+  columns: number,
+): { cells: UnitCell<T>[]; rows: number } {
   const cells: UnitCell<T>[] = []
   let rows = 0
   groups.forEach((items, group) => {
@@ -137,14 +183,27 @@ export type RealRentPoint = { year: number; realRent: number }
 export function changeBetween(series: readonly RealRentPoint[], from: number, to: number): number {
   const start = series.find((point) => point.year === from)
   const end = series.find((point) => point.year === to)
-  if (!start || !end) throw new Error(`Faltam anos na série: ${from} ou ${to}`)
+  if (!start || !end) {
+    throw new Error(`Faltam anos na série: ${from} ou ${to}`)
+  }
   return (end.realRent / start.realRent - 1) * 100
 }
 
-export function extreme(series: readonly RealRentPoint[], kind: 'max' | 'min', from = -Infinity, to = Infinity): RealRentPoint {
+export function extreme(
+  series: readonly RealRentPoint[],
+  kind: 'max' | 'min',
+  from = -Infinity,
+  to = Infinity,
+): RealRentPoint {
   const window = series.filter((point) => point.year >= from && point.year <= to)
-  if (window.length === 0) throw new Error('Série vazia')
-  return window.reduce((best, point) => ((kind === 'max' ? point.realRent > best.realRent : point.realRent < best.realRent) ? point : best))
+  if (window.length === 0) {
+    throw new Error('Série vazia')
+  }
+  return window.reduce((best, point) =>
+    (kind === 'max' ? point.realRent > best.realRent : point.realRent < best.realRent)
+      ? point
+      : best,
+  )
 }
 
 export type MechanismStatus = 'em vigor' | 'revertido' | 'revertido em parte'
@@ -173,7 +232,12 @@ export type CristasShare = 0 | 1 | 2 | 3
 
 export const cristasShares: readonly CristasShare[] = [0, 1, 2, 3]
 
-export const cristasShareLabels: Record<CristasShare, string> = { 0: 'Nada', 1: 'Uma parte', 2: 'Tudo', 3: 'Vai além' }
+export const cristasShareLabels: Record<CristasShare, string> = {
+  0: 'Nada',
+  1: 'Uma parte',
+  2: 'Tudo',
+  3: 'Vai além',
+}
 
 export type StagedMechanism = {
   before: string
@@ -195,56 +259,76 @@ export type RuleAtStage = {
   changed: boolean
 }
 
-const shareToday: Record<MechanismStatus, CristasShare> = { revertido: 0, 'revertido em parte': 1, 'em vigor': 2 }
+const shareToday: Record<MechanismStatus, CristasShare> = {
+  revertido: 0,
+  'revertido em parte': 1,
+  'em vigor': 2,
+}
 
 // Nos dados, «Sem alteração» quer dizer que a regra ficou como no momento anterior.
 const isUnchanged = (text: string) => /^sem alteração$/i.test(text.trim())
 
 function shareAt(mechanism: StagedMechanism, stage: LawStage): CristasShare {
   switch (stage) {
-    case 'antes':
+    case 'antes': {
       return 0
-    case 'cristas':
+    }
+    case 'cristas': {
       return 2
-    case 'hoje':
+    }
+    case 'hoje': {
       return shareToday[mechanism.status]
-    case 'proposta':
+    }
+    case 'proposta': {
       switch (mechanism.pl103Status) {
-        case 'repõe 2012':
+        case 'repõe 2012': {
           return 2
-        case 'repõe em parte':
+        }
+        case 'repõe em parte': {
           return 1
-        case 'vai além':
+        }
+        case 'vai além': {
           return 3
-        case 'não mexe':
+        }
+        case 'não mexe': {
           return shareToday[mechanism.status]
+        }
       }
+    }
   }
 }
 
 function textAt(mechanism: StagedMechanism, stage: LawStage): string {
   switch (stage) {
-    case 'antes':
+    case 'antes': {
       return mechanism.before
-    case 'cristas':
+    }
+    case 'cristas': {
       return mechanism.cristas
-    case 'hoje':
+    }
+    case 'hoje': {
       return isUnchanged(mechanism.after) ? mechanism.cristas : mechanism.after
-    case 'proposta':
+    }
+    case 'proposta': {
       return isUnchanged(mechanism.pl103) ? textAt(mechanism, 'hoje') : mechanism.pl103
+    }
   }
 }
 
 function changedAt(mechanism: StagedMechanism, stage: LawStage): boolean {
   switch (stage) {
-    case 'antes':
+    case 'antes': {
       return false
-    case 'cristas':
+    }
+    case 'cristas': {
       return mechanism.cristas !== mechanism.before
-    case 'hoje':
+    }
+    case 'hoje': {
       return !isUnchanged(mechanism.after)
-    case 'proposta':
+    }
+    case 'proposta': {
       return mechanism.pl103Status !== 'não mexe'
+    }
   }
 }
 
@@ -260,17 +344,20 @@ export function ruleAtStage(mechanism: StagedMechanism, stage: LawStage): RuleAt
   }
 }
 
-
 /** A frase que resume um momento, com as contagens tiradas das regras. */
 export function describeStage(mechanisms: readonly StagedMechanism[], stage: LawStage): string {
-  const count = (value: number, capitalize = false) => formatCountWord(value, { feminine: true, capitalize })
+  const count = (value: number, capitalize = false) =>
+    formatCountWord(value, { feminine: true, capitalize })
   const parts = (pieces: ReadonlyArray<[number, string]>) =>
-    formatList(pieces.filter(([value]) => value > 0).map(([value, text]) => `${count(value)} ${text}`))
+    formatList(
+      pieces.filter(([value]) => value > 0).map(([value, text]) => `${count(value)} ${text}`),
+    )
   const total = mechanisms.length
 
   switch (stage) {
-    case 'antes':
+    case 'antes': {
       return `Antes da Lei Cristas: as ${count(total)} regras como estavam no NRAU de 2006.`
+    }
     case 'cristas': {
       const changed = mechanisms.filter((mechanism) => changedAt(mechanism, 'cristas')).length
       return changed === total
@@ -297,24 +384,38 @@ export function describeStage(mechanisms: readonly StagedMechanism[], stage: Law
   }
 }
 
-export type DeadlineStep = { date: string; deadline: string | null; kind: 'prazo' | 'suspenso' | 'nunca' }
+export type DeadlineStep = {
+  date: string
+  deadline: string | null
+  kind: 'prazo' | 'suspenso' | 'nunca'
+}
 
 /**
  * Para cada lei que adiou o prazo, quantos meses faltavam para o prazo anterior chegar. Um valor positivo quer dizer
  * que o adiamento chegou antes do fim do prazo que estava em vigor.
  */
-export function monthsBeforeDeadline(steps: readonly DeadlineStep[]): ReadonlyArray<{ date: string; months: number | null }> {
+export function monthsBeforeDeadline(
+  steps: readonly DeadlineStep[],
+): ReadonlyArray<{ date: string; months: number | null }> {
   return steps.slice(1).map((step, index) => {
     const previous = steps[index]!.deadline
-    if (!previous) return { date: step.date, months: null }
+    if (!previous) {
+      return { date: step.date, months: null }
+    }
     return { date: step.date, months: monthsBetween(step.date, previous) }
   })
 }
 
 /** Quantas leis empurraram o prazo (adiaram ou suspenderam) e se uma acabou com ele. O primeiro passo é o prazo original. */
-export function deadlineChanges(steps: readonly DeadlineStep[]): { postponed: number; ended: boolean } {
+export function deadlineChanges(steps: readonly DeadlineStep[]): {
+  postponed: number
+  ended: boolean
+} {
   const later = steps.slice(1)
-  return { postponed: later.filter((step) => step.kind !== 'nunca').length, ended: later.some((step) => step.kind === 'nunca') }
+  return {
+    postponed: later.filter((step) => step.kind !== 'nunca').length,
+    ended: later.some((step) => step.kind === 'nunca'),
+  }
 }
 
 /** Último dia do mês de uma data ISO, em ISO. */
@@ -341,12 +442,19 @@ export type TransitionState = {
 }
 
 /** O que estava em vigor numa data: a última lei já publicada e quantos meses faltavam para o prazo que ela fixou. */
-export function transitionStateAt(steps: readonly DeadlineStep[], asOf: string): TransitionState | null {
+export function transitionStateAt(
+  steps: readonly DeadlineStep[],
+  asOf: string,
+): TransitionState | null {
   let index = -1
   steps.forEach((step, position) => {
-    if (step.date <= asOf) index = position
+    if (step.date <= asOf) {
+      index = position
+    }
   })
-  if (index < 0) return null
+  if (index < 0) {
+    return null
+  }
   const step = steps[index]!
   const deadline = step.kind === 'prazo' ? step.deadline : null
   return {
@@ -362,7 +470,8 @@ const monthLong = (value: string) => formatDate(isoDate(value), { month: 'long',
 const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`
 /** «faltam 8 meses», «falta 1 mês». */
-const remaining = (count: number) => `${count === 1 ? 'falta' : 'faltam'} ${plural(count, 'mês', 'meses')}`
+const remaining = (count: number) =>
+  `${count === 1 ? 'falta' : 'faltam'} ${plural(count, 'mês', 'meses')}`
 
 /**
  * Uma frase para cada mês do slider da transição dos contratos antigos: de que lei é o prazo, até quando vai e quanto
@@ -372,21 +481,26 @@ const remaining = (count: number) => `${count === 1 ? 'falta' : 'faltam'} ${plur
 export function describeTransitionAt(steps: readonly NamedDeadlineStep[], asOf: string): string {
   const state = transitionStateAt(steps, asOf)
   const month = capitalize(monthLong(asOf))
-  if (!state) return `${month}: ainda não há prazo.`
+  if (!state) {
+    return `${month}: ainda não há prazo.`
+  }
   const step = steps[state.index]!
   const before = state.index > 0 ? monthsBeforeDeadline(steps)[state.index - 1]!.months : null
   const deadline = step.deadline ? monthLong(step.deadline) : null
   // A carta é só no primeiro mês; nos seguintes, a frase é a de qualquer prazo em vigor.
-  if (state.index === 0 && state.changedThisMonth)
+  if (state.index === 0 && state.changedThisMonth) {
     return `${month}: a D. Amélia responde à carta da senhoria. Com a ${step.diploma}, o contrato passaria ao regime novo em ${deadline}${state.monthsLeft !== null ? `, daqui a ${plural(state.monthsLeft, 'mês', 'meses')}` : ''}.`
-  if (step.kind === 'prazo')
+  }
+  if (step.kind === 'prazo') {
     return state.changedThisMonth && before !== null
       ? `${month}: sai a ${step.diploma}, quando ${remaining(before)} para o fim do prazo. Novo prazo: ${deadline}.`
       : `${month}: vale o prazo da ${step.diploma}. Prazo em vigor: ${deadline}. ${capitalize(remaining(state.monthsLeft ?? 0))}.`
-  if (step.kind === 'suspenso')
+  }
+  if (step.kind === 'suspenso') {
     return state.changedThisMonth && before !== null
       ? `${month}: a ${step.diploma} suspende a contagem, quando ${remaining(before)} para o fim do prazo.`
       : `${month}: a contagem do prazo está suspensa pela ${step.diploma}, por um tempo que a lei não fixa.`
+  }
   return state.changedThisMonth
     ? `${month}: a ${step.diploma} decide que estes contratos não passam ao regime novo. O prazo acaba sem nunca ter chegado.`
     : `${month}: já não há prazo. Desde a ${step.diploma}, o contrato da D. Amélia não passa ao regime novo.`

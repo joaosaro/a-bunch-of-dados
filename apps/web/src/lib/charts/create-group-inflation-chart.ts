@@ -1,5 +1,9 @@
 import * as Plot from '@observablehq/plot'
-import { percentileColors, type Percentile, type PercentileDatum } from './create-percentile-trends-chart'
+import {
+  percentileColors,
+  type Percentile,
+  type PercentileDatum,
+} from './create-percentile-trends-chart'
 import { formatNumber } from '../format'
 import { chartColors, chartMargins } from './theme'
 import type { ChartSize } from './types'
@@ -60,12 +64,15 @@ export function withGroupsAverage(data: readonly GroupInflationDatum[]): GroupIn
       return current && previous ? current / previous : undefined
     })
     const complete = incomeQuintiles.every(({ group }) => indexAt(data, group, year) !== undefined)
-    if (!complete) continue
+    if (!complete) {
+      continue
+    }
 
     const ratios = changes.filter((change): change is number => change !== undefined)
-    index = index === undefined || ratios.length < changes.length
-      ? 100
-      : index * (ratios.reduce((sum, change) => sum + change, 0) / ratios.length)
+    index =
+      index === undefined || ratios.length < changes.length
+        ? 100
+        : index * (ratios.reduce((sum, change) => sum + change, 0) / ratios.length)
     averages.push({ year, group: 'grupos', index })
   }
 
@@ -93,7 +100,11 @@ export function cumulativeGroupInflation(
 }
 
 /** Year-on-year inflation (%) per group, newest year first. */
-export function annualGroupInflation(data: readonly GroupInflationDatum[], fromYear: number, toYear: number) {
+export function annualGroupInflation(
+  data: readonly GroupInflationDatum[],
+  fromYear: number,
+  toYear: number,
+) {
   const years = [...new Set(data.map((datum) => datum.year))]
     .filter((year) => year > fromYear && year <= toYear)
     .sort((a, b) => b - a)
@@ -149,16 +160,20 @@ export function groupAdjustedGrowth(
     }
     const realGroup = deflated(group)
 
-    if (!start || !end || realGroup === undefined) return []
+    if (!start || !end || realGroup === undefined) {
+      return []
+    }
 
-    return [{
-      percentile,
-      group,
-      nominal: (end.nominal / start.nominal - 1) * 100,
-      realAverage: (end.real / start.real - 1) * 100,
-      realGroupsAverage: deflated('grupos'),
-      realGroup,
-    }]
+    return [
+      {
+        percentile,
+        group,
+        nominal: (end.nominal / start.nominal - 1) * 100,
+        realAverage: (end.real / start.real - 1) * 100,
+        realGroupsAverage: deflated('grupos'),
+        realGroup,
+      },
+    ]
   })
 }
 
@@ -178,11 +193,18 @@ export type InflationGapDatum = {
 /** Gap in cumulative inflation between two groups, year by year, starting at 0 in `fromYear`. */
 export function cumulativeInflationGap(
   data: readonly GroupInflationDatum[],
-  { fromYear, toYear, high = 'q1', low = 'q5' }: { fromYear: number; toYear: number; high?: InflationGroup; low?: InflationGroup },
+  {
+    fromYear,
+    toYear,
+    high = 'q1',
+    low = 'q5',
+  }: { fromYear: number; toYear: number; high?: InflationGroup; low?: InflationGroup },
 ): InflationGapDatum[] {
   const highStart = indexAt(data, high, fromYear)
   const lowStart = indexAt(data, low, fromYear)
-  if (!highStart || !lowStart) return []
+  if (!highStart || !lowStart) {
+    return []
+  }
 
   return [...new Set(data.map((datum) => datum.year))]
     .filter((year) => year >= fromYear && year <= toYear)
@@ -191,7 +213,9 @@ export function cumulativeInflationGap(
       const highIndex = indexAt(data, high, year)
       const lowIndex = indexAt(data, low, year)
 
-      return highIndex && lowIndex ? [{ year, value: (highIndex / highStart - lowIndex / lowStart) * 100 }] : []
+      return highIndex && lowIndex
+        ? [{ year, value: (highIndex / highStart - lowIndex / lowStart) * 100 }]
+        : []
     })
 }
 
@@ -266,7 +290,8 @@ export function createInflationGapPlotOptions(
         Plot.pointerX({
           x: 'year',
           y: 'value',
-          title: (datum: InflationGapDatum) => `${range.fromYear}–${datum.year}\n${formatPoints(datum.value)}`,
+          title: (datum: InflationGapDatum) =>
+            `${range.fromYear}–${datum.year}\n${formatPoints(datum.value)}`,
         }),
       ),
     ],

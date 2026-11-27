@@ -17,8 +17,17 @@ const rate = (value: number) => formatPct(value)
 export function prepareMortgageEffort(series: readonly EffortYear[], mode: MortgageMode): Point[] {
   return series.flatMap((row) => {
     const value = mode === 'share' ? row.paymentShareOfMean : row.rate
-    if (value === null) return []
-    return [{ year: row.year, date: new Date(Date.UTC(row.year, 6, 1)), value: mode === 'share' ? value * 100 : value, estimate: row.wageKind === 'estimativa' }]
+    if (value === null) {
+      return []
+    }
+    return [
+      {
+        year: row.year,
+        date: new Date(Date.UTC(row.year, 6, 1)),
+        value: mode === 'share' ? value * 100 : value,
+        estimate: row.wageKind === 'estimativa',
+      },
+    ]
   })
 }
 
@@ -36,10 +45,21 @@ export function createMortgageEffortPlotOptions(
 ): Plot.PlotOptions {
   const narrow = width < 560
   const points = prepareMortgageEffort(series, mode)
-  const alt = mode === 'share' ? prepareMortgageEffort(alternative, mode).filter((point) => point.year <= splitYear) : []
+  const alt =
+    mode === 'share'
+      ? prepareMortgageEffort(alternative, mode).filter((point) => point.year <= splitYear)
+      : []
   const band = points.flatMap((point) => {
     const other = alt.find((row) => row.year === point.year)
-    return point.year <= splitYear && other ? [{ date: point.date, low: Math.min(point.value, other.value), high: Math.max(point.value, other.value) }] : []
+    return point.year <= splitYear && other
+      ? [
+          {
+            date: point.date,
+            low: Math.min(point.value, other.value),
+            high: Math.max(point.value, other.value),
+          },
+        ]
+      : []
   })
   const format = mode === 'share' ? pct : rate
   const observed = points.filter((point) => !point.estimate)
@@ -48,27 +68,94 @@ export function createMortgageEffortPlotOptions(
   const peak = observed.reduce((best, point) => (point.value > best.value ? point : best))
   const trough = observed.reduce((best, point) => (point.value < best.value ? point : best))
   const labelled = [
-    { ...peak, text: mode === 'share' ? `${peak.year}, anúncios: ${format(peak.value)}` : `${peak.year}: ${format(peak.value)}`, anchor: 'bottom' as const, align: 'start' as const },
-    { ...trough, text: `${trough.year}: ${format(trough.value)}`, anchor: 'top' as const, align: 'middle' as const },
-    ...(last && last !== peak ? [{ ...last, text: `${last.year}: ${format(last.value)}`, anchor: 'bottom' as const, align: 'end' as const }] : []),
+    {
+      ...peak,
+      text:
+        mode === 'share'
+          ? `${peak.year}, anúncios: ${format(peak.value)}`
+          : `${peak.year}: ${format(peak.value)}`,
+      anchor: 'bottom' as const,
+      align: 'start' as const,
+    },
+    {
+      ...trough,
+      text: `${trough.year}: ${format(trough.value)}`,
+      anchor: 'top' as const,
+      align: 'middle' as const,
+    },
+    ...(last && last !== peak
+      ? [
+          {
+            ...last,
+            text: `${last.year}: ${format(last.value)}`,
+            anchor: 'bottom' as const,
+            align: 'end' as const,
+          },
+        ]
+      : []),
   ]
   const yMax = mode === 'share' ? 100 : Math.ceil(peak.value / 2) * 2
 
   const marks: Plot.Markish[] = [
     Plot.gridY({ stroke: chartColors.grid }),
     Plot.ruleY([0], { stroke: chartColors.muted }),
-    Plot.areaY(band, { x: 'date', y1: 'low', y2: 'high', fill: chartColors.primary, fillOpacity: 0.14 }),
+    Plot.areaY(band, {
+      x: 'date',
+      y1: 'low',
+      y2: 'high',
+      fill: chartColors.primary,
+      fillOpacity: 0.14,
+    }),
     // Antes de splitYear: preços anunciados a cinzento e estimativa de escrituras a tracejado; depois, o INE.
     ...(mode === 'share'
       ? [
-          Plot.lineY(observed.filter((point) => point.year <= splitYear), { x: 'date', y: 'value', stroke: chartColors.muted, strokeWidth: 2 }),
-          Plot.lineY(alt, { x: 'date', y: 'value', stroke: chartColors.primary, strokeWidth: 2.5, strokeDasharray: '5,3' }),
-          Plot.lineY(observed.filter((point) => point.year >= splitYear), { x: 'date', y: 'value', stroke: chartColors.primary, strokeWidth: 2.5 }),
+          Plot.lineY(
+            observed.filter((point) => point.year <= splitYear),
+            { x: 'date', y: 'value', stroke: chartColors.muted, strokeWidth: 2 },
+          ),
+          Plot.lineY(alt, {
+            x: 'date',
+            y: 'value',
+            stroke: chartColors.primary,
+            strokeWidth: 2.5,
+            strokeDasharray: '5,3',
+          }),
+          Plot.lineY(
+            observed.filter((point) => point.year >= splitYear),
+            { x: 'date', y: 'value', stroke: chartColors.primary, strokeWidth: 2.5 },
+          ),
         ]
-      : [Plot.lineY(observed, { x: 'date', y: 'value', stroke: chartColors.text, strokeWidth: 2.5 })]),
-    Plot.lineY(last && estimate[0] ? [last, estimate[0]] : [], { x: 'date', y: 'value', stroke: chartColors.primary, strokeWidth: 1.5, strokeDasharray: '2,3' }),
-    Plot.dot(estimate, { x: 'date', y: 'value', r: 5, stroke: chartColors.primary, strokeWidth: 2, fill: 'var(--panel, #fff)' }),
-    Plot.dot(labelled, { x: 'date', y: 'value', r: 4.5, fill: chartColors.comparison, stroke: 'var(--panel, #fff)', strokeWidth: 2 }),
+      : [
+          Plot.lineY(observed, {
+            x: 'date',
+            y: 'value',
+            stroke: chartColors.text,
+            strokeWidth: 2.5,
+          }),
+        ]),
+    Plot.lineY(last && estimate[0] ? [last, estimate[0]] : [], {
+      x: 'date',
+      y: 'value',
+      stroke: chartColors.primary,
+      strokeWidth: 1.5,
+      strokeDasharray: '2,3',
+    }),
+    Plot.dot(estimate, {
+      x: 'date',
+      y: 'value',
+      r: 5,
+      stroke: chartColors.primary,
+      strokeWidth: 2,
+      fill: 'var(--panel, #fff)',
+    }),
+    Plot.dot(labelled, {
+      x: 'date',
+      y: 'value',
+      r: 4.5,
+      fill: chartColors.comparison,
+      stroke: 'var(--panel, #fff)',
+      strokeWidth: 2,
+    }),
     ...labelled.map((point) =>
       Plot.text([point], {
         x: 'date',
@@ -109,7 +196,9 @@ export function createMortgageEffortPlotOptions(
           const other = alternative.find((datum) => datum.year === point.year)
           return [
             `${point.year}${point.estimate ? ' (estimativa)' : ''}`,
-            ...(point.year < splitYear && other?.paymentShareOfMean != null ? [`Escrituras (estimativa): ${pct(other.paymentShareOfMean * 100)}`] : []),
+            ...(point.year < splitYear && other?.paymentShareOfMean != null
+              ? [`Escrituras (estimativa): ${pct(other.paymentShareOfMean * 100)}`]
+              : []),
             `Taxa de juro: ${rate(row?.rate ?? 0)}`,
             `Prestação: ${formatNumber(row?.payment ?? 0, { maximumFractionDigits: 0 })} € por mês`,
             `= ${pct((row?.paymentShareOfMean ?? 0) * 100)} do salário médio`,
@@ -124,10 +213,17 @@ export function createMortgageEffortPlotOptions(
     height: narrow ? 320 : 380,
     ...chartMargins(width),
     marginRight: narrow ? 20 : 32,
-    x: { label: null, ticks: narrow ? 5 : 10, tickFormat: (value: Date) => String(value.getUTCFullYear()) },
+    x: {
+      label: null,
+      ticks: narrow ? 5 : 10,
+      tickFormat: (value: Date) => String(value.getUTCFullYear()),
+    },
     y: {
       domain: [0, yMax],
-      label: mode === 'share' ? 'Prestação, % do salário bruto mensal' : 'Taxa de juro dos novos créditos (%)',
+      label:
+        mode === 'share'
+          ? 'Prestação, % do salário bruto mensal'
+          : 'Taxa de juro dos novos créditos (%)',
       ticks: 5,
       tickFormat: (value: number) => `${value}%`,
     },

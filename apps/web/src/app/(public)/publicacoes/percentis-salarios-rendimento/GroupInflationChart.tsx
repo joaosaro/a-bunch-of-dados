@@ -23,8 +23,7 @@ const inflation = withGroupsAverage(groupInflation)
 
 export function GroupInflationChart() {
   const chartOptions = useCallback(
-    ({ width }: { width: number }) =>
-      createInflationGapPlotOptions(inflation, range, { width }),
+    ({ width }: { width: number }) => createInflationGapPlotOptions(inflation, range, { width }),
     [],
   )
   const cumulative = cumulativeGroupInflation(inflation, range.fromYear, range.toYear)
@@ -53,12 +52,16 @@ export function GroupInflationChart() {
         <summary>Ver a inflação de cada grupo, ano a ano e acumulada</summary>
         <div className={styles.tableWrap}>
           <table className={`${styles.dataTable} ${styles.percentileTable}`}>
-            <caption>Inflação anual por quinto de rendimento (estimativa), ano de rendimento</caption>
+            <caption>
+              Inflação anual por quinto de rendimento (estimativa), ano de rendimento
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Ano</th>
                 {columns.map((column) => (
-                  <th key={column.group} scope="col">{column.label}</th>
+                  <th key={column.group} scope="col">
+                    {column.label}
+                  </th>
                 ))}
               </tr>
             </thead>
@@ -69,7 +72,11 @@ export function GroupInflationChart() {
                   {columns.map((column) => {
                     const value = row.values[column.group]
 
-                    return <td key={column.group}>{value === undefined ? '—' : formatInflation(value)}</td>
+                    return (
+                      <td key={column.group}>
+                        {value === undefined ? '—' : formatInflation(value)}
+                      </td>
+                    )
                   })}
                 </tr>
               ))}
@@ -78,7 +85,9 @@ export function GroupInflationChart() {
                 {columns.map((column) => {
                   const value = cumulative.find((datum) => datum.group === column.group)?.value
 
-                  return <td key={column.group}>{value === undefined ? '—' : formatInflation(value)}</td>
+                  return (
+                    <td key={column.group}>{value === undefined ? '—' : formatInflation(value)}</td>
+                  )
                 })}
               </tr>
             </tbody>

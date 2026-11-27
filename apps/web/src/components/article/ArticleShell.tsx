@@ -37,7 +37,15 @@ export type ArticleHeader = {
  * A moldura de todos os artigos: o segmento ativo escolhe o cabeçalho, a página só traz o corpo.
  * `endings` são os blocos do fim (série, mais da categoria), já desenhados no servidor, um por artigo.
  */
-export function ArticleShell({ headers, endings, children }: { headers: Record<string, ArticleHeader>; endings: Record<string, ReactNode>; children: ReactNode }) {
+export function ArticleShell({
+  headers,
+  endings,
+  children,
+}: {
+  headers: Record<string, ArticleHeader>
+  endings: Record<string, ReactNode>
+  children: ReactNode
+}) {
   const [segment, tabSegment] = useSelectedLayoutSegments()
   const header = segment ? headers[segment] : undefined
   const activeTab = header?.tabs.find((tab) => tab === tabSegment)
@@ -49,7 +57,11 @@ export function ArticleShell({ headers, endings, children }: { headers: Record<s
   return (
     <>
       {/* Keyed by route so client navigation between articles and tabs remounts the reading tools. */}
-      <article key={`${segment}/${activeTab ?? ''}`} className={styles.article} style={category ? categoryVars(category) : undefined}>
+      <article
+        key={`${segment}/${activeTab ?? ''}`}
+        className={styles.article}
+        style={category ? categoryVars(category) : undefined}
+      >
         <ReadingProgress />
         <SectionLinks />
         {header && category ? (
@@ -70,7 +82,9 @@ export function ArticleShell({ headers, endings, children }: { headers: Record<s
 
               <p className={styles.meta}>
                 <CategoryTag name={header.category} />
-                <time dateTime={parsePostDate(header.date)}>{shortDate(parsePostDate(header.date))}</time>
+                <time dateTime={parsePostDate(header.date)}>
+                  {shortDate(parsePostDate(header.date))}
+                </time>
                 {isStory ? <ReadingTime /> : null}
               </p>
               <h1 className={styles.title}>{header.title}</h1>
@@ -80,7 +94,11 @@ export function ArticleShell({ headers, endings, children }: { headers: Record<s
                 {header.tabs.length > 0 ? (
                   <nav aria-label="Partes do artigo" className={styles.tabs}>
                     {[undefined, ...header.tabs].map((tab) => (
-                      <Link aria-current={tab === activeTab ? 'page' : undefined} href={articleTabHref(header.slug, tab)} key={tab ?? 'artigo'}>
+                      <Link
+                        aria-current={tab === activeTab ? 'page' : undefined}
+                        href={articleTabHref(header.slug, tab)}
+                        key={tab ?? 'artigo'}
+                      >
                         {ARTICLE_TAB_LABELS[tab ?? 'artigo']}
                       </Link>
                     ))}
@@ -98,16 +116,24 @@ export function ArticleShell({ headers, endings, children }: { headers: Record<s
         ) : null}
 
         {/* As classes antigas ficam para os seletores `.simplePage > …` e `.articleBody …` que o corpo de cada artigo usa. */}
-        <div className={`${header?.narrow ? oldStyles.simplePage : `${oldStyles.simplePage} ${oldStyles.wageArticle}`} ${styles.body} ${header?.narrow ? styles.narrow : ''}`}>
+        <div
+          className={`${header?.narrow ? oldStyles.simplePage : `${oldStyles.simplePage} ${oldStyles.wageArticle}`} ${styles.body} ${header?.narrow ? styles.narrow : ''}`}
+        >
           {children}
           {header && isStory && header.tabs.length > 0 ? (
             <aside aria-labelledby="verify-title" className={styles.verify}>
               <h2 id="verify-title">Verificar este artigo</h2>
-              <p>Todos os números têm fonte. Vê os dados por trás de cada gráfico ou como foram calculados.</p>
+              <p>
+                Todos os números têm fonte. Vê os dados por trás de cada gráfico ou como foram
+                calculados.
+              </p>
               <ul>
                 {header.tabs.map((tab, index) => (
                   <li key={tab}>
-                    <Link className={index === 0 ? styles.verifyPrimary : styles.verifySecondary} href={articleTabHref(header.slug, tab)}>
+                    <Link
+                      className={index === 0 ? styles.verifyPrimary : styles.verifySecondary}
+                      href={articleTabHref(header.slug, tab)}
+                    >
                       {ARTICLE_TAB_LABELS[tab]}
                     </Link>
                   </li>
@@ -131,7 +157,9 @@ function Summary({ text }: { text: string }) {
   useEffect(() => {
     const measure = () => {
       const element = ref.current
-      if (element && !open) setLonger(element.scrollHeight > element.clientHeight + 1)
+      if (element && !open) {
+        setLonger(element.scrollHeight > element.clientHeight + 1)
+      }
     }
     measure()
     window.addEventListener('resize', measure)
@@ -140,11 +168,21 @@ function Summary({ text }: { text: string }) {
 
   return (
     <div className={styles.summaryBlock}>
-      <p className={open ? styles.summary : `${styles.summary} ${styles.clamp}`} id="resumo" ref={ref}>
+      <p
+        className={open ? styles.summary : `${styles.summary} ${styles.clamp}`}
+        id="resumo"
+        ref={ref}
+      >
         {text}
       </p>
       {longer || open ? (
-        <button aria-controls="resumo" aria-expanded={open} className={styles.more} onClick={() => setOpen(!open)} type="button">
+        <button
+          aria-controls="resumo"
+          aria-expanded={open}
+          className={styles.more}
+          onClick={() => setOpen(!open)}
+          type="button"
+        >
           {open ? 'Ler menos' : 'Ler mais'}
         </button>
       ) : null}
@@ -158,7 +196,15 @@ function HeaderImage({ category, image }: { category: string; image: Post['image
   return (
     <figure className={styles.figure}>
       <div className={styles.thumb}>
-        <Image alt={image.alt} className={styles.thumbImage} fill priority sizes="(min-width: 1100px) 440px, 90vw" src={image.src} style={isPhoto ? { filter: `url(#duotone-${category})` } : undefined} />
+        <Image
+          alt={image.alt}
+          className={styles.thumbImage}
+          fill
+          priority
+          sizes="(min-width: 1100px) 440px, 90vw"
+          src={image.src}
+          style={isPhoto ? { filter: `url(#duotone-${category})` } : undefined}
+        />
       </div>
       <figcaption>
         {isPhoto ? (
@@ -196,11 +242,19 @@ function SeriesBar({ series }: { series: SeriesNav }) {
         {series.parts.map((part) => (
           <li key={part.slug}>
             {part.part === series.part ? (
-              <span aria-current="page" aria-label={`Parte ${part.part}, esta`} className={styles.stepCurrent}>
+              <span
+                aria-current="page"
+                aria-label={`Parte ${part.part}, esta`}
+                className={styles.stepCurrent}
+              >
                 {part.part}
               </span>
             ) : (
-              <Link aria-label={`Parte ${part.part}: ${part.title}`} className={styles.step} href={part.slug}>
+              <Link
+                aria-label={`Parte ${part.part}: ${part.title}`}
+                className={styles.step}
+                href={part.slug}
+              >
                 {part.part}
               </Link>
             )}

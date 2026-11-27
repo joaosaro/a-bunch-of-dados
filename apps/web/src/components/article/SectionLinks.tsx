@@ -2,7 +2,12 @@
 
 import { useEffect, useRef } from 'react'
 
-import { NON_SECTION_SELECTOR, SECTION_HEADING_SELECTOR, sectionId, sectionUrl } from '@/lib/article/sections'
+import {
+  NON_SECTION_SELECTOR,
+  SECTION_HEADING_SELECTOR,
+  sectionId,
+  sectionUrl,
+} from '@/lib/article/sections'
 
 import styles from './SectionLinks.module.css'
 
@@ -16,12 +21,14 @@ export function SectionLinks() {
     const status = statusRef.current
     const article = status?.closest('article')
 
-    if (!status || !article) return
+    if (!status || !article) {
+      return
+    }
 
     const timers = new Set<ReturnType<typeof setTimeout>>()
-    const headings = Array.from(article.querySelectorAll<HTMLElement>(SECTION_HEADING_SELECTOR)).filter(
-      (heading) => !heading.closest(NON_SECTION_SELECTOR),
-    )
+    const headings = Array.from(
+      article.querySelectorAll<HTMLElement>(SECTION_HEADING_SELECTOR),
+    ).filter((heading) => !heading.closest(NON_SECTION_SELECTOR))
 
     const links = headings.map((heading) => {
       const id = sectionId(heading)

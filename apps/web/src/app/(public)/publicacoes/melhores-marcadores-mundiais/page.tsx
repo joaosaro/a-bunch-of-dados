@@ -1,64 +1,58 @@
-import Link from "next/link";
+import Link from 'next/link'
 
-import { articleMetadata } from "@/lib/social/metadata";
+import { articleMetadata } from '@/lib/social/metadata'
 
-import { TopScorersChart, TopScorersMode } from "./TopScorersChart";
-import { featuredPost } from "../../content";
-import { topScorersPost, worldCupTopScorers } from "./article-data";
-import styles from "../../page.module.css";
+import { TopScorersChart, TopScorersMode } from './TopScorersChart'
+import { featuredPost } from '../../content'
+import { topScorersPost, worldCupTopScorers } from './article-data'
+import styles from '../../page.module.css'
 
-const maxGoals = Math.max(...worldCupTopScorers.map((item) => item.goals));
-const maxRate = Math.max(
-  ...worldCupTopScorers.map((item) => item.goalsPerMatch),
-);
+const maxGoals = Math.max(...worldCupTopScorers.map((item) => item.goals))
+const maxRate = Math.max(...worldCupTopScorers.map((item) => item.goalsPerMatch))
 
 const drawnFlagClassByNation: Record<string, string> = {
   Jugoslávia: styles.yugoslaviaFlag,
   Rússia: styles.russiaFlag,
-};
-
-function getChartMode(mode?: string): TopScorersMode {
-  if (mode === "jogos") {
-    return "matches";
-  }
-
-  if (mode === "por-jogo") {
-    return "perMatch";
-  }
-
-  return "goals";
 }
 
-function ScorerName({
-  scorer,
-}: {
-  scorer: (typeof worldCupTopScorers)[number];
-}) {
-  const drawnFlagClass = drawnFlagClassByNation[scorer.nation];
+function getChartMode(mode?: string): TopScorersMode {
+  if (mode === 'jogos') {
+    return 'matches'
+  }
+
+  if (mode === 'por-jogo') {
+    return 'perMatch'
+  }
+
+  return 'goals'
+}
+
+function ScorerName({ scorer }: { scorer: (typeof worldCupTopScorers)[number] }) {
+  const drawnFlagClass = drawnFlagClassByNation[scorer.nation]
 
   return (
     <span className={styles.scorerName}>
       {scorer.player}
       <span
         aria-label={scorer.nation}
-        className={`${styles.flagBadge}${drawnFlagClass ? ` ${drawnFlagClass}` : ""}`}
+        className={`${styles.flagBadge}${drawnFlagClass ? ` ${drawnFlagClass}` : ''}`}
         role="img"
         title={scorer.nation}
       >
         {drawnFlagClass ? <span aria-hidden="true" /> : scorer.flag}
       </span>
     </span>
-  );
+  )
 }
 
-export const metadata = articleMetadata(topScorersPost);
+export const metadata = articleMetadata(topScorersPost)
 
 export default async function MelhoresMarcadoresPage({
   searchParams,
 }: {
-  searchParams: Promise<{ modo?: string }>;
+  searchParams: Promise<{ modo?: string }>
 }) {
-  const chartMode = getChartMode((await searchParams).modo);
+  const chartMode = getChartMode((await searchParams).modo)
 
   return (
     <>
@@ -66,16 +60,14 @@ export default async function MelhoresMarcadoresPage({
 
       <div className={styles.articleBody}>
         <p>
-          Just Fontaine continua isolado: 13 golos em 1958, o maior total
-          individual numa edição. Sándor Kocsis fica logo atrás em volume, mas
-          lidera na cadência entre estes melhores marcadores, com 2,20 golos
-          por jogo em 1954.
+          Just Fontaine continua isolado: 13 golos em 1958, o maior total individual numa edição.
+          Sándor Kocsis fica logo atrás em volume, mas lidera na cadência entre estes melhores
+          marcadores, com 2,20 golos por jogo em 1954.
         </p>
         <p>
-          O cruzamento com o artigo sobre golos por edição ajuda a separar
-          duas leituras: há Mundiais muito goleadores por terem mais jogos,
-          mas o topo individual depende de campanhas curtas, picos de forma e
-          empates entre vários jogadores.
+          O cruzamento com o artigo sobre golos por edição ajuda a separar duas leituras: há
+          Mundiais muito goleadores por terem mais jogos, mas o topo individual depende de campanhas
+          curtas, picos de forma e empates entre vários jogadores.
         </p>
       </div>
 
@@ -83,16 +75,14 @@ export default async function MelhoresMarcadoresPage({
         <p className={styles.kicker}>Ler também</p>
         <h2>{featuredPost.title}</h2>
         <p>{featuredPost.summary}</p>
-        <Link href={featuredPost.slug}>
-          Abrir artigo sobre golos por edição
-        </Link>
+        <Link href={featuredPost.slug}>Abrir artigo sobre golos por edição</Link>
       </aside>
 
       <div className={styles.tableWrap}>
         <table className={styles.dataTable}>
           <caption>
-            Melhores marcadores por edição do Mundial (em caso de empate, todos os
-            jogadores empatados)
+            Melhores marcadores por edição do Mundial (em caso de empate, todos os jogadores
+            empatados)
           </caption>
           <thead>
             <tr>
@@ -105,42 +95,30 @@ export default async function MelhoresMarcadoresPage({
           </thead>
           <tbody>
             {worldCupTopScorers.map((scorer) => {
-              const hasBestSingleEditionScorer = scorer.goals === maxGoals;
+              const hasBestSingleEditionScorer = scorer.goals === maxGoals
 
               return (
                 <tr
-                  className={
-                    hasBestSingleEditionScorer
-                      ? styles.bestScorerRow
-                      : undefined
-                  }
+                  className={hasBestSingleEditionScorer ? styles.bestScorerRow : undefined}
                   key={`${scorer.edition}-${scorer.player}`}
                 >
                   <td>{scorer.edition}</td>
                   <td>
                     <ScorerName scorer={scorer} />
                   </td>
+                  <td>{scorer.matches}</td>
                   <td>
-                    {scorer.matches}
-                  </td>
-                  <td>
-                    {scorer.goals === maxGoals ? (
-                      <strong>{scorer.goals}</strong>
-                    ) : (
-                      scorer.goals
-                    )}
+                    {scorer.goals === maxGoals ? <strong>{scorer.goals}</strong> : scorer.goals}
                   </td>
                   <td>
                     {scorer.goalsPerMatch === maxRate ? (
-                      <strong>
-                        {scorer.goalsPerMatch.toFixed(2).replace(".", ",")}
-                      </strong>
+                      <strong>{scorer.goalsPerMatch.toFixed(2).replace('.', ',')}</strong>
                     ) : (
-                      scorer.goalsPerMatch.toFixed(2).replace(".", ",")
+                      scorer.goalsPerMatch.toFixed(2).replace('.', ',')
                     )}
                   </td>
                 </tr>
-              );
+              )
             })}
           </tbody>
         </table>
@@ -149,27 +127,25 @@ export default async function MelhoresMarcadoresPage({
       <div className={styles.articleBody}>
         <h2 id="como-contamos">Como contámos</h2>
         <p>
-          Melhor marcador é quem marcou mais golos na edição, sem desempates.
-          Quando há empate, a tabela mostra todos os jogadores empatados, como
-          os seis de 1962. A FIFA usa outros critérios para a Bota de Ouro, como
-          as assistências, por isso pode distinguir só um jogador. No gráfico,
-          cada edição tem um único ponto: nos anos com empate, é o do primeiro
-          jogador da tabela. Os jogos e os golos por jogo desses anos dependem
-          dessa escolha.
+          Melhor marcador é quem marcou mais golos na edição, sem desempates. Quando há empate, a
+          tabela mostra todos os jogadores empatados, como os seis de 1962. A FIFA usa outros
+          critérios para a Bota de Ouro, como as assistências, por isso pode distinguir só um
+          jogador. No gráfico, cada edição tem um único ponto: nos anos com empate, é o do primeiro
+          jogador da tabela. Os jogos e os golos por jogo desses anos dependem dessa escolha.
         </p>
         <p>
-          Em alguns Mundiais antigos, as fontes não coincidem no número de golos
-          de cada jogador, sobretudo por golos que uns registos contam como
-          autogolos e outros não. Usamos os valores do zerozero.pt.
+          Em alguns Mundiais antigos, as fontes não coincidem no número de golos de cada jogador,
+          sobretudo por golos que uns registos contam como autogolos e outros não. Usamos os valores
+          do zerozero.pt.
         </p>
       </div>
 
       <p className={styles.sourceNote}>
-        Fonte:{" "}
+        Fonte:{' '}
         <a href={topScorersPost.sourceUrl} rel="noreferrer" target="_blank">
           {topScorersPost.source}
         </a>
       </p>
     </>
-  );
+  )
 }

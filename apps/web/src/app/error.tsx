@@ -6,7 +6,7 @@ import styles from './(public)/page.module.css'
 
 export default function ErrorPage({
   error,
-  reset
+  reset,
 }: {
   error: Error & { digest?: string }
   reset: () => void

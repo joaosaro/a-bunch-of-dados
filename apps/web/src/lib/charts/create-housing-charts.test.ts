@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import type { LongPriceIndexDatum, MedianSaleDatum, TransactionsYearDatum } from '@/lib/housing/types'
+import type {
+  LongPriceIndexDatum,
+  MedianSaleDatum,
+  TransactionsYearDatum,
+} from '@/lib/housing/types'
 
 import { spreadLabelPositions } from './labels'
 import { findLongIndexHighlights, prepareLongPriceIndex } from './create-long-price-index-chart'
@@ -27,7 +31,9 @@ const longIndex: LongPriceIndexDatum[] = [
 ]
 
 test('finds the previous peak, trough and latest point', () => {
-  const { previousPeak, trough, latest } = findLongIndexHighlights(prepareLongPriceIndex(longIndex, 'real'))
+  const { previousPeak, trough, latest } = findLongIndexHighlights(
+    prepareLongPriceIndex(longIndex, 'real'),
+  )
 
   assert.equal(previousPeak?.quarter, '2000-Q4')
   assert.equal(trough?.quarter, '2013-Q2')
@@ -36,8 +42,26 @@ test('finds the previous peak, trough and latest point', () => {
 
 test('builds dumbbell rows with relative change', () => {
   const sales: MedianSaleDatum[] = [
-    { quarter: '2016-Q1', date: '2016-01-01', place: 'Lisboa', nominal: 1875, real: 2323, method: '2018', novos: null, existentes: null },
-    { quarter: '2026-Q1', date: '2026-01-01', place: 'Lisboa', nominal: 5082, real: 5082, method: '2022', novos: 6226, existentes: 4896 },
+    {
+      quarter: '2016-Q1',
+      date: '2016-01-01',
+      place: 'Lisboa',
+      nominal: 1875,
+      real: 2323,
+      method: '2018',
+      novos: null,
+      existentes: null,
+    },
+    {
+      quarter: '2026-Q1',
+      date: '2026-01-01',
+      place: 'Lisboa',
+      nominal: 5082,
+      real: 5082,
+      method: '2022',
+      novos: 6226,
+      existentes: 4896,
+    },
   ]
   const [row] = prepareSalesDumbbell(sales, 'nominal', '2016-Q1', '2026-Q1')
 
@@ -47,8 +71,28 @@ test('builds dumbbell rows with relative change', () => {
 
 test('drops incomplete years from transaction bars', () => {
   const years: TransactionsYearDatum[] = [
-    { year: 2025, quarters: 4, total: 10, novos: 3, existentes: 7, valueMillions: 1, averageValue: 1, foreignShare: null, foreignValueShare: null },
-    { year: 2026, quarters: 2, total: 5, novos: 1, existentes: 4, valueMillions: 1, averageValue: 1, foreignShare: null, foreignValueShare: null },
+    {
+      year: 2025,
+      quarters: 4,
+      total: 10,
+      novos: 3,
+      existentes: 7,
+      valueMillions: 1,
+      averageValue: 1,
+      foreignShare: null,
+      foreignValueShare: null,
+    },
+    {
+      year: 2026,
+      quarters: 2,
+      total: 5,
+      novos: 1,
+      existentes: 4,
+      valueMillions: 1,
+      averageValue: 1,
+      foreignShare: null,
+      foreignValueShare: null,
+    },
   ]
 
   assert.equal(completeYears(years).length, 1)

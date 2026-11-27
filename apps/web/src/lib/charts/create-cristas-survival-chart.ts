@@ -1,6 +1,11 @@
 import * as Plot from '@observablehq/plot'
 
-import { articleStatusLabels, articleStatuses, layoutUnits, type ArticleStatus } from '@/lib/rentlaw/rentlaw'
+import {
+  articleStatusLabels,
+  articleStatuses,
+  layoutUnits,
+  type ArticleStatus,
+} from '@/lib/rentlaw/rentlaw'
 
 import { formatNumber } from '../format'
 import { chartColors } from './theme'
@@ -42,13 +47,17 @@ const shortLabels: Record<ArticleStatus, string> = {
   revogado: 'Revogado',
 }
 
-const shortDiploma = (diploma: string | null) => (diploma ? diploma.replace(/, de \d{2}\/\d{2}$/, '') : '—')
+const shortDiploma = (diploma: string | null) =>
+  diploma ? diploma.replace(/, de \d{2}\/\d{2}$/, '') : '—'
 
 /**
  * Um quadrado por artigo que a Lei Cristas escreveu, um bloco por estado atual do texto. Os blocos partem-se em
  * várias linhas quando não cabem na largura (telemóvel).
  */
-export function createCristasSurvivalPlotOptions(articles: readonly SurvivalArticle[], { width }: ChartSize): Plot.PlotOptions {
+export function createCristasSurvivalPlotOptions(
+  articles: readonly SurvivalArticle[],
+  { width }: ChartSize,
+): Plot.PlotOptions {
   const narrow = width < 560
   const labels = narrow ? shortLabels : articleStatusLabels
   const marginLeft = narrow ? 112 : 262
@@ -60,17 +69,31 @@ export function createCristasSurvivalPlotOptions(articles: readonly SurvivalArti
     ),
   )
   const longest = Math.max(...groups.map((group) => group.length))
-  const columns = Math.max(6, Math.min(longest, Math.floor((width - marginLeft - marginRight) / 17) - 1))
+  const columns = Math.max(
+    6,
+    Math.min(longest, Math.floor((width - marginLeft - marginRight) / 17) - 1),
+  )
   const cellSize = Math.min(24, (width - marginLeft - marginRight) / (columns + 1.5))
   const gap = 0.55 // espaço entre blocos, em quadrados
 
   const cells: Cell[] = []
-  const blocks: Array<{ status: ArticleStatus; y: number; count: number; endX: number; endY: number }> = []
+  const blocks: Array<{
+    status: ArticleStatus
+    y: number
+    count: number
+    endX: number
+    endY: number
+  }> = []
   let y = 0
   groups.forEach((group, index) => {
     const { cells: laid, rows } = layoutUnits([group], columns)
     for (const cell of laid) {
-      cells.push({ ...cell, index: cell.column, row: y + cell.row, label: `${cell.host}, ${cell.article}` } as Cell)
+      cells.push({
+        ...cell,
+        index: cell.column,
+        row: y + cell.row,
+        label: `${cell.host}, ${cell.article}`,
+      } as Cell)
     }
     const last = laid.at(-1)
     blocks.push({
@@ -91,7 +114,11 @@ export function createCristasSurvivalPlotOptions(articles: readonly SurvivalArti
     marginRight,
     marginTop: 10,
     marginBottom: 20,
-    x: { axis: null, domain: [0, columns + 1.5], range: [marginLeft, marginLeft + cellSize * (columns + 1.5)] },
+    x: {
+      axis: null,
+      domain: [0, columns + 1.5],
+      range: [marginLeft, marginLeft + cellSize * (columns + 1.5)],
+    },
     y: { axis: null, domain: [0, totalRows], reverse: true },
     marks: [
       Plot.rect(cells, {
@@ -114,7 +141,8 @@ export function createCristasSurvivalPlotOptions(articles: readonly SurvivalArti
       Plot.text(blocks, {
         x: (block: (typeof blocks)[number]) => block.endX + 0.15,
         y: (block: (typeof blocks)[number]) => block.endY + 0.5,
-        text: (block: (typeof blocks)[number]) => formatNumber(block.count, { maximumFractionDigits: 0 }),
+        text: (block: (typeof blocks)[number]) =>
+          formatNumber(block.count, { maximumFractionDigits: 0 }),
         textAnchor: 'start',
         fill: chartColors.text,
         fontWeight: 700,
@@ -130,8 +158,12 @@ export function createCristasSurvivalPlotOptions(articles: readonly SurvivalArti
               cell.heading,
               `Hoje: ${articleStatusLabels[cell.status].toLowerCase()} (${formatNumber(Math.min(cell.similarity, 1) * 100, { maximumFractionDigits: 0 })}% do texto de 2012)`,
               ...(cell.firstChangedBy ? [] : ['Nenhuma lei posterior o alterou']),
-              ...(cell.firstChangedBy ? [`Primeira alteração: ${shortDiploma(cell.firstChangedBy)}`] : []),
-              ...(cell.lastChangedBy && cell.lastChangedBy !== cell.firstChangedBy ? [`Última: ${shortDiploma(cell.lastChangedBy)}`] : []),
+              ...(cell.firstChangedBy
+                ? [`Primeira alteração: ${shortDiploma(cell.firstChangedBy)}`]
+                : []),
+              ...(cell.lastChangedBy && cell.lastChangedBy !== cell.firstChangedBy
+                ? [`Última: ${shortDiploma(cell.lastChangedBy)}`]
+                : []),
             ].join('\n'),
         }),
       ),

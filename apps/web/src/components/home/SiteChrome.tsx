@@ -45,15 +45,39 @@ function SearchIcon() {
 const tabIcons: Record<'categorias' | 'series', ReactNode> = {
   categorias: (
     <svg aria-hidden="true" focusable="false" height="24" viewBox="0 0 24 24" width="24">
-      {[[3, 3], [14, 3], [3, 14], [14, 14]].map(([x, y]) => (
-        <rect fill="none" height="7" key={`${x}${y}`} rx="2" stroke="currentColor" strokeWidth="1.8" width="7" x={x} y={y} />
+      {[
+        [3, 3],
+        [14, 3],
+        [3, 14],
+        [14, 14],
+      ].map(([x, y]) => (
+        <rect
+          fill="none"
+          height="7"
+          key={`${x}${y}`}
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          width="7"
+          x={x}
+          y={y}
+        />
       ))}
     </svg>
   ),
   series: (
     <svg aria-hidden="true" focusable="false" height="24" viewBox="0 0 24 24" width="24">
       <path d="M6 5h12M4 9h16" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
-      <rect fill="none" height="9" rx="2" stroke="currentColor" strokeWidth="1.8" width="18" x="3" y="12" />
+      <rect
+        fill="none"
+        height="9"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        width="18"
+        x="3"
+        y="12"
+      />
     </svg>
   ),
 }
@@ -62,7 +86,14 @@ const tabIcons: Record<'categorias' | 'series', ReactNode> = {
  * A casca das páginas com o desenho novo: cabeçalho, barra de categorias, rodapé e, no telemóvel, a barra de separadores em baixo.
  * Aplica os tipos da marca só a estas páginas.
  */
-export function SiteShell({ active, categories: counted, playlists, currentCategory, chips = true, children }: ShellProps) {
+export function SiteShell({
+  active,
+  categories: counted,
+  playlists,
+  currentCategory,
+  chips = true,
+  children,
+}: ShellProps) {
   const allActive = active === 'inicio' && !currentCategory
   return (
     <div className={`${inter.variable} ${interTight.variable} ${styles.shell}`}>
@@ -77,7 +108,11 @@ export function SiteShell({ active, categories: counted, playlists, currentCateg
           </Link>
           <nav aria-label="Principal" className={styles.nav}>
             {links.map((link) => (
-              <Link aria-current={link.section === active ? 'page' : undefined} href={link.href} key={link.section}>
+              <Link
+                aria-current={link.section === active ? 'page' : undefined}
+                href={link.href}
+                key={link.section}
+              >
                 {link.label}
               </Link>
             ))}
@@ -87,42 +122,56 @@ export function SiteShell({ active, categories: counted, playlists, currentCateg
               Pesquisar artigos
             </label>
             <SearchIcon />
-            <input id="site-search" name="q" placeholder="Pesquisar artigos, números, temas" type="search" />
+            <input
+              id="site-search"
+              name="q"
+              placeholder="Pesquisar artigos, números, temas"
+              type="search"
+            />
           </form>
           <Link aria-label="Pesquisar" className={styles.searchButton} href="/pesquisar">
             <SearchIcon />
           </Link>
         </div>
         {chips ? (
-        <nav aria-label="Categorias" className={styles.chips}>
-          <ul>
-            <li>
-              <Link aria-current={allActive ? 'page' : undefined} className={styles.chipAll} href="/recentes">
-                Tudo
-              </Link>
-            </li>
-            {counted.map((category) => (
-              <li key={category.slug}>
-                {category.count > 0 ? (
-                  <Link aria-current={currentCategory === category.slug ? 'page' : undefined} className={styles.chip} href={`/categorias/${category.slug}`} style={categoryVars(category)}>
-                    <DieFace face={category.face} size={18} />
-                    {category.name}
-                    <span className={styles.chipCount}>
-                      <span className={styles.srOnly}>, </span>
-                      {category.count}
-                    </span>
-                  </Link>
-                ) : (
-                  <span className={styles.chipSoon}>
-                    <DieFace face={category.face} size={18} />
-                    {category.name}
-                    <span className={styles.chipCount}>em breve</span>
-                  </span>
-                )}
+          <nav aria-label="Categorias" className={styles.chips}>
+            <ul>
+              <li>
+                <Link
+                  aria-current={allActive ? 'page' : undefined}
+                  className={styles.chipAll}
+                  href="/recentes"
+                >
+                  Tudo
+                </Link>
               </li>
-            ))}
-          </ul>
-        </nav>
+              {counted.map((category) => (
+                <li key={category.slug}>
+                  {category.count > 0 ? (
+                    <Link
+                      aria-current={currentCategory === category.slug ? 'page' : undefined}
+                      className={styles.chip}
+                      href={`/categorias/${category.slug}`}
+                      style={categoryVars(category)}
+                    >
+                      <DieFace face={category.face} size={18} />
+                      {category.name}
+                      <span className={styles.chipCount}>
+                        <span className={styles.srOnly}>, </span>
+                        {category.count}
+                      </span>
+                    </Link>
+                  ) : (
+                    <span className={styles.chipSoon}>
+                      <DieFace face={category.face} size={18} />
+                      {category.name}
+                      <span className={styles.chipCount}>em breve</span>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
         ) : null}
       </header>
 
@@ -144,7 +193,11 @@ export function SiteShell({ active, categories: counted, playlists, currentCateg
                 return (
                   <li key={category.slug}>
                     <DieFace face={category.face} size={14} />
-                    {count > 0 ? <Link href={`/categorias/${category.slug}`}>{category.name}</Link> : <span>{category.name}</span>}
+                    {count > 0 ? (
+                      <Link href={`/categorias/${category.slug}`}>{category.name}</Link>
+                    ) : (
+                      <span>{category.name}</span>
+                    )}
                   </li>
                 )
               })}

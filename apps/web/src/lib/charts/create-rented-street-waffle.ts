@@ -18,18 +18,31 @@ export type StreetCell = {
  * Grelha de `total` casas, `columns` por linha. Cada grupo ocupa o início de uma linha própria (linhas 0, 2, 4, …), com
  * tantos quadrados quantos o valor, o último preenchido só em parte. Os grupos não se somam: cada um é uma medida.
  */
-export function layoutStreet(groups: ReadonlyArray<{ value: number }>, columns: number, total: number): StreetCell[] {
+export function layoutStreet(
+  groups: ReadonlyArray<{ value: number }>,
+  columns: number,
+  total: number,
+): StreetCell[] {
   const highlighted = new Map<number, { group: number; fill: number }>()
   groups.forEach((group, groupIndex) => {
     const whole = Math.floor(group.value)
     const part = Math.round((group.value - whole) * 10) / 10
     for (let column = 0; column < Math.ceil(group.value); column++) {
-      highlighted.set(groupIndex * 2 * columns + column, { group: groupIndex, fill: column < whole ? 1 : part })
+      highlighted.set(groupIndex * 2 * columns + column, {
+        group: groupIndex,
+        fill: column < whole ? 1 : part,
+      })
     }
   })
   return Array.from({ length: total }, (_, index) => {
     const mark = highlighted.get(index)
-    return { index, column: index % columns, row: Math.floor(index / columns), group: mark?.group ?? null, fill: mark?.fill ?? 0 }
+    return {
+      index,
+      column: index % columns,
+      row: Math.floor(index / columns),
+      group: mark?.group ?? null,
+      fill: mark?.fill ?? 0,
+    }
   })
 }
 
@@ -50,7 +63,10 @@ export type StreetWaffleHandle = { light: () => void; destroy: () => void }
  * com padrão próprio além da cor e o rótulo escrito ao lado. Desenhado com D3 porque cada grupo precisa de padrão e de
  * um quadrado preenchido em parte. Não depende de React.
  */
-export function createRentedStreetWaffle(container: HTMLElement, options: StreetWaffleOptions): StreetWaffleHandle {
+export function createRentedStreetWaffle(
+  container: HTMLElement,
+  options: StreetWaffleOptions,
+): StreetWaffleHandle {
   const { groups, total, width, idPrefix, startHidden } = options
   const narrow = width < 560
   const columns = narrow ? 25 : 50
@@ -73,7 +89,11 @@ export function createRentedStreetWaffle(container: HTMLElement, options: Street
   const node = svg.node()!
   appendPatternDefs(
     node,
-    groups.map((group, index) => ({ id: `${idPrefix}-${index}`, kind: group.kind, color: group.color })),
+    groups.map((group, index) => ({
+      id: `${idPrefix}-${index}`,
+      kind: group.kind,
+      color: group.color,
+    })),
   )
 
   svg
@@ -121,9 +141,14 @@ export function createRentedStreetWaffle(container: HTMLElement, options: Street
 
   return {
     light() {
-      const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      if (reduced) lit.attr('opacity', 1)
-      else lit.transition().duration(900).attr('opacity', 1)
+      const reduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      if (reduced) {
+        lit.attr('opacity', 1)
+      } else {
+        lit.transition().duration(900).attr('opacity', 1)
+      }
     },
     destroy() {
       lit.interrupt()

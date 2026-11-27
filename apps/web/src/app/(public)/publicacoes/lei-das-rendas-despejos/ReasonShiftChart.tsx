@@ -28,8 +28,19 @@ type ReasonShiftChartProps = {
 const legendPatterns = reasonPatterns('motivos-legenda')
 
 /** V6: o motivo dos pedidos de despejo no balcão, em barras a 100%, com padrão além da cor. */
-export function ReasonShiftChart({ rows, title, description, caption, sourceNote, ariaDescription }: ReasonShiftChartProps) {
-  const options = useCallback(({ width }: { width: number }) => createReasonShiftPlotOptions(rows, { width }, { idPrefix: 'motivos' }), [rows])
+export function ReasonShiftChart({
+  rows,
+  title,
+  description,
+  caption,
+  sourceNote,
+  ariaDescription,
+}: ReasonShiftChartProps) {
+  const options = useCallback(
+    ({ width }: { width: number }) =>
+      createReasonShiftPlotOptions(rows, { width }, { idPrefix: 'motivos' }),
+    [rows],
+  )
 
   return (
     <ChartContainer caption={caption} description={description} title={title}>
@@ -38,7 +49,9 @@ export function ReasonShiftChart({ rows, title, description, caption, sourceNote
         <svg
           height="0"
           ref={(node) => {
-            if (node && !node.firstChild) node.append(createPatternDefs(document, Object.values(legendPatterns)))
+            if (node && !node.firstChild) {
+              node.append(createPatternDefs(document, Object.values(legendPatterns)))
+            }
           }}
           style={{ position: 'absolute' }}
           width="0"
@@ -46,13 +59,25 @@ export function ReasonShiftChart({ rows, title, description, caption, sourceNote
         {reasonOrder.map((key) => (
           <span className={local.legendItem} key={key}>
             <svg height="12" width="18">
-              <rect fill={`url(#${legendPatterns[key].id})`} height="11" stroke={legendPatterns[key].color} width="17" x="0.5" y="0.5" />
+              <rect
+                fill={`url(#${legendPatterns[key].id})`}
+                height="11"
+                stroke={legendPatterns[key].color}
+                width="17"
+                x="0.5"
+                y="0.5"
+              />
             </svg>
             {reasonLabels[key]}
           </span>
         ))}
       </p>
-      <PlotChart aria-description={ariaDescription} aria-label={title} minHeight={280} options={options} />
+      <PlotChart
+        aria-description={ariaDescription}
+        aria-label={title}
+        minHeight={280}
+        options={options}
+      />
       <p className={local.comparisonNote}>{sourceNote}</p>
     </ChartContainer>
   )

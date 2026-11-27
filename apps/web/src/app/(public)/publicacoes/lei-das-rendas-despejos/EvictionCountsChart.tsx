@@ -33,12 +33,21 @@ type EvictionCountsChartProps = {
 export function EvictionCountsChart(props: EvictionCountsChartProps) {
   const { counter, court, switchAt, breakAt, counterLabelled, courtLabelled } = props
   const counterOptions = useCallback(
-    ({ width }: { width: number }) => createCounterRequestsPlotOptions(counter, { width }, { switchAt, switchLabel: 'BNA passa a BAS', labelled: counterLabelled }),
+    ({ width }: { width: number }) =>
+      createCounterRequestsPlotOptions(
+        counter,
+        { width },
+        { switchAt, switchLabel: 'BNA passa a BAS', labelled: counterLabelled },
+      ),
     [counter, switchAt, counterLabelled],
   )
   const courtOptions = useCallback(
     ({ width }: { width: number }) =>
-      createCourtEndedPlotOptions(court, { width }, { breakAt, breakLabel: 'quebra de série: nova recolha (Citius)', labelled: courtLabelled }),
+      createCourtEndedPlotOptions(
+        court,
+        { width },
+        { breakAt, breakLabel: 'quebra de série: nova recolha (Citius)', labelled: courtLabelled },
+      ),
     [court, breakAt, courtLabelled],
   )
 
@@ -54,20 +63,46 @@ export function EvictionCountsChart(props: EvictionCountsChartProps) {
         </span>
         <span className={local.legendItem}>
           <svg height="12" width="16">
-            <rect fill="none" height="10.5" stroke="var(--chart-primary)" strokeWidth="1.5" width="14.5" x="0.75" y="0.75" />
+            <rect
+              fill="none"
+              height="10.5"
+              stroke="var(--chart-primary)"
+              strokeWidth="1.5"
+              width="14.5"
+              x="0.75"
+              y="0.75"
+            />
           </svg>
           números oficiais citados na imprensa
         </span>
         <span className={local.legendItem}>
           <svg height="12" width="20">
-            <line stroke="var(--chart-text)" strokeDasharray="3,2" strokeWidth="2" x1="0" x2="20" y1="6" y2="6" />
+            <line
+              stroke="var(--chart-text)"
+              strokeDasharray="3,2"
+              strokeWidth="2"
+              x1="0"
+              x2="20"
+              y1="6"
+              y2="6"
+            />
           </svg>
           outra extração do mesmo ano
         </span>
       </p>
-      <PlotChart aria-description={props.counterDescription} aria-label={props.counterTitle} minHeight={260} options={counterOptions} />
+      <PlotChart
+        aria-description={props.counterDescription}
+        aria-label={props.counterTitle}
+        minHeight={260}
+        options={counterOptions}
+      />
       <h3 className={local.panelTitle}>{props.courtTitle}</h3>
-      <PlotChart aria-description={props.courtDescription} aria-label={props.courtTitle} minHeight={240} options={courtOptions} />
+      <PlotChart
+        aria-description={props.courtDescription}
+        aria-label={props.courtTitle}
+        minHeight={240}
+        options={courtOptions}
+      />
     </ChartContainer>
   )
 }

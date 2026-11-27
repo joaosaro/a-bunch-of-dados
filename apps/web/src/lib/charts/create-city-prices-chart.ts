@@ -1,7 +1,11 @@
 import * as Plot from '@observablehq/plot'
 import { group, max } from 'd3'
 
-import { prepareBankValuations, type PreparedPricePoint, type PriceMode } from '@/lib/housing/series'
+import {
+  prepareBankValuations,
+  type PreparedPricePoint,
+  type PriceMode,
+} from '@/lib/housing/series'
 import { housingPlaces, type BankValuationDatum } from '@/lib/housing/types'
 
 import { formatCurrency, formatDate, formatNumber } from '../format'
@@ -11,8 +15,16 @@ import type { ChartSize } from './types'
 
 const troika = [{ start: new Date('2011-05-01'), end: new Date('2014-05-01'), label: 'Troika' }]
 
+const yAxisLabels: Record<PriceMode, string> = {
+  index: 'Índice, agosto de 2019 = 100',
+  real: '€/m², a preços de agosto de 2026',
+  nominal: '€/m²',
+}
+
 function formatValue(value: number, mode: PriceMode) {
-  return mode === 'index' ? formatNumber(value, { maximumFractionDigits: 0 }) : `${formatCurrency(value)}/m²`
+  return mode === 'index'
+    ? formatNumber(value, { maximumFractionDigits: 0 })
+    : `${formatCurrency(value)}/m²`
 }
 
 export function createCityPricesPlotOptions(
@@ -25,12 +37,16 @@ export function createCityPricesPlotOptions(
   const height = narrow ? 380 : 440
   const margins = chartMargins(width)
   const marginRight = narrow ? 92 : 128
-  const yMax = Math.ceil((max(points, (datum) => datum.value) ?? 1) / (mode === 'index' ? 25 : 500)) * (mode === 'index' ? 25 : 500)
+  const yMax =
+    Math.ceil((max(points, (datum) => datum.value) ?? 1) / (mode === 'index' ? 25 : 500)) *
+    (mode === 'index' ? 25 : 500)
   const yMin = mode === 'index' ? 50 : 0
   const innerHeight = height - margins.marginTop - margins.marginBottom
   const unitsPerPixel = (yMax - yMin) / innerHeight
 
-  const latest = [...group(points, (datum) => datum.place).values()].map((series) => series.at(-1) as PreparedPricePoint)
+  const latest = [...group(points, (datum) => datum.place).values()].map(
+    (series) => series.at(-1) as PreparedPricePoint,
+  )
   const labelY = spreadLabelPositions(
     latest.map((datum) => datum.value),
     15 * unitsPerPixel,
@@ -85,8 +101,21 @@ export function createCityPricesPlotOptions(
   }
 
   marks.push(
-    Plot.dot(latest, { x: 'date', y: 'value', fill: (datum: PreparedPricePoint) => placeColors[datum.place], r: 4, stroke: 'var(--panel, #fff)', strokeWidth: 2 }),
-    Plot.link(labels, { x1: 'date', y1: 'value', x2: 'date', y2: 'labelY', stroke: chartColors.grid }),
+    Plot.dot(latest, {
+      x: 'date',
+      y: 'value',
+      fill: (datum: PreparedPricePoint) => placeColors[datum.place],
+      r: 4,
+      stroke: 'var(--panel, #fff)',
+      strokeWidth: 2,
+    }),
+    Plot.link(labels, {
+      x1: 'date',
+      y1: 'value',
+      x2: 'date',
+      y2: 'labelY',
+      stroke: chartColors.grid,
+    }),
     Plot.text(labels, {
       x: 'date',
       y: 'labelY',
@@ -117,11 +146,16 @@ export function createCityPricesPlotOptions(
     ...margins,
     marginRight,
     marginLeft: narrow ? 56 : 68,
-    x: { label: null, ticks: narrow ? 4 : 8, tickFormat: (value: Date) => String(value.getUTCFullYear()) },
+    x: {
+      label: null,
+      ticks: narrow ? 4 : 8,
+      tickFormat: (value: Date) => String(value.getUTCFullYear()),
+    },
     y: {
       domain: [yMin, yMax],
-      label: mode === 'index' ? 'Índice, agosto de 2019 = 100' : mode === 'real' ? '€/m², a preços de agosto de 2026' : '€/m²',
-      tickFormat: (value: number) => (mode === 'index' ? formatNumber(value) : formatCurrency(value)),
+      label: yAxisLabels[mode],
+      tickFormat: (value: number) =>
+        mode === 'index' ? formatNumber(value) : formatCurrency(value),
       ticks: 6,
     },
     marks,

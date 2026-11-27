@@ -40,28 +40,70 @@ export function formatCurrency(
 }
 
 const cardinalWords = [
-  'zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez',
-  'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezasseis', 'dezassete', 'dezoito', 'dezanove', 'vinte',
+  'zero',
+  'um',
+  'dois',
+  'três',
+  'quatro',
+  'cinco',
+  'seis',
+  'sete',
+  'oito',
+  'nove',
+  'dez',
+  'onze',
+  'doze',
+  'treze',
+  'catorze',
+  'quinze',
+  'dezasseis',
+  'dezassete',
+  'dezoito',
+  'dezanove',
+  'vinte',
 ]
-const ordinalWords = ['', 'primeir', 'segund', 'terceir', 'quart', 'quint', 'sext', 'sétim', 'oitav', 'non', 'décim']
+const ordinalWords = [
+  '',
+  'primeir',
+  'segund',
+  'terceir',
+  'quart',
+  'quint',
+  'sext',
+  'sétim',
+  'oitav',
+  'non',
+  'décim',
+]
 
 type WordOptions = { feminine?: boolean; capitalize?: boolean }
 
-const finish = (word: string, capitalize?: boolean) => (capitalize ? word.charAt(0).toUpperCase() + word.slice(1) : word)
+const finish = (word: string, capitalize?: boolean) =>
+  capitalize ? word.charAt(0).toUpperCase() + word.slice(1) : word
 
 /**
  * Número inteiro por extenso, como se escreve no texto em PT-PT («três regras», «Quatro estão…»). Até 20; acima disso,
  * em algarismos.
  */
+/** As únicas formas femininas dos cardinais por extenso. */
+const feminineCardinals: Partial<Record<number, string>> = { 1: 'uma', 2: 'duas' }
+
 export function formatCountWord(value: number, { feminine = false, capitalize }: WordOptions = {}) {
-  if (!Number.isInteger(value) || value < 0 || value > 20) return formatNumber(value, { maximumFractionDigits: 0 })
-  const word = feminine && value === 1 ? 'uma' : feminine && value === 2 ? 'duas' : cardinalWords[value]!
-  return finish(word, capitalize)
+  if (!Number.isInteger(value) || value < 0 || value > 20) {
+    return formatNumber(value, { maximumFractionDigits: 0 })
+  }
+  const feminineWord = feminine ? feminineCardinals[value] : undefined
+  return finish(feminineWord ?? cardinalWords[value]!, capitalize)
 }
 
 /** Ordinal por extenso, de 1 a 10 («terceira», «quarto»). */
-export function formatOrdinalWord(value: number, { feminine = false, capitalize }: WordOptions = {}) {
-  if (!Number.isInteger(value) || value < 1 || value > 10) return `${formatNumber(value, { maximumFractionDigits: 0 })}.${feminine ? 'ª' : 'º'}`
+export function formatOrdinalWord(
+  value: number,
+  { feminine = false, capitalize }: WordOptions = {},
+) {
+  if (!Number.isInteger(value) || value < 1 || value > 10) {
+    return `${formatNumber(value, { maximumFractionDigits: 0 })}.${feminine ? 'ª' : 'º'}`
+  }
   return finish(`${ordinalWords[value]}${feminine ? 'a' : 'o'}`, capitalize)
 }
 
@@ -91,7 +133,22 @@ export const formatShare = (permille: number, digits = 1) => formatPct(permille 
 
 /** Diferença entre duas percentagens, em pontos percentuais e com sinal: «+2,4 p.p.» ou «−4,2 p.p.». */
 export const formatPointChange = (points: number, digits = 1) =>
-  `${points > 0 ? '+' : points < 0 ? '−' : ''}${formatDecimal(Math.abs(points), digits)} p.p.`
+  `${signOf(points)}${formatDecimal(Math.abs(points), digits)} p.p.`
+
+/** Sinal tipográfico de um número: «+», «−» (menos, não hífen) ou nada para zero. */
+function signOf(value: number) {
+  if (value > 0) {
+    return '+'
+  }
+  if (value < 0) {
+    return '−'
+  }
+  return ''
+}
+
+/** Singular para 1, plural para o resto: «1 parte», «2 partes». */
+export const pluralWord = (count: number, singular: string, plural: string) =>
+  count === 1 ? singular : plural
 
 /** Lista em PT-PT: «a, b e c». */
 export const formatList = (items: readonly string[]) =>

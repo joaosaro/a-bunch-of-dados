@@ -3,14 +3,21 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
-import { createYouDrawItChart, guessError, type YouDrawItHandle } from '@/lib/charts/create-you-draw-it-chart'
+import {
+  createYouDrawItChart,
+  guessError,
+  revealButtonLabel,
+  type YouDrawItHandle,
+} from '@/lib/charts/create-you-draw-it-chart'
 import { formatDecimal } from '@/lib/format'
 
 import { effortSeries, effortSeriesDeeds, firstIneYear, lastFullYear } from './article-data'
 import local from './CasaSalarios.module.css'
 
 const knownFrom = firstIneYear
-const data = effortSeries.filter((row) => row.year <= lastFullYear).map((row) => ({ year: row.year, value: row.yearsOfMeanWage }))
+const data = effortSeries
+  .filter((row) => row.year <= lastFullYear)
+  .map((row) => ({ year: row.year, value: row.yearsOfMeanWage }))
 // A segunda versão dos anos a desenhar: a estimativa de preços de escritura. A verdade fica algures entre as duas.
 const alternative = effortSeriesDeeds
   .filter((row) => row.year < knownFrom)
@@ -20,6 +27,19 @@ const pastMax = past.reduce((best, row) => (row.value > best.value ? row : best)
 const altAtMax = alternative.find((row) => row.year === pastMax.year)!
 const latest = data.at(-1)!
 const yMax = Math.ceil(pastMax.value + 3)
+
+/** O comentário ao traço do leitor, comparado com a faixa entre as duas séries (vazio se não desenhou). */
+function guessFeedback(error: number | null) {
+  if (error === null) {
+    return ''
+  }
+  if (Math.abs(error) < 0.5) {
+    return 'Bem visto: o teu traço ficou dentro da faixa, ou muito perto. '
+  }
+  return error < 0
+    ? `O teu traço ficou, em média, ${formatDecimal(-error)} anos abaixo da faixa. `
+    : `O teu traço ficou, em média, ${formatDecimal(error)} anos acima da faixa. `
+}
 
 export function SalaryDrawIt() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -32,13 +52,17 @@ export function SalaryDrawIt() {
 
   useEffect(() => {
     const container = containerRef.current
-    if (!container) return
+    if (!container) {
+      return
+    }
     let frame = 0
     let lastWidth = 0
 
     const draw = () => {
       const width = Math.floor(container.getBoundingClientRect().width)
-      if (width <= 0 || width === lastWidth) return
+      if (width <= 0 || width === lastWidth) {
+        return
+      }
       lastWidth = width
       handleRef.current?.destroy()
       handleRef.current = createYouDrawItChart(container, {
@@ -97,20 +121,15 @@ export function SalaryDrawIt() {
       />
       <div className={local.drawActions}>
         <button className={local.revealButton} disabled={revealed} onClick={reveal} type="button">
-          {revealed ? 'Resposta à vista' : complete || !drawn ? 'Mostrar a resposta' : 'Ainda não acabaste: mostrar na mesma'}
+          {revealButtonLabel(revealed, complete || !drawn, {
+            revealed: 'Resposta à vista',
+            reveal: 'Mostrar a resposta',
+          })}
         </button>
       </div>
       <p aria-live="polite" className={local.drawResult}>
         {revealed
-          ? `${
-              error === null
-                ? ''
-                : Math.abs(error) < 0.5
-                  ? 'Bem visto: o teu traço ficou dentro da faixa, ou muito perto. '
-                  : error < 0
-                    ? `O teu traço ficou, em média, ${formatDecimal(-error)} anos abaixo da faixa. `
-                    : `O teu traço ficou, em média, ${formatDecimal(error)} anos acima da faixa. `
-            }Antes de ${knownFrom} só há preços anunciados; a linha tracejada estima os preços de escritura. Em ${pastMax.year}, a mesma casa custava entre ${formatDecimal(altAtMax.value)} (escrituras, estimativa) e ${formatDecimal(pastMax.value)} anos de salário (preços anunciados). Em ${latest.year}, ${formatDecimal(latest.value)}.`
+          ? `${guessFeedback(error)}Antes de ${knownFrom} só há preços anunciados; a linha tracejada estima os preços de escritura. Em ${pastMax.year}, a mesma casa custava entre ${formatDecimal(altAtMax.value)} (escrituras, estimativa) e ${formatDecimal(pastMax.value)} anos de salário (preços anunciados). Em ${latest.year}, ${formatDecimal(latest.value)}.`
           : ''}
       </p>
     </ChartContainer>

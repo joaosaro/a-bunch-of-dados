@@ -16,7 +16,8 @@ const placeName = (place: string) => (place === 'Portugal' ? 'Portugal' : `${pla
 
 export function RentSharesChart() {
   const options = useCallback(
-    ({ width }: { width: number }) => createRentSharesPlotOptions(rentShares.stock, rentShares.newLease, { width }),
+    ({ width }: { width: number }) =>
+      createRentSharesPlotOptions(rentShares.stock, rentShares.newLease, { width }),
     [],
   )
   const census2021 = rentShares.stock.at(-1)!
@@ -59,7 +60,8 @@ export function RentByPlaceChart() {
   )
   const first = rentYears[0]!
   const last = rentYears.at(-1)!
-  const at = (place: string, year: number) => rentByPlace.find((row) => row.place === place && row.year === year)!
+  const at = (place: string, year: number) =>
+    rentByPlace.find((row) => row.place === place && row.year === year)!
 
   return (
     <ChartContainer
@@ -69,7 +71,10 @@ export function RentByPlaceChart() {
     >
       <PlotChart
         aria-description={rentPlaces
-          .map((place) => `${place}: ${formatRate(at(place, first).share ?? 0, 0)} em ${first} e ${formatRate(at(place, last).share ?? 0, 0)} em ${last}`)
+          .map(
+            (place) =>
+              `${place}: ${formatRate(at(place, first).share ?? 0, 0)} em ${first} e ${formatRate(at(place, last).share ?? 0, 0)} em ${last}`,
+          )
           .join('; ')}
         aria-label={`Renda mediana de um contrato novo em percentagem do salário mediano, ${first}–${last}, por local`}
         minHeight={320}
@@ -77,9 +82,7 @@ export function RentByPlaceChart() {
       />
       <div className={styles.tableWrap}>
         <table className={styles.dataTable}>
-          <caption>
-            Renda de {rentArea} m² num contrato novo e % do salário mediano
-          </caption>
+          <caption>Renda de {rentArea} m² num contrato novo e % do salário mediano</caption>
           <thead>
             <tr>
               <th scope="col">Ano</th>
@@ -96,7 +99,8 @@ export function RentByPlaceChart() {
                 <th scope="row">{year}</th>
                 {rentPlaces.map((place) => (
                   <td key={place}>
-                    {formatCurrency(at(place, year).rent)} · {formatRate(at(place, year).share ?? 0, 0)}
+                    {formatCurrency(at(place, year).rent)} ·{' '}
+                    {formatRate(at(place, year).share ?? 0, 0)}
                   </td>
                 ))}
               </tr>

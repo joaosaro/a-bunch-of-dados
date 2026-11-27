@@ -11,7 +11,10 @@ export default function CasaEmAnosDeSalarioDadosPage() {
     <>
       <AffordabilityTablesTabs />
       <DownloadList downloads={affordabilityDownloads}>
-        <p>Cada linha dos CSV tem a fonte indicada. Dados consultados e cálculos verificados em 27 de outubro de 2026.</p>
+        <p>
+          Cada linha dos CSV tem a fonte indicada. Dados consultados e cálculos verificados em 27 de
+          outubro de 2026.
+        </p>
       </DownloadList>
     </>
   )

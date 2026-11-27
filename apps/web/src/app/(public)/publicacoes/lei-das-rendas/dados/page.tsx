@@ -12,8 +12,9 @@ export default function LeiDasRendasDadosPage() {
       <RentLawTablesTabs />
       <DownloadList downloads={rentLawDownloads}>
         <p>
-          Cada linha dos CSV tem a fonte indicada. O texto de todas as versões de todos os artigos está no repositório do site,
-          em data/lei-das-rendas/artigos.json. Leis e dados consultados a 14 de novembro de 2026.
+          Cada linha dos CSV tem a fonte indicada. O texto de todas as versões de todos os artigos
+          está no repositório do site, em data/lei-das-rendas/artigos.json. Leis e dados consultados
+          a 14 de novembro de 2026.
         </p>
       </DownloadList>
     </>

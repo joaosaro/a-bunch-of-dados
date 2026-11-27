@@ -13,9 +13,10 @@ const RESTORE_WINDOW_MS = 5_000
 
 function isRestoringDocument() {
   const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
-  
-  return performance.now() < RESTORE_WINDOW_MS && entry?.type !== 
-  undefined && entry.type !== 'navigate'
+
+  return (
+    performance.now() < RESTORE_WINDOW_MS && entry?.type !== undefined && entry.type !== 'navigate'
+  )
 }
 
 /**

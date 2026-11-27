@@ -4,11 +4,21 @@ import { useCallback, useState } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
-import { createMortgageEffortPlotOptions, type MortgageMode } from '@/lib/charts/create-mortgage-effort-chart'
+import {
+  createMortgageEffortPlotOptions,
+  type MortgageMode,
+} from '@/lib/charts/create-mortgage-effort-chart'
 import { formatNumber, formatPct, formatRate } from '@/lib/format'
 
 import { ModeToggle } from '@/components/article/ModeToggle'
-import { effortAt, effortDeedsAt, effortSeries, effortSeriesDeeds, firstIneYear, keyFigures } from './article-data'
+import {
+  effortAt,
+  effortDeedsAt,
+  effortSeries,
+  effortSeriesDeeds,
+  firstIneYear,
+  keyFigures,
+} from './article-data'
 
 const modeOptions: ReadonlyArray<{ label: string; value: MortgageMode }> = [
   { label: 'Prestação / salário', value: 'share' },
@@ -18,7 +28,10 @@ const modeOptions: ReadonlyArray<{ label: string; value: MortgageMode }> = [
 export function MortgageEffortChart() {
   const [mode, setMode] = useState<MortgageMode>('share')
   const options = useCallback(
-    ({ width }: { width: number }) => createMortgageEffortPlotOptions(effortSeries, effortSeriesDeeds, firstIneYear, mode, { width }),
+    ({ width }: { width: number }) =>
+      createMortgageEffortPlotOptions(effortSeries, effortSeriesDeeds, firstIneYear, mode, {
+        width,
+      }),
     [mode],
   )
   const { paymentPeak, paymentTrough, latest, loan } = keyFigures
@@ -41,7 +54,10 @@ export function MortgageEffortChart() {
     >
       <PlotChart
         aria-description={withPayment
-          .map((row) => `${row.year}${row.wageKind === 'estimativa' ? ' (estimativa)' : ''}: juro ${formatPct(row.rate ?? 0)}, prestação ${formatRate(row.paymentShareOfMean ?? 0, 0)} do salário médio`)
+          .map(
+            (row) =>
+              `${row.year}${row.wageKind === 'estimativa' ? ' (estimativa)' : ''}: juro ${formatPct(row.rate ?? 0)}, prestação ${formatRate(row.paymentShareOfMean ?? 0, 0)} do salário médio`,
+          )
           .join('; ')}
         aria-label="Prestação do crédito à habitação em percentagem do salário médio, de 1996 a 2025"
         minHeight={320}

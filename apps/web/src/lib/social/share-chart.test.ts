@@ -20,15 +20,32 @@ test('lays out lines, skipping missing values and labelling the last point', () 
       caption: 'Teste',
       formatValue: (value) => `${value}`,
       series: [
-        { label: 'A', color: 'red', values: [{ x: 2000, y: null }, { x: 2001, y: 10 }, { x: 2002, y: 20 }] },
-        { label: 'B', color: 'blue', values: [{ x: 2000, y: 5 }, { x: 2002, y: 8 }] },
+        {
+          label: 'A',
+          color: 'red',
+          values: [
+            { x: 2000, y: null },
+            { x: 2001, y: 10 },
+            { x: 2002, y: 20 },
+          ],
+        },
+        {
+          label: 'B',
+          color: 'blue',
+          values: [
+            { x: 2000, y: 5 },
+            { x: 2002, y: 8 },
+          ],
+        },
       ],
     },
     size,
   )
 
   assert.equal(layout.kind, 'lines')
-  if (layout.kind !== 'lines') return
+  if (layout.kind !== 'lines') {
+    return
+  }
   assert.equal(layout.series[0].value, '20')
   assert.equal(layout.series[0].path.startsWith('M'), true)
   assert.deepEqual(
@@ -45,13 +62,19 @@ test('highlights the tallest bar and labels it', () => {
       color: 'teal',
       highlightColor: 'coral',
       formatValue: (value) => `${value} golos`,
-      values: [{ x: 1954, y: 11 }, { x: 1958, y: 13 }, { x: 1962, y: 4 }],
+      values: [
+        { x: 1954, y: 11 },
+        { x: 1958, y: 13 },
+        { x: 1962, y: 4 },
+      ],
     },
     size,
   )
 
   assert.equal(layout.kind, 'bars')
-  if (layout.kind !== 'bars') return
+  if (layout.kind !== 'bars') {
+    return
+  }
   assert.deepEqual(
     layout.bars.map((bar) => bar.highlight),
     [false, true, false],

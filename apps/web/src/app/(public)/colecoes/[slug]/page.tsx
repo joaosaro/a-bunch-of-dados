@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { PostCard } from '@/components/home/Cards'
 import { SiteShell } from '@/components/home/SiteChrome'
+import { pluralWord } from '@/lib/format'
 
 import { isNewPost, playlists, postsOf, seriesTitleOf, shellData } from '../../content'
 import styles from '../../home.module.css'
@@ -21,7 +22,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function ColecaoPage({ params }: Params) {
   const { slug } = await params
   const playlist = playlists.find((item) => item.slug === slug)
-  if (!playlist) notFound()
+  if (!playlist) {
+    notFound()
+  }
   const posts = postsOf(playlist)
   const isSeries = playlist.kind === 'serie'
 
@@ -35,14 +38,22 @@ export default async function ColecaoPage({ params }: Params) {
           <p className={styles.eyebrow}>{isSeries ? 'Série' : 'Coleção'}</p>
           <h1 className={styles.pageTitle}>{playlist.title}</h1>
           <p className={styles.listLead}>
-            {playlist.description} {posts.length} {isSeries ? (posts.length === 1 ? 'parte' : 'partes') : posts.length === 1 ? 'artigo' : 'artigos'}
+            {playlist.description} {posts.length}{' '}
+            {isSeries
+              ? pluralWord(posts.length, 'parte', 'partes')
+              : pluralWord(posts.length, 'artigo', 'artigos')}
             {isSeries ? ', por ordem de leitura.' : '.'}
           </p>
         </div>
         <ol className={styles.listGrid}>
           {posts.map((post) => (
             <li key={post.slug}>
-              <PostCard headingLevel={2} isNew={isNewPost(post)} post={post} seriesTitle={seriesTitleOf(post)} />
+              <PostCard
+                headingLevel={2}
+                isNew={isNewPost(post)}
+                post={post}
+                seriesTitle={seriesTitleOf(post)}
+              />
             </li>
           ))}
         </ol>

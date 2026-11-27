@@ -9,7 +9,9 @@ const svgNs = 'http://www.w3.org/2000/svg'
 
 function element(doc: Document, name: string, attributes: Record<string, string | number>) {
   const node = doc.createElementNS(svgNs, name)
-  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, String(value))
+  for (const [key, value] of Object.entries(attributes)) {
+    node.setAttribute(key, String(value))
+  }
   return node
 }
 
@@ -17,8 +19,15 @@ function element(doc: Document, name: string, attributes: Record<string, string 
 export function createPatternDefs(doc: Document, patterns: readonly PatternSpec[]): SVGDefsElement {
   const defs = element(doc, 'defs', {}) as SVGDefsElement
   for (const { id, kind, color } of patterns) {
-    const pattern = element(doc, 'pattern', { id, width: 6, height: 6, patternUnits: 'userSpaceOnUse' })
-    if (kind === 'hatch') pattern.setAttribute('patternTransform', 'rotate(45)')
+    const pattern = element(doc, 'pattern', {
+      id,
+      width: 6,
+      height: 6,
+      patternUnits: 'userSpaceOnUse',
+    })
+    if (kind === 'hatch') {
+      pattern.setAttribute('patternTransform', 'rotate(45)')
+    }
     const background = element(doc, 'rect', { width: 6, height: 6 })
     background.setAttribute('style', `fill: ${color}; fill-opacity: ${kind === 'solid' ? 1 : 0.22}`)
     pattern.append(background)
@@ -46,7 +55,13 @@ export function appendPatternDefs(svg: SVGSVGElement, patterns: readonly Pattern
  * As ids têm de ser únicas na página: cada gráfico usa um prefixo seu.
  */
 export function patternDefsMark(patterns: readonly PatternSpec[]) {
-  return (_index: unknown, _scales: unknown, _values: unknown, _dimensions: unknown, context: { document: Document }) => {
+  return (
+    _index: unknown,
+    _scales: unknown,
+    _values: unknown,
+    _dimensions: unknown,
+    context: { document: Document },
+  ) => {
     const group = context.document.createElementNS(svgNs, 'g') as SVGGElement
     group.append(createPatternDefs(context.document, patterns))
     return group

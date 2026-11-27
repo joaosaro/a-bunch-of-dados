@@ -6,7 +6,13 @@ import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
 import { createTransitionDeadlinePlotOptions } from '@/lib/charts/create-transition-deadline-chart'
 import { formatCountWord, formatDate, formatOrdinalWord } from '@/lib/format'
-import { describeTransitionAt, isoDate, monthEndAfter, monthsBetween, transitionStateAt } from '@/lib/rentlaw/rentlaw'
+import {
+  describeTransitionAt,
+  isoDate,
+  monthEndAfter,
+  monthsBetween,
+  transitionStateAt,
+} from '@/lib/rentlaw/rentlaw'
 
 import { deadlineSteps, today } from './article-data'
 import local from './LeiRendas.module.css'
@@ -18,8 +24,10 @@ const start = transitionDeadlines[0]!.date
 const lastMonth = monthsBetween(start, today)
 // A posição de cada lei no slider: o mês em que foi publicada.
 const lawStops = transitionDeadlines.map((step) => monthsBetween(start, step.date))
-const monthLabel = (month: number) => formatDate(isoDate(monthEndAfter(start, month)), { month: 'long', year: 'numeric' })
-const monthName = (month: number) => formatDate(isoDate(monthEndAfter(start, month)), { month: 'long' })
+const monthLabel = (month: number) =>
+  formatDate(isoDate(monthEndAfter(start, month)), { month: 'long', year: 'numeric' })
+const monthName = (month: number) =>
+  formatDate(isoDate(monthEndAfter(start, month)), { month: 'long' })
 /** «Lei n.º 12/2022» numa só linha: espaços inquebráveis à volta de «n.º» (só na apresentação). */
 const keepLawName = (text: string) => text.replace(/ n\.º /g, '\u00a0n.º\u00a0')
 // Posição de cada marca no trilho, compensando a largura do botão do slider (16 px).
@@ -28,6 +36,37 @@ const tickLeft = (stop: number) => `calc(8px + (100% - 16px) * ${stop / lastMont
 const monthDelay = 60
 const lawDelay = 2200
 const firstDelay = 1200
+
+/** Quanto tempo a animação fica em cada mês: mais no início e em cada lei, para dar tempo de ler. */
+function stepDelay(month: number) {
+  if (month === 0) {
+    return firstDelay
+  }
+  return lawStops.includes(month) ? lawDelay : monthDelay
+}
+
+/** O que o botão mostra: pausa a tocar, recomeçar no fim, ou começar. */
+function playButtonState(playing: boolean, atEnd: boolean) {
+  if (playing) {
+    return { icon: '❚❚', label: 'Pausa' }
+  }
+  return atEnd ? { icon: '↺', label: 'Ver outra vez' } : { icon: '▶', label: 'Ver a cronologia' }
+}
+
+/** O estado do prazo em vigor, por extenso. */
+function deadlineStatus(kind: 'prazo' | 'suspenso' | 'nunca', law: string) {
+  switch (kind) {
+    case 'nunca': {
+      return `sem prazo desde a ${law}`
+    }
+    case 'suspenso': {
+      return `prazo suspenso pela ${law}`
+    }
+    default: {
+      return `prazo da ${law}`
+    }
+  }
+}
 
 export function TransitionDeadlineChart() {
   const id = useId()
@@ -43,12 +82,16 @@ export function TransitionDeadlineChart() {
   const nextStop = lawStops.find((stop) => stop > month)
 
   useEffect(() => {
-    if (!playing) return
-    const delay = month === 0 ? firstDelay : lawStops.includes(month) ? lawDelay : monthDelay
+    if (!playing) {
+      return
+    }
+    const delay = stepDelay(month)
     const timer = setTimeout(() => {
       const next = Math.min(month + 1, lastMonth)
       setMonth(next)
-      if (next >= lastMonth) setPlaying(false)
+      if (next >= lastMonth) {
+        setPlaying(false)
+      }
     }, delay)
     return () => clearTimeout(timer)
   }, [playing, month])
@@ -56,12 +99,18 @@ export function TransitionDeadlineChart() {
   // Da primeira vez que o slider aparece inteiro no ecrã, a cronologia corre sozinha (exceto com movimento reduzido).
   useEffect(() => {
     const node = sliderRef.current
-    if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!node || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return
+        if (!entry?.isIntersecting) {
+          return
+        }
         observer.disconnect()
-        if (touched.current) return
+        if (touched.current) {
+          return
+        }
         touched.current = true
         setPlaying(true)
       },
@@ -77,10 +126,15 @@ export function TransitionDeadlineChart() {
     setPlaying(false)
     setMonth(next)
   }
+  const playButton = playButtonState(playing, month >= lastMonth)
   const togglePlay = () => {
     touched.current = true
-    if (playing) return setPlaying(false)
-    if (month >= lastMonth) setMonth(0)
+    if (playing) {
+      return setPlaying(false)
+    }
+    if (month >= lastMonth) {
+      setMonth(0)
+    }
     setPlaying(true)
   }
 
@@ -92,19 +146,18 @@ export function TransitionDeadlineChart() {
 
   const controls = (
     <div className={local.timeSlider} ref={sliderRef}>
-      <button aria-controls={`${id}-month`} className={local.timeSliderPlay} onClick={togglePlay} type="button">
-        <span aria-hidden="true">{playing ? '❚❚' : month >= lastMonth ? '↺' : '▶'}</span>{' '}
-        {playing ? 'Pausa' : month >= lastMonth ? 'Ver outra vez' : 'Ver a cronologia'}
+      <button
+        aria-controls={`${id}-month`}
+        className={local.timeSliderPlay}
+        onClick={togglePlay}
+        type="button"
+      >
+        <span aria-hidden="true">{playButton.icon}</span> {playButton.label}
       </button>
       <label className={local.timeSliderNow} htmlFor={`${id}-month`}>
         <strong>{asOf.slice(0, 4)}</strong>
         <span>
-          {monthName(month)} ·{' '}
-          {inForce.kind === 'nunca'
-            ? `sem prazo desde a ${keepLawName(inForce.diploma)}`
-            : inForce.kind === 'suspenso'
-              ? `prazo suspenso pela ${keepLawName(inForce.diploma)}`
-              : `prazo da ${keepLawName(inForce.diploma)}`}
+          {monthName(month)} · {deadlineStatus(inForce.kind, keepLawName(inForce.diploma))}
         </span>
       </label>
       <input
@@ -121,20 +174,36 @@ export function TransitionDeadlineChart() {
       />
       <div aria-hidden="true" className={local.timeSliderTicks}>
         {lawStops.map((stop, index) => (
-          <span className={stop <= month ? local.timeSliderTickPast : undefined} key={stop} style={{ left: tickLeft(stop) }}>
+          <span
+            className={stop <= month ? local.timeSliderTickPast : undefined}
+            key={stop}
+            style={{ left: tickLeft(stop) }}
+          >
             {transitionDeadlines[index]!.date.slice(0, 4)}
           </span>
         ))}
       </div>
       <div aria-label="Saltar de lei em lei" className={styles.chartToggle} role="group">
-        <button disabled={previousStop === undefined} onClick={() => goTo(previousStop ?? 0)} type="button">
+        <button
+          disabled={previousStop === undefined}
+          onClick={() => goTo(previousStop ?? 0)}
+          type="button"
+        >
           ‹ Lei anterior
         </button>
-        <button disabled={nextStop === undefined} onClick={() => goTo(nextStop ?? lastMonth)} type="button">
+        <button
+          disabled={nextStop === undefined}
+          onClick={() => goTo(nextStop ?? lastMonth)}
+          type="button"
+        >
           Lei seguinte ›
         </button>
       </div>
-      <p aria-live={playing ? 'off' : 'polite'} className={local.timeSliderStatus} id={`${id}-status`}>
+      <p
+        aria-live={playing ? 'off' : 'polite'}
+        className={local.timeSliderStatus}
+        id={`${id}-status`}
+      >
         {status}
       </p>
     </div>
@@ -148,7 +217,10 @@ export function TransitionDeadlineChart() {
     >
       <PlotChart
         aria-description={transitionDeadlines
-          .map((step) => `${step.date.slice(0, 7)}, ${step.diploma}: ${step.label}${step.deadline ? `, até ${step.deadline.slice(0, 7)}` : ''}`)
+          .map(
+            (step) =>
+              `${step.date.slice(0, 7)}, ${step.diploma}: ${step.label}${step.deadline ? `, até ${step.deadline.slice(0, 7)}` : ''}`,
+          )
           .join('; ')}
         aria-label="Linha do tempo dos adiamentos da transição dos contratos de arrendamento anteriores a 1990, até à data escolhida"
         minHeight={300}

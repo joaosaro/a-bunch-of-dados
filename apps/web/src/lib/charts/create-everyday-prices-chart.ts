@@ -10,7 +10,9 @@ import { formatRate } from '../format'
 /** «+89%», «−0,8%» ou «0%»: com sinal, sem «-0%» quando o valor arredonda a zero. */
 export function signedRate(value: number, digits: number) {
   const rounded = Number((value * 100).toFixed(digits))
-  if (rounded === 0) return formatRate(0, digits)
+  if (rounded === 0) {
+    return formatRate(0, digits)
+  }
   return `${rounded > 0 ? '+' : ''}${formatRate(value, digits)}`
 }
 
@@ -85,7 +87,8 @@ export function createEverydayPricesPlotOptions(
         Plot.pointerY({
           x: 'change',
           y: 'label',
-          title: (row: EverydayChange) => `${row.label}: ${signed(row.change)}\nCategoria do INE: ${row.officialName}`,
+          title: (row: EverydayChange) =>
+            `${row.label}: ${signed(row.change)}\nCategoria do INE: ${row.officialName}`,
         }),
       ),
     ],

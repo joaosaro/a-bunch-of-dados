@@ -39,7 +39,6 @@ const palette = {
   grid: 'var(--chart-grid)',
 }
 
-
 /** Anos que o leitor tem de desenhar. */
 export function yearsToDraw(data: readonly DrawPoint[], knownFrom: number) {
   return data.filter((point) => point.year < knownFrom).map((point) => point.year)
@@ -49,7 +48,11 @@ export function yearsToDraw(data: readonly DrawPoint[], knownFrom: number) {
  * Preenche os anos entre dois pontos do traço, para um movimento rápido do rato não deixar buracos.
  * Devolve um novo mapa de palpites.
  */
-export function fillGuesses(guesses: ReadonlyMap<number, number>, from: DrawPoint | null, to: DrawPoint) {
+export function fillGuesses(
+  guesses: ReadonlyMap<number, number>,
+  from: DrawPoint | null,
+  to: DrawPoint,
+) {
   const next = new Map(guesses)
   if (!from || from.year === to.year) {
     next.set(to.year, to.value)
@@ -67,32 +70,81 @@ export function fillGuesses(guesses: ReadonlyMap<number, number>, from: DrawPoin
  * Diferença média entre o palpite e a série verdadeira (positiva quando o palpite fica acima). Com uma segunda versão,
  * mede a distância à faixa entre as duas: um palpite dentro da faixa conta zero.
  */
-export function guessError(data: readonly DrawPoint[], guesses: ReadonlyMap<number, number>, alternative: readonly DrawPoint[] = []) {
+export function guessError(
+  data: readonly DrawPoint[],
+  guesses: ReadonlyMap<number, number>,
+  alternative: readonly DrawPoint[] = [],
+) {
   const pairs = data.filter((point) => guesses.has(point.year))
-  if (pairs.length === 0) return null
+  if (pairs.length === 0) {
+    return null
+  }
   return (
     pairs.reduce((sum, point) => {
       const guess = guesses.get(point.year) ?? 0
       const other = alternative.find((row) => row.year === point.year)?.value ?? point.value
       const low = Math.min(point.value, other)
       const high = Math.max(point.value, other)
-      return sum + (guess > high ? guess - high : guess < low ? guess - low : 0)
+      return sum + distanceOutside(guess, low, high)
     }, 0) / pairs.length
   )
+}
+
+/** Quanto um valor fica fora do intervalo [low, high]: positivo acima, negativo abaixo, 0 lá dentro. */
+function distanceOutside(value: number, low: number, high: number) {
+  if (value > high) {
+    return value - high
+  }
+  if (value < low) {
+    return value - low
+  }
+  return 0
+}
+
+/**
+ * Texto do botão que revela a série verdadeira: já revelada, pronta a revelar, ou o leitor ainda não acabou
+ * de desenhar (pode revelar na mesma).
+ */
+export function revealButtonLabel(
+  revealed: boolean,
+  ready: boolean,
+  labels: { revealed: string; reveal: string },
+) {
+  if (revealed) {
+    return labels.revealed
+  }
+  return ready ? labels.reveal : 'Ainda não acabaste: mostrar na mesma'
 }
 
 /**
  * «Desenha tu a linha»: mostra o troço recente e pede ao leitor que desenhe o anterior, antes de revelar a
  * série verdadeira. Não depende de React: desenha num contentor e devolve funções para revelar e limpar.
  */
-export function createYouDrawItChart(container: HTMLElement, options: YouDrawItOptions): YouDrawItHandle {
-  const { data, knownFrom, width, height, yMax, yLabel, onGuess, alternative = [], labels } = options
+export function createYouDrawItChart(
+  container: HTMLElement,
+  options: YouDrawItOptions,
+): YouDrawItHandle {
+  const {
+    data,
+    knownFrom,
+    width,
+    height,
+    yMax,
+    yLabel,
+    onGuess,
+    alternative = [],
+    labels,
+  } = options
   const narrow = width < 560
   const margin = { top: 24, right: narrow ? 16 : 28, bottom: 36, left: narrow ? 40 : 52 }
   const first = data[0]?.year ?? knownFrom
   const last = data.at(-1)?.year ?? knownFrom
-  const x = scaleLinear().domain([first, last]).range([margin.left, width - margin.right])
-  const y = scaleLinear().domain([0, yMax]).range([height - margin.bottom, margin.top])
+  const x = scaleLinear()
+    .domain([first, last])
+    .range([margin.left, width - margin.right])
+  const y = scaleLinear()
+    .domain([0, yMax])
+    .range([height - margin.bottom, margin.top])
   const toDraw = yearsToDraw(data, knownFrom)
   const known = data.filter((point) => point.year >= knownFrom)
   const anchor = known[0]
@@ -112,7 +164,11 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
   svg
     .append('g')
     .attr('transform', `translate(${margin.left},0)`)
-    .call(axisLeft(y).ticks(5).tickSize(-(width - margin.left - margin.right)))
+    .call(
+      axisLeft(y)
+        .ticks(5)
+        .tickSize(-(width - margin.left - margin.right)),
+    )
     .call((g) => g.select('.domain').remove())
     .call((g) => g.selectAll('.tick line').attr('stroke', palette.grid))
     .call((g) => g.selectAll('.tick text').attr('fill', palette.muted))
@@ -125,7 +181,11 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
   svg
     .append('g')
     .attr('transform', `translate(0,${height - margin.bottom})`)
-    .call(axisBottom(x).ticks(narrow ? 5 : 9).tickFormat((value) => String(value)))
+    .call(
+      axisBottom(x)
+        .ticks(narrow ? 5 : 9)
+        .tickFormat((value) => String(value)),
+    )
     .call((g) => g.selectAll('.tick text').attr('fill', palette.muted))
     .call((g) => g.select('.domain').attr('stroke', palette.muted))
 
@@ -155,9 +215,20 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
     .x((point) => x(point.year))
     .y((point) => y(point.value))
 
-  svg.append('path').datum(known).attr('d', path).attr('fill', 'none').attr('stroke', palette.known).attr('stroke-width', 3)
+  svg
+    .append('path')
+    .datum(known)
+    .attr('d', path)
+    .attr('fill', 'none')
+    .attr('stroke', palette.known)
+    .attr('stroke-width', 3)
   if (anchor) {
-    svg.append('circle').attr('cx', x(anchor.year)).attr('cy', y(anchor.value)).attr('r', 4.5).attr('fill', palette.known)
+    svg
+      .append('circle')
+      .attr('cx', x(anchor.year))
+      .attr('cy', y(anchor.value))
+      .attr('r', 4.5)
+      .attr('fill', palette.known)
     svg
       .append('text')
       .attr('x', x(anchor.year) + 6)
@@ -178,13 +249,34 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
       .text(`${lastKnown.year}: ${formatDecimal(lastKnown.value)}`)
   }
 
-  const bandPath = svg.append('path').attr('fill', palette.known).attr('fill-opacity', 0).attr('stroke', 'none')
+  const bandPath = svg
+    .append('path')
+    .attr('fill', palette.known)
+    .attr('fill-opacity', 0)
+    .attr('stroke', 'none')
   // Na revelação, a série dada fica a cinzento e a segunda versão (uma estimativa) a tracejado, na cor do troço conhecido.
-  const altPath = svg.append('path').attr('fill', 'none').attr('stroke', palette.known).attr('stroke-width', 3).attr('stroke-dasharray', '6,4')
+  const altPath = svg
+    .append('path')
+    .attr('fill', 'none')
+    .attr('stroke', palette.known)
+    .attr('stroke-width', 3)
+    .attr('stroke-dasharray', '6,4')
   const altLabel = svg.append('text').attr('fill', palette.known).attr('font-weight', 800)
-  const guessPath = svg.append('path').attr('fill', 'none').attr('stroke', palette.guess).attr('stroke-width', 2.5).attr('stroke-dasharray', '6,4')
-  const truthPath = svg.append('path').attr('fill', 'none').attr('stroke', alternative.length ? palette.muted : palette.known).attr('stroke-width', 3)
-  const truthLabel = svg.append('text').attr('fill', alternative.length ? palette.muted : palette.known).attr('font-weight', 800)
+  const guessPath = svg
+    .append('path')
+    .attr('fill', 'none')
+    .attr('stroke', palette.guess)
+    .attr('stroke-width', 2.5)
+    .attr('stroke-dasharray', '6,4')
+  const truthPath = svg
+    .append('path')
+    .attr('fill', 'none')
+    .attr('stroke', alternative.length ? palette.muted : palette.known)
+    .attr('stroke-width', 3)
+  const truthLabel = svg
+    .append('text')
+    .attr('fill', alternative.length ? palette.muted : palette.known)
+    .attr('font-weight', 800)
   const guessLabel = svg.append('text').attr('fill', palette.guess).attr('font-weight', 800)
 
   const guessPoints = () =>
@@ -211,7 +303,9 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
     truthPath.datum(past).attr('d', path)
     const node = truthPath.node()
     const length = node?.getTotalLength?.() ?? 0
-    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     if (animate && length > 0 && !reduced) {
       truthPath
         .attr('stroke-dasharray', `${length} ${length}`)
@@ -220,16 +314,35 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
         .duration(1200)
         .attr('stroke-dashoffset', 0)
     }
-    const peak = past.reduce((best, point) => (point.value > best.value ? point : best), past[0] ?? { year: first, value: 0 })
-    const altPast = alternative.filter((point) => point.year < knownFrom).concat(anchor ? [anchor] : [])
+    const peak = past.reduce(
+      (best, point) => (point.value > best.value ? point : best),
+      past[0] ?? { year: first, value: 0 },
+    )
+    const altPast = alternative
+      .filter((point) => point.year < knownFrom)
+      .concat(anchor ? [anchor] : [])
     if (altPast.length > 1) {
       const bandRows = past.flatMap((point) => {
         const other = altPast.find((row) => row.year === point.year)
-        return other ? [{ year: point.year, low: Math.min(point.value, other.value), high: Math.max(point.value, other.value) }] : []
+        return other
+          ? [
+              {
+                year: point.year,
+                low: Math.min(point.value, other.value),
+                high: Math.max(point.value, other.value),
+              },
+            ]
+          : []
       })
       bandPath
         .datum(bandRows)
-        .attr('d', area<{ year: number; low: number; high: number }>().x((row) => x(row.year)).y0((row) => y(row.low)).y1((row) => y(row.high)))
+        .attr(
+          'd',
+          area<{ year: number; low: number; high: number }>()
+            .x((row) => x(row.year))
+            .y0((row) => y(row.low))
+            .y1((row) => y(row.high)),
+        )
         .transition()
         .duration(animate ? 900 : 0)
         .attr('fill-opacity', 0.16)
@@ -259,14 +372,19 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
     .style('touch-action', 'none')
 
   const handle = (event: PointerEvent) => {
-    if (revealed) return
+    if (revealed) {
+      return
+    }
     const [px, py] = pointer(event, svg.node())
     const year = Math.round(Math.min(knownFrom - 1, Math.max(first, x.invert(px))))
     const value = Math.min(yMax, Math.max(0, y.invert(py)))
     guesses = fillGuesses(guesses, previous, { year, value })
     previous = { year, value }
     renderGuess()
-    onGuess?.(guesses, toDraw.every((drawYear) => guesses.has(drawYear)))
+    onGuess?.(
+      guesses,
+      toDraw.every((drawYear) => guesses.has(drawYear)),
+    )
   }
 
   overlay
@@ -276,18 +394,24 @@ export function createYouDrawItChart(container: HTMLElement, options: YouDrawItO
       handle(event)
     })
     .on('pointermove', (event: PointerEvent) => {
-      if (event.buttons > 0 || event.pointerType === 'touch') handle(event)
+      if (event.buttons > 0 || event.pointerType === 'touch') {
+        handle(event)
+      }
     })
     .on('pointerup pointercancel', () => {
       previous = null
     })
 
   renderGuess()
-  if (revealed) renderTruth(false)
+  if (revealed) {
+    renderTruth(false)
+  }
 
   return {
     reveal() {
-      if (revealed) return
+      if (revealed) {
+        return
+      }
       revealed = true
       overlay.style('cursor', 'default')
       renderTruth(true)

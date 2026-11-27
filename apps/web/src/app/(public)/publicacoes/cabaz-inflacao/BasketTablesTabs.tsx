@@ -19,7 +19,9 @@ const tabs: ReadonlyArray<{ label: string; value: TableKey }> = [
 ]
 
 const pct = (value: number | undefined) =>
-  value === undefined ? '—' : `${formatNumber(value * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+  value === undefined
+    ? '—'
+    : `${formatNumber(value * 100, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
 
 function weightRows(data: typeof coicopWeights, codes: readonly string[]) {
   return [...availableYears(data)].reverse().map((year) => {
@@ -30,23 +32,32 @@ function weightRows(data: typeof coicopWeights, codes: readonly string[]) {
 
 function renderTable(key: TableKey): { caption: string; head: string[]; rows: ReactNode[][] } {
   switch (key) {
-    case 'coicop':
+    case 'coicop': {
       return {
         caption:
           'Peso de cada categoria no IPC, % do total, COICOP de 1999 (INE, documento metodológico e destaques). Faltam 2003–2007, 2010 e 2011.',
         head: ['Ano', ...coicopCodes.map((code) => coicopShortNames[code])],
         rows: weightRows(coicopWeights, coicopCodes),
       }
-    case 'ecoicop':
+    }
+    case 'ecoicop': {
       return {
-        caption: 'Peso de cada categoria no IPC, % do total, ECOICOP 2 (INE, indicador 0014675). Até 2025, pesos reclassificados pelo INE.',
+        caption:
+          'Peso de cada categoria no IPC, % do total, ECOICOP 2 (INE, indicador 0014675). Até 2025, pesos reclassificados pelo INE.',
         head: ['Ano', ...ecoicopCodes.map((code) => ecoicopShortNames[code])],
         rows: weightRows(ecoicopWeights, ecoicopCodes),
       }
-    case 'subgroups':
+    }
+    case 'subgroups': {
       return {
         caption: `Subgrupos ECOICOP 2 com maior variação de peso, ${ecoicopFrom}–${ecoicopTo}, % do total; diferença em pontos percentuais (INE, indicador 0014675)`,
-        head: ['Código', 'Subgrupo (designação do INE)', String(ecoicopFrom), String(ecoicopTo), 'Diferença'],
+        head: [
+          'Código',
+          'Subgrupo (designação do INE)',
+          String(ecoicopFrom),
+          String(ecoicopTo),
+          'Diferença',
+        ],
         rows: prepareSubgroupChanges(subgroupChanges, subgroupLabels).map((row) => [
           row.code,
           row.name,
@@ -55,9 +66,11 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: Re
           formatPointChange(row.change, 2),
         ]),
       }
-    case 'prices':
+    }
+    case 'prices': {
       return {
-        caption: 'Variação dos preços por classe ECOICOP 2, a partir dos índices anuais do IPC, base 2025 (INE, indicador 0014641)',
+        caption:
+          'Variação dos preços por classe ECOICOP 2, a partir dos índices anuais do IPC, base 2025 (INE, indicador 0014641)',
         head: ['Classe', '2025 face a 2024', '2025 face a 2015'],
         rows: [
           ...ecoicopCodes.map((code) => [
@@ -65,14 +78,23 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: Re
             pct(priceChanges.lastYear.get(code)),
             pct(priceChanges.sinceFifteen.get(code)),
           ]),
-          ['Total (IPC)', pct(priceChanges.lastYear.get('00')), pct(priceChanges.sinceFifteen.get('00'))],
+          [
+            'Total (IPC)',
+            pct(priceChanges.lastYear.get('00')),
+            pct(priceChanges.sinceFifteen.get('00')),
+          ],
         ],
       }
+    }
   }
 }
 
 export function BasketTablesTabs() {
-  const tables = tabs.map((tab) => ({ key: tab.value, label: tab.label, ...renderTable(tab.value) }))
+  const tables = tabs.map((tab) => ({
+    key: tab.value,
+    label: tab.label,
+    ...renderTable(tab.value),
+  }))
 
   return <TablesTabs tables={tables} />
 }

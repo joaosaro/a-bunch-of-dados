@@ -13,16 +13,18 @@ export function prepareSubgroupChanges(
   data: readonly SubgroupChange[],
   labels: Readonly<Record<string, string>>,
 ): SubgroupRow[] {
-  return data
-    // Os pesos vêm em ‰; aqui passam a % do cabaz e a diferença a pontos percentuais.
-    .map((datum) => ({
-      ...datum,
-      from: datum.from / 10,
-      to: datum.to / 10,
-      label: labels[datum.code] ?? datum.name,
-      change: (datum.to - datum.from) / 10,
-    }))
-    .sort((a, b) => b.change - a.change)
+  return (
+    data
+      // Os pesos vêm em ‰; aqui passam a % do cabaz e a diferença a pontos percentuais.
+      .map((datum) => ({
+        ...datum,
+        from: datum.from / 10,
+        to: datum.to / 10,
+        label: labels[datum.code] ?? datum.name,
+        change: (datum.to - datum.from) / 10,
+      }))
+      .sort((a, b) => b.change - a.change)
+  )
 }
 
 export function createSubgroupChangesPlotOptions(
@@ -62,10 +64,12 @@ export function createSubgroupChangesPlotOptions(
       }),
       Plot.ruleX([0], { stroke: chartColors.text, strokeOpacity: 0.6 }),
       // dx e textAnchor são constantes no Plot: uma marca para as subidas, outra para as descidas.
-      ...([
-        [rows.filter((row) => row.change >= 0), 5, 'start'],
-        [rows.filter((row) => row.change < 0), -5, 'end'],
-      ] as const).map(([subset, dx, textAnchor]) =>
+      ...(
+        [
+          [rows.filter((row) => row.change >= 0), 5, 'start'],
+          [rows.filter((row) => row.change < 0), -5, 'end'],
+        ] as const
+      ).map(([subset, dx, textAnchor]) =>
         Plot.text(subset, {
           x: 'change',
           y: 'label',

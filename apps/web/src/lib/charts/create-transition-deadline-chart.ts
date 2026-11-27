@@ -5,12 +5,39 @@ import { isoDate, transitionStateAt } from '@/lib/rentlaw/rentlaw'
 import { chartColors } from './theme'
 import type { ChartSize } from './types'
 
-export type DeadlineStep = { date: string; diploma: string; label: string; deadline: string | null; kind: 'prazo' | 'suspenso' | 'nunca' }
+export type DeadlineStep = {
+  date: string
+  diploma: string
+  label: string
+  deadline: string | null
+  kind: 'prazo' | 'suspenso' | 'nunca'
+}
 
 type Row = DeadlineStep & { row: string; start: Date; end: Date; previous: Date | null }
 
-const months = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.']
+const months = [
+  'jan.',
+  'fev.',
+  'mar.',
+  'abr.',
+  'maio',
+  'jun.',
+  'jul.',
+  'ago.',
+  'set.',
+  'out.',
+  'nov.',
+  'dez.',
+]
 const monthYear = (date: Date) => `${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`
+
+/** Onde acaba a barra de uma lei: no prazo que deu; sem prazo («nunca»), no fim do gráfico; suspensa, no próprio dia. */
+function barEnd(step: DeadlineStep, domainEnd: Date) {
+  if (step.deadline) {
+    return isoDate(step.deadline)
+  }
+  return step.kind === 'nunca' ? domainEnd : isoDate(step.date)
+}
 
 /**
  * Cada lei numa linha: o ponto é a data da lei, a barra vai até ao fim do período de transição que essa lei fixou.
@@ -30,12 +57,16 @@ export function createTransitionDeadlinePlotOptions(
   const domainStart = isoDate('2012-06-01')
   const domainEnd = isoDate(`${Number(today.slice(0, 4)) + 1}-06-30`)
   const allRows: Row[] = steps.map((step, index) => {
-    const previousDeadline = steps.slice(0, index).reverse().find((item) => item.deadline)?.deadline ?? null
+    const previousDeadline =
+      steps
+        .slice(0, index)
+        .reverse()
+        .find((item) => item.deadline)?.deadline ?? null
     return {
       ...step,
       row: step.diploma.replace('Lei n.º ', 'Lei '),
       start: isoDate(step.date),
-      end: step.deadline ? isoDate(step.deadline) : step.kind === 'nunca' ? domainEnd : isoDate(step.date),
+      end: barEnd(step, domainEnd),
       previous: index > 0 && previousDeadline ? isoDate(previousDeadline) : null,
     }
   })
@@ -44,7 +75,10 @@ export function createTransitionDeadlinePlotOptions(
   const state = asOf ? transitionStateAt(steps, asOf) : null
   const current = state ? allRows[state.index]! : null
   const cursor = asOf ? isoDate(asOf) : null
-  const countdown = current && cursor && current.kind === 'prazo' && state?.monthsLeft !== null ? [{ ...current, from: cursor }] : []
+  const countdown =
+    current && cursor && current.kind === 'prazo' && state?.monthsLeft !== null
+      ? [{ ...current, from: cursor }]
+      : []
 
   return {
     width,
@@ -58,7 +92,14 @@ export function createTransitionDeadlinePlotOptions(
     marks: [
       Plot.gridX({ stroke: chartColors.grid }),
       Plot.ruleX([isoDate(today)], { stroke: chartColors.muted, strokeDasharray: '2,3' }),
-      Plot.text([{ date: isoDate(today) }], { x: 'date', frameAnchor: 'top', text: () => 'Hoje', dy: -14, fill: chartColors.muted, fontSize: 11 }),
+      Plot.text([{ date: isoDate(today) }], {
+        x: 'date',
+        frameAnchor: 'top',
+        text: () => 'Hoje',
+        dy: -14,
+        fill: chartColors.muted,
+        fontSize: 11,
+      }),
       // Da lei ao prazo que ela fixou.
       Plot.link(withDeadline, {
         x1: 'start',
@@ -111,14 +152,22 @@ export function createTransitionDeadlinePlotOptions(
               strokeDasharray: '4,3',
               dy: 12,
             }),
-            Plot.dot(countdown, { x: 'end', y: 'row', r: 8, stroke: chartColors.comparison, strokeWidth: 2.5, fill: 'none' }),
+            Plot.dot(countdown, {
+              x: 'end',
+              y: 'row',
+              r: 8,
+              stroke: chartColors.comparison,
+              strokeWidth: 2.5,
+              fill: 'none',
+            }),
           ]
         : []),
       // Etiquetas numa coluna fixa à esquerda, por cima de cada linha: nunca saem do gráfico, mesmo a 360 px.
       Plot.text(rows, {
         x: () => domainStart,
         y: 'row',
-        text: (row: Row) => (row.kind === 'prazo' ? `${row.label}: até ${monthYear(row.end)}` : row.label),
+        text: (row: Row) =>
+          row.kind === 'prazo' ? `${row.label}: até ${monthYear(row.end)}` : row.label,
         dy: -14,
         textAnchor: 'start',
         fill: chartColors.text,

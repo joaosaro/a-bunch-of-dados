@@ -26,7 +26,9 @@ export function prepareBankValuations(
 
   if (mode === 'index') {
     for (const datum of data) {
-      if (datum.date === indexBase) bases.set(datum.place, datum.nominal)
+      if (datum.date === indexBase) {
+        bases.set(datum.place, datum.nominal)
+      }
     }
   }
 
@@ -37,7 +39,9 @@ export function prepareBankValuations(
 
     const base = bases.get(datum.place)
 
-    return base ? [{ date: new Date(datum.date), place: datum.place, value: (datum.nominal / base) * 100 }] : []
+    return base
+      ? [{ date: new Date(datum.date), place: datum.place, value: (datum.nominal / base) * 100 }]
+      : []
   })
 }
 
@@ -52,7 +56,10 @@ export function annualBankAverages(data: readonly BankValuationDatum[]): AnnualA
 
   for (const datum of data) {
     const year = Number(datum.date.slice(0, 4))
-    const entry = sums.get(year) ?? { months: new Set<string>(), values: new Map<HousingPlace, number[]>() }
+    const entry = sums.get(year) ?? {
+      months: new Set<string>(),
+      values: new Map<HousingPlace, number[]>(),
+    }
     entry.months.add(datum.date)
     entry.values.set(datum.place, [...(entry.values.get(datum.place) ?? []), datum.nominal])
     sums.set(year, entry)

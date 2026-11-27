@@ -4,9 +4,15 @@ import test from 'node:test'
 import { sectionId, sectionUrl } from './sections'
 
 test('prefers the id of the section a heading titles', () => {
-  assert.equal(sectionId({ id: 'method-title', parentElement: { tagName: 'SECTION', id: 'metodo' } }), 'metodo')
+  assert.equal(
+    sectionId({ id: 'method-title', parentElement: { tagName: 'SECTION', id: 'metodo' } }),
+    'metodo',
+  )
   assert.equal(sectionId({ id: 'casa', parentElement: { tagName: 'DIV', id: 'corpo' } }), 'casa')
-  assert.equal(sectionId({ id: 'summary-title', parentElement: { tagName: 'SECTION', id: '' } }), 'summary-title')
+  assert.equal(
+    sectionId({ id: 'summary-title', parentElement: { tagName: 'SECTION', id: '' } }),
+    'summary-title',
+  )
 })
 
 test('builds a section link from the current page, replacing any previous hash', () => {

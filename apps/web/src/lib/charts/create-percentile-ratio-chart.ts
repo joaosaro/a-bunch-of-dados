@@ -142,7 +142,8 @@ export function createPercentileRatioPlotOptions(
         Plot.pointer({
           x: 'year',
           y: 'value',
-          title: (datum: RatioDatum) => `${datum.label}, ${datum.year}\nP90/P10: ${formatRatio(datum.value)}`,
+          title: (datum: RatioDatum) =>
+            `${datum.label}, ${datum.year}\nP90/P10: ${formatRatio(datum.value)}`,
         }),
       ),
     ],

@@ -3,7 +3,13 @@ import { TabNote } from '@/components/article/TabNote'
 import { formatNumber, formatPercent, formatDecimal, formatRate } from '@/lib/format'
 
 import { AffordabilityCalculator } from './AffordabilityCalculator'
-import { housingPost, housingSources, keyFigures, portoQuiz, yearsOfMedianEarnings } from './article-data'
+import {
+  housingPost,
+  housingSources,
+  keyFigures,
+  portoQuiz,
+  yearsOfMedianEarnings,
+} from './article-data'
 import { CityPricesChart } from './CityPricesChart'
 import { GuessQuiz } from '@/components/article/GuessQuiz'
 import { HeroCounter } from '@/components/article/HeroCounter'
@@ -32,18 +38,23 @@ export default function PrecoDasCasasPage() {
         <h2 id="summary-title">Em 30 segundos</h2>
         <ul>
           <li>
-            Descontada a inflação, os preços da habitação estão hoje {formatNumber(keyFigures.realMultipleSinceTrough)}{' '}
-            vezes o valor do mínimo do 2.º trimestre de 2013 e {formatRate(keyFigures.realAbovePreviousPeak, 0)} acima do pico anterior, de
-            2000. Na série mais longa disponível, que recua a 1988, nunca estiveram tão altos.
+            Descontada a inflação, os preços da habitação estão hoje{' '}
+            {formatNumber(keyFigures.realMultipleSinceTrough)} vezes o valor do mínimo do 2.º
+            trimestre de 2013 e {formatRate(keyFigures.realAbovePreviousPeak, 0)} acima do pico
+            anterior, de 2000. Na série mais longa disponível, que recua a 1988, nunca estiveram tão
+            altos.
           </li>
           <li>
-            O Porto foi o que mais subiu: o preço do m² vendido passou de {euros(keyFigures.salesPorto.from.nominal)} para{' '}
-            {euros(keyFigures.salesPorto.to.nominal)} em dez anos (+{formatRate(keyFigures.portoChange, 0)}). Lisboa
-            continua a mais cara, com {euros(keyFigures.lisbonLatest.nominal)} por m² nos 12 meses até março de 2026.
+            O Porto foi o que mais subiu: o preço do m² vendido passou de{' '}
+            {euros(keyFigures.salesPorto.from.nominal)} para{' '}
+            {euros(keyFigures.salesPorto.to.nominal)} em dez anos (+
+            {formatRate(keyFigures.portoChange, 0)}). Lisboa continua a mais cara, com{' '}
+            {euros(keyFigures.lisbonLatest.nominal)} por m² nos 12 meses até março de 2026.
           </li>
           <li>
-            Desde 2019, o país no seu conjunto sobe mais depressa do que a capital: a avaliação bancária aumentou{' '}
-            {formatRate(keyFigures.bankSince2019.Portugal, 0)} no país e {formatRate(keyFigures.bankSince2019.Lisboa, 0)} em Lisboa.
+            Desde 2019, o país no seu conjunto sobe mais depressa do que a capital: a avaliação
+            bancária aumentou {formatRate(keyFigures.bankSince2019.Portugal, 0)} no país e{' '}
+            {formatRate(keyFigures.bankSince2019.Lisboa, 0)} em Lisboa.
           </li>
         </ul>
       </section>
@@ -51,35 +62,49 @@ export default function PrecoDasCasasPage() {
       <nav className={styles.tableOfContents} aria-label="Índice do artigo">
         <p className={styles.kicker}>Neste artigo</p>
         <ol>
-          <li><a href="#historia">Isto já aconteceu antes?</a></li>
-          <li><a href="#cidades">Lisboa, Porto e Coimbra</a></li>
-          <li><a href="#mercado">Quantas casas se vendem</a></li>
-          <li><a href="#tu">E isto mexe contigo porquê?</a></li>
+          <li>
+            <a href="#historia">Isto já aconteceu antes?</a>
+          </li>
+          <li>
+            <a href="#cidades">Lisboa, Porto e Coimbra</a>
+          </li>
+          <li>
+            <a href="#mercado">Quantas casas se vendem</a>
+          </li>
+          <li>
+            <a href="#tu">E isto mexe contigo porquê?</a>
+          </li>
         </ol>
       </nav>
 
       <div className={styles.articleBody}>
         <p>
-          Perguntar «quanto custa uma casa?» parece simples. Não é. Há preços pedidos em anúncios, preços
-          avaliados pelos bancos e preços escritos nas escrituras, e cada um começa num ano diferente. Fomos
-          buscar as principais séries oficiais de compra e venda para Portugal, Lisboa, Porto e Coimbra e
-          pusemo-las lado a lado. Para o país, a mais longa recua a 1988. Para os concelhos, a mais longa
-          começa em 2011; antes disso, não encontrámos séries oficiais.
+          Perguntar «quanto custa uma casa?» parece simples. Não é. Há preços pedidos em anúncios,
+          preços avaliados pelos bancos e preços escritos nas escrituras, e cada um começa num ano
+          diferente. Fomos buscar as principais séries oficiais de compra e venda para Portugal,
+          Lisboa, Porto e Coimbra e pusemo-las lado a lado. Para o país, a mais longa recua a 1988.
+          Para os concelhos, a mais longa começa em 2011; antes disso, não encontrámos séries
+          oficiais.
         </p>
 
-        <h2 className={styles.sectionHeading} id="historia">1. Isto já aconteceu antes?</h2>
+        <h2 className={styles.sectionHeading} id="historia">
+          1. Isto já aconteceu antes?
+        </h2>
         <p>
-          Em parte, sim. Entre 1988 e 2000 os preços também subiram mais depressa do que a inflação: o índice
-          real ganhou cerca de 24%. Depois vieram uma década morna, a crise financeira e a troika. No
-          2.º trimestre de 2013, o preço real das casas estava {formatRate(1 - keyFigures.realTrough.real / keyFigures.realPreviousPeak.real, 0)}{' '}
-          abaixo do pico de 2000.
+          Em parte, sim. Entre 1988 e 2000 os preços também subiram mais depressa do que a inflação:
+          o índice real ganhou cerca de 24%. Depois vieram uma década morna, a crise financeira e a
+          troika. No 2.º trimestre de 2013, o preço real das casas estava{' '}
+          {formatRate(1 - keyFigures.realTrough.real / keyFigures.realPreviousPeak.real, 0)} abaixo
+          do pico de 2000.
         </p>
         <p>
-          O que se passou a seguir não tem paralelo na série. Do mínimo de 2013 ao 1.º trimestre de 2026, o índice
-          nominal multiplicou-se por {formatNumber(keyFigures.nominalMultipleSinceTrough)}. Descontada a inflação,
-          por {formatNumber(keyFigures.realMultipleSinceTrough)}. O valor real atual está{' '}
-          {formatRate(keyFigures.realAbovePreviousPeak, 0)} acima do antigo máximo de 2000. O INE já publicou o 2.º trimestre
-          de 2026, com uma subida homóloga de 16,5%, mas a série do BIS ainda não o inclui.
+          O que se passou a seguir não tem paralelo na série. Do mínimo de 2013 ao 1.º trimestre de
+          2026, o índice nominal multiplicou-se por{' '}
+          {formatNumber(keyFigures.nominalMultipleSinceTrough)}. Descontada a inflação, por{' '}
+          {formatNumber(keyFigures.realMultipleSinceTrough)}. O valor real atual está{' '}
+          {formatRate(keyFigures.realAbovePreviousPeak, 0)} acima do antigo máximo de 2000. O INE já
+          publicou o 2.º trimestre de 2026, com uma subida homóloga de 16,5%, mas a série do BIS
+          ainda não o inclui.
         </p>
       </div>
 
@@ -89,24 +114,30 @@ export default function PrecoDasCasasPage() {
         <aside className={styles.scopeAside} aria-labelledby="break-title">
           <h2 id="break-title">Atenção à costura de 2008</h2>
           <p>
-            Até 2007, a série do Banco de Pagamentos Internacionais (BIS) usa <strong>preços pedidos</strong>{' '}
-            em anúncios, recolhidos pela Confidencial Imobiliário. Desde 2008, usa o índice do INE, construído com
-            os <strong>preços das escrituras</strong> declarados ao fisco. Os preços pedidos tendem a ficar
-            acima dos preços de fecho, o que torna o pico de 2000 provavelmente exagerado. Por isso, a comparação
-            com 2000 indica uma tendência, não uma medida exata. A tracejado no gráfico está o troço de anúncios.
+            Até 2007, a série do Banco de Pagamentos Internacionais (BIS) usa{' '}
+            <strong>preços pedidos</strong> em anúncios, recolhidos pela Confidencial Imobiliário.
+            Desde 2008, usa o índice do INE, construído com os{' '}
+            <strong>preços das escrituras</strong> declarados ao fisco. Os preços pedidos tendem a
+            ficar acima dos preços de fecho, o que torna o pico de 2000 provavelmente exagerado. Por
+            isso, a comparação com 2000 indica uma tendência, não uma medida exata. A tracejado no
+            gráfico está o troço de anúncios.
           </p>
         </aside>
 
-        <h2 className={styles.sectionHeading} id="cidades">2. Lisboa, Porto e Coimbra</h2>
+        <h2 className={styles.sectionHeading} id="cidades">
+          2. Lisboa, Porto e Coimbra
+        </h2>
         <p>
-          Para os concelhos, a série mais longa é a avaliação bancária: o valor por m² que os peritos dos bancos
-          atribuem às casas compradas com crédito. É mensal e começa em janeiro de 2011. Em agosto de 2026,
-          Lisboa estava nos 4 771 euros por m², o Porto nos 3 333, Coimbra nos 2 100 e o país nos 2 254, um máximo histórico.
+          Para os concelhos, a série mais longa é a avaliação bancária: o valor por m² que os
+          peritos dos bancos atribuem às casas compradas com crédito. É mensal e começa em janeiro
+          de 2011. Em agosto de 2026, Lisboa estava nos 4 771 euros por m², o Porto nos 3 333,
+          Coimbra nos 2 100 e o país nos 2 254, um máximo histórico.
         </p>
         <p>
-          Os mínimos chegaram em alturas diferentes: Lisboa em junho de 2013, Coimbra em maio de 2014 e o Porto
-          em setembro de 2014. Desde então, Lisboa mais do que triplicou, tal como o Porto. Escolhe a vista{' '}
-          <em>Ritmo desde 2019</em> para ver o que mudou nos últimos anos: o país passou a subir mais depressa do que as três cidades.
+          Os mínimos chegaram em alturas diferentes: Lisboa em junho de 2013, Coimbra em maio de
+          2014 e o Porto em setembro de 2014. Desde então, Lisboa mais do que triplicou, tal como o
+          Porto. Escolhe a vista <em>Ritmo desde 2019</em> para ver o que mudou nos últimos anos: o
+          país passou a subir mais depressa do que as três cidades.
         </p>
       </div>
 
@@ -114,10 +145,11 @@ export default function PrecoDasCasasPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Avaliar não é vender. Para o preço real de venda, o INE publica o valor mediano das escrituras por m²
-          desde 2016. Usamos a versão de 12 meses: a mediana de todas as vendas do último ano, o que alisa as
-          oscilações de cada trimestre. A série mudou de metodologia em 2019, mas, nos trimestres em que as duas versões se
-          sobrepõem, a diferença não passa de 2,1%. Isso permite juntá-las numa década contínua.
+          Avaliar não é vender. Para o preço real de venda, o INE publica o valor mediano das
+          escrituras por m² desde 2016. Usamos a versão de 12 meses: a mediana de todas as vendas do
+          último ano, o que alisa as oscilações de cada trimestre. A série mudou de metodologia em
+          2019, mas, nos trimestres em que as duas versões se sobrepõem, a diferença não passa de
+          2,1%. Isso permite juntá-las numa década contínua.
         </p>
         <GuessQuiz {...portoQuiz} />
       </div>
@@ -126,29 +158,34 @@ export default function PrecoDasCasasPage() {
 
       <div className={styles.articleBody}>
         <p>
-          Mesmo descontando a inflação, o m² vendido no Porto subiu {formatRate(keyFigures.portoRealChange, 0)} em dez anos.
-          O Porto deixou de ser «barato»: em 2016 vendia-se 31% acima da mediana do país; hoje vende-se 62% acima.
-          Coimbra fez o caminho inverso. Os preços duplicaram (+111%), mas cresceram menos do que no país
-          (+161%), e o prémio de 26% sobre a mediana nacional quase desapareceu: hoje é de 2%.
+          Mesmo descontando a inflação, o m² vendido no Porto subiu{' '}
+          {formatRate(keyFigures.portoRealChange, 0)} em dez anos. O Porto deixou de ser «barato»:
+          em 2016 vendia-se 31% acima da mediana do país; hoje vende-se 62% acima. Coimbra fez o
+          caminho inverso. Os preços duplicaram (+111%), mas cresceram menos do que no país (+161%),
+          e o prémio de 26% sobre a mediana nacional quase desapareceu: hoje é de 2%.
         </p>
         <p>
-          Casa nova custa mais, e a diferença é grande nas cidades. Nos 12 meses até março de 2026, em Lisboa, o m² de
-          uma casa nova vendeu-se por 6 226 euros, contra 4 896 numa casa usada. No Porto, 3 904 contra 3 292.
+          Casa nova custa mais, e a diferença é grande nas cidades. Nos 12 meses até março de 2026,
+          em Lisboa, o m² de uma casa nova vendeu-se por 6 226 euros, contra 4 896 numa casa usada.
+          No Porto, 3 904 contra 3 292.
         </p>
         <p>
-          Os preços continuam a subir depressa. Face aos 12 meses anteriores, o preço mediano de venda subiu 15%
-          em Lisboa, 17% no Porto, 22% em Coimbra e 18% no país. Só no 1.º trimestre de 2026, a subida no país
-          foi de 19,8%.
+          Os preços continuam a subir depressa. Face aos 12 meses anteriores, o preço mediano de
+          venda subiu 15% em Lisboa, 17% no Porto, 22% em Coimbra e 18% no país. Só no 1.º trimestre
+          de 2026, a subida no país foi de 19,8%.
         </p>
 
-        <h2 className={styles.sectionHeading} id="mercado">3. Quantas casas se vendem</h2>
+        <h2 className={styles.sectionHeading} id="mercado">
+          3. Quantas casas se vendem
+        </h2>
         <p>
           Em {transactions.year}, os preços altos não afastaram compradores: venderam-se{' '}
-          {formatNumber(transactions.total, { maximumFractionDigits: 0 })} casas, o número mais alto desde que o
-          INE começou a contar, em 2009. O dinheiro envolvido também bateu recorde:{' '}
-          {formatNumber(transactions.valueMillions / 1000)} mil milhões de euros, com um valor médio de{' '}
-          {euros(transactions.averageValue)} por casa. Em 2013, o valor médio era de 108 884 euros, em valores da
-          época. Em 2026, porém, as vendas começaram a cair: no 1.º trimestre foram menos 10,5% do que um ano antes e, no 2.º, menos 6,4%.
+          {formatNumber(transactions.total, { maximumFractionDigits: 0 })} casas, o número mais alto
+          desde que o INE começou a contar, em 2009. O dinheiro envolvido também bateu recorde:{' '}
+          {formatNumber(transactions.valueMillions / 1000)} mil milhões de euros, com um valor médio
+          de {euros(transactions.averageValue)} por casa. Em 2013, o valor médio era de 108 884
+          euros, em valores da época. Em 2026, porém, as vendas começaram a cair: no 1.º trimestre
+          foram menos 10,5% do que um ano antes e, no 2.º, menos 6,4%.
         </p>
       </div>
 
@@ -159,28 +196,33 @@ export default function PrecoDasCasasPage() {
           E os estrangeiros? O INE separa os compradores pelo domicílio fiscal desde 2019. Em{' '}
           {transactions.year}, quem tinha domicílio fiscal fora de Portugal fez{' '}
           {formatPercent(transactions.foreignShare ?? 0)} das compras e{' '}
-          {formatPercent(transactions.foreignValueShare ?? 0)} do valor. O máximo foi em 2023, com 7,6% das casas.
-          É uma fatia relevante, sobretudo em algumas zonas, mas a grande maioria das casas é comprada por quem
-          declara impostos em Portugal. Atenção: conta o domicílio fiscal, não a nacionalidade. Um estrangeiro
-          que vive cá conta como comprador nacional; um emigrante português, como estrangeiro.
+          {formatPercent(transactions.foreignValueShare ?? 0)} do valor. O máximo foi em 2023, com
+          7,6% das casas. É uma fatia relevante, sobretudo em algumas zonas, mas a grande maioria
+          das casas é comprada por quem declara impostos em Portugal. Atenção: conta o domicílio
+          fiscal, não a nacionalidade. Um estrangeiro que vive cá conta como comprador nacional; um
+          emigrante português, como estrangeiro.
         </p>
 
-        <h2 className={styles.sectionHeading} id="tu">4. E isto mexe contigo porquê?</h2>
+        <h2 className={styles.sectionHeading} id="tu">
+          4. E isto mexe contigo porquê?
+        </h2>
         <p>
-          Porque os salários não acompanharam. Em 2013, pagar 100 m² ao valor da avaliação bancária em Lisboa
-          custava {formatDecimal(salary2013?.Lisboa ?? 0)} anos de ganho mediano bruto (o valor a meio da distribuição
-          dos salários dos trabalhadores por conta de outrem a tempo completo no continente, com 14 pagamentos por ano). Em
-          2024 eram precisos {formatDecimal(salary2024?.Lisboa ?? 0)} anos. No Porto, de {formatDecimal(salary2013?.Porto ?? 0)}{' '}
-          para {formatDecimal(salary2024?.Porto ?? 0)}. No país, de {formatDecimal(salary2013?.Portugal ?? 0)} para{' '}
-          {formatDecimal(salary2024?.Portugal ?? 0)}. Nem um cêntimo para comer, claro, e antes de impostos: é só uma
-          ordem de grandeza.
+          Porque os salários não acompanharam. Em 2013, pagar 100 m² ao valor da avaliação bancária
+          em Lisboa custava {formatDecimal(salary2013?.Lisboa ?? 0)} anos de ganho mediano bruto (o
+          valor a meio da distribuição dos salários dos trabalhadores por conta de outrem a tempo
+          completo no continente, com 14 pagamentos por ano). Em 2024 eram precisos{' '}
+          {formatDecimal(salary2024?.Lisboa ?? 0)} anos. No Porto, de{' '}
+          {formatDecimal(salary2013?.Porto ?? 0)} para {formatDecimal(salary2024?.Porto ?? 0)}. No
+          país, de {formatDecimal(salary2013?.Portugal ?? 0)} para{' '}
+          {formatDecimal(salary2024?.Portugal ?? 0)}. Nem um cêntimo para comer, claro, e antes de
+          impostos: é só uma ordem de grandeza.
         </p>
 
         <AffordabilityCalculator />
 
         <TabNote slug={housingPost.slug} tab="metodo">
-          Que séries usámos, como descontámos a inflação, como juntámos as duas metodologias do INE e os limites de cada
-          número.
+          Que séries usámos, como descontámos a inflação, como juntámos as duas metodologias do INE
+          e os limites de cada número.
         </TabNote>
       </div>
 

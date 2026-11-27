@@ -4,7 +4,10 @@ import { useCallback, useMemo, useState } from 'react'
 
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
-import { createRentComparePlotOptions, prepareRentRanges } from '@/lib/charts/create-rent-compare-chart'
+import {
+  createRentComparePlotOptions,
+  prepareRentRanges,
+} from '@/lib/charts/create-rent-compare-chart'
 import { formatNumber } from '@/lib/format'
 
 import { ModeToggle } from '@/components/article/ModeToggle'
@@ -22,9 +25,13 @@ const yearOptions: ReadonlyArray<{ label: string; value: Year }> = [
 
 /** Limites em euros inteiros: o de baixo arredondado, o de cima por defeito (299,99 € → 299 €). */
 const euros = (value: number, edge: 'low' | 'high' = 'low') =>
-  formatNumber(edge === 'high' ? Math.floor(value) : Math.round(value), { maximumFractionDigits: 0 })
-const range = ({ low, high }: { low: number; high: number }) => `${euros(low)}–${euros(high, 'high')} €`
-const perM2 = (value: number) => formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  formatNumber(edge === 'high' ? Math.floor(value) : Math.round(value), {
+    maximumFractionDigits: 0,
+  })
+const range = ({ low, high }: { low: number; high: number }) =>
+  `${euros(low)}–${euros(high, 'high')} €`
+const perM2 = (value: number) =>
+  formatNumber(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const labels = { stock: 'Quem já arrendava', newLease: 'Contrato novo' }
 const placeName = (name: string) => (name === 'Portugal' ? name : `${name} (concelho)`)
 
@@ -49,7 +56,9 @@ export function RentCompare2021() {
     [visible],
   )
   const toggle = (name: string) =>
-    setShown((current) => (current.includes(name) ? current.filter((item) => item !== name) : [...current, name]))
+    setShown((current) =>
+      current.includes(name) ? current.filter((item) => item !== name) : [...current, name],
+    )
   const shownYear = yearOf(year)
   const estimated = year === 'latest'
   const stockValue = (place: (typeof visible)[number]) =>
@@ -106,7 +115,9 @@ export function RentCompare2021() {
             Dados do INE
           </li>
           <li>
-            <span style={{ background: 'rgba(70, 110, 182, 0.22)', border: '1.5px dashed #466eb6' }} />
+            <span
+              style={{ background: 'rgba(70, 110, 182, 0.22)', border: '1.5px dashed #466eb6' }}
+            />
             Estimativa: quem já arrendava em {rentLatestYear}
           </li>
         </ul>
@@ -128,7 +139,8 @@ export function RentCompare2021() {
                 <th scope="row">{placeName(place.name)}</th>
                 <td>{stockValue(place)}</td>
                 <td>
-                  {perM2(place.perM2)} € × {place.comparison.area.low} a {place.comparison.area.high} m²
+                  {perM2(place.perM2)} € × {place.comparison.area.low} a{' '}
+                  {place.comparison.area.high} m²
                 </td>
                 <td>{range(place.comparison.newLease)}</td>
               </tr>
@@ -137,9 +149,10 @@ export function RentCompare2021() {
         </table>
       </div>
       <p className={styles.rentCompareNote}>
-        <strong>Nota:</strong> os contratos novos são os declarados às Finanças. Os Censos contam todas as rendas,
-        incluindo contratos antigos com rendas baixas, habitação social e arrendamentos informais. Por isso, parte da
-        diferença vem de as duas medidas não contarem as mesmas casas.
+        <strong>Nota:</strong> os contratos novos são os declarados às Finanças. Os Censos contam
+        todas as rendas, incluindo contratos antigos com rendas baixas, habitação social e
+        arrendamentos informais. Por isso, parte da diferença vem de as duas medidas não contarem as
+        mesmas casas.
       </p>
     </ChartContainer>
   )

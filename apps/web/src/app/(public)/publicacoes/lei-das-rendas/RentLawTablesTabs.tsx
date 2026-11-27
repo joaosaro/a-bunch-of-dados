@@ -14,7 +14,8 @@ import {
 } from './rent-law-data'
 import local from './LeiRendas.module.css'
 
-type TableKey = 'articles' | 'mechanisms' | 'diplomas' | 'versions' | 'rent' | 'coefficients' | 'revocations'
+type TableKey =
+  'articles' | 'mechanisms' | 'diplomas' | 'versions' | 'rent' | 'coefficients' | 'revocations'
 
 const tabs: ReadonlyArray<{ label: string; value: TableKey }> = [
   { label: 'Artigos da Lei Cristas', value: 'articles' },
@@ -27,19 +28,38 @@ const tabs: ReadonlyArray<{ label: string; value: TableKey }> = [
 ]
 
 const decimal = (value: number | null, digits = 1) =>
-  value === null ? '—' : formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits })
-const shortDiploma = (value: string | null) => (value ? value.replace(/, de \d{2}\/\d{2}$/, '') : '—')
+  value === null
+    ? '—'
+    : formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits })
+const shortDiploma = (value: string | null) =>
+  value ? value.replace(/, de \d{2}\/\d{2}$/, '') : '—'
 // Até quando há coeficientes separados por regime, e desde quando há renda livre.
-const lastSplitYear = Math.max(...coefficients.filter((row) => row.conditioned !== null).map((row) => row.year))
-const firstFreeYear = Math.min(...coefficients.filter((row) => row.free !== null).map((row) => row.year))
-const ptDate = (value: string) => new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${value}T12:00:00Z`))
+const lastSplitYear = Math.max(
+  ...coefficients.filter((row) => row.conditioned !== null).map((row) => row.year),
+)
+const firstFreeYear = Math.min(
+  ...coefficients.filter((row) => row.free !== null).map((row) => row.year),
+)
+const ptDate = (value: string) =>
+  new Intl.DateTimeFormat('pt-PT', { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(`${value}T12:00:00Z`),
+  )
 
 function renderTable(key: TableKey): { caption: string; head: string[]; rows: string[][] } {
   switch (key) {
-    case 'articles':
+    case 'articles': {
       return {
         caption: `Os ${cristasArticles.length} artigos do Código Civil e do NRAU a que a Lei n.º 31/2012 deu texto novo: semelhança, palavra a palavra, entre o texto de 2012 (Diário da República) e o de hoje, e as leis que o mudaram depois`,
-        head: ['Diploma', 'Artigo', 'Epígrafe', 'Estado hoje', 'Texto de 2012 que se mantém', 'Primeira alteração', 'Última alteração', 'Versão de 2012 no PGDL'],
+        head: [
+          'Diploma',
+          'Artigo',
+          'Epígrafe',
+          'Estado hoje',
+          'Texto de 2012 que se mantém',
+          'Primeira alteração',
+          'Última alteração',
+          'Versão de 2012 no PGDL',
+        ],
         rows: cristasArticles.map((row) => [
           row.host,
           row.article,
@@ -51,47 +71,110 @@ function renderTable(key: TableKey): { caption: string; head: string[]; rows: st
           row.pgdlHas2012 ? 'Sim' : 'Não',
         ]),
       }
-    case 'mechanisms':
+    }
+    case 'mechanisms': {
       return {
         caption: `As ${mechanisms.length} regras da Lei Cristas: antes (NRAU de 2006), em 2012, depois, hoje e na Proposta de Lei n.º 103/XVII (em discussão)`,
-        head: ['Regra', 'Artigo', 'Antes (2006)', 'Lei Cristas (2012)', 'Depois', 'Hoje', 'Estado', 'Proposta do Governo'],
-        rows: mechanisms.map((row) => [row.name, row.article, row.before, row.cristas, row.after, row.today, row.status, `${row.pl103} (${row.pl103Status})`]),
+        head: [
+          'Regra',
+          'Artigo',
+          'Antes (2006)',
+          'Lei Cristas (2012)',
+          'Depois',
+          'Hoje',
+          'Estado',
+          'Proposta do Governo',
+        ],
+        rows: mechanisms.map((row) => [
+          row.name,
+          row.article,
+          row.before,
+          row.cristas,
+          row.after,
+          row.today,
+          row.status,
+          `${row.pl103} (${row.pl103Status})`,
+        ]),
       }
-    case 'diplomas':
+    }
+    case 'diplomas': {
       return {
         caption: `Os diplomas da linha do tempo, de ${diplomas[0]!.date.slice(0, 4)} a ${diplomas.at(-1)!.date.slice(0, 4)}, com a fonte de cada linha`,
         head: ['Data', 'Diploma', 'Nome', 'O que mudou', 'Fonte'],
-        rows: diplomas.map((row) => [ptDate(row.date), row.diploma, row.name, row.summary, row.source]),
+        rows: diplomas.map((row) => [
+          ptDate(row.date),
+          row.diploma,
+          row.name,
+          row.summary,
+          row.source,
+        ]),
       }
-    case 'versions':
+    }
+    case 'versions': {
       return {
         caption: `Versões de artigos escritas por cada diploma no Código Civil (arts. 1022.º–1120.º), no RAU e no NRAU, desde ${diplomaVersions[0]!.year}, retificações incluídas`,
         head: ['Ano', 'Diploma', 'Versões de artigos', 'Das quais revogações'],
-        rows: [...diplomaVersions].reverse().map((row) => [String(row.year), row.diploma, formatInteger(row.total), formatInteger(row.revocations)]),
+        rows: [...diplomaVersions]
+          .reverse()
+          .map((row) => [
+            String(row.year),
+            row.diploma,
+            formatInteger(row.total),
+            formatInteger(row.revocations),
+          ]),
       }
-    case 'rent':
+    }
+    case 'rent': {
       return {
         caption: `IPC total e IPC das rendas efetivamente pagas pela habitação (INE, base 2025) e renda real (rendas ÷ total, ${realRentBase} = 100), de ${realRent[0]!.year} a ${realRent.at(-1)!.year}. Antes de ${realRent[0]!.year}, o INE usa outra base (1948 = 100), cuja cobertura não documenta, e esses anos ficam de fora.`,
         head: ['Ano', 'IPC total', 'IPC rendas', 'Renda real'],
-        rows: [...realRent].reverse().map((row) => [String(row.year), decimal(row.cpi, 3), decimal(row.rentCpi, 3), decimal(row.realRent)]),
+        rows: [...realRent]
+          .reverse()
+          .map((row) => [
+            String(row.year),
+            decimal(row.cpi, 3),
+            decimal(row.rentCpi, 3),
+            decimal(row.realRent),
+          ]),
       }
-    case 'revocations':
+    }
+    case 'revocations': {
       return {
         caption: `Os ${cristasRevocations.length} artigos inteiros que a Lei n.º 31/2012 revogou (art. 13.º) e se uma lei posterior os repôs`,
         head: ['Diploma', 'Artigo', 'Epígrafe', 'Continua revogado', 'Versão atual'],
-        rows: cristasRevocations.map((row) => [row.host, row.article, row.heading, row.stillRevoked ? 'Sim' : 'Não', shortDiploma(row.lastChangedBy)]),
+        rows: cristasRevocations.map((row) => [
+          row.host,
+          row.article,
+          row.heading,
+          row.stillRevoked ? 'Sim' : 'Não',
+          shortDiploma(row.lastChangedBy),
+        ]),
       }
-    case 'coefficients':
+    }
+    case 'coefficients': {
       return {
         caption: `Coeficientes anuais de atualização das rendas e diploma que os fixou. Até ${lastSplitYear}, valores separados para renda condicionada e não habitacional e, a partir de ${firstFreeYear}, também para renda livre`,
         head: ['Ano', 'Renda livre', 'Renda condicionada', 'Não habitacional', 'Diploma'],
-        rows: [...coefficients].reverse().map((row) => [String(row.year), decimal(row.free, 4), decimal(row.conditioned, 4), decimal(row.nonHousing, 4), row.diploma]),
+        rows: [...coefficients]
+          .reverse()
+          .map((row) => [
+            String(row.year),
+            decimal(row.free, 4),
+            decimal(row.conditioned, 4),
+            decimal(row.nonHousing, 4),
+            row.diploma,
+          ]),
       }
+    }
   }
 }
 
 export function RentLawTablesTabs() {
-  const tables = tabs.map((tab) => ({ key: tab.value, label: tab.label, ...renderTable(tab.value) }))
+  const tables = tabs.map((tab) => ({
+    key: tab.value,
+    label: tab.label,
+    ...renderTable(tab.value),
+  }))
 
   return <TablesTabs tables={tables} wrapClassName={local.captionFit} />
 }

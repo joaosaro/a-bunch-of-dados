@@ -20,6 +20,9 @@ const shortName = (diploma: string) =>
  * Quantas versões de artigos escreveu cada diploma (textos novos, reescritos ou revogados), uma barra por ano,
  * empilhada quando há vários diplomas no mesmo ano. `highlight` destaca um diploma (a Lei Cristas).
  */
+/** Onde fica o rótulo em relação ao início da barra (que ocupa 0,85 de um ano), segundo o alinhamento do texto. */
+const labelOffset = { start: 0, middle: 0.42, end: 0.85 } as const
+
 export function createLawChurnPlotOptions(
   rows: readonly DiplomaVersions[],
   highlight: string,
@@ -27,14 +30,22 @@ export function createLawChurnPlotOptions(
   { width }: ChartSize,
 ): Plot.PlotOptions {
   const narrow = width < 560
-  const bars: Bar[] = rows.map((row) => ({ ...row, short: shortName(row.diploma), highlight: row.diploma === highlight }))
+  const bars: Bar[] = rows.map((row) => ({
+    ...row,
+    short: shortName(row.diploma),
+    highlight: row.diploma === highlight,
+  }))
   const first = Math.min(...rows.map((row) => row.year))
   const last = Math.max(...rows.map((row) => row.year))
   const yearTotals = new Map<number, number>()
-  for (const row of rows) yearTotals.set(row.year, (yearTotals.get(row.year) ?? 0) + row.total)
+  for (const row of rows) {
+    yearTotals.set(row.year, (yearTotals.get(row.year) ?? 0) + row.total)
+  }
   const labels = bars.flatMap((bar) => {
     const label = labelled.find((item) => item.diploma === bar.diploma)
-    return label ? [{ ...bar, top: yearTotals.get(bar.year) ?? bar.total, anchor: label.anchor }] : []
+    return label
+      ? [{ ...bar, top: yearTotals.get(bar.year) ?? bar.total, anchor: label.anchor }]
+      : []
   })
 
   return {
@@ -42,7 +53,12 @@ export function createLawChurnPlotOptions(
     height: narrow ? 300 : 340,
     ...chartMargins(width),
     marginRight: narrow ? 16 : 28,
-    x: { domain: [first - 0.5, last + 1.5], label: null, ticks: narrow ? 5 : 9, tickFormat: (year: number) => String(year) },
+    x: {
+      domain: [first - 0.5, last + 1.5],
+      label: null,
+      ticks: narrow ? 5 : 9,
+      tickFormat: (year: number) => String(year),
+    },
     y: { label: 'Versões de artigos', grid: true, ticks: 5 },
     marks: [
       Plot.ruleY([0], { stroke: chartColors.muted }),
@@ -58,7 +74,9 @@ export function createLawChurnPlotOptions(
           strokeWidth: 1,
           title: (bar: Bar) =>
             `${bar.diploma}\n${formatNumber(bar.total, { maximumFractionDigits: 0 })} versões de artigos${
-              bar.revocations ? `, das quais ${formatNumber(bar.revocations, { maximumFractionDigits: 0 })} revogações` : ''
+              bar.revocations
+                ? `, das quais ${formatNumber(bar.revocations, { maximumFractionDigits: 0 })} revogações`
+                : ''
             }`,
         }),
       ),
@@ -68,9 +86,10 @@ export function createLawChurnPlotOptions(
           Plot.text(
             labels.filter((bar) => bar.anchor === anchor && bar.highlight === highlighted),
             {
-              x: (bar: (typeof labels)[number]) => (anchor === 'start' ? bar.year : anchor === 'end' ? bar.year + 0.85 : bar.year + 0.42),
+              x: (bar: (typeof labels)[number]) => bar.year + labelOffset[anchor],
               y: 'top',
-              text: (bar: (typeof labels)[number]) => `${bar.short}: ${formatNumber(bar.total, { maximumFractionDigits: 0 })}`,
+              text: (bar: (typeof labels)[number]) =>
+                `${bar.short}: ${formatNumber(bar.total, { maximumFractionDigits: 0 })}`,
               dy: -8,
               lineAnchor: 'bottom',
               textAnchor: anchor,

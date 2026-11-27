@@ -33,7 +33,10 @@ test('keeps only the selected percentiles', () => {
 test('rebases real values to 100 in the base year and drops earlier years', () => {
   const prepared = preparePercentileTrends(data, { ...base, basis: 'index', selected: [10] })
 
-  assert.deepEqual(prepared.map(({ year }) => year), [2004, 2025])
+  assert.deepEqual(
+    prepared.map(({ year }) => year),
+    [2004, 2025],
+  )
   assert.equal(prepared[0]?.value, 100)
   assert.equal(Math.round((prepared[1]?.value ?? 0) * 10) / 10, 158.6)
 })
@@ -41,13 +44,19 @@ test('rebases real values to 100 in the base year and drops earlier years', () =
 test('splits lines into segments at series breaks', () => {
   const prepared = preparePercentileTrends(data, { ...base, basis: 'real', selected: [10] })
 
-  assert.deepEqual(prepared.map(({ segment }) => segment), [0, 1, 1])
+  assert.deepEqual(
+    prepared.map(({ segment }) => segment),
+    [0, 1, 1],
+  )
 })
 
 test('spreads end labels that would overlap', () => {
   const spread = spreadLabels([{ value: 911 }, { value: 958 }, { value: 2644 }], 80)
 
-  assert.deepEqual(spread.map(({ labelValue }) => labelValue), [911, 991, 2644])
+  assert.deepEqual(
+    spread.map(({ labelValue }) => labelValue),
+    [911, 991, 2644],
+  )
 })
 
 test('builds plot options without mutating the source data', () => {

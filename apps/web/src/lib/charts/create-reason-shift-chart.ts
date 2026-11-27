@@ -64,7 +64,12 @@ export function createReasonShiftPlotOptions(
     marginLeft,
     marginRight,
     marginBottom: 28,
-    x: { domain: [0, 100], label: null, ticks: narrow ? 3 : 5, tickFormat: (value: number) => `${value}%` },
+    x: {
+      domain: [0, 100],
+      label: null,
+      ticks: narrow ? 3 : 5,
+      tickFormat: (value: number) => `${value}%`,
+    },
     y: { domain: rows.map((row) => row.label), label: null, padding: 0.22, tickSize: 0 },
     marks: [
       patternDefsMark(Object.values(patterns)),
@@ -81,7 +86,8 @@ export function createReasonShiftPlotOptions(
         y: 'label',
         text: (segment: Segment) => formatPct(segment.share, 0),
         fill: (segment: Segment) => (segment.key === 'nonPayment' ? 'white' : chartColors.text),
-        stroke: (segment: Segment) => (segment.key === 'nonPayment' ? 'none' : 'var(--panel, #fff)'),
+        stroke: (segment: Segment) =>
+          segment.key === 'nonPayment' ? 'none' : 'var(--panel, #fff)',
         strokeWidth: 3,
         paintOrder: 'stroke',
         fontWeight: 700,
@@ -89,7 +95,16 @@ export function createReasonShiftPlotOptions(
       }),
       Plot.text(
         segments.filter((segment) => segment.key === 'nonRenewal'),
-        { x: 100, y: 'label', text: (segment: Segment) => formatPct(segment.share, segment.share < 10 ? 1 : 0), textAnchor: 'start', dx: 6, fill: chartColors.text, fontWeight: 700, fontSize: 12 },
+        {
+          x: 100,
+          y: 'label',
+          text: (segment: Segment) => formatPct(segment.share, segment.share < 10 ? 1 : 0),
+          textAnchor: 'start',
+          dx: 6,
+          fill: chartColors.text,
+          fontWeight: 700,
+          fontSize: 12,
+        },
       ),
       Plot.text(['oposição à renovação'], {
         x: 100,
@@ -101,7 +116,15 @@ export function createReasonShiftPlotOptions(
         fill: chartColors.text,
         fontSize: 11,
       }),
-      Plot.text(gaps, { x: 50, y: 'label', text: 'note', fill: chartColors.muted, fontStyle: 'italic', fontSize: 11, lineWidth: narrow ? 16 : 40 }),
+      Plot.text(gaps, {
+        x: 50,
+        y: 'label',
+        text: 'note',
+        fill: chartColors.muted,
+        fontStyle: 'italic',
+        fontSize: 11,
+        lineWidth: narrow ? 16 : 40,
+      }),
     ],
   }
 }

@@ -31,15 +31,16 @@ const descriptions: Record<PriceMode, string> = {
 export function CityPricesChart() {
   const [mode, setMode] = useState<PriceMode>('nominal')
   const chartOptions = useCallback(
-    ({ width }: { width: number }) =>
-      createCityPricesPlotOptions(bankValuations, mode, { width }),
+    ({ width }: { width: number }) => createCityPricesPlotOptions(bankValuations, mode, { width }),
     [mode],
   )
 
   return (
     <ChartContainer
       caption="Valor mediano de avaliação bancária na habitação (apartamentos e moradias), mensal, sem ajustamento sazonal. Portugal a tracejado. A faixa amarela marca o programa da troika (maio de 2011 a maio de 2014). Fonte: INE, Inquérito à avaliação bancária na habitação. Consulta: 20 de outubro de 2026."
-      controls={<ModeToggle label="Leitura" onChange={setMode} options={modeOptions} value={mode} />}
+      controls={
+        <ModeToggle label="Leitura" onChange={setMode} options={modeOptions} value={mode} />
+      }
       description={descriptions[mode]}
       title={titles[mode]}
     >

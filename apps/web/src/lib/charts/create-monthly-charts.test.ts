@@ -12,8 +12,21 @@ test('formats rates as Portuguese percentages', () => {
 
 test('flattens series into dated points', () => {
   const points = prepareInflationSeries([
-    { key: '00', label: 'IPC total', role: 'reference', points: [{ month: '2026-09', value: 0.036 }] },
-    { key: '007', label: 'Energia', role: 'focus', points: [{ month: '2026-08', value: 0.05 }, { month: '2026-09', value: 0.06 }] },
+    {
+      key: '00',
+      label: 'IPC total',
+      role: 'reference',
+      points: [{ month: '2026-09', value: 0.036 }],
+    },
+    {
+      key: '007',
+      label: 'Energia',
+      role: 'focus',
+      points: [
+        { month: '2026-08', value: 0.05 },
+        { month: '2026-09', value: 0.06 },
+      ],
+    },
   ])
 
   assert.equal(points.length, 3)

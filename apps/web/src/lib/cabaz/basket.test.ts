@@ -1,7 +1,14 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { allocateCells, basketInflation, classChanges, classPriceChanges, setShare, sharesFromWeights } from './basket'
+import {
+  allocateCells,
+  basketInflation,
+  classChanges,
+  classPriceChanges,
+  setShare,
+  sharesFromWeights,
+} from './basket'
 import type { ClassIndex, ClassWeight } from './types'
 
 const weights: ClassWeight[] = [
@@ -15,7 +22,10 @@ const weights: ClassWeight[] = [
 test('compares weights only for classes present in both years', () => {
   const changes = classChanges(weights, 2002, 2025)
 
-  assert.deepEqual(changes.map((row) => row.code), ['01', '07'])
+  assert.deepEqual(
+    changes.map((row) => row.code),
+    ['01', '07'],
+  )
   assert.ok(Math.abs((changes[1]?.change ?? 0) + 41.5) < 1e-9)
 })
 
@@ -66,7 +76,9 @@ test('weights personal inflation by spending and ignores empty classes', () => {
     ['03', -0.02],
   ])
 
-  assert.ok(Math.abs((basketInflation({ '01': 300, '03': 100, '99': 50 }, changes) ?? 0) - 0.025) < 1e-12)
+  assert.ok(
+    Math.abs((basketInflation({ '01': 300, '03': 100, '99': 50 }, changes) ?? 0) - 0.025) < 1e-12,
+  )
   assert.equal(basketInflation({ '01': 0 }, changes), null)
 })
 

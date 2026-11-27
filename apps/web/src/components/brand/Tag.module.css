@@ -12,9 +12,26 @@
   white-space: nowrap;
 }
 
-.neutral { background: var(--color-bg-subtle); color: var(--color-text-muted); }
-.brand { background: var(--color-action-secondary); color: var(--color-action-on-secondary); }
+.neutral {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-muted);
+}
+
+.brand {
+  background: var(--color-action-secondary);
+  color: var(--color-action-on-secondary);
+}
 
 /* Coral is never used for text (3.4:1). The outlier tag carries it as a dot, the same dot as in the logo. */
-.outlier { background: var(--color-outlier-subtle); color: var(--color-text-default); }
-.dot { background: var(--color-outlier-default); border-radius: var(--radius-full); flex: none; height: 8px; width: 8px; }
+.outlier {
+  background: var(--color-outlier-subtle);
+  color: var(--color-text-default);
+}
+
+.dot {
+  background: var(--color-outlier-default);
+  border-radius: var(--radius-full);
+  flex: none;
+  height: 8px;
+  width: 8px;
+}

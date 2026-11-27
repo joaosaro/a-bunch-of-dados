@@ -20,7 +20,9 @@ export function formatReadingTime(minutes: number) {
 export function scrollProgress(top: number, height: number, viewportHeight: number) {
   const scrollable = height - viewportHeight
 
-  if (scrollable <= 0) return top <= 0 ? 1 : 0
+  if (scrollable <= 0) {
+    return top <= 0 ? 1 : 0
+  }
 
   return Math.min(1, Math.max(0, -top / scrollable))
 }

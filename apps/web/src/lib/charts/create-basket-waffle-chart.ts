@@ -25,7 +25,10 @@ export type WaffleCell = {
 /** Quadrados de cada classe num ano, repartidos sempre pela ordem da COICOP (a contagem não muda com a escolha). */
 export function cellCounts(data: readonly ClassWeight[], year: number): Map<string, number> {
   const weights = weightsForYear(data, year)
-  const cells = allocateCells(coicopCodes.map((code) => ({ code, weight: weights.get(code) ?? 0 })), side * side)
+  const cells = allocateCells(
+    coicopCodes.map((code) => ({ code, weight: weights.get(code) ?? 0 })),
+    side * side,
+  )
   return new Map(coicopCodes.map((code) => [code, cells.filter((cell) => cell === code).length]))
 }
 
@@ -33,7 +36,11 @@ export function cellCounts(data: readonly ClassWeight[], year: number): Map<stri
  * Cem quadrados por ano, um por cada euro de 100 gastos. As classes escolhidas vêm primeiro, pela ordem
  * em que foram escolhidas, a partir do canto superior esquerdo; as restantes seguem pela ordem da COICOP.
  */
-export function prepareBasketWaffle(data: readonly ClassWeight[], years: readonly number[], selected: readonly string[]): WaffleCell[] {
+export function prepareBasketWaffle(
+  data: readonly ClassWeight[],
+  years: readonly number[],
+  selected: readonly string[],
+): WaffleCell[] {
   const others = coicopCodes.filter((code) => !selected.includes(code))
   const order = [...selected, ...others]
 
@@ -59,13 +66,33 @@ export function countSelected(cells: readonly WaffleCell[], year: number) {
   return cells.filter((cell) => cell.year === year && cell.rank >= 0).length
 }
 
+/** O título por cima do waffle: o que está escolhido. */
+function selectionSubtitle(selected: readonly string[], name: (code: string) => string) {
+  if (selected.length === 0) {
+    return 'Escolhe uma ou mais classes'
+  }
+  return selected.length === 1 ? name(selected[0] ?? '') : `${selected.length} classes juntas`
+}
+
+/**
+ * Cor e opacidade de um quadrado. Fora da escolha (rank < 0) fica cinzento; dentro, a classe sombreada fica
+ * mais clara para se distinguir das outras escolhidas.
+ */
+function cellStyle(cell: WaffleCell): { fill: string; opacity: number } {
+  if (cell.rank < 0) {
+    return { fill: chartColors.muted, opacity: cell.shade ? 0.32 : 0.18 }
+  }
+  return { fill: cell.shade ? lightComparison : chartColors.comparison, opacity: 1 }
+}
+
 export function createBasketWafflePlotOptions(
   data: readonly ClassWeight[],
   years: readonly number[],
   selected: readonly string[],
   { width }: ChartSize,
   /** Título de cada ano; por omissão, os quadrados escolhidos em 100 €. */
-  yearLabel: (year: number, cells: number) => string = (year, cells) => `${year}: ${cells} em 100 €`,
+  yearLabel: (year: number, cells: number) => string = (year, cells) =>
+    `${year}: ${cells} em 100 €`,
 ): Plot.PlotOptions {
   const cells = prepareBasketWaffle(data, years, selected)
   const narrow = width < 560
@@ -73,8 +100,7 @@ export function createBasketWafflePlotOptions(
   // Quadrados: a altura útil acompanha a largura de cada painel.
   const facetWidth = ((width - 8) / years.length) * (1 - padding)
   const name = (code: string) => coicopShortNames[code as keyof typeof coicopShortNames] ?? code
-  const subtitle =
-    selected.length === 0 ? 'Escolhe uma ou mais classes' : selected.length === 1 ? name(selected[0] ?? '') : `${selected.length} classes juntas`
+  const subtitle = selectionSubtitle(selected, name)
 
   return {
     width,
@@ -93,8 +119,8 @@ export function createBasketWafflePlotOptions(
         y: 'row',
         inset: 1.5,
         rx: 2,
-        fill: (cell: WaffleCell) => (cell.rank < 0 ? chartColors.muted : cell.shade ? lightComparison : chartColors.comparison),
-        fillOpacity: (cell: WaffleCell) => (cell.rank >= 0 ? 1 : cell.shade ? 0.32 : 0.18),
+        fill: (cell: WaffleCell) => cellStyle(cell).fill,
+        fillOpacity: (cell: WaffleCell) => cellStyle(cell).opacity,
         title: (cell: WaffleCell) => `${cell.year}: ${name(cell.code)}`,
       }),
       Plot.text(years, {

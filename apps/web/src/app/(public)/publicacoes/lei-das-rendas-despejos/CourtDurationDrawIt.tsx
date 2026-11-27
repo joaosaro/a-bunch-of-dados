@@ -8,7 +8,7 @@ import {
   type CourtDrawItHandle,
   type DrawAnnotation,
 } from '@/lib/charts/create-court-duration-draw-it-chart'
-import type { DrawPoint } from '@/lib/charts/create-you-draw-it-chart'
+import { revealButtonLabel, type DrawPoint } from '@/lib/charts/create-you-draw-it-chart'
 import { formatDecimal } from '@/lib/format'
 
 import local from './Despejos.module.css'
@@ -65,13 +65,17 @@ export function CourtDurationDrawIt({
 
   useEffect(() => {
     const container = containerRef.current
-    if (!container) return
+    if (!container) {
+      return
+    }
     let frame = 0
     let lastWidth = 0
 
     const draw = () => {
       const width = Math.floor(container.getBoundingClientRect().width)
-      if (width <= 0 || width === lastWidth) return
+      if (width <= 0 || width === lastWidth) {
+        return
+      }
       lastWidth = width
       handleRef.current?.destroy()
       handleRef.current = createCourtDurationDrawIt(container, {
@@ -95,7 +99,10 @@ export function CourtDurationDrawIt({
       })
       const svg = container.querySelector('svg')
       svg?.setAttribute('role', 'img')
-      svg?.setAttribute('aria-label', `${title}. Gráfico interativo: desenha com o rato, o dedo ou as setas do teclado.`)
+      svg?.setAttribute(
+        'aria-label',
+        `${title}. Gráfico interativo: desenha com o rato, o dedo ou as setas do teclado.`,
+      )
     }
 
     const observer = new ResizeObserver(() => {
@@ -126,8 +133,16 @@ export function CourtDurationDrawIt({
         <div className={local.drawMain}>
           <div className={local.drawArea} ref={containerRef} />
           <div className={local.drawActions}>
-            <button className={local.revealButton} disabled={revealed} onClick={reveal} type="button">
-              {revealed ? 'Linha real à vista' : complete || !drawn ? 'Mostrar a linha real' : 'Ainda não acabaste: mostrar na mesma'}
+            <button
+              className={local.revealButton}
+              disabled={revealed}
+              onClick={reveal}
+              type="button"
+            >
+              {revealButtonLabel(revealed, complete || !drawn, {
+                revealed: 'Linha real à vista',
+                reveal: 'Mostrar a linha real',
+              })}
             </button>
             <button
               aria-controls={asideId}
@@ -143,7 +158,10 @@ export function CourtDurationDrawIt({
               {alternative.buttonLabel}
             </button>
             {!revealed ? (
-              <p className={local.drawHelp}>Com o teclado: clica no gráfico ou usa Tab, e depois as setas (←→ ano, ↑↓ valor) e Enter.</p>
+              <p className={local.drawHelp}>
+                Com o teclado: clica no gráfico ou usa Tab, e depois as setas (←→ ano, ↑↓ valor) e
+                Enter.
+              </p>
             ) : null}
           </div>
           <p aria-live="polite" className={local.drawResult}>
@@ -153,7 +171,13 @@ export function CourtDurationDrawIt({
           </p>
         </div>
         {/* tabIndex: em ecrã largo a caixa desliza por dentro, e assim também se percorre com as setas do teclado. */}
-        <aside aria-labelledby={asideTitleId} className={local.alternative} hidden={!alternativeOpen} id={asideId} tabIndex={0}>
+        <aside
+          aria-labelledby={asideTitleId}
+          className={local.alternative}
+          hidden={!alternativeOpen}
+          id={asideId}
+          tabIndex={0}
+        >
           <h3 className={local.alternativeTitle} id={asideTitleId}>
             {alternative.title}
           </h3>

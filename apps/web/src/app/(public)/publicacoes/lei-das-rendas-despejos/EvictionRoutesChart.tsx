@@ -5,7 +5,10 @@ import { useCallback, useState } from 'react'
 import { ModeToggle } from '@/components/article/ModeToggle'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { PlotChart } from '@/components/charts/PlotChart'
-import { createEvictionRoutesPlotOptions, type EvictionRoute } from '@/lib/charts/create-eviction-routes-chart'
+import {
+  createEvictionRoutesPlotOptions,
+  type EvictionRoute,
+} from '@/lib/charts/create-eviction-routes-chart'
 
 import local from './Despejos.module.css'
 
@@ -23,11 +26,21 @@ type EvictionRoutesChartProps = {
 }
 
 /** V1: quanto tempo demora cada caminho, numa régua comum de meses. O botão alarga a régua até aos «três a cinco anos». */
-export function EvictionRoutesChart({ routes, claim, domainMax, title, description, caption, ariaDescription, claimNote }: EvictionRoutesChartProps) {
+export function EvictionRoutesChart({
+  routes,
+  claim,
+  domainMax,
+  title,
+  description,
+  caption,
+  ariaDescription,
+  claimNote,
+}: EvictionRoutesChartProps) {
   const [mode, setMode] = useState<Mode>('medias')
   const expanded = mode === 'anos'
   const options = useCallback(
-    ({ width }: { width: number }) => createEvictionRoutesPlotOptions(routes, { width }, { expanded, claim, domainMax }),
+    ({ width }: { width: number }) =>
+      createEvictionRoutesPlotOptions(routes, { width }, { expanded, claim, domainMax }),
     [routes, expanded, claim, domainMax],
   )
 
@@ -48,7 +61,12 @@ export function EvictionRoutesChart({ routes, claim, domainMax, title, descripti
       description={description}
       title={title}
     >
-      <PlotChart aria-description={ariaDescription} aria-label={title} minHeight={180} options={options} />
+      <PlotChart
+        aria-description={ariaDescription}
+        aria-label={title}
+        minHeight={180}
+        options={options}
+      />
       <p aria-live="polite" className={local.status}>
         {expanded ? claimNote : ''}
       </p>

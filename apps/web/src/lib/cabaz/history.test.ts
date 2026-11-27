@@ -26,13 +26,24 @@ test('computes multipliers up to the last year', () => {
 })
 
 test('filters by level, or by name across levels, without the total', () => {
-  assert.deepEqual(filterHistory(rows, { level: 'classe', query: '', sortIndex: null }).map((row) => row.code), ['03', '06'])
-  assert.deepEqual(filterHistory(rows, { level: 'classe', query: 'saude', sortIndex: null }).map((row) => row.code), ['06'])
+  assert.deepEqual(
+    filterHistory(rows, { level: 'classe', query: '', sortIndex: null }).map((row) => row.code),
+    ['03', '06'],
+  )
+  assert.deepEqual(
+    filterHistory(rows, { level: 'classe', query: 'saude', sortIndex: null }).map(
+      (row) => row.code,
+    ),
+    ['06'],
+  )
   assert.equal(searchKey('Saúde'), 'saude')
 })
 
 test('sorts by the biggest increase and leaves missing values last', () => {
   const sorted = filterHistory(rows, { level: 'classe', query: 'e', sortIndex: 0 })
 
-  assert.deepEqual(sorted.map((row) => row.code), ['06', '03', '061'])
+  assert.deepEqual(
+    sorted.map((row) => row.code),
+    ['06', '03', '061'],
+  )
 })

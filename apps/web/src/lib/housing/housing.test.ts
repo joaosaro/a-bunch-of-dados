@@ -12,8 +12,26 @@ const valuations: BankValuationDatum[] = [
 ]
 
 const sales: MedianSaleDatum[] = [
-  { quarter: '2016-Q1', date: '2016-01-01', place: 'Porto', nominal: 1088, real: 1348, method: '2018', novos: null, existentes: null },
-  { quarter: '2026-Q1', date: '2026-01-01', place: 'Porto', nominal: 3510, real: 3510, method: '2022', novos: 3904, existentes: 3292 },
+  {
+    quarter: '2016-Q1',
+    date: '2016-01-01',
+    place: 'Porto',
+    nominal: 1088,
+    real: 1348,
+    method: '2018',
+    novos: null,
+    existentes: null,
+  },
+  {
+    quarter: '2026-Q1',
+    date: '2026-01-01',
+    place: 'Porto',
+    nominal: 3510,
+    real: 3510,
+    method: '2022',
+    novos: 3904,
+    existentes: 3292,
+  },
 ]
 
 test('rebases each place to 100 on the index date', () => {

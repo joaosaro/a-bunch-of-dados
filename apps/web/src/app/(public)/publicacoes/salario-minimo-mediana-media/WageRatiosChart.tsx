@@ -10,8 +10,7 @@ import { wageData } from './article-data'
 
 export function WageRatiosChart() {
   const chartOptions = useCallback(
-    ({ width }: { width: number }) =>
-      createWageRatiosStackedPlotOptions(wageData, { width }),
+    ({ width }: { width: number }) => createWageRatiosStackedPlotOptions(wageData, { width }),
     [],
   )
 

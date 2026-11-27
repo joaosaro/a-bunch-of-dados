@@ -28,10 +28,17 @@ const totalMultipliers = total ? multipliers(total) : []
 const lastYear = priceHistoryYears.at(-1)
 
 const formatIndex = (value: number | null) =>
-  value === null ? '—' : formatNumber(value, { minimumFractionDigits: value < 10 ? 3 : 1, maximumFractionDigits: value < 10 ? 3 : 1 })
+  value === null
+    ? '—'
+    : formatNumber(value, {
+        minimumFractionDigits: value < 10 ? 3 : 1,
+        maximumFractionDigits: value < 10 ? 3 : 1,
+      })
 
 const formatMultiplier = (value: number | null) =>
-  value === null ? '—' : `×${formatNumber(value, { minimumFractionDigits: value < 10 ? 2 : 1, maximumFractionDigits: value < 10 ? 2 : 1 })}`
+  value === null
+    ? '—'
+    : `×${formatNumber(value, { minimumFractionDigits: value < 10 ? 2 : 1, maximumFractionDigits: value < 10 ? 2 : 1 })}`
 
 export function PriceHistoryTable() {
   const id = useId()
@@ -39,16 +46,25 @@ export function PriceHistoryTable() {
   const [query, setQuery] = useState('')
   const [view, setView] = useState<View>('multiplier')
   const [sortIndex, setSortIndex] = useState<number | null>(null)
-  const rows = useMemo(() => filterHistory(priceHistory, { level, query, sortIndex }), [level, query, sortIndex])
+  const rows = useMemo(
+    () => filterHistory(priceHistory, { level, query, sortIndex }),
+    [level, query, sortIndex],
+  )
   const isMultiplier = view === 'multiplier'
   // A última coluna (2025) vale ×1 para todos: só se mostra no modo índice.
-  const columns = priceHistoryYears.map((year, index) => ({ year, index })).filter(({ year }) => !isMultiplier || year !== lastYear)
+  const columns = priceHistoryYears
+    .map((year, index) => ({ year, index }))
+    .filter(({ year }) => !isMultiplier || year !== lastYear)
 
   const cell = (values: ReadonlyArray<number | null>, index: number, compare: boolean) => {
-    if (!isMultiplier) return formatIndex(values[index] ?? null)
+    if (!isMultiplier) {
+      return formatIndex(values[index] ?? null)
+    }
     const value = values[index] ?? null
     const reference = totalMultipliers[index] ?? null
-    if (!compare || value === null || reference === null) return formatMultiplier(value)
+    if (!compare || value === null || reference === null) {
+      return formatMultiplier(value)
+    }
     const above = value > reference
     return (
       <span className={above ? styles.historyAbove : styles.historyBelow}>
@@ -61,7 +77,9 @@ export function PriceHistoryTable() {
   return (
     <section aria-labelledby={`${id}-title`} className={styles.tableTabs}>
       <div className={styles.historyControls}>
-        <h3 id={`${id}-title`}>Máquina do tempo: o índice de preços em {priceHistoryYears.join(', ')}</h3>
+        <h3 id={`${id}-title`}>
+          Máquina do tempo: o índice de preços em {priceHistoryYears.join(', ')}
+        </h3>
         <div aria-label="Nível de detalhe" className={styles.percentileChips} role="group">
           {levels.map((option) => (
             <button
@@ -81,7 +99,12 @@ export function PriceHistoryTable() {
         <div className={styles.explorerControls}>
           <label className={styles.inlineSelect}>
             <span>Procurar</span>
-            <input onChange={(event) => setQuery(event.target.value)} placeholder="pão, gasóleo, rendas…" type="search" value={query} />
+            <input
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="pão, gasóleo, rendas…"
+              type="search"
+              value={query}
+            />
           </label>
           <ModeToggle label="Mostrar" onChange={setView} options={viewOptions} value={view} />
         </div>
@@ -92,16 +115,27 @@ export function PriceHistoryTable() {
             {isMultiplier
               ? `Quantas vezes o preço médio de ${lastYear} é o de cada ano (▲ subiu mais do que o cabaz todo, ▼ menos). `
               : `Índice anual de preços, ${lastYear} = 100. `}
-            {rows.length} {query ? 'resultados' : levels.find((option) => option.value === level)?.label.toLowerCase()}.
-            Fonte: INE, IPC base 2025, séries retropoladas (indicador 0014641).
+            {rows.length}{' '}
+            {query
+              ? 'resultados'
+              : levels.find((option) => option.value === level)?.label.toLowerCase()}
+            . Fonte: INE, IPC base 2025, séries retropoladas (indicador 0014641).
           </caption>
           <thead>
             <tr>
               <th scope="col">Categoria</th>
               {columns.map(({ year, index }) => (
-                <th aria-sort={sortIndex === index ? 'descending' : undefined} key={year} scope="col">
+                <th
+                  aria-sort={sortIndex === index ? 'descending' : undefined}
+                  key={year}
+                  scope="col"
+                >
                   {isMultiplier ? (
-                    <button className={styles.textButton} onClick={() => setSortIndex(sortIndex === index ? null : index)} type="button">
+                    <button
+                      className={styles.textButton}
+                      onClick={() => setSortIndex(sortIndex === index ? null : index)}
+                      type="button"
+                    >
                       Desde {year}
                       {sortIndex === index ? ' ↓' : ''}
                     </button>
@@ -117,7 +151,9 @@ export function PriceHistoryTable() {
               <tr className={styles.historyTotal}>
                 <th scope="row">Cabaz todo (IPC total)</th>
                 {columns.map(({ year, index }) => (
-                  <td key={year}>{cell(isMultiplier ? totalMultipliers : total.values, index, false)}</td>
+                  <td key={year}>
+                    {cell(isMultiplier ? totalMultipliers : total.values, index, false)}
+                  </td>
                 ))}
               </tr>
             ) : null}

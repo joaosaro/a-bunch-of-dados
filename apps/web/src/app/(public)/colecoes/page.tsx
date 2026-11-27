@@ -15,7 +15,10 @@ export default function ColecoesPage() {
         <div className={styles.listHead}>
           <p className={styles.eyebrow}>Para ler por ordem ou por tema</p>
           <h1 className={styles.pageTitle}>Séries e coleções</h1>
-          <p className={styles.listLead}>As séries têm partes e lêem-se por ordem. As coleções juntam artigos de um mesmo tema, mesmo de categorias diferentes.</p>
+          <p className={styles.listLead}>
+            As séries têm partes e lêem-se por ordem. As coleções juntam artigos de um mesmo tema,
+            mesmo de categorias diferentes.
+          </p>
         </div>
         <ul className={styles.listGrid}>
           {playlists.map((playlist) => (

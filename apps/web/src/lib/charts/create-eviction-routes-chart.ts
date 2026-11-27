@@ -28,14 +28,21 @@ export type EvictionRoutesOptions = {
   domainMax: number
 }
 
-type Row = EvictionRoute & { labelY: number; barY: number; valueY: number; markY: number; noteY: number }
+type Row = EvictionRoute & {
+  labelY: number
+  barY: number
+  valueY: number
+  markY: number
+  noteY: number
+}
 
 const fontSize = 12
 /** Largura média de uma letra, em ems, para estimar quantas linhas ocupa um rótulo (por excesso). */
 const charEm = 0.6
 
 /** Linhas que um rótulo ocupa, numa estimativa por excesso da largura das letras. */
-const linesFor = (text: string, innerWidth: number) => Math.max(1, Math.ceil((text.length * fontSize * charEm) / innerWidth))
+const linesFor = (text: string, innerWidth: number) =>
+  Math.max(1, Math.ceil((text.length * fontSize * charEm) / innerWidth))
 
 /**
  * Barras de percurso numa régua comum de meses: cada linha começa no pedido (ou na entrada do processo) e acaba onde
@@ -53,7 +60,8 @@ export function createEvictionRoutesPlotOptions(
   const innerWidth = width - marginLeft - marginRight
   const barHeight = 14
   const lineHeight = fontSize * 1.3
-  const top = expanded ? (narrow ? 70 : 44) : 8
+  const expandedTop = narrow ? 70 : 44
+  const top = expanded ? expandedTop : 8
   const max = expanded ? claim.to : domainMax
   // Cada linha: rótulo (uma ou mais linhas de texto), barra, valor e, se houver tracejado, a nota.
   let cursor = top
@@ -71,14 +79,22 @@ export function createEvictionRoutesPlotOptions(
 
   // As posições verticais vão em píxeis (escala identidade); as horizontais, em meses.
   const solid = rows.map((row) => ({ x1: 0, x2: row.from ?? row.to, ...box(row) }))
-  const spans = rows.filter((row) => row.from !== undefined).map((row) => ({ x1: row.from!, x2: row.to, ...box(row) }))
+  const spans = rows
+    .filter((row) => row.from !== undefined)
+    .map((row) => ({ x1: row.from!, x2: row.to, ...box(row) }))
   const open = rows.filter((row) => row.open).map((row) => ({ x1: row.to, x2: max, y: row.barY }))
   // A nota da marca fica numa linha sua; a seta aponta para a marca, do lado onde o texto cabe.
   const marks = rows
     .filter((row) => row.mark)
     .map((row) => {
       const right = row.mark!.at / max > 0.5
-      return { x: row.mark!.at, label: right ? `${row.mark!.label} ↑` : `↑ ${row.mark!.label}`, anchor: right ? ('end' as const) : ('start' as const), ...box(row), markY: row.markY }
+      return {
+        x: row.mark!.at,
+        label: right ? `${row.mark!.label} ↑` : `↑ ${row.mark!.label}`,
+        anchor: right ? ('end' as const) : ('start' as const),
+        ...box(row),
+        markY: row.markY,
+      }
     })
   const text = { fontSize: 11, textAnchor: 'start' as const, lineAnchor: 'middle' as const }
 
@@ -89,12 +105,26 @@ export function createEvictionRoutesPlotOptions(
     marginLeft,
     marginRight,
     marginBottom: 40,
-    x: { domain: [0, max], label: 'meses →', labelAnchor: 'left', labelOffset: 34, ticks: narrow ? 4 : 6, grid: true },
+    x: {
+      domain: [0, max],
+      label: 'meses →',
+      labelAnchor: 'left',
+      labelOffset: 34,
+      ticks: narrow ? 4 : 6,
+      grid: true,
+    },
     y: { type: 'identity', axis: null },
     marks: [
       ...(expanded
         ? [
-            Plot.rectX([claim], { x1: 'from', x2: 'to', y1: top - 6, y2: height - 40, fill: chartColors.highlight, fillOpacity: 0.28 }),
+            Plot.rectX([claim], {
+              x1: 'from',
+              x2: 'to',
+              y1: top - 6,
+              y2: height - 40,
+              fill: chartColors.highlight,
+              fillOpacity: 0.28,
+            }),
             Plot.text([claim], {
               x: (d: typeof claim) => (d.from + d.to) / 2,
               y: 6,
@@ -107,9 +137,29 @@ export function createEvictionRoutesPlotOptions(
           ]
         : []),
       Plot.rect(solid, { x1: 'x1', x2: 'x2', y1: 'y1', y2: 'y2', fill: chartColors.primary }),
-      Plot.rect(spans, { x1: 'x1', x2: 'x2', y1: 'y1', y2: 'y2', fill: chartColors.primary, fillOpacity: 0.45 }),
-      Plot.ruleY(open, { x1: 'x1', x2: 'x2', y: 'y', stroke: chartColors.muted, strokeWidth: 2, strokeDasharray: '5,4' }),
-      Plot.ruleX(marks, { x: 'x', y1: (d: (typeof marks)[number]) => d.y1 - 3, y2: (d: (typeof marks)[number]) => d.y2 + 3, stroke: chartColors.text, strokeWidth: 2 }),
+      Plot.rect(spans, {
+        x1: 'x1',
+        x2: 'x2',
+        y1: 'y1',
+        y2: 'y2',
+        fill: chartColors.primary,
+        fillOpacity: 0.45,
+      }),
+      Plot.ruleY(open, {
+        x1: 'x1',
+        x2: 'x2',
+        y: 'y',
+        stroke: chartColors.muted,
+        strokeWidth: 2,
+        strokeDasharray: '5,4',
+      }),
+      Plot.ruleX(marks, {
+        x: 'x',
+        y1: (d: (typeof marks)[number]) => d.y1 - 3,
+        y2: (d: (typeof marks)[number]) => d.y2 + 3,
+        stroke: chartColors.text,
+        strokeWidth: 2,
+      }),
       Plot.text(rows, {
         x: 0,
         y: 'labelY',
@@ -121,15 +171,39 @@ export function createEvictionRoutesPlotOptions(
         fontWeight: 700,
         fill: chartColors.text,
       }),
-      Plot.text(rows, { ...text, x: 0, y: 'valueY', text: 'valueLabel', fontWeight: 700, fill: chartColors.text }),
+      Plot.text(rows, {
+        ...text,
+        x: 0,
+        y: 'valueY',
+        text: 'valueLabel',
+        fontWeight: 700,
+        fill: chartColors.text,
+      }),
       Plot.text(
         rows.filter((row) => row.open),
-        { ...text, x: 0, y: 'noteY', text: () => (narrow ? '- - - e ainda falta a entrega da casa' : '- - - e depois ainda falta a entrega da casa: sem dados'), fill: chartColors.muted },
+        {
+          ...text,
+          x: 0,
+          y: 'noteY',
+          text: () =>
+            narrow
+              ? '- - - e ainda falta a entrega da casa'
+              : '- - - e depois ainda falta a entrega da casa: sem dados',
+          fill: chartColors.muted,
+        },
       ),
       ...(['start', 'end'] as const).map((anchor) =>
         Plot.text(
           marks.filter((mark) => mark.anchor === anchor),
-          { ...text, x: 'x', y: 'markY', text: 'label', textAnchor: anchor, dx: anchor === 'end' ? 4 : -4, fill: chartColors.text },
+          {
+            ...text,
+            x: 'x',
+            y: 'markY',
+            text: 'label',
+            textAnchor: anchor,
+            dx: anchor === 'end' ? 4 : -4,
+            fill: chartColors.text,
+          },
         ),
       ),
     ],

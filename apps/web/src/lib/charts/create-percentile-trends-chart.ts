@@ -59,42 +59,64 @@ export function percentileLabel(percentile: Percentile) {
 }
 
 export function formatPercentileValue(value: number, basis: PercentileBasis) {
-  return basis === 'index' ? formatNumber(value, { maximumFractionDigits: 1 }) : formatCurrency(value)
+  return basis === 'index'
+    ? formatNumber(value, { maximumFractionDigits: 1 })
+    : formatCurrency(value)
+}
+
+/** O valor de um ponto na base pedida; no índice, sem valor do ano-base não há ponto. */
+function valueFor(datum: PercentileDatum, basis: PercentileBasis, baseValue: number | undefined) {
+  switch (basis) {
+    case 'nominal': {
+      return datum.nominal
+    }
+    case 'real': {
+      return datum.real
+    }
+    default: {
+      return baseValue ? (datum.real / baseValue) * 100 : null
+    }
+  }
 }
 
 export function preparePercentileTrends(
   data: readonly PercentileDatum[],
-  { basis, selected, indexBaseYear, breaks = [] }: Pick<PercentileChartConfig, 'basis' | 'selected' | 'indexBaseYear' | 'breaks'>,
+  {
+    basis,
+    selected,
+    indexBaseYear,
+    breaks = [],
+  }: Pick<PercentileChartConfig, 'basis' | 'selected' | 'indexBaseYear' | 'breaks'>,
 ): PreparedPercentileDatum[] {
   const wanted = new Set<Percentile>(selected)
   const base = new Map(
-    data.filter((datum) => datum.year === indexBaseYear).map((datum) => [datum.percentile, datum.real]),
+    data
+      .filter((datum) => datum.year === indexBaseYear)
+      .map((datum) => [datum.percentile, datum.real]),
   )
   const segmentOf = (year: number) => breaks.filter((item) => year > item.afterYear).length
 
   return data.flatMap((datum) => {
-    if (!wanted.has(datum.percentile)) return []
-    if (basis === 'index' && datum.year < indexBaseYear) return []
+    if (!wanted.has(datum.percentile)) {
+      return []
+    }
+    if (basis === 'index' && datum.year < indexBaseYear) {
+      return []
+    }
 
-    const baseValue = base.get(datum.percentile)
-    const value =
-      basis === 'nominal'
-        ? datum.nominal
-        : basis === 'real'
-          ? datum.real
-          : baseValue
-            ? (datum.real / baseValue) * 100
-            : null
+    const value = valueFor(datum, basis, base.get(datum.percentile))
 
     return value === null
       ? []
-      : [{
-          label: `P${datum.percentile}`,
-          percentile: datum.percentile,
-          segment: segmentOf(datum.year),
-          value,
-          year: datum.year,
-        }]
+      : [
+          {
+            label: `P${datum.percentile}`,
+            percentile: datum.percentile,
+            segment: segmentOf(datum.year),
+            value,
+            year: datum.year,
+          },
+        ]
   })
 }
 
@@ -133,13 +155,20 @@ export function createPercentileTrendsPlotOptions(
     chartData.filter((datum) => datum.year === latestYear),
     labelGap,
   )
-  const byYear = Array.from(group(chartData, (datum) => datum.year), ([year, values]) => ({
-    year,
-    top: max(values, (datum) => datum.value) ?? 0,
-    lines: [...values].sort((a, b) => b.percentile - a.percentile),
-  }))
-  const visibleBreaks = breaks.filter((item) => item.afterYear >= minYear && item.afterYear < maxYear)
-  const visibleAnnotations = annotations.filter((item) => item.year >= minYear && item.year <= maxYear)
+  const byYear = Array.from(
+    group(chartData, (datum) => datum.year),
+    ([year, values]) => ({
+      year,
+      top: max(values, (datum) => datum.value) ?? 0,
+      lines: [...values].sort((a, b) => b.percentile - a.percentile),
+    }),
+  )
+  const visibleBreaks = breaks.filter(
+    (item) => item.afterYear >= minYear && item.afterYear < maxYear,
+  )
+  const visibleAnnotations = annotations.filter(
+    (item) => item.year >= minYear && item.year <= maxYear,
+  )
   const visiblePhases = phases
     .filter((item) => item.to > minYear && item.from < maxYear)
     .map((item, index) => ({
@@ -151,19 +180,22 @@ export function createPercentileTrendsPlotOptions(
   const phaseBoundaries = visiblePhases.slice(1).map((item) => item.from)
 
   const marks: Plot.Markish[] = [
-    Plot.rect(visiblePhases.filter((item) => item.shaded), {
-      // No y: the band spans the full plot height.
-      x1: 'from',
-      x2: 'to',
-      fill: chartColors.grid,
-      fillOpacity: 0.45,
-    }),
+    Plot.rect(
+      visiblePhases.filter((item) => item.shaded),
+      {
+        // No y: the band spans the full plot height.
+        x1: 'from',
+        x2: 'to',
+        fill: chartColors.grid,
+        fillOpacity: 0.45,
+      },
+    ),
     Plot.gridY({ stroke: chartColors.grid }),
     Plot.ruleX(phaseBoundaries, { stroke: chartColors.muted, strokeOpacity: 0.35 }),
     Plot.text(visiblePhases, {
       x: (item) => (item.from + item.to) / 2,
       frameAnchor: 'top',
-      text: (item) => (narrow ? item.shortLabel ?? item.label : item.label),
+      text: (item) => (narrow ? (item.shortLabel ?? item.label) : item.label),
       dy: 6,
       fill: chartColors.muted,
       fontSize: narrow ? 10 : 11,
@@ -246,7 +278,9 @@ export function createPercentileTrendsPlotOptions(
         title: (datum: (typeof byYear)[number]) =>
           [
             String(datum.year),
-            ...datum.lines.map((line) => `${line.label}  ${formatPercentileValue(line.value, basis)}`),
+            ...datum.lines.map(
+              (line) => `${line.label}  ${formatPercentileValue(line.value, basis)}`,
+            ),
           ].join('\n'),
       }),
     ),

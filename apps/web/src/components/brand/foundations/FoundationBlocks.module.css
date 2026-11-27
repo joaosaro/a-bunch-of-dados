@@ -1,18 +1,120 @@
-.tableWrap { overflow-x: auto; margin-block: var(--space-4); }
-.table { border-collapse: collapse; font-size: var(--type-label-size); width: 100%; }
-.table th, .table td { border-bottom: var(--stroke-hairline) solid var(--color-border-default); padding: var(--space-2) var(--space-3); text-align: left; vertical-align: middle; }
-.table th { font-weight: 600; }
-.caption { caption-side: top; color: var(--color-text-muted); font-size: var(--type-caption-size); padding-bottom: var(--space-2); text-align: left; }
-.num { font-variant-numeric: tabular-nums; }
-.chip { border: var(--stroke-hairline) solid var(--color-border-default); border-radius: var(--radius-sm); display: inline-block; height: 14px; margin-right: var(--space-1); vertical-align: -2px; width: 14px; }
-.typeList { display: grid; gap: var(--space-6); margin-block: var(--space-4); }
-.typeRow { border-bottom: var(--stroke-hairline) solid var(--color-border-default); display: grid; gap: var(--space-2); padding-bottom: var(--space-4); }
-.typeMeta { color: var(--color-text-muted); display: flex; flex-wrap: wrap; font-size: var(--type-caption-size); gap: var(--space-3); }
-.scaleList { display: grid; gap: var(--space-2); margin-block: var(--space-4); }
-.scaleRow { align-items: center; display: grid; font-size: var(--type-label-size); gap: var(--space-3); grid-template-columns: 8rem 3.5rem 1fr; }
-.bar { background: var(--color-action-primary); border-radius: var(--radius-sm); display: block; height: 12px; }
-.tiles { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-block: var(--space-4); }
-.tile { display: grid; font-size: var(--type-caption-size); gap: var(--space-2); margin: 0; }
-.radiusBox { background: var(--color-action-secondary); border: var(--stroke-default) solid var(--color-action-primary); display: block; height: 72px; }
-.strokeLine { border-top: 0 solid var(--color-text-brand); display: block; margin-block: 34px; }
-.shadowBox { background: var(--color-surface-raised); border-radius: var(--radius-md); display: block; height: 72px; }
+.tableWrap {
+  overflow-x: auto;
+  margin-block: var(--space-4);
+}
+
+.table {
+  border-collapse: collapse;
+  font-size: var(--type-label-size);
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border-bottom: var(--stroke-hairline) solid var(--color-border-default);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  font-weight: 600;
+}
+
+.caption {
+  caption-side: top;
+  color: var(--color-text-muted);
+  font-size: var(--type-caption-size);
+  padding-bottom: var(--space-2);
+  text-align: left;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.chip {
+  border: var(--stroke-hairline) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  height: 14px;
+  margin-right: var(--space-1);
+  vertical-align: -2px;
+  width: 14px;
+}
+
+.typeList {
+  display: grid;
+  gap: var(--space-6);
+  margin-block: var(--space-4);
+}
+
+.typeRow {
+  border-bottom: var(--stroke-hairline) solid var(--color-border-default);
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-4);
+}
+
+.typeMeta {
+  color: var(--color-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--type-caption-size);
+  gap: var(--space-3);
+}
+
+.scaleList {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}
+
+.scaleRow {
+  align-items: center;
+  display: grid;
+  font-size: var(--type-label-size);
+  gap: var(--space-3);
+  grid-template-columns: 8rem 3.5rem 1fr;
+}
+
+.bar {
+  background: var(--color-action-primary);
+  border-radius: var(--radius-sm);
+  display: block;
+  height: 12px;
+}
+
+.tiles {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  margin-block: var(--space-4);
+}
+
+.tile {
+  display: grid;
+  font-size: var(--type-caption-size);
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.radiusBox {
+  background: var(--color-action-secondary);
+  border: var(--stroke-default) solid var(--color-action-primary);
+  display: block;
+  height: 72px;
+}
+
+.strokeLine {
+  border-top: 0 solid var(--color-text-brand);
+  display: block;
+  margin-block: 34px;
+}
+
+.shadowBox {
+  background: var(--color-surface-raised);
+  border-radius: var(--radius-md);
+  display: block;
+  height: 72px;
+}

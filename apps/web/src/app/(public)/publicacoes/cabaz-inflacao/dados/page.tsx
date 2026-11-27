@@ -11,7 +11,9 @@ export default function CabazInflacaoDadosPage() {
     <>
       <BasketTablesTabs />
       <DownloadList downloads={basketDownloads}>
-        <p>Cada ano tem a fonte indicada no CSV. Dados consultados entre 21 e 23 de outubro de 2026.</p>
+        <p>
+          Cada ano tem a fonte indicada no CSV. Dados consultados entre 21 e 23 de outubro de 2026.
+        </p>
       </DownloadList>
     </>
   )

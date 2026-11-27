@@ -39,7 +39,10 @@ test('computes cumulative inflation per group regardless of the index base', () 
 test('computes year-on-year inflation, newest first, leaving gaps undefined', () => {
   const annual = annualGroupInflation(data, 2003, 2005)
 
-  assert.deepEqual(annual.map(({ year }) => year), [2005, 2004])
+  assert.deepEqual(
+    annual.map(({ year }) => year),
+    [2005, 2004],
+  )
   assert.equal(Math.round((annual[1]?.values.q1 ?? 0) * 10) / 10, 3)
   assert.equal(annual[1]?.values.media, undefined)
 })
@@ -71,7 +74,10 @@ test('chains the simple mean of the five quintiles into a groups average', () =>
   const withAverage = withGroupsAverage([...quintiles, { year: 2003, group: 'media', index: 50 }])
   const average = withAverage.filter((datum) => datum.group === 'grupos')
 
-  assert.deepEqual(average.map(({ year }) => year), [2003, 2004])
+  assert.deepEqual(
+    average.map(({ year }) => year),
+    [2003, 2004],
+  )
   assert.equal(Math.round((average[1]!.index / average[0]!.index - 1) * 1000) / 10, 2)
   assert.equal(withAverage.filter((datum) => datum.group === 'media').length, 1)
 })
@@ -85,16 +91,23 @@ test('measures the cumulative gap between the bottom and top quintiles in points
   const gap = cumulativeInflationGap(data, { fromYear: 2003, toYear: 2005 })
 
   // q1: +3% then +50%; q5: +1% then +45%.
-  assert.deepEqual(gap.map(({ year, value }) => ({ year, value: Math.round(value * 10) / 10 })), [
-    { year: 2003, value: 0 },
-    { year: 2004, value: 2 },
-    { year: 2005, value: 5 },
-  ])
+  assert.deepEqual(
+    gap.map(({ year, value }) => ({ year, value: Math.round(value * 10) / 10 })),
+    [
+      { year: 2003, value: 0 },
+      { year: 2004, value: 2 },
+      { year: 2005, value: 5 },
+    ],
+  )
 })
 
 test('builds plot options without mutating the source data', () => {
   const before = JSON.stringify(data)
-  const options = createInflationGapPlotOptions(data, { fromYear: 2003, toYear: 2005 }, { width: 720 })
+  const options = createInflationGapPlotOptions(
+    data,
+    { fromYear: 2003, toYear: 2005 },
+    { width: 720 },
+  )
 
   assert.equal(JSON.stringify(data), before)
   assert.ok(Array.isArray(options.marks) && options.marks.length > 0)

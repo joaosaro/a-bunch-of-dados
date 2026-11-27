@@ -18,10 +18,13 @@ const maxAverage = 6
 
 type PointMetric = 'goals' | 'average'
 
-const maxGoalsEdition = worldCupGoals.reduce((max, item) => (item.goals > max.goals ? item : max), worldCupGoals[0])
+const maxGoalsEdition = worldCupGoals.reduce(
+  (max, item) => (item.goals > max.goals ? item : max),
+  worldCupGoals[0],
+)
 const maxAverageEdition = worldCupGoals.reduce(
   (max, item) => (item.goalsPerMatch > max.goalsPerMatch ? item : max),
-  worldCupGoals[0]
+  worldCupGoals[0],
 )
 
 export type ChartMode = 'compare' | 'total' | 'perMatch'
@@ -29,13 +32,13 @@ export type ChartMode = 'compare' | 'total' | 'perMatch'
 const modes: Array<{ label: string; value: ChartMode }> = [
   { label: 'Comparar', value: 'compare' },
   { label: 'Golos totais', value: 'total' },
-  { label: 'Golos por jogo', value: 'perMatch' }
+  { label: 'Golos por jogo', value: 'perMatch' },
 ]
 
 const modeParams: Record<ChartMode, string> = {
   compare: 'comparar',
   total: 'total',
-  perMatch: 'por-jogo'
+  perMatch: 'por-jogo',
 }
 
 function x(index: number) {
@@ -57,7 +60,7 @@ function highlightLabel(point: { x: number; y: number }, metric: PointMetric) {
       lineY: point.y + 28,
       textAnchor: 'end' as const,
       textX: point.x - 32,
-      textY: point.y + 34
+      textY: point.y + 34,
     }
   }
 
@@ -66,13 +69,15 @@ function highlightLabel(point: { x: number; y: number }, metric: PointMetric) {
     lineY: point.y + 26,
     textAnchor: 'start' as const,
     textX: point.x + 34,
-    textY: point.y + 32
+    textY: point.y + 32,
   }
 }
 
 export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: ChartMode }) {
   const [mode, setMode] = useState<ChartMode>(initialMode)
-  const [hoveredPoint, setHoveredPoint] = useState<{ edition: number; metric: PointMetric } | null>(null)
+  const [hoveredPoint, setHoveredPoint] = useState<{ edition: number; metric: PointMetric } | null>(
+    null,
+  )
   const showGoals = mode === 'compare' || mode === 'total'
   const showAverage = mode === 'compare' || mode === 'perMatch'
   const singleAverage = mode === 'perMatch'
@@ -83,19 +88,21 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
     metric: 'goals' as const,
     value: item.goals,
     x: x(index),
-    y: y(item.goals, maxGoals)
+    y: y(item.goals, maxGoals),
   }))
   const averagePoints = worldCupGoals.map((item, index) => ({
     item,
     metric: 'average' as const,
     value: item.goalsPerMatch,
     x: x(index),
-    y: y(item.goalsPerMatch, maxAverage)
+    y: y(item.goalsPerMatch, maxAverage),
   }))
   const activePoint = [...goalPoints, ...averagePoints].find(
-    (point) => point.item.edition === hoveredPoint?.edition && point.metric === hoveredPoint.metric
+    (point) => point.item.edition === hoveredPoint?.edition && point.metric === hoveredPoint.metric,
   )
-  const xLabels = worldCupGoals.filter((_, index) => index % 4 === 0 || index === worldCupGoals.length - 1)
+  const xLabels = worldCupGoals.filter(
+    (_, index) => index % 4 === 0 || index === worldCupGoals.length - 1,
+  )
 
   return (
     <figure className={styles.chartFrame}>
@@ -130,23 +137,52 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
               y1={y(value, maxLeftAxis)}
               y2={y(value, maxLeftAxis)}
             />
-            <text className={styles.axisLabel} x={padding.left - 12} y={y(value, maxLeftAxis) + 4} textAnchor="end">
+            <text
+              className={styles.axisLabel}
+              x={padding.left - 12}
+              y={y(value, maxLeftAxis) + 4}
+              textAnchor="end"
+            >
               {singleAverage ? value.toFixed(value % 1 === 0 ? 0 : 1) : value}
             </text>
           </g>
         ))}
 
-        <line className={styles.chartAxis} x1={padding.left} x2={width - padding.right} y1={height - padding.bottom} y2={height - padding.bottom} />
-        <line className={styles.chartAxis} x1={padding.left} x2={padding.left} y1={padding.top} y2={height - padding.bottom} />
+        <line
+          className={styles.chartAxis}
+          x1={padding.left}
+          x2={width - padding.right}
+          y1={height - padding.bottom}
+          y2={height - padding.bottom}
+        />
+        <line
+          className={styles.chartAxis}
+          x1={padding.left}
+          x2={padding.left}
+          y1={padding.top}
+          y2={height - padding.bottom}
+        />
         {mode === 'compare' && (
-          <line className={styles.chartAxis} x1={width - padding.right} x2={width - padding.right} y1={padding.top} y2={height - padding.bottom} />
+          <line
+            className={styles.chartAxis}
+            x1={width - padding.right}
+            x2={width - padding.right}
+            y1={padding.top}
+            y2={height - padding.bottom}
+          />
         )}
 
         {xLabels.map((item) => {
           const index = worldCupGoals.findIndex((point) => point.edition === item.edition)
 
           return (
-            <text className={styles.axisLabel} x={x(index)} y={height - 24} textAnchor="middle" key={item.edition}>
+            <text
+              className={styles.axisLabel}
+              x={x(index)}
+              y={height - 24}
+              textAnchor="middle"
+              key={item.edition}
+            >
               {item.edition}
             </text>
           )
@@ -154,7 +190,12 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
 
         {mode === 'compare' &&
           [0, 1.5, 3, 4.5, 6].map((value) => (
-            <text className={styles.axisLabel} x={width - padding.right + 12} y={y(value, maxAverage) + 4} key={value}>
+            <text
+              className={styles.axisLabel}
+              x={width - padding.right + 12}
+              y={y(value, maxAverage) + 4}
+              key={value}
+            >
               {value.toFixed(value % 1 === 0 ? 0 : 1)}
             </text>
           ))}
@@ -171,8 +212,19 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
               return (
                 <g key={`${point.item.edition}-goals-highlight`} pointerEvents="none">
                   <circle className={styles.highlightRing} cx={point.x} cy={point.y} r={10} />
-                  <line className={styles.calloutLine} x1={point.x} x2={label.lineX} y1={point.y} y2={label.lineY} />
-                  <text className={styles.calloutText} x={label.textX} y={label.textY} textAnchor={label.textAnchor}>
+                  <line
+                    className={styles.calloutLine}
+                    x1={point.x}
+                    x2={label.lineX}
+                    y1={point.y}
+                    y2={label.lineY}
+                  />
+                  <text
+                    className={styles.calloutText}
+                    x={label.textX}
+                    y={label.textY}
+                    textAnchor={label.textAnchor}
+                  >
                     Máx. golos
                   </text>
                 </g>
@@ -187,8 +239,19 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
               return (
                 <g key={`${point.item.edition}-average-highlight`} pointerEvents="none">
                   <circle className={styles.highlightRing} cx={point.x} cy={point.y} r={10} />
-                  <line className={styles.calloutLine} x1={point.x} x2={label.lineX} y1={point.y} y2={label.lineY} />
-                  <text className={styles.calloutText} x={label.textX} y={label.textY} textAnchor={label.textAnchor}>
+                  <line
+                    className={styles.calloutLine}
+                    x1={point.x}
+                    x2={label.lineX}
+                    y1={point.y}
+                    y2={label.lineY}
+                  />
+                  <text
+                    className={styles.calloutText}
+                    x={label.textX}
+                    y={label.textY}
+                    textAnchor={label.textAnchor}
+                  >
                     Máx. média
                   </text>
                 </g>
@@ -202,7 +265,9 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
               key={`${point.item.edition}-goals`}
               onBlur={() => setHoveredPoint(null)}
               onFocus={() => setHoveredPoint({ edition: point.item.edition, metric: point.metric })}
-              onMouseEnter={() => setHoveredPoint({ edition: point.item.edition, metric: point.metric })}
+              onMouseEnter={() =>
+                setHoveredPoint({ edition: point.item.edition, metric: point.metric })
+              }
               onMouseLeave={() => setHoveredPoint(null)}
               tabIndex={0}
             >
@@ -211,11 +276,11 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
                 cx={point.x}
                 cy={point.y}
                 r={
-                  hoveredPoint?.edition === point.item.edition && hoveredPoint.metric === point.metric
+                  (hoveredPoint?.edition === point.item.edition &&
+                    hoveredPoint.metric === point.metric) ||
+                  point.item.edition === maxGoalsEdition.edition
                     ? 6
-                    : point.item.edition === maxGoalsEdition.edition
-                      ? 6
-                      : 4.5
+                    : 4.5
                 }
               >
                 <title>{`${point.item.edition}: ${point.value} golos${
@@ -231,7 +296,9 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
               key={`${point.item.edition}-average`}
               onBlur={() => setHoveredPoint(null)}
               onFocus={() => setHoveredPoint({ edition: point.item.edition, metric: point.metric })}
-              onMouseEnter={() => setHoveredPoint({ edition: point.item.edition, metric: point.metric })}
+              onMouseEnter={() =>
+                setHoveredPoint({ edition: point.item.edition, metric: point.metric })
+              }
               onMouseLeave={() => setHoveredPoint(null)}
               tabIndex={0}
             >
@@ -240,11 +307,11 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
                 cx={point.x}
                 cy={point.y}
                 r={
-                  hoveredPoint?.edition === point.item.edition && hoveredPoint.metric === point.metric
+                  (hoveredPoint?.edition === point.item.edition &&
+                    hoveredPoint.metric === point.metric) ||
+                  point.item.edition === maxAverageEdition.edition
                     ? 6
-                    : point.item.edition === maxAverageEdition.edition
-                      ? 6
-                      : 4.5
+                    : 4.5
                 }
               >
                 <title>{`${point.item.edition}: ${formatAverage(point.value)} golos por jogo${
@@ -258,13 +325,23 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
           {showGoals && (
             <>
               <line className={styles.goalsLine} x1="610" x2="654" y1="32" y2="32" />
-              <text x="664" y="37">Golos totais</text>
+              <text x="664" y="37">
+                Golos totais
+              </text>
             </>
           )}
           {showAverage && (
             <>
-              <line className={styles.averageLine} x1="610" x2="654" y1={showGoals ? 58 : 32} y2={showGoals ? 58 : 32} />
-              <text x="664" y={showGoals ? 63 : 37}>Golos por jogo</text>
+              <line
+                className={styles.averageLine}
+                x1="610"
+                x2="654"
+                y1={showGoals ? 58 : 32}
+                y2={showGoals ? 58 : 32}
+              />
+              <text x="664" y={showGoals ? 63 : 37}>
+                Golos por jogo
+              </text>
             </>
           )}
         </g>
@@ -292,13 +369,16 @@ export function WorldCupGoalsChart({ initialMode = 'compare' }: { initialMode?: 
               {activePoint.metric === 'goals' ? 'Golos totais' : 'Golos por jogo'}
             </text>
             <text className={styles.chartTooltipMetric} textAnchor="middle" x="0" y="36">
-              {activePoint.metric === 'goals' ? `${activePoint.value} golos` : `${formatAverage(activePoint.value)} golos/jogo`}
+              {activePoint.metric === 'goals'
+                ? `${activePoint.value} golos`
+                : `${formatAverage(activePoint.value)} golos/jogo`}
             </text>
           </g>
         )}
       </svg>
       <figcaption>
-        Fonte: zerozero.pt. Alterna a forma de contabilização: total de golos, média por partida ou comparação das duas linhas.
+        Fonte: zerozero.pt. Alterna a forma de contabilização: total de golos, média por partida ou
+        comparação das duas linhas.
       </figcaption>
     </figure>
   )

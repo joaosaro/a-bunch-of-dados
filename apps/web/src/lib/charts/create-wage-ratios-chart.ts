@@ -22,7 +22,9 @@ const series: ReadonlyArray<{ key: keyof Omit<WageRatioDatum, 'year'>; label: Ra
 
 export function prepareWageRatios(data: readonly WageDatum[]): WageRatioDatum[] {
   return data.flatMap((datum) => {
-    if (datum.year < 2002 || datum.median === null || datum.mean === null) return []
+    if (datum.year < 2002 || datum.median === null || datum.mean === null) {
+      return []
+    }
 
     return [
       {
@@ -51,8 +53,20 @@ export function prepareWageRatioStacks(data: readonly WageDatum[]): StackedRatio
       const label = `${item.label} · ${datum.year}`
 
       return [
-        { component: 'Percentagem observada' as const, label, ratioLabel: item.label, value, year: datum.year },
-        { component: 'Distância até 100%' as const, label, ratioLabel: item.label, value: 1 - value, year: datum.year },
+        {
+          component: 'Percentagem observada' as const,
+          label,
+          ratioLabel: item.label,
+          value,
+          year: datum.year,
+        },
+        {
+          component: 'Distância até 100%' as const,
+          label,
+          ratioLabel: item.label,
+          value: 1 - value,
+          year: datum.year,
+        },
       ]
     }),
   )
@@ -97,21 +111,28 @@ export function createWageRatiosStackedPlotOptions(
     },
     marks: [
       Plot.gridY({ stroke: chartColors.grid }),
-      Plot.barY(chartData, Plot.stackY({}, {
-        x: 'year',
-        y: 'value',
-        fx: 'ratioLabel',
-        fill: 'component',
-        inset: narrow ? 1 : 2,
-        title: (datum) => `${datum.ratioLabel}, ${datum.year}: ${formatPercent(datum.value)}`,
-      })),
+      Plot.barY(
+        chartData,
+        Plot.stackY(
+          {},
+          {
+            x: 'year',
+            y: 'value',
+            fx: 'ratioLabel',
+            fill: 'component',
+            inset: narrow ? 1 : 2,
+            title: (datum) => `${datum.ratioLabel}, ${datum.year}: ${formatPercent(datum.value)}`,
+          },
+        ),
+      ),
       Plot.tip(
         chartData,
         Plot.pointerX({
           x: 'year',
           y: 'value',
           fx: 'ratioLabel',
-          title: (datum) => `${datum.ratioLabel}, ${datum.year}\n${datum.component}: ${formatPercent(datum.value)}`,
+          title: (datum) =>
+            `${datum.ratioLabel}, ${datum.year}\n${datum.component}: ${formatPercent(datum.value)}`,
         }),
       ),
     ],

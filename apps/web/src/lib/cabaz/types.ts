@@ -31,7 +31,20 @@ export type PriceHistoryRow = {
 }
 
 /** Códigos das 12 classes da COICOP de 1999, usadas no IPC até 2025. */
-export const coicopCodes = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12'] as const
+export const coicopCodes = [
+  '01',
+  '02',
+  '03',
+  '04',
+  '05',
+  '06',
+  '07',
+  '08',
+  '09',
+  '10',
+  '11',
+  '12',
+] as const
 
 export type CoicopCode = (typeof coicopCodes)[number]
 
@@ -52,7 +65,21 @@ export const coicopShortNames: Record<CoicopCode, string> = {
 }
 
 /** Códigos das 13 classes da ECOICOP 2, usadas no IPC desde 2026. */
-export const ecoicopCodes = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'] as const
+export const ecoicopCodes = [
+  '01',
+  '02',
+  '03',
+  '04',
+  '05',
+  '06',
+  '07',
+  '08',
+  '09',
+  '10',
+  '11',
+  '12',
+  '13',
+] as const
 
 export type EcoicopCode = (typeof ecoicopCodes)[number]
 

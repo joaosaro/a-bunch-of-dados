@@ -90,15 +90,18 @@ export const keyFigures = {
 
 export const housingSources = [
   {
-    label: 'INE, valor mediano de avaliação bancária (€/m²), por município, mensal (indicador 0012248)',
+    label:
+      'INE, valor mediano de avaliação bancária (€/m²), por município, mensal (indicador 0012248)',
     url: 'https://www.ine.pt/xurl/indx/0012248/PT',
   },
   {
-    label: 'INE, valor mediano das vendas de alojamentos familiares, Metodologia 2022 (indicador 0012234)',
+    label:
+      'INE, valor mediano das vendas de alojamentos familiares, Metodologia 2022 (indicador 0012234)',
     url: 'https://www.ine.pt/xurl/indx/0012234/PT',
   },
   {
-    label: 'INE, valor mediano das vendas de alojamentos familiares, Metodologia 2018 (indicador 0009490)',
+    label:
+      'INE, valor mediano das vendas de alojamentos familiares, Metodologia 2018 (indicador 0009490)',
     url: 'https://www.ine.pt/xurl/indx/0009490/PT',
   },
   {
@@ -106,7 +109,8 @@ export const housingSources = [
     url: 'https://www.ine.pt/xurl/indx/0009201/PT',
   },
   {
-    label: 'INE, transações de alojamentos familiares, número e valor (indicadores 0012785 e 0012786)',
+    label:
+      'INE, transações de alojamentos familiares, número e valor (indicadores 0012785 e 0012786)',
     url: 'https://www.ine.pt/xurl/indx/0012785/PT',
   },
   {
@@ -114,7 +118,8 @@ export const housingSources = [
     url: 'https://www.ine.pt/xurl/indx/0014640/PT',
   },
   {
-    label: 'BIS, Selected residential property prices, Portugal (Q.PT.N.628), com dados do INE e da Confidencial Imobiliário',
+    label:
+      'BIS, Selected residential property prices, Portugal (Q.PT.N.628), com dados do INE e da Confidencial Imobiliário',
     url: 'https://data.bis.org/topics/RPP',
   },
   {
@@ -128,10 +133,22 @@ export const housingSources = [
 ] as const
 
 export const housingDownloads = [
-  { label: 'Índice de preços, Portugal, 1988–2026', href: '/data/preco-das-casas/indice-precos-portugal-1988-2026.csv' },
-  { label: 'Avaliação bancária, mensal, 2011–2026', href: '/data/preco-das-casas/avaliacao-bancaria-2011-2026.csv' },
-  { label: 'Preço mediano de venda, trimestral, 2016–2026', href: '/data/preco-das-casas/preco-mediano-vendas-2016-2026.csv' },
-  { label: 'Transações, Portugal, 2009–2026', href: '/data/preco-das-casas/transacoes-portugal-2009-2026.csv' },
+  {
+    label: 'Índice de preços, Portugal, 1988–2026',
+    href: '/data/preco-das-casas/indice-precos-portugal-1988-2026.csv',
+  },
+  {
+    label: 'Avaliação bancária, mensal, 2011–2026',
+    href: '/data/preco-das-casas/avaliacao-bancaria-2011-2026.csv',
+  },
+  {
+    label: 'Preço mediano de venda, trimestral, 2016–2026',
+    href: '/data/preco-das-casas/preco-mediano-vendas-2016-2026.csv',
+  },
+  {
+    label: 'Transações, Portugal, 2009–2026',
+    href: '/data/preco-das-casas/transacoes-portugal-2009-2026.csv',
+  },
 ] as const
 
 /** Palpite antes do gráfico das vendas: quanto subiu o m² vendido no Porto em dez anos. */
