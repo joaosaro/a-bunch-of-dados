@@ -1,38 +1,38 @@
 /*
- * Design tokens: the one place for colours, type and link styles. Components read these variables
- * instead of repeating hex values. Primitives keep the short names the site already used (--ink, --teal, …);
- * semantic tokens (--color-*, --link-*) say what a value is for and should be preferred in new code.
+ * Site tokens, on top of the brand tokens in styles/brand-tokens.css. Components read these variables
+ * instead of repeating hex values. Primitives keep the short names the site already used (--ink, --teal, …)
+ * and now point at brand colours: --teal is the brand blue. Semantic tokens (--color-*, --link-*) say what
+ * a value is for and should be preferred in new code.
  * Charts take their palette from ChartContainer.module.css, which falls back to these primitives.
  */
 :root {
   /* Primitives */
-  --ink: #202124;
-  --muted: #68707a;
-  --line: #e1ddd4;
-  --paper: #fcfbf7;
-  --panel: #ffffff;
-  --surface: #f5f2eb;
-  --teal: #2b756e;
-  --teal-strong: #1f5a54;
-  --coral: #d75f4b;
-  --yellow: #f4c95d;
-  --blue: #466eb6;
-  --green: #5d8c56;
+  --ink: var(--color-neutral-900);
+  --muted: var(--color-neutral-600);
+  --line: var(--color-neutral-200);
+  --paper: var(--color-neutral-0);
+  --panel: var(--color-neutral-0);
+  --surface: var(--color-neutral-50);
+  --teal: var(--color-blue-800);
+  --teal-strong: var(--color-blue-900);
+  --coral: var(--color-coral-500);
+  --yellow: var(--color-coral-300);
+  --blue: var(--color-blue-600);
+  --green: var(--color-blue-500);
+  --action: var(--color-blue-800);
 
   /* Typography */
-  --font-sans:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter), var(--font-text);
+  --font-heading: var(--font-inter-tight), var(--font-display);
 
-  /* Semantic colours */
+  /* Semantic colours (--color-text-muted comes from the brand tokens) */
   --color-text: var(--ink);
-  --color-text-muted: var(--muted);
   --color-background: var(--paper);
   --color-surface: var(--surface);
   --color-border: var(--line);
   --color-accent: var(--teal);
 
-  /* Links: teal for every link; inline links in running text are also underlined, so they are not told apart by colour alone. */
+  /* Links: brand blue for every link; inline links in running text are also underlined, so they are not told apart by colour alone. */
   --link-color: var(--teal);
   --link-color-hover: var(--teal-strong);
   --link-weight: 700;
@@ -42,6 +42,6 @@
   --link-underline-offset: 0.18em;
 
   /* Focus */
-  --focus-ring: 3px solid var(--teal);
+  --focus-ring: 3px solid var(--color-focus-ring);
   --focus-ring-offset: 2px;
 }

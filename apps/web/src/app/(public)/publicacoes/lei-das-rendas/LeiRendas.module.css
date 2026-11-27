@@ -6,7 +6,7 @@
 }
 
 .character {
-  background: var(--surface, var(--surface, #f5f2eb));
+  background: var(--surface);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -19,7 +19,7 @@
 }
 
 .character span {
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   line-height: 1.45;
 }
 
@@ -50,7 +50,7 @@
 
 .swingLegend {
   align-items: center;
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   display: flex;
   flex-wrap: wrap;
   font-size: 0.82rem;
@@ -76,11 +76,11 @@
 }
 
 .swingLegendDot {
-  background: var(--teal, var(--teal, #2b756e));
+  background: var(--teal);
 }
 
 .swingLegendRing {
-  border: 2px solid var(--muted, var(--muted, #68707a));
+  border: 2px solid var(--muted);
 }
 
 /* Colunas: regra | trilho | texto | seta. O cabeçalho usa as mesmas, para as marcas alinharem com os trilhos. */
@@ -96,7 +96,7 @@
 .swingScale {
   align-items: end;
   border-bottom: 1px solid var(--chart-grid);
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.3;
   padding-bottom: 8px;
@@ -149,7 +149,7 @@
 /* Só com rato: num ecrã de toque, o hover ficava preso na linha tocada e pintava só o resumo, não a parte aberta. */
 @media (hover: hover) {
   .swingSummary:hover {
-    background: color-mix(in srgb, var(--surface, var(--surface, #f5f2eb)) 70%, transparent);
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
   }
 }
 
@@ -160,8 +160,8 @@
 
 /* A seta: para baixo com a linha fechada, para cima com ela aberta. */
 .swingSummary::after {
-  border-bottom: 2px solid var(--muted, var(--muted, #68707a));
-  border-right: 2px solid var(--muted, var(--muted, #68707a));
+  border-bottom: 2px solid var(--muted);
+  border-right: 2px solid var(--muted);
   content: '';
   grid-area: mark;
   height: 7px;
@@ -210,7 +210,7 @@ details[open] > .swingSummary::after {
 }
 
 .swingPath {
-  background: var(--teal, var(--teal, #2b756e));
+  background: var(--teal);
   height: 2px;
   left: calc(12.5% + var(--low) * 25%);
   opacity: 0.6;
@@ -230,16 +230,16 @@ details[open] > .swingSummary::after {
 }
 
 .swingFrom {
-  background: var(--panel, #ffffff);
-  border: 2px solid var(--muted, var(--muted, #68707a));
+  background: var(--panel);
+  border: 2px solid var(--muted);
   height: 12px;
   left: calc(12.5% + var(--from) * 25%);
   width: 12px;
 }
 
 .swingDot {
-  background: var(--teal, var(--teal, #2b756e));
-  box-shadow: 0 0 0 2px var(--panel, #ffffff);
+  background: var(--teal);
+  box-shadow: 0 0 0 2px var(--panel);
   height: 14px;
   left: calc(12.5% + var(--share) * 25%);
   width: 14px;
@@ -302,11 +302,11 @@ details[open] > .swingSummary::after {
 
 /* Regras que não mudaram neste passo: texto e ponto recuam; a etiqueta «Sem mudança neste passo» diz o mesmo. */
 .swingRow[data-same] .swingText {
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
 }
 
 .swingRow[data-same] .swingDot {
-  background: var(--muted, var(--muted, #68707a));
+  background: var(--muted);
 }
 
 .swingDetails {
@@ -402,7 +402,7 @@ details[open] > .swingSummary::after {
 }
 
 .chipKept {
-  color: var(--teal-strong, var(--teal-strong, #1f5a54));
+  color: var(--teal-strong);
 }
 
 .chipPartly {
@@ -425,16 +425,16 @@ details[open] > .swingSummary::after {
 }
 
 .mechanismSteps div {
-  border-left: 3px solid var(--line, var(--line, #e1ddd4));
+  border-left: 3px solid var(--line);
   padding-left: 10px;
 }
 
 .mechanismSteps .stepCurrent {
-  border-left-color: var(--teal, var(--teal, #2b756e));
+  border-left-color: var(--teal);
 }
 
 .mechanismSteps dt {
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -448,7 +448,7 @@ details[open] > .swingSummary::after {
 
 .proposalNote,
 .mechanismSource {
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   font-size: 0.86rem;
 }
 
@@ -458,14 +458,14 @@ details[open] > .swingSummary::after {
 
 /* E tu? */
 .contractBox {
-  background: var(--surface, var(--surface, #f5f2eb));
+  background: var(--surface);
   border-radius: 8px;
   margin: 34px 0;
   padding: 18px;
 }
 
 .contractBox h3 {
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-heading);
   font-size: clamp(1.15rem, 3vw, 1.45rem);
   font-weight: 500;
   margin: 4px 0 12px;
@@ -483,7 +483,7 @@ details[open] > .swingSummary::after {
 }
 
 .contractRules div {
-  background: var(--panel, #ffffff);
+  background: var(--panel);
   border-left: 4px solid transparent;
   border-radius: 6px;
   display: grid;
@@ -493,7 +493,7 @@ details[open] > .swingSummary::after {
 }
 
 .contractRules .contractChanged {
-  border-left-color: var(--coral, var(--coral, #d75f4b));
+  border-left-color: var(--coral);
 }
 
 .contractRules dt {
@@ -506,7 +506,7 @@ details[open] > .swingSummary::after {
 }
 
 .contractBadge {
-  border: 1px solid var(--coral, var(--coral, #d75f4b));
+  border: 1px solid var(--coral);
   border-radius: 999px;
   color: #a8392a;
   display: inline-block;
@@ -517,7 +517,7 @@ details[open] > .swingSummary::after {
 }
 
 .contractNote {
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.5;
   margin: 14px 0 0;
@@ -547,8 +547,8 @@ details[open] > .swingSummary::after {
 /* O botão da cronologia: o primeiro sinal de que o gráfico mexe. */
 .timeSliderPlay {
   align-self: center;
-  background: var(--teal, var(--teal, #2b756e));
-  border: 1px solid var(--teal, var(--teal, #2b756e));
+  background: var(--teal);
+  border: 1px solid var(--teal);
   border-radius: 999px;
   color: #ffffff;
   cursor: pointer;
@@ -563,8 +563,8 @@ details[open] > .swingSummary::after {
 }
 
 .timeSliderPlay:hover {
-  background: var(--teal-strong, var(--teal-strong, #1f5a54));
-  border-color: var(--teal-strong, var(--teal-strong, #1f5a54));
+  background: var(--teal-strong);
+  border-color: var(--teal-strong);
 }
 
 .timeSliderPlay:focus-visible {
@@ -581,7 +581,7 @@ details[open] > .swingSummary::after {
 }
 
 .timeSliderNow strong {
-  font-family: var(--font-serif, Georgia, serif);
+  font-family: var(--font-heading);
   font-size: clamp(1.6rem, 5vw, 2.1rem);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
@@ -626,7 +626,7 @@ details[open] > .swingSummary::after {
 }
 
 .timeSliderTickPast {
-  color: var(--ink, var(--ink, #202124));
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -677,7 +677,7 @@ details[open] > .swingSummary::after {
 /* Nota de abertura: diz que este é o primeiro artigo de uma série de três. Em itálico e mais pequena, como uma nota
    da redação, para não se confundir com o primeiro parágrafo. */
 .seriesNote {
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   font-size: 0.9rem;
   font-style: italic;
   line-height: 1.5;

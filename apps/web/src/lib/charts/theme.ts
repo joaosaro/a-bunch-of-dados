@@ -15,7 +15,7 @@ export const chartColors = {
 /**
  * Cores sem token CSS, usadas onde o par coral/teal não chega. Validadas para daltonismo sobre fundo claro.
  */
-export const chartBlue = '#466eb6'
+export const chartBlue = '#49699f'
 export const chartGold = '#c99a1e'
 
 /**
@@ -33,7 +33,7 @@ export const changeColors = {
  */
 export const placeColors: Record<HousingPlace, string> = {
   Portugal: chartColors.text,
-  Lisboa: '#d75f4b',
+  Lisboa: '#e0654c',
   Porto: chartBlue,
   Coimbra: chartGold,
 }

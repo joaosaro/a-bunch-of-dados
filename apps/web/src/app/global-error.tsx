@@ -2,6 +2,10 @@
 
 import styles from './(public)/page.module.css'
 
+import '@/styles/brand-tokens.css'
+import './tokens.css'
+import './globals.css'
+
 export default function GlobalError({
   error,
   reset,

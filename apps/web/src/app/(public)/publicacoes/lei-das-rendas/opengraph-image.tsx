@@ -18,7 +18,7 @@ const chart: ShareChartSpec = {
   series: [
     {
       label: 'Renda real',
-      color: shareColors.teal,
+      color: shareColors.brand,
       values: realRent.map((row) => ({ x: row.year, y: row.realRent })),
     },
   ],

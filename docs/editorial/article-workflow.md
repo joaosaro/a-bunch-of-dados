@@ -37,7 +37,7 @@ flowchart TD
   merge(["You merge the PR → Vercel deploys"])
 
   classDef you fill:#fbe9e2,stroke:#b4502f,color:#202124
-  classDef step fill:#e3f0ee,stroke:#2b756e,color:#202124
+  classDef step fill:#e5edfb,stroke:#1f3c6e,color:#262c35
   class ask,P1,P2,P3,merge you
   class S0,S1,S2,S3,S4,S5,S6,S7 step
 ```

@@ -19,9 +19,9 @@ const chart: ShareChartSpec = {
   caption: 'Ganho mensal · preços de out. 2024',
   formatValue: (value) => formatCurrency(value),
   series: [
-    { label: 'P90', color: shareColors.blue, values: percentileSeries(90) },
-    { label: 'P50', color: shareColors.teal, values: percentileSeries(50) },
-    { label: 'P10', color: shareColors.coral, values: percentileSeries(10) },
+    { label: 'P90', color: shareColors.secondary, values: percentileSeries(90) },
+    { label: 'P50', color: shareColors.brand, values: percentileSeries(50) },
+    { label: 'P10', color: shareColors.outlierStrong, values: percentileSeries(10) },
   ],
 }
 

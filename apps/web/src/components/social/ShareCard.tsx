@@ -1,41 +1,56 @@
+import { lockup, symbolRegular, wordmark } from '@/lib/brand/logo-geometry'
+import { palette } from '@/lib/brand/tokens'
+import { categoryByName, type CategoryName } from '@/lib/catalog/categories'
 import type { ShareChartLayout } from '@/lib/social/share-chart'
 
 // Rendered by Satori (next/og), not the browser: every element with more than one
 // child needs display: flex, and only inline styles are supported.
 
+// Satori cannot resolve CSS variables, so the brand colours come in as values.
 export const shareColors = {
-  ink: '#202124',
-  muted: '#68707a',
-  line: '#e1ddd4',
-  paper: '#fcfbf7',
-  panel: '#ffffff',
-  teal: '#2b756e',
-  coral: '#d75f4b',
-  yellow: '#f4c95d',
-  blue: '#466eb6',
+  ink: palette.neutral[900],
+  muted: palette.neutral[600],
+  line: palette.neutral[200],
+  paper: palette.neutral[50],
+  panel: palette.neutral[0],
+  brand: palette.blue[800],
+  secondary: palette.blue[500],
+  outlier: palette.coral[500],
+  // Coral 500 is never used for text (3.4:1); series with a coloured label use this one.
+  outlierStrong: palette.coral[600],
 } as const
 
 export const shareCardSize = { width: 1200, height: 630 }
 export const shareChartSize = { width: 400, height: 250 }
-export const shareLabelWidth = 150
+export const shareLabelWidth = 190
 
 export type ShareCardProps = {
   title: string
   summary?: string
-  kicker?: string
+  category?: CategoryName
   meta?: string[]
   chart?: { caption: string; layout: ShareChartLayout }
 }
 
-function BrandMark({ size }: { size: number }) {
+const lockupViewBox = { top: symbolRegular.viewBox[1], width: lockup.width, height: lockup.height }
+
+// The horizontal lockup, from the same geometry as components/brand/Logo.
+function BrandLockup({ height }: { height: number }) {
+  const { top, width } = lockupViewBox
+  const [, , symbolWidth] = symbolRegular.viewBox
   return (
-    <svg width={size} height={size} viewBox="0 0 256 256">
-      <rect width="256" height="256" rx="48" fill={shareColors.panel} />
-      <rect x="42" y="34" width="52" height="188" rx="15" fill={shareColors.ink} />
-      <rect x="112" y="44" width="82" height="42" rx="14" fill={shareColors.teal} />
-      <rect x="112" y="106" width="102" height="42" rx="14" fill={shareColors.coral} />
-      <rect x="112" y="168" width="68" height="42" rx="14" fill={shareColors.blue} />
-      <circle cx="198" cy="190" r="21" fill={shareColors.yellow} />
+    <svg
+      width={(height * width) / lockupViewBox.height}
+      height={height}
+      viewBox={`0 ${top} ${width} ${lockupViewBox.height}`}
+    >
+      <path d={symbolRegular.block} fill={shareColors.brand} fillRule="evenodd" />
+      <path d={symbolRegular.dot} fill={shareColors.outlier} />
+      <g
+        transform={`translate(${symbolWidth + lockup.gap} ${symbolRegular.blockSize}) scale(${lockup.wordmarkScale})`}
+      >
+        <path d={wordmark.path} fill={shareColors.brand} />
+      </g>
     </svg>
   )
 }
@@ -98,7 +113,7 @@ function ChartMarks({ layout }: { layout: ShareChartLayout }) {
               width={bar.width}
               height={bar.height}
               rx={Math.min(3, bar.width / 2)}
-              fill={bar.highlight ? shareColors.coral : shareColors.teal}
+              fill={bar.highlight ? shareColors.outlier : shareColors.brand}
               fillOpacity={bar.highlight ? 1 : 0.78}
             />
           ))
@@ -199,10 +214,7 @@ function ChartPanel({ caption, layout }: { caption: string; layout: ShareChartLa
   )
 }
 
-function titleSize(title: string, hasChart: boolean) {
-  if (!hasChart) {
-    return 84
-  }
+function titleSize(title: string) {
   if (title.length > 72) {
     return 48
   }
@@ -212,10 +224,10 @@ function titleSize(title: string, hasChart: boolean) {
   return 60
 }
 
-export function ShareCard({ title, summary, kicker, meta = [], chart }: ShareCardProps) {
-  const hasChart = Boolean(chart)
-  // Without a post, the title is the brand itself, so the mark moves next to it.
-  const isSiteCard = !chart && !kicker
+export function ShareCard({ title, summary, category, meta = [], chart }: ShareCardProps) {
+  // Without a post, the title is the brand itself, so the large lockup stands in for it.
+  const isSiteCard = !chart && !category
+  const tag = category ? categoryByName(category) : undefined
 
   return (
     <div
@@ -229,56 +241,60 @@ export function ShareCard({ title, summary, kicker, meta = [], chart }: ShareCar
         background: shareColors.paper,
         color: shareColors.ink,
         fontFamily: 'Inter',
-        borderTop: `14px solid ${shareColors.teal}`,
+        borderTop: `14px solid ${shareColors.brand}`,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 18, minHeight: 52 }}>
-        {isSiteCard ? null : <BrandMark size={52} />}
-        {isSiteCard ? null : (
-          <div style={{ display: 'flex', fontSize: 26, fontWeight: 700 }}>A Bunch of Dados</div>
-        )}
-        {kicker ? (
+        {isSiteCard ? null : <BrandLockup height={52} />}
+        {tag ? (
           <div
             style={{
               display: 'flex',
               marginLeft: 'auto',
               padding: '8px 20px',
               borderRadius: 999,
-              background: '#e7f0ee',
-              color: shareColors.teal,
+              background: tag.tint,
+              color: tag.ink,
               fontSize: 22,
               fontWeight: 700,
               letterSpacing: 1,
               textTransform: 'uppercase',
             }}
           >
-            {kicker}
+            {tag.name}
           </div>
         ) : null}
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 48 }}>
         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, gap: 22 }}>
-          <div
-            style={{
-              display: 'block',
-              fontFamily: 'Source Serif',
-              fontSize: titleSize(title, hasChart),
-              lineHeight: 1.08,
-              letterSpacing: -0.5,
-              lineClamp: 4,
-            }}
-          >
-            {title}
-          </div>
+          {isSiteCard ? (
+            <div style={{ display: 'flex', marginBottom: 18 }}>
+              <BrandLockup height={118} />
+            </div>
+          ) : (
+            <div
+              style={{
+                display: 'block',
+                fontFamily: 'Inter Tight',
+                color: shareColors.brand,
+                fontSize: titleSize(title),
+                lineHeight: 1.08,
+                letterSpacing: -1,
+                lineClamp: 4,
+              }}
+            >
+              {title}
+            </div>
+          )}
           {summary ? (
             <div
               style={{
                 display: 'block',
-                fontSize: 25,
+                fontSize: isSiteCard ? 34 : 25,
                 lineHeight: 1.4,
                 color: shareColors.muted,
-                lineClamp: hasChart ? 3 : 2,
+                lineClamp: chart ? 3 : 2,
               }}
             >
               {summary}
@@ -286,7 +302,6 @@ export function ShareCard({ title, summary, kicker, meta = [], chart }: ShareCar
           ) : null}
         </div>
         {chart ? <ChartPanel caption={chart.caption} layout={chart.layout} /> : null}
-        {isSiteCard ? <BrandMark size={220} /> : null}
       </div>
 
       <div

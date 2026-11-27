@@ -13,8 +13,8 @@
 }
 
 .revealButton {
-  background: var(--ink, var(--ink, #202124));
-  border: 1px solid var(--ink, var(--ink, #202124));
+  background: var(--ink);
+  border: 1px solid var(--ink);
   border-radius: 999px;
   color: #ffffff;
   cursor: pointer;
@@ -25,12 +25,12 @@
 
 .revealButton:disabled {
   background: transparent;
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   cursor: default;
 }
 
 .revealButton:focus-visible {
-  outline: 3px solid var(--teal, var(--teal, #2b756e));
+  outline: 3px solid var(--teal);
   outline-offset: 2px;
 }
 
@@ -50,7 +50,7 @@
 }
 
 .character {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -59,21 +59,21 @@
 }
 
 .character span {
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   font-size: 0.8rem;
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .character strong {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
 
 .character small {
-  color: var(--muted, var(--muted, #68707a));
+  color: var(--muted);
   line-height: 1.4;
 }
 
@@ -101,10 +101,10 @@
 }
 
 .circle {
-  background: var(--coral, var(--coral, #d75f4b));
+  background: var(--coral);
   border-radius: 50%;
 }
 
 .square {
-  background: var(--teal, var(--teal, #2b756e));
+  background: var(--teal);
 }

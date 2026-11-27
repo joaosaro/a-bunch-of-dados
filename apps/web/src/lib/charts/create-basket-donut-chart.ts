@@ -23,8 +23,8 @@ export function donutColorScale(slices: readonly DonutSlice[]) {
     .domain([-extent, 0, extent])
     .interpolator((t) =>
       t < 0.5
-        ? interpolateRgb(changeColors.down, '#ece7dd')(t * 2)
-        : interpolateRgb('#ece7dd', '#d75f4b')((t - 0.5) * 2),
+        ? interpolateRgb(changeColors.down, '#eaedf1')(t * 2)
+        : interpolateRgb('#eaedf1', '#e0654c')((t - 0.5) * 2),
     )
 }
 
@@ -81,7 +81,7 @@ export function createBasketDonutPlotOptions(
           .append('text')
           .attr('y', outer * 0.12)
           .attr('font-size', Math.round(outer * 0.3))
-          .attr('font-family', 'Georgia, "Times New Roman", serif')
+          .attr('font-family', 'var(--font-heading)')
         const note = text
           .append('text')
           .attr('y', outer * 0.34)

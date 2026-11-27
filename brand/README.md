@@ -38,4 +38,6 @@ python3 brand/scripts/build_logo_page.py                                     # b
 
 - Storybook: `npm run storybook` from the repo root (Foundations and Components). `npm run build-storybook` for a static build.
 - Components: `apps/web/src/components/brand/` (`Logo`, `Button`, `Tag`, `Text`/`Heading`), semantic tokens only.
-- The live site does **not** use the new brand yet: `apps/web/src/app/tokens.css` and `public/brand/` are unchanged.
+- The live site uses the new brand. `apps/web/src/app/tokens.css` maps the site's older variable names onto the brand tokens.
+- `public/brand/` holds the app copies of the favicons, written by `brand/scripts/render_logo.mjs`.
+- Share cards (`apps/web/src/components/social/`) draw the lockup from `logo-geometry.ts` and use the fonts in `apps/web/assets/fonts/`.
