@@ -27,8 +27,8 @@ const chart: ShareChartSpec = {
   caption: `Peso no cabaz do IPC · %, ${shareFrom}–${lastCoicopYear}`,
   formatValue: (value) => formatPct(value),
   series: [
-    { label: 'Comida', color: shareColors.coral, values: classSeries('01') },
-    { label: 'Transportes', color: shareColors.blue, values: classSeries('07') },
+    { label: 'Comida', color: shareColors.outlierStrong, values: classSeries('01') },
+    { label: 'Transportes', color: shareColors.secondary, values: classSeries('07') },
   ],
 }
 

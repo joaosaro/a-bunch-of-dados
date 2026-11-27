@@ -21,7 +21,7 @@
   align-items: center;
   color: var(--ink);
   display: inline-flex;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 1.1rem;
   font-weight: 700;
   height: 60px;
@@ -103,7 +103,7 @@
 }
 
 .hero h1 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 3.4rem;
   font-weight: 500;
   line-height: 1;
@@ -156,7 +156,7 @@
 
 .featuredVisual {
   align-items: stretch;
-  background: #edf4ef;
+  background: var(--color-blue-50);
   display: flex;
   min-height: 0;
   padding: 0;
@@ -203,7 +203,7 @@
 .featuredContent h2,
 .section h2,
 .discovery h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 500;
   line-height: 1.05;
@@ -328,7 +328,7 @@
 }
 
 .postCard:hover {
-  border-color: rgba(43, 117, 110, 0.28);
+  border-color: color-mix(in srgb, var(--teal) 28%, transparent);
   transform: translateY(-2px);
 }
 
@@ -361,7 +361,7 @@
 }
 
 .postImageLink {
-  background: #edf4ef;
+  background: var(--color-blue-50);
   display: block;
   min-height: 160px;
   overflow: hidden;
@@ -453,7 +453,7 @@
 }
 
 .simplePage h1 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 3.25rem;
   font-weight: 500;
   line-height: 1.02;
@@ -551,7 +551,7 @@
 
 .articleBody h2,
 .sources h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 500;
   line-height: 1.15;
@@ -605,7 +605,7 @@
 }
 
 .exampleBox {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   border-left: 4px solid var(--yellow);
   border-radius: 0 8px 8px 0;
   margin: 26px 0;
@@ -613,7 +613,7 @@
 }
 
 .scopeAside {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   border-left: 4px solid var(--yellow);
   border-radius: 0 8px 8px 0;
   margin: 34px 0;
@@ -621,7 +621,7 @@
 }
 
 .scopeAside h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 1.55rem;
   font-weight: 500;
   line-height: 1.15;
@@ -667,7 +667,7 @@
 
 .statGrid strong {
   color: var(--teal);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 500;
   margin: 6px 0;
@@ -712,7 +712,7 @@
 }
 
 .tableOfContents {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   border: 1px solid rgba(32, 33, 36, 0.1);
   border-radius: 8px;
   box-shadow: none;
@@ -749,7 +749,7 @@
 
 .sectionHeading {
   border-top: 1px solid var(--line);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 500;
   line-height: 1.15;
@@ -758,7 +758,7 @@
 }
 
 .relatedBox {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   border: 1px solid rgba(32, 33, 36, 0.1);
   border-radius: 8px;
   margin-top: 30px;
@@ -766,7 +766,7 @@
 }
 
 .relatedBox h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 1.55rem;
   font-weight: 500;
   line-height: 1.15;
@@ -848,12 +848,12 @@
 }
 
 .chartGrid {
-  stroke: #e8e5de;
+  stroke: var(--color-neutral-100);
   stroke-width: 1;
 }
 
 .chartAxis {
-  stroke: #c9c3b7;
+  stroke: var(--color-neutral-300);
   stroke-width: 1.2;
 }
 
@@ -906,7 +906,7 @@
 }
 
 .calloutLine {
-  stroke: #b9b1a4;
+  stroke: var(--color-neutral-300);
   stroke-width: 1;
 }
 
@@ -944,13 +944,13 @@
 }
 
 .chartTooltipTitle {
-  fill: #f4c95d !important;
+  fill: var(--yellow) !important;
   font-size: 12px !important;
   font-weight: 850 !important;
 }
 
 .chartTooltipMetric {
-  fill: #dbe7e4 !important;
+  fill: var(--color-blue-100) !important;
   font-size: 12px !important;
 }
 
@@ -1035,7 +1035,7 @@
 
 .dataTable thead th,
 .dataTable tfoot th {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   color: var(--ink);
   font-size: 0.86rem;
 }
@@ -1346,7 +1346,7 @@
 
 .simplePage .heroNumberValue {
   color: var(--coral);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: clamp(3.4rem, 12vw, 5.6rem);
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -1409,7 +1409,7 @@
 }
 
 .quizOptions button {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -1490,7 +1490,7 @@
 }
 
 .calculatorResult > div {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -1506,7 +1506,7 @@
 }
 
 .calculatorResult strong {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: 1.7rem;
   font-variant-numeric: tabular-nums;
   font-weight: 500;
@@ -1557,7 +1557,7 @@
 }
 
 .shareDonutScale {
-  background: linear-gradient(90deg, #466eb6, #ece7dd 50%, #d75f4b);
+  background: linear-gradient(90deg, #49699f, #eaedf1 50%, #e0654c);
   border-radius: 3px;
   flex: none;
   height: 10px;
@@ -1566,7 +1566,7 @@
 
 .budgetField {
   align-items: center;
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   border-radius: 8px;
   display: flex;
   flex-wrap: wrap;
@@ -1790,7 +1790,7 @@
 
 .dataTable tbody .historyTotal th,
 .dataTable tbody .historyTotal td {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   font-weight: 800;
 }
 
@@ -1918,7 +1918,7 @@
   }
 
   .tableOfContents {
-    background: var(--surface, #f5f2eb);
+    background: var(--surface);
     border: 1px solid rgba(32, 33, 36, 0.1);
     border-radius: 8px;
     margin: 24px 0;
@@ -2023,7 +2023,7 @@ p.tabNote {
 }
 
 .verifyBox {
-  background: var(--surface, #f5f2eb);
+  background: var(--surface);
   border: 1px solid rgba(32, 33, 36, 0.1);
   border-radius: 8px;
   margin-top: 40px;

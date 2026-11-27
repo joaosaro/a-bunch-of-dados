@@ -379,25 +379,8 @@
 }
 
 /* Corpo, como no desenho: coluna de leitura de 700 px, figuras até 1000 px, índice à esquerda em ecrãs largos.
-   As classes antigas mandam na estrutura (`.simplePage > …`, `.articleBody …`); aqui só se muda a largura, o tipo e as cores.
-   As cores antigas passam a ler as variáveis da marca, e os gráficos e as caixas de cada artigo seguem-nas. */
+   As classes antigas mandam na estrutura (`.simplePage > …`, `.articleBody …`); aqui só se muda a largura, o tipo e as cores. */
 div.body {
-  --ink: var(--color-neutral-900);
-  --muted: var(--color-neutral-600);
-  --line: var(--color-neutral-200);
-  --panel: var(--color-neutral-0);
-  --surface: var(--color-neutral-50);
-  --teal: var(--color-blue-800);
-  --teal-strong: var(--color-blue-900);
-  --coral: var(--color-coral-500);
-  --yellow: var(--color-coral-300);
-  --blue: var(--color-blue-600);
-  --green: var(--color-blue-500);
-  --action: var(--color-blue-800);
-  --link-color: var(--color-blue-800);
-  --link-color-hover: var(--color-blue-900);
-  --link-underline-color: color-mix(in srgb, var(--color-blue-800) 45%, transparent);
-  --focus-ring: 3px solid var(--color-focus-ring);
   max-width: 1000px;
   padding: 40px var(--gutter, 20px) 0;
   color: var(--color-neutral-800);

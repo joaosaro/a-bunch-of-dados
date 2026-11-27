@@ -18,7 +18,7 @@ const chart: ShareChartSpec = {
   series: [
     {
       label: 'Meses',
-      color: shareColors.teal,
+      color: shareColors.brand,
       values: courtEvictionDuration.map((row) => ({ x: row.year, y: row.months })),
     },
   ],

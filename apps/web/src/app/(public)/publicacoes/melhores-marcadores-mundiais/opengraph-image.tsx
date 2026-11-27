@@ -21,8 +21,8 @@ const goalsByEdition = rollup(
 const chart: ShareChartSpec = {
   kind: 'bars',
   caption: 'Golos do melhor marcador por Mundial',
-  color: shareColors.teal,
-  highlightColor: shareColors.coral,
+  color: shareColors.brand,
+  highlightColor: shareColors.outlier,
   formatValue: (value) => `${value} golos`,
   values: Array.from(goalsByEdition, ([x, y]) => ({ x, y })),
 }

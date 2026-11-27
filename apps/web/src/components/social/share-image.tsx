@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 import { ImageResponse } from 'next/og'
 
+import type { CategoryName } from '@/lib/catalog/categories'
 import { layoutShareChart, type ShareChartSpec } from '@/lib/social/share-chart'
 
 import { ShareCard, shareCardSize, shareChartSize, shareLabelWidth } from './ShareCard'
@@ -11,7 +12,7 @@ export const shareImageSize = shareCardSize
 export const shareImageContentType = 'image/png'
 
 type SharePost = {
-  category: string
+  category: CategoryName
   title: string
   summary: string
   date: string
@@ -21,11 +22,11 @@ type SharePost = {
 
 const font = (file: string) => readFile(join(process.cwd(), 'assets/fonts', file))
 const fonts = Promise.all([
-  font('SourceSerif4Display-Semibold.ttf'),
+  font('InterTight-SemiBold.ttf'),
   font('Inter-Regular.ttf'),
   font('Inter-Bold.ttf'),
-]).then(([serif, regular, bold]) => [
-  { name: 'Source Serif', data: serif, weight: 600 as const, style: 'normal' as const },
+]).then(([display, regular, bold]) => [
+  { name: 'Inter Tight', data: display, weight: 600 as const, style: 'normal' as const },
   { name: 'Inter', data: regular, weight: 400 as const, style: 'normal' as const },
   { name: 'Inter', data: bold, weight: 700 as const, style: 'normal' as const },
 ])
@@ -42,7 +43,7 @@ export function renderPostShareImage(post: SharePost, chart: ShareChartSpec) {
   return render({
     title: post.title,
     summary: post.summary,
-    kicker: post.category,
+    category: post.category,
     meta: [
       post.date,
       `Dados ${post.dataPeriod}`,

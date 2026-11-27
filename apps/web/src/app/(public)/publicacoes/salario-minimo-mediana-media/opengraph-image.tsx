@@ -17,17 +17,17 @@ const chart: ShareChartSpec = {
   series: [
     {
       label: 'Média',
-      color: shareColors.blue,
+      color: shareColors.secondary,
       values: wageData.map((d) => ({ x: d.year, y: d.meanReal })),
     },
     {
       label: 'Mediana',
-      color: shareColors.teal,
+      color: shareColors.brand,
       values: wageData.map((d) => ({ x: d.year, y: d.medianReal })),
     },
     {
       label: 'Mínimo',
-      color: shareColors.coral,
+      color: shareColors.outlierStrong,
       values: wageData.map((d) => ({ x: d.year, y: d.minimumReal })),
     },
   ],

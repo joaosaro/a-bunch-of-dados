@@ -14,6 +14,10 @@ const head = Buffer.alloc(6 + 16 * pngs.length); head.writeUInt16LE(0, 0); head.
 let off = head.length; pngs.forEach((p, i) => { const s = [16, 32, 48][i], o = 6 + 16 * i
   head.writeUInt8(s, o); head.writeUInt8(s, o + 1); head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6); head.writeUInt32LE(p.length, o + 8); head.writeUInt32LE(off, o + 12); off += p.length })
 fs.writeFileSync(path.join(L, 'favicon.ico'), Buffer.concat([head, ...pngs]))
+// app copies. The Apple touch icon is flattened: iOS applies its own mask and paints transparent corners black.
+const APP = path.resolve(import.meta.dirname, '../../apps/web/public/brand')
+for (const f of ['favicon.ico', 'favicon.svg', 'favicon-32.png']) fs.copyFileSync(path.join(L, f), path.join(APP, f))
+await sharp(await r('app-icon.svg', 180, 180)).flatten({ background: '#ffffff' }).png().toFile(path.join(APP, 'apple-touch-icon.png'))
 // review sheet
 if (sheet) {
   const comps = []; let y = 20

@@ -13,8 +13,8 @@ import { featuredPost, worldCupGoals } from './article-data'
 const chart: ShareChartSpec = {
   kind: 'bars',
   caption: 'Golos por jogo em cada Mundial',
-  color: shareColors.teal,
-  highlightColor: shareColors.coral,
+  color: shareColors.brand,
+  highlightColor: shareColors.outlier,
   formatValue: (value) => formatNumber(value, { maximumFractionDigits: 2 }),
   values: worldCupGoals.map((d) => ({ x: d.edition, y: d.goalsPerMatch })),
 }

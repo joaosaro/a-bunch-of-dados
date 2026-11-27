@@ -1,11 +1,11 @@
 .frame {
-  --chart-primary: var(--teal, #2b756e);
-  --chart-comparison: var(--coral, #d75f4b);
-  --chart-highlight: var(--yellow, #f4c95d);
-  --chart-grid: var(--line, #e1ddd4);
-  --chart-muted: var(--muted, #68707a);
-  --chart-text: var(--ink, #202124);
-  background: var(--panel, #ffffff);
+  --chart-primary: var(--teal);
+  --chart-comparison: var(--coral);
+  --chart-highlight: var(--yellow);
+  --chart-grid: var(--line);
+  --chart-muted: var(--muted);
+  --chart-text: var(--ink);
+  background: var(--panel);
   border: 1px solid color-mix(in srgb, var(--chart-text) 10%, transparent);
   border-radius: 8px;
   color: var(--chart-text);
@@ -18,7 +18,7 @@
 }
 
 .heading h2 {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-heading);
   font-size: clamp(1.2rem, 3vw, 1.55rem);
   font-weight: 500;
   line-height: 1.2;

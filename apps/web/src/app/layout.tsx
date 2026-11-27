@@ -2,8 +2,10 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
+import { inter, interTight } from '@/components/home/fonts'
 import { shareMetadata, siteDescription, siteName } from '@/lib/social/metadata'
 
+import '@/styles/brand-tokens.css'
 import './tokens.css'
 import './globals.css'
 
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-PT">
+    <html className={`${inter.variable} ${interTight.variable}`} lang="pt-PT">
       <body>
         {children}
         <Analytics />

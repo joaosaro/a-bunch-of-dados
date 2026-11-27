@@ -23,7 +23,7 @@ const chart: ShareChartSpec = {
   series: [
     {
       label: 'Anos de salário',
-      color: shareColors.teal,
+      color: shareColors.brand,
       values: observed.map((row) => ({ x: row.year, y: row.yearsOfMeanWage })),
     },
   ],

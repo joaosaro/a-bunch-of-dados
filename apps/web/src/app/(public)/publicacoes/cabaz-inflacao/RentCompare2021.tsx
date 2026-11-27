@@ -111,12 +111,12 @@ export function RentCompare2021() {
       {estimated ? (
         <ul className={styles.chartLegendRow}>
           <li>
-            <span style={{ background: '#466eb6' }} />
+            <span style={{ background: '#49699f' }} />
             Dados do INE
           </li>
           <li>
             <span
-              style={{ background: 'rgba(70, 110, 182, 0.22)', border: '1.5px dashed #466eb6' }}
+              style={{ background: 'rgba(73, 105, 159, 0.22)', border: '1.5px dashed #49699f' }}
             />
             Estimativa: quem já arrendava em {rentLatestYear}
           </li>
