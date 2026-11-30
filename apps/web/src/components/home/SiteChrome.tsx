@@ -6,8 +6,6 @@ import type { Playlist } from '@/lib/catalog/catalog'
 import { categories, type Category } from '@/lib/catalog/categories'
 
 import { categoryVars, DieFace } from './Die'
-import { DisclaimerNotice } from './DisclaimerNotice'
-import { DisclaimerText } from './DisclaimerText'
 import { DuotoneFilters } from './PostCover'
 import { inter, interTight } from './fonts'
 import styles from './SiteChrome.module.css'
@@ -231,12 +229,17 @@ export function SiteShell({
           </nav>
         </div>
         <p className={styles.disclaimer}>
-          <DisclaimerText />
+          Os artigos são feitos com inteligência artificial, com o modelo{' '}
+          <a href="https://www.anthropic.com/claude" rel="noreferrer" target="_blank">
+            Claude, da Anthropic
+          </a>
+          . O A Bunch of Dados é uma experiência para brincar com a visualização de dados: não está
+          registado na ERC (Entidade Reguladora para a Comunicação Social) nem pretende substituir o
+          papel importante que tem o jornalismo.{' '}
+          <Link href="/como-fazemos">Como fazemos os artigos</Link>.
         </p>
         <p className={styles.legal}>© 2026 A Bunch of Dados</p>
       </footer>
-
-      <DisclaimerNotice />
 
       <nav aria-label="Navegação no telemóvel" className={styles.tabs}>
         <Link aria-current={active === 'inicio' ? 'page' : undefined} href="/">
