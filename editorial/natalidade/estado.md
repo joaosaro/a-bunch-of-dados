@@ -1,7 +1,7 @@
 # Estado: Natalidade em Portugal
 
 - **Slug:** natalidade
-- **Etapa atual:** 6. Publicação
+- **Etapa atual:** publicado (PR aberto a 2026-11-30: https://github.com/joaosaro/a-bunch-of-dados/pull/27)
 - **Ramo:** joaosaro/natalidade
 - **Atualizado em:** 2026-11-28
 
@@ -25,7 +25,8 @@
 |---|---|---|---|
 | 2026-11-28 | 0. Pauta | Opus / médio | Pasta criada, pauta com 3 ângulos; editor escolheu A + secção de C |
 | 2026-11-28 | 1. Investigação | Opus / alto (sub-agente) | Dossier N1–N43, script, 7 CSV, `natalidade-data.ts`; script corre sem erros |
-| 2026-11-30 | 6. Publicação | Opus (sessão principal) | Data 30/11/2026; commit no ramo `joaosaro/natalidade`; `npm run build` passou num worktree temporário do commit (sem parar os next dev); 6 rotas do artigo geradas, sem avisos. Push e PR à espera de autorização |
+| 2026-11-30 | 7. Arquivo | Opus (sessão principal) | Estado «publicado», linha no `editorial/README.md` |
+| 2026-11-30 | 6. Publicação | Opus (sessão principal) | Data 30/11/2026; commit no ramo `joaosaro/natalidade`; `npm run build` passou num worktree temporário do commit (sem parar os next dev); 6 rotas do artigo geradas, sem avisos. Push e PR #27 com autorização do editor |
 | 2026-11-30 | 5. Verificação final (2.ª) | Sonnet / médio (sub-agente) | Tudo ✅ menos build (dois next dev ativos) e data do post (etapa 6). 12/12 correções da revisão 3 na página (12 parcial: data). Legenda do V5 passou a citar também a tabela «Bebés e mulheres por nacionalidade» (sessão principal) |
 | 2026-11-30 | 4. Implementação v5 | Sonnet / alto (sub-agente) | 9 pontos da v5 na página; tabela e download da relação (10 downloads); 150 testes, lint, typecheck a passar |
 | 2026-11-30 | 2. Rascunho v5 (correções da revisão 3) | Opus / alto (sub-agente, `jornalista-redator`) | Pontos 1, 2, 4–11 aplicados; ~1 090 palavras; mapa com N58–N61, R15 |
