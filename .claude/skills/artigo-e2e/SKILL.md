@@ -1,6 +1,6 @@
 ---
 name: artigo-e2e
-description: Produzir um artigo do A Bunch of Dados de ponta a ponta neste repositório — da pauta ao PR — encadeando analista-dados, jornalista-redator e editor-economico, com pontos de paragem para o editor. Usar quando o utilizador pede um artigo novo, quer continuar um artigo em curso ou pergunta em que ponto está um artigo (estado, status, fase, o que falta, gaps).
+description: Produzir um artigo do A Bunch of Dados de ponta a ponta neste repositório — da pauta ao PR — encadeando analista-dados-economia, jornalista-redator e editor-economico, com pontos de paragem para o editor. Usar quando o utilizador pede um artigo novo, quer continuar um artigo em curso ou pergunta em que ponto está um artigo (estado, status, fase, o que falta, gaps).
 ---
 
 # Artigo de ponta a ponta
@@ -9,7 +9,7 @@ Esta skill **só organiza o trabalho**: decide a ordem, onde ficam os ficheiros 
 
 | Etapa | Quem faz | O quê |
 |---|---|---|
-| Investigação | `analista-dados` | Dossier v1, dados, contas |
+| Investigação | `analista-dados-economia` | Dossier v1, dados, contas |
 | Escrita | `jornalista-redator` | Título, estrutura, fio B, escolha das visualizações, texto |
 | Revisão | `editor-economico` | Verificação de factos, raciocínio, PT-PT, legibilidade |
 | Implementação | esta skill + `AGENTS.md` | Página Next.js, gráficos, testes |
@@ -112,7 +112,7 @@ Só há três paragens. Entre elas, trabalha sem pedir confirmação. Se o utili
 4. **⏸ Paragem 1:** apresenta os ângulos e pergunta qual seguir. Regista a escolha no estado.
 
 ### 1. Investigação
-1. Usa a skill `analista-dados` com o ângulo escolhido.
+1. Usa a skill `analista-dados-economia` com o ângulo escolhido.
 2. Adaptações a este repositório:
    - o código vai para `scripts/build-<slug>.py`, no estilo dos existentes: só biblioteca padrão, opção `--cache DIR`, docstring com *Inputs* e *Outputs*, constante `CONSULTED` com a data de consulta;
    - o script escreve os CSV em `apps/web/public/data/<slug>/` (cada linha com a fonte) e o `*-data.ts` da página;
