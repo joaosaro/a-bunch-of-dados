@@ -43,17 +43,6 @@ Articles are committed as code. Interactive state that belongs to a visualisatio
 
 New articles are made with Claude Code, following the `artigo-e2e` skill (`.claude/skills/artigo-e2e/SKILL.md`). Ask for one ("quero um artigo sobre…") or continue one in progress. You decide at three stops (⏸); the rest runs on its own.
 
-| Step | Stop? |
-|---|---|
-| 0. Angles | ⏸ the editor picks the angle |
-| 1. Research | ⏸ the editor approves the findings |
-| 2. Draft | |
-| 3. Review (separate agent and model) | |
-| 4. Build | |
-| 5. Final checks | |
-| 6. Publish | ⏸ the editor says "publica" |
-| 7. Archive | |
-
 - Flow diagram, with the skill, agent, model and effort of each step: [`docs/editorial/article-workflow.md`](docs/editorial/article-workflow.md).
 - Working files, folder layout and the list of articles made with this flow: [`editorial/README.md`](editorial/README.md).
 - Status of each article: `editorial/<slug>/estado.md`.

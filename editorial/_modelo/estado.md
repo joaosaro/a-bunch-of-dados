@@ -1,6 +1,7 @@
 # Estado: <título provisório>
 
 - **Slug:** <slug>
+- **Temas:** <economia, justiça, desporto ou nenhum>
 - **Etapa atual:** 0. Pauta
 - **Ramo:** joaosaro/<slug>
 - **Atualizado em:** <data>
