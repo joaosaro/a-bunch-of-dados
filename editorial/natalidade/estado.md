@@ -16,8 +16,9 @@
 - 2026-11-28 — 1990 é o mínimo: se houver dados fáceis de obter mais antigos (ex.: Eurostat desde 1960), incluir. O ângulo B (geração vs período) não é pedido; pode entrar só como nota se ajudar a explicar o ISF.
 
 ## Pendente
+- As frases novas da v5 (correções da revisão 3) não passaram por nova revisão independente.
 - ISF do INE (todos os anos, sobretudo 1,30 em 2021 e 2025) confirmado só via PORDATA; o 1,30 de 2021 não é reproduzível com dados do Eurostat (dossier R2, R4). Valores antes da revisão 1,44 (2023) e 1,40 (2024) confirmados no INE via Wayback Machine.
-- Confirmar no portal do INE (indicadores 0001293 e 0008274) os ISF anteriores à revisão (sobretudo 1,43 em 2022) e os 28,8% de partos de mães estrangeiras em 2025; o portal não respondeu durante a investigação e os valores vêm da PORDATA ou de citações em segunda mão.
+- Confirmar no portal do INE (indicadores 0001293 e 0008274) os ISF anteriores à revisão (sobretudo 1,43 em 2022); o portal não respondeu durante a investigação e os valores vêm da PORDATA ou de citações em segunda mão.
 - Imagem placeholder `bercos.svg` (o editor pode substituí-la depois).
 
 ## Histórico
@@ -48,6 +49,15 @@
 | 2026-11-28 | 2. Rascunho | Opus / alto (sub-agente, `jornalista-redator`) | `rascunho.md` e `mapa-numeros.md`; 7 secções, V1–V5, T1, 4 GuessQuiz |
 
 ## Verificação final
+2026-11-30, versão v5 (Sonnet / médio, sub-agente), a versão atual:
+- ✅ Testes (150/150), lint, typecheck. Páginas a 1280 e 360 px sem scroll horizontal nem erros de consola.
+- ✅ V1, V2, V3 (revisão), V5 com três vistas, caixa OWID, 10 tabelas nos Dados; 2 GuessQuiz (o relatório disse 3; contagem corrigida em `page.tsx`).
+- ✅ Números da página = rascunho = mapa = CSV; 12 correções da revisão 3 aplicadas (a data foi acertada na etapa 6).
+- ✅ Requisitos de publicação (1960–2025, Sociedade, 16 fontes) e ModeToggle por teclado.
+- Depois dela: legenda do V5, data, assinatura «Claude Code» e idades a partir de `figures.ages`.
+
+A entrada de 29/11 abaixo é da versão anterior.
+
 2026-11-30: `npm run build` ✅ (num worktree temporário do commit), 0 avisos/erros; rotas `/publicacoes/natalidade`, `/dados`, `/metodo` e imagens de partilha geradas.
 
 2026-11-29 (Sonnet / médio, sub-agente):

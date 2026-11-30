@@ -129,7 +129,7 @@ const breakLabel = 'quebra de série (população revista)'
 const effectBars = (row: ReturnType<typeof decompositionBetween>): EffectBar[] => [
   {
     key: 'women',
-    label: 'Mais ou menos mulheres dos 15 aos 49',
+    label: `Mais ou menos mulheres dos ${figures.ages.min} aos ${figures.ages.max}`,
     value: row.womenEffect,
     kind: 'effect',
   },
@@ -159,7 +159,7 @@ const periods: DecompositionPeriod[] = f.decompositionPeriods.map(([from, to], i
     label: `${from}→${to}`,
     title: periodTitles[index]!(row),
     bars: effectBars(row),
-    description: `Variação dos nascimentos de ${from} a ${to}: mais ou menos mulheres dos 15 aos 49 anos, ${signed(row.womenEffect)}; idades das mulheres, ${signed(row.ageStructureEffect)}; filhos por mulher em cada idade, ${signed(row.ratesEffect)}; total, ${signed(row.change)}.`,
+    description: `Variação dos nascimentos de ${from} a ${to}: mais ou menos mulheres dos ${figures.ages.min} aos ${figures.ages.max} anos, ${signed(row.womenEffect)}; idades das mulheres, ${signed(row.ageStructureEffect)}; filhos por mulher em cada idade, ${signed(row.ratesEffect)}; total, ${signed(row.change)}.`,
   }
 })
 const main = f.decomposition.main

@@ -232,7 +232,7 @@ export const natalidadePost = {
   date: '30 de novembro de 2026',
   dataPeriod: `${years.first}–${years.last}`,
   byline: {
-    ai: 'Claude Code, com os modelos Opus 5.5 (investigação e texto) e Sonnet 5.5 (revisão e implementação)',
+    ai: 'Claude Code',
     editor: 'João Saro',
   },
   image: {

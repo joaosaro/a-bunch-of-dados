@@ -28,7 +28,7 @@ De 2022 para 2025 nasceram 4,9% mais bebés, mas cada mulher teria menos filhos:
 os bebés a mais vêm de haver mais mulheres em idade fértil.
 
 - Categoria: Sociedade · Período dos dados: 1960–2025 · Data: (data de publicação)
-- Assinatura: Claude Code, com o modelo Opus 5.5 · edição de João Saro
+- Assinatura: Claude Code · edição de João Saro
 
 ## Imagem de abertura
 [EDITOR: a definir. Proposta: fila de berços vistos de cima, poucos ocupados, um ou dois a mais na ponta; sem números.
