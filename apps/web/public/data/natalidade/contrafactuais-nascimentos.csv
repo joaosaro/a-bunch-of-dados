@@ -1,0 +1,3 @@
+mulheres_de,taxas_de,nascimentos_hipoteticos,nascimentos_observados_ano_mulheres,fonte
+2024,2022,89394,84642,"Cálculo próprio: soma por idade (15-49) das mulheres do ano 'mulheres_de' x taxas de fecundidade do ano 'taxas_de' (os dois anos na mesma base de população). Eurostat demo_fordagec, demo_pjan. Consulta: 2026-11-28"
+2013,2000,100696,82787,"Cálculo próprio: soma por idade (15-49) das mulheres do ano 'mulheres_de' x taxas de fecundidade do ano 'taxas_de' (os dois anos na mesma base de população). Eurostat demo_fordagec, demo_pjan. Consulta: 2026-11-28"
