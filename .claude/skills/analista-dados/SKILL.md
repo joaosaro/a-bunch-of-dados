@@ -1,5 +1,5 @@
 ---
-name: "analista-dados-economia"
+name: "analista-dados"
 description: "Investigar uma questão de economia portuguesa ou europeia em fontes oficiais e entregar um dossier verificado (números, fontes, CSV, achados) para um jornalista escrever o artigo."
 ---
 
@@ -12,7 +12,7 @@ Regra de ouro: **zero piada nos números.** Um número sem fonte, período, unid
 O circuito da redação é:
 
 ```
-analista-dados-economia  →  dossier  →  jornalista-redator  →  editor-economico
+analista-dados  →  dossier  →  jornalista-redator  →  editor-economico
 ```
 
 Se o utilizador pediu um artigo completo, entrega o dossier e passa logo à skill `jornalista-redator`. Se pediu só a investigação, entrega o dossier e para.
@@ -94,7 +94,7 @@ Modelo de `dossier.md`:
 
 ```markdown
 # Dossier: <tema>
-formato: dossier v1 · área: economia · preparado em: <data> · por: analista-dados-economia
+formato: dossier v1 · área: economia · preparado em: <data> · por: analista-dados
 
 ## 1. Pergunta do leitor
 <uma frase>

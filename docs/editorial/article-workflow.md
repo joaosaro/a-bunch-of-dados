@@ -17,7 +17,7 @@ flowchart TD
   S0["<b>0 · Angles</b><br/>skill: artigo-e2e<br/>Opus · medium"] --> P1
   P1{{"⏸ You choose the angle"}} --> S1
 
-  S1["<b>1 · Research</b><br/>skill: analista-dados-economia<br/>Opus · high"] --> P2
+  S1["<b>1 · Research</b><br/>skill: analista-dados<br/>Opus · high"] --> P2
   P2{{"⏸ You approve the findings"}} --> S2
   P2 -. weak finding .-> S0
 
@@ -47,7 +47,7 @@ Orange = you. Green = Claude Code. Dotted arrows = going back a step.
 | Step | Skill / agent | Model · effort | Output | You |
 |---|---|---|---|---|
 | 0 Angles | `artigo-e2e` (main session) | Opus · medium | `pauta.md`, 2–3 angles | ⏸ choose |
-| 1 Research | `analista-dados-economia` | Opus · high | `dossier.md`, `scripts/build-<slug>.py`, CSV | ⏸ approve |
+| 1 Research | `analista-dados` | Opus · high | `dossier.md`, `scripts/build-<slug>.py`, CSV | ⏸ approve |
 | 2 Draft | `jornalista-redator` | Opus · high | `rascunho.md`, `mapa-numeros.md` | |
 | 3 Review | `editor-economico`, **separate sub-agent** | a model different from the draft's (Sonnet if the draft was Opus) · high | `revisao-<n>.md` | |
 | 4 Build | `dataviz` + `AGENTS.md`, sub-agent | Sonnet · high (Opus for custom D3) | page, charts, Dados and Método tabs | |
@@ -97,11 +97,10 @@ The status file `editorial/<slug>/estado.md` is what lets any session continue a
 | Skill | Use it alone to… |
 |---|---|
 | `artigo-e2e` | Always the entry point for articles. |
-| `analista-dados-economia` | Get a checked answer to an economics question, no article. |
+| `analista-dados` | Get a checked answer to an economics question, no article. |
 | `jornalista-redator` | Write text from a dossier you already have. |
 | `editor-economico` | Get a second opinion on any finished text. |
 | `dataviz` | Design or check a chart. |
-| `jornalista-dados-economia` | Research and write in one go, outside this site's workflow. |
 | `graphify` | Find an existing chart or widget to reuse. |
 
 ### Updating a published article
