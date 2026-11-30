@@ -1,4 +1,6 @@
-# Pauta: <tema>
+# Pauta: <assunto>
+
+**Temas:** <economia, justiça, desporto ou nenhum>
 
 ## Pergunta do leitor
 <Uma frase, como o leitor a faria.>

@@ -1,20 +1,58 @@
-# Data visualisation conventions
+# A Bunch of Dados
+
+A file-driven data publication in European Portuguese: Next.js App Router, React and TypeScript in `apps/web`, the only npm workspace. There is no database or CMS. Setup and content model: `README.md`. Architecture: `docs/technical-specs/a-bunch-of-dados-technical-architecture.md`.
+
+## Commands
+
+Run from the repository root.
+
+- `npm run dev` (http://localhost:3000)
+- `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`
+- `npm run format`
+- `npm run storybook` (brand foundations and components)
+
+Check for a running dev server (`pgrep -fl "next dev"`) before `npm run build`: the build overwrites `.next` and the dev pages lose their CSS.
+
+## Layout
+
+| Path | Holds |
+| --- | --- |
+| `apps/web/src/app/(public)/content.ts` | Published posts, series and collections |
+| `apps/web/src/app/(public)/publicacoes/<slug>/` | One article: page, optional `dados/` and `metodo/` tabs, `article-data.ts`, generated `*-data.ts` |
+| `apps/web/src/lib/` | Domain logic, formatting and chart creators, with tests |
+| `apps/web/src/lib/catalog/categories.ts` | The site's categories |
+| `apps/web/src/components/` | `article/`, `charts/`, `home/`, `social/`, `brand/` |
+| `apps/web/public/data/<slug>/` | CSV downloads |
+| `scripts/` | Python data pipelines |
+| `brand/` | Brand decisions, tokens and logo generators (`brand/README.md`) |
+| `editorial/<slug>/` | Editorial working files, never published |
+
+## Data and numbers
+
+- Numbers shown on an article page come from the article's data modules and `lib/` functions, never from literals typed in JSX.
+- `scripts/build-<slug>.py` uses the standard library only and writes the CSV downloads and `*-data.ts` modules. Run it with `python3 -I`.
+- Don't edit files with a "Do not edit by hand" header. Change the generator and rerun it. This includes the brand tokens and logo files (see `brand/README.md`).
+
+## Data visualisation
 
 - Inspect existing chart and application patterns before adding abstractions.
-- Use `@observablehq/plot` for standard charts and `d3` for transforms, scales, geometry, statistics, or genuinely custom work.
-- Keep domain transformations and chart creators in `apps/web/src/lib/`; they should not depend on React and should be usable from vanilla JavaScript or TypeScript.
-- Keep React adapters thin: mount into a ref, respond to size/prop changes, and clean up generated DOM. Use the smallest possible Client Component boundary and keep data preparation in Server Components when practical.
-- Reuse the shared chart theme (`lib/charts/theme.ts`), formatting utilities (`lib/format.ts`), container, and Plot adapter (`components/charts/`). Prefer purpose-specific chart functions over a universal chart component.
-- Reuse the shared article widgets in `components/article/` (`TablesTabs`, `SourceList`, `DownloadList`, `ArticlePhoto`, `ModeToggle`, `GuessQuiz`, `HeroCounter`) instead of copying them into an article folder.
-- Prioritise comprehension, restrained colour, responsive layouts, accessible names/descriptions, keyboard-safe controls, and a table or text alternative when exact values matter.
-- Avoid decorative complexity, colour-only distinctions, giant chart configurations, and competing chart libraries without a concrete need.
+- Use `@observablehq/plot` for standard charts and `d3` for transforms, scales, geometry, statistics, or genuinely custom work. Don't add competing chart libraries without a concrete need.
+- Keep domain transformations and chart creators in `apps/web/src/lib/`. Runtime code there doesn't depend on React and is usable from plain TypeScript.
+- Keep React adapters thin: mount into a ref, respond to size and prop changes, and clean up generated DOM. Use the smallest possible Client Component boundary and keep data preparation in Server Components when practical.
+- Reuse the chart theme (`lib/charts/theme.ts`), fill patterns (`lib/charts/patterns.ts`), formatting (`lib/format.ts`) and the container and Plot adapter (`components/charts/`). Prefer purpose-specific chart functions over a universal chart component.
+- Reuse the widgets in `components/article/` (for example `TablesTabs`, `SourceList`, `DownloadList`, `ModeToggle`, `GuessQuiz`, `HeroCounter`, `TabNote`) instead of copying them into an article folder.
+- Prioritise comprehension, restrained colour, responsive layouts, accessible names and descriptions, keyboard-safe controls, and a table or text alternative when exact values matter. No colour-only distinctions or decorative complexity.
 
+## Editorial workflow
 
-# Editorial workflow
-
-- New articles follow the end-to-end workflow in `.claude/skills/artigo-e2e/SKILL.md`: brief, research, draft, independent review, implementation, final checks, publication.
-- Editorial working files (brief, dossier, draft, review reports, status) live in `editorial/<slug>/`; see `editorial/README.md`. They are never published.
-- Numbers shown on an article page come from the article's data modules and `lib/` functions, never from literals typed in JSX.
+- Never research or write a site article outside the `artigo-e2e` skill. It covers brief, research, draft, independent review, build, final checks and publication.
+- Skills live in `.claude/skills/` and the reviewer agent in `.claude/agents/revisor.md`:
+  - Core, any theme: `analista-dados` (research and dossier), `jornalista-redator` (draft), `editor-dados` (review).
+  - Themes, added on top of the core: `analista-dados-economia`, `analista-dados-justica`, `analista-dados-desporto` (sources, rigour rules, review checks).
+- Put method in a core skill and anything specific to a subject in its theme skill. Don't repeat one in the other.
+- Working files (brief, dossier, draft, review reports, status) live in `editorial/<slug>/`; see `editorial/README.md`.
+- The workflow is versioned. Articles credit the workflow version, not the AI model, and `/como-fazemos` explains each version and links the public skills. After changing a skill or the reviewer agent, follow `.claude/skills/artigo-e2e/references/versoes.md`.
+- Publication requirements: `docs/editorial/publication-gate.md`.
 
 ## Codebase map (graphify)
 

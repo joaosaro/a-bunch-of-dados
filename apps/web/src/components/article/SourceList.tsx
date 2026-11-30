@@ -1,12 +1,14 @@
-import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import styles from '@/app/(public)/page.module.css'
+import type { Post } from '@/lib/article/post'
+
+import { AiByline } from './AiByline'
 
 type SourceListProps = {
   sources: ReadonlyArray<{ label: string; url: string }>
   /** Quem escreveu e quem reviu, quando o artigo foi feito sobretudo por IA. */
-  byline?: { ai: string; editor: string }
+  byline?: Post['byline']
   children?: ReactNode
 }
 
@@ -24,13 +26,7 @@ export function SourceList({ sources, byline, children }: SourceListProps) {
         ))}
       </ul>
       {children}
-      {byline ? (
-        <p>
-          Este artigo foi escrito e programado maioritariamente por {byline.ai} (IA). A orientação e
-          a revisão são de {byline.editor}. Pode ter erros: se encontrares algum, diz-nos.{' '}
-          <Link href="/sobre#como-fazemos">Saber mais sobre como são feitos os artigos</Link>.
-        </p>
-      ) : null}
+      {byline ? <AiByline byline={byline} /> : null}
     </section>
   )
 }

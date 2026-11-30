@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { AiByline } from '@/components/article/AiByline'
 import { GuessQuiz } from '@/components/article/GuessQuiz'
 import { HeroCounter } from '@/components/article/HeroCounter'
 import { TabNote } from '@/components/article/TabNote'
@@ -926,12 +927,7 @@ export default function DespejosPage() {
           </li>
         </ul>
         <p>Dados consultados a 23 de novembro de 2026.</p>
-        <p>
-          Este artigo foi escrito e programado maioritariamente por {evictionsPost.byline.ai} (IA).
-          A orientação e a revisão são de {evictionsPost.byline.editor}. Não é aconselhamento
-          jurídico e pode ter erros: se encontrares algum, diz-nos.{' '}
-          <Link href="/sobre#como-fazemos">Saber mais sobre como são feitos os artigos</Link>.
-        </p>
+        <AiByline byline={evictionsPost.byline!} notLegalAdvice />
       </section>
     </>
   )

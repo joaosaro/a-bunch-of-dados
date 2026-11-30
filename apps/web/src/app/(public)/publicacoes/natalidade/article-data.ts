@@ -231,10 +231,7 @@ export const natalidadePost = {
   summary: `De ${years.base} para ${years.last} nasceram ${formatDecimal(figures.births.pctBaseToLast)}% mais bebés, mas cada mulher teria menos filhos: ${formatDecimal(figures.tfr.base, 2)} em ${years.base}, ${formatDecimal(figures.tfr.age, 2)} em ${years.age}. Até ${years.age}, os bebés a mais vêm de haver mais mulheres em idade fértil.`,
   date: '30 de novembro de 2026',
   dataPeriod: `${years.first}–${years.last}`,
-  byline: {
-    ai: 'Claude Code',
-    editor: 'João Saro',
-  },
+  byline: { workflow: '1.0', editor: 'João Saro' },
   image: {
     alt: 'Ilustração de uma fila de berços vistos de cima, a maioria vazios, com um a mais na ponta da fila',
     src: '/images/publicacoes/natalidade/bercos.svg',

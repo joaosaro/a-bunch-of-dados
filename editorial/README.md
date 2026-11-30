@@ -20,19 +20,6 @@ Os dados e o código não ficam aqui: o script vai para `scripts/build-<slug>.py
 
 Os modelos estão em `_modelo/`.
 
-## Etapas
-
-| Etapa | Paragem? |
-|---|---|
-| 0. Pauta | ⏸ o editor escolhe o ângulo |
-| 1. Investigação | ⏸ o editor aprova os achados |
-| 2. Rascunho | |
-| 3. Revisão (agente separado) | |
-| 4. Implementação | |
-| 5. Verificação final | |
-| 6. Publicação | ⏸ o editor diz "publica" |
-| 7. Arquivo | |
-
 ## Artigos
 
 Artigos feitos com este fluxo. Os anteriores a 21 de novembro de 2026 não têm pasta aqui, exceto o texto original de dois deles (`salario-minimo-mediana-media/artigo-original.md` e `percentis-salarios-rendimento/artigo-original.md`), mudado de `docs/` para junto do resto do trabalho editorial.

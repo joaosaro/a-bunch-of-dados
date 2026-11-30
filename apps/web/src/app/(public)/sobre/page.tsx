@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import { DieFace, DieShapes } from '@/components/home/Die'
 import { SiteShell } from '@/components/home/SiteChrome'
@@ -67,7 +68,9 @@ export default function SobrePage() {
         <p>
           Os artigos são escritos e programados por inteligência artificial. João Saro escolhe o
           tema e a pergunta, orienta a investigação, decide o que entra e o que fica de fora, e revê
-          cada artigo antes de ser publicado. Cada artigo indica o modelo de IA usado.
+          cada artigo antes de ser publicado. Cada artigo feito com o fluxo editorial indica a
+          versão usada.{' '}
+          <Link href="/como-fazemos">Ver o fluxo, as instruções públicas e as versões</Link>.
         </p>
         <ul className={styles.principles}>
           {principles.map((principle, index) => (

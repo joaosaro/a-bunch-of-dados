@@ -17,17 +17,17 @@ flowchart TD
   S0["<b>0 · Angles</b><br/>skill: artigo-e2e<br/>Opus · medium"] --> P1
   P1{{"⏸ You choose the angle"}} --> S1
 
-  S1["<b>1 · Research</b><br/>skill: analista-dados-economia<br/>Opus · high"] --> P2
+  S1["<b>1 · Research</b><br/>analista-dados + theme skills<br/>Opus · high"] --> P2
   P2{{"⏸ You approve the findings"}} --> S2
   P2 -. weak finding .-> S0
 
   S2["<b>2 · Draft</b><br/>skill: jornalista-redator<br/>Opus · high"] --> S3
 
-  S3["<b>3 · Review</b><br/>skill: editor-economico<br/>separate sub-agent<br/>Sonnet · high"] --> S4
+  S3["<b>3 · Review</b><br/>agent: revisor<br/>skill: editor-dados<br/>Sonnet · high"] --> S4
   S3 -. "wrong number in dossier" .-> S1
   S3 -. "text or number in draft<br/>(max 2 rounds)" .-> S2
 
-  S4["<b>4 · Build</b><br/>skill: dataviz + AGENTS.md<br/>sub-agent · Sonnet · high<br/>(Opus for custom D3)"] --> S5
+  S4["<b>4 · Build</b><br/>artigo-e2e + dataviz + AGENTS.md<br/>sub-agent · Sonnet · high<br/>(Opus for custom D3)"] --> S5
 
   S5["<b>5 · Check</b><br/>tests, build, 360 px, numbers<br/>sub-agent · Sonnet · medium"] --> P3
   P3{{"⏸ You say «publica»"}} --> S6
@@ -42,20 +42,24 @@ flowchart TD
   class S0,S1,S2,S3,S4,S5,S6,S7 step
 ```
 
-Orange = you. Green = Claude Code. Dotted arrows = going back a step.
+Orange = you. Blue = Claude Code. Dotted arrows = going back a step.
 
 | Step | Skill / agent | Model · effort | Output | You |
 |---|---|---|---|---|
 | 0 Angles | `artigo-e2e` (main session) | Opus · medium | `pauta.md`, 2–3 angles | ⏸ choose |
-| 1 Research | `analista-dados-economia` | Opus · high | `dossier.md`, `scripts/build-<slug>.py`, CSV | ⏸ approve |
+| 1 Research | `analista-dados` + theme skills | Opus · high | `dossier.md`, `scripts/build-<slug>.py`, CSV | ⏸ approve |
 | 2 Draft | `jornalista-redator` | Opus · high | `rascunho.md`, `mapa-numeros.md` | |
-| 3 Review | `editor-economico`, **separate sub-agent** | a model different from the draft's (Sonnet if the draft was Opus) · high | `revisao-<n>.md` | |
-| 4 Build | `dataviz` + `AGENTS.md`, sub-agent | Sonnet · high (Opus for custom D3) | page, charts, Dados and Método tabs | |
+| 3 Review | `revisor` agent (`editor-dados` + theme skills) | a model different from the draft's (Sonnet if the draft was Opus) · high | `revisao-<n>.md` | |
+| 4 Build | `artigo-e2e` + `dataviz` + `AGENTS.md`, sub-agent | Sonnet · high (Opus for custom D3) | page, charts, Dados and Método tabs | |
 | 5 Check | sub-agent | Sonnet · medium | "Verificação final" in `estado.md` | |
 | 6 Publish | main session | Haiku or Sonnet · low | commit, PR (push only with your OK) | ⏸ «publica» |
 | 7 Archive | main session | Haiku · low | `estado.md`, `editorial/README.md` | merge |
 
 When a step's model or effort differs from the session's, `artigo-e2e` runs it in a sub-agent with that model and effort. The three stops always stay in the main session.
+
+## Versions
+
+The workflow is versioned (currently 2.0). Articles show the version instead of the AI model. The public explanation is the site page `/como-fazemos`; the rules for changing the number are in [`versoes.md`](../../.claude/skills/artigo-e2e/references/versoes.md).
 
 ## What to say
 
@@ -97,12 +101,16 @@ The status file `editorial/<slug>/estado.md` is what lets any session continue a
 | Skill | Use it alone to… |
 |---|---|
 | `artigo-e2e` | Always the entry point for articles. |
-| `analista-dados-economia` | Get a checked answer to an economics question, no article. |
+| `analista-dados` | Get a checked answer to a data question, no article. |
+| `analista-dados-economia` | Added for economics: sources, rules, review checks. |
+| `analista-dados-justica` | Added for law and courts. |
+| `analista-dados-desporto` | Added for sport. |
 | `jornalista-redator` | Write text from a dossier you already have. |
-| `editor-economico` | Get a second opinion on any finished text. |
+| `editor-dados` | Get a second opinion on any finished text. |
 | `dataviz` | Design or check a chart. |
-| `jornalista-dados-economia` | Research and write in one go, outside this site's workflow. |
 | `graphify` | Find an existing chart or widget to reuse. |
+
+A theme skill adds to a core skill; it never replaces it. An article can use more than one. To add a theme, create `.claude/skills/analista-dados-<theme>/SKILL.md` with the same three sections (sources, rigour rules, review checks), then list it in `artigo-e2e`, `analista-dados` and `editor-dados`.
 
 ### Updating a published article
 

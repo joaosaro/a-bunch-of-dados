@@ -1,6 +1,7 @@
 # Estado: Natalidade em Portugal
 
 - **Slug:** natalidade
+- **Versão do fluxo:** 1.0
 - **Etapa atual:** publicado (PR aberto a 2026-11-30: https://github.com/joaosaro/a-bunch-of-dados/pull/27)
 - **Ramo:** joaosaro/natalidade
 - **Atualizado em:** 2026-11-28
@@ -14,6 +15,8 @@
 - 2026-11-30 — Paragem 3: o editor acha o artigo confuso. Pede uma secção separada para o número absoluto de nascimentos («nominal») e outra para o «por mulher» (ISF); texto mais curto; cada secção com uma só ideia, curta e objetiva. Sem números novos.
 - 2026-11-28 — Paragem 2: achados do dossier aprovados. Secção de mães estrangeiras curta: dois grupos de nascimentos e a nota nacionalidade vs naturalidade; sem afirmar quem tem mais filhos por mulher.
 - 2026-11-28 — 1990 é o mínimo: se houver dados fáceis de obter mais antigos (ex.: Eurostat desde 1960), incluir. O ângulo B (geração vs período) não é pedido; pode entrar só como nota se ajudar a explicar o ISF.
+
+- 2026-11-30 — Merge do `main` (fluxo 2.0): a assinatura indica a versão do fluxo, não o modelo. Este artigo fica com a 1.0, com que foi feito. Substitui a assinatura «Claude Code».
 
 ## Pendente
 - As frases novas da v5 (correções da revisão 3) não passaram por nova revisão independente.
@@ -54,7 +57,7 @@
 - ✅ V1, V2, V3 (revisão), V5 com três vistas, caixa OWID, 10 tabelas nos Dados; 2 GuessQuiz (o relatório disse 3; contagem corrigida em `page.tsx`).
 - ✅ Números da página = rascunho = mapa = CSV; 12 correções da revisão 3 aplicadas (a data foi acertada na etapa 6).
 - ✅ Requisitos de publicação (1960–2025, Sociedade, 16 fontes) e ModeToggle por teclado.
-- Depois dela: legenda do V5, data, assinatura «Claude Code» e idades a partir de `figures.ages`.
+- Depois dela: legenda do V5, data, assinatura e idades a partir de `figures.ages`.
 
 A entrada de 29/11 abaixo é da versão anterior.
 
