@@ -1,4 +1,5 @@
 import type { CategoryName } from '@/lib/catalog/categories'
+import type { WorkflowVersion } from '@/lib/workflow/workflow'
 
 import type { ArticleTab } from './tabs'
 
@@ -21,7 +22,7 @@ export type Post = {
     /** Legenda de uma ilustração própria (as fotos usam o crédito). */ caption?: string
   }
   /** Quem escreveu e quem reviu, quando o artigo foi feito sobretudo por IA. */
-  byline?: { ai: string; editor: string }
+  byline?: { workflow?: WorkflowVersion; editor: string }
   source?: string
   sourceUrl?: string
   tabs?: readonly ArticleTab[]

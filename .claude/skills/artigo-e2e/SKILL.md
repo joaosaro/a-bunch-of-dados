@@ -1,6 +1,8 @@
 ---
 name: artigo-e2e
 description: Produz um artigo do A Bunch of Dados de ponta a ponta neste repositório, da pauta ao PR, encadeando analista-dados (com as skills de tema), jornalista-redator e o agente revisor (editor-dados), com paragens para o editor. Usar quando o utilizador pede um artigo novo, quer continuar um artigo em curso ou pergunta em que ponto está um artigo (estado, status, fase, o que falta, gaps).
+metadata:
+  version: '2.0'
 ---
 
 # Artigo de ponta a ponta
@@ -27,6 +29,10 @@ Cada tema tem uma skill com as suas fontes, regras de rigor e verificações de 
 | Desporto | `analista-dados-desporto` | Desporto |
 
 Um artigo pode ter mais do que um tema (a lei das rendas é economia e justiça). Se nenhum se aplicar (por exemplo, em Cultura ou Sociedade), usa só a skill de base e diz ao editor, na paragem 1, que não há skill de tema; criar uma nova é decisão dele. Os temas ficam no `estado.md` e na linha «temas» do dossier, e quem investiga, corrige ou revê carrega as mesmas skills. O tema não é a categoria: a categoria do site é uma só e está em `apps/web/src/lib/catalog/categories.ts`.
+
+## Versão do fluxo
+
+Este fluxo tem a versão indicada em `metadata.version`. Os artigos indicam essa versão, não o modelo. Antes de mudar qualquer skill ou o agente, ou de preencher a assinatura de um artigo, lê [references/versoes.md](references/versoes.md).
 
 ## Onde fica cada coisa
 
@@ -95,7 +101,7 @@ Quando o editor pergunta em que ponto está um artigo («estado», «status», �
 Só há três paragens. Entre elas, trabalha sem pedir confirmação. Se o utilizador disser que está ausente, para nas paragens e deixa no estado o que precisa de decidir.
 
 ### 0. Pauta
-1. Cria `editorial/<slug>/` a partir de `editorial/_modelo/`.
+1. Cria `editorial/<slug>/` a partir de `editorial/_modelo/` e regista no estado a versão do fluxo.
 2. Preenche `pauta.md`: o assunto, os temas (ver "Temas"), a pergunta do leitor, 2–3 ângulos possíveis (cada um com a pergunta, o equívoco provável e os dados que seriam precisos) e se já existem dados no repositório que sirvam (`apps/web/public/data/`, `scripts/`).
 3. Uma pesquisa rápida para confirmar que os dados existem é permitida; a investigação a sério é na etapa 1.
 4. **⏸ Paragem 1:** apresenta os ângulos e pergunta qual seguir. Regista a escolha no estado.

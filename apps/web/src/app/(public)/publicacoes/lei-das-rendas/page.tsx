@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { AiByline } from '@/components/article/AiByline'
 import { TabNote } from '@/components/article/TabNote'
 import {
   formatNumber,
@@ -462,12 +463,7 @@ export default function LeiDasRendasPage() {
           Leis e dados consultados a 14 de novembro de 2026; fontes reconferidas a 21 de novembro de
           2026.
         </p>
-        <p>
-          Este artigo foi escrito e programado maioritariamente por {rentLawPost.byline.ai} (IA). A
-          orientação e a revisão são de {rentLawPost.byline.editor}. Não é aconselhamento jurídico e
-          pode ter erros: se encontrares algum, diz-nos.{' '}
-          <Link href="/sobre#como-fazemos">Saber mais sobre como são feitos os artigos</Link>.
-        </p>
+        <AiByline byline={rentLawPost.byline!} notLegalAdvice />
       </section>
     </>
   )

@@ -2,7 +2,7 @@
 
 ## 4. Implementação
 Segue o `AGENTS.md` e os artigos existentes como modelo (o mais completo é `casa-em-anos-de-salario`). Em resumo:
-- `article-data.ts` com o objeto do artigo: `category`, `title`, `summary`, `date`, `dataPeriod`, `byline` (`{ ai: 'Claude Code, com o modelo <modelo>', editor: 'João Saro' }`), `image`, `slug`, `tabs: ['dados', 'metodo']`, fontes e downloads;
+- `article-data.ts` com o objeto do artigo: `category`, `title`, `summary`, `date`, `dataPeriod`, `byline` (`{ workflow: '<versão registada no estado>', editor: 'João Saro' }`, ver [versoes.md](versoes.md)), `image`, `slug`, `tabs: ['dados', 'metodo']`, fontes e downloads;
 - lógica de domínio em `lib/<domínio>/`, com testes que batem com os CSV publicados;
 - gráficos em `lib/charts/create-*.ts` (Observable Plot; D3 só para formatos à medida), com adaptadores React finos;
 - `page.tsx` com o texto do rascunho aprovado; `dados/page.tsx` com tabelas e `DownloadList`; `metodo/page.tsx` com a caixa "Como fizemos isto"; `opengraph-image.tsx`;

@@ -57,6 +57,10 @@ Orange = you. Blue = Claude Code. Dotted arrows = going back a step.
 
 When a step's model or effort differs from the session's, `artigo-e2e` runs it in a sub-agent with that model and effort. The three stops always stay in the main session.
 
+## Versions
+
+The workflow is versioned (currently 2.0). Articles show the version instead of the AI model. The public explanation is the site page `/como-fazemos`; the rules for changing the number are in [`versoes.md`](../../.claude/skills/artigo-e2e/references/versoes.md).
+
 ## What to say
 
 | Say | To |

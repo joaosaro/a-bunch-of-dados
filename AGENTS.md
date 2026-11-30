@@ -51,6 +51,7 @@ Check for a running dev server (`pgrep -fl "next dev"`) before `npm run build`: 
   - Themes, added on top of the core: `analista-dados-economia`, `analista-dados-justica`, `analista-dados-desporto` (sources, rigour rules, review checks).
 - Put method in a core skill and anything specific to a subject in its theme skill. Don't repeat one in the other.
 - Working files (brief, dossier, draft, review reports, status) live in `editorial/<slug>/`; see `editorial/README.md`.
+- The workflow is versioned. Articles credit the workflow version, not the AI model, and `/como-fazemos` explains each version and links the public skills. After changing a skill or the reviewer agent, follow `.claude/skills/artigo-e2e/references/versoes.md`.
 - Publication requirements: `docs/editorial/publication-gate.md`.
 
 ## Codebase map (graphify)

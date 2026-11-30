@@ -247,7 +247,7 @@ export const evictionsPost = {
   summary: `Há cerca de ${formatInteger(roundTo(figures.requests(lastFullYear), 100))} pedidos de despejo por ano no balcão, menos ${Math.round(Math.abs(figures.requestsVsPeak))}% do que em ${requestsPeak.year}, o ano mais alto com dados. No balcão, o procedimento demora em média ${figures.counterDays} dias, do pedido ao fim; em tribunal, ${court2021} a ${court2025} meses, só até à sentença. São médias, e não encontrámos nenhuma fonte oficial que publique a mediana. Nas oposições e incidentes que o balcão envia a tribunal, na maioria dos anos mais de metade acaba em ${bandEdgesMonths[0]} meses, mas uma minoria arrasta-se por mais de um ano.`,
   date: '23 de novembro de 2026',
   dataPeriod: `${courtEvictionDuration[0]!.year}–${lastFullYear}`,
-  byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
+  byline: { workflow: '1.0', editor: 'João Saro' },
   image: {
     alt: 'Ilustração de um molho de chaves pendurado num calendário de parede, com as folhas dos meses a voar',
     src: '/images/publicacoes/lei-das-rendas-despejos/chaves-calendario.svg',

@@ -1,6 +1,7 @@
 # Estado: <título provisório>
 
 - **Slug:** <slug>
+- **Versão do fluxo:** <metadata.version da skill artigo-e2e>
 - **Temas:** <economia, justiça, desporto ou nenhum>
 - **Etapa atual:** 0. Pauta
 - **Ramo:** joaosaro/<slug>
