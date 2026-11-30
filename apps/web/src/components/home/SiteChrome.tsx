@@ -220,6 +220,9 @@ export function SiteShell({
                 <Link href="/sobre">Sobre o projeto</Link>
               </li>
               <li>
+                <Link href="/como-fazemos">Como fazemos os artigos</Link>
+              </li>
+              <li>
                 <Link href="/recentes">Arquivo</Link>
               </li>
             </ul>

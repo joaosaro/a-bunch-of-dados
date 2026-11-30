@@ -1,0 +1,225 @@
+.flow {
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-bottom: 20px;
+}
+
+/* A linha que liga as etapas. */
+.step:not(:last-child)::before {
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  left: 19px;
+  width: 2px;
+  background: var(--color-blue-200);
+  content: '';
+}
+
+.number {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-blue-800);
+  color: var(--color-neutral-0);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card {
+  padding: 18px 20px;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-lg);
+}
+
+.card h3,
+.group h3,
+.versions h3 {
+  margin: 0 0 4px;
+  color: var(--color-neutral-900);
+  font-family: var(--font-inter-tight), var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.card p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uses li {
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-blue-100);
+  color: var(--color-blue-900);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.card .output {
+  color: var(--color-neutral-600);
+  font-size: 0.875rem;
+}
+
+.card .back {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-neutral-300);
+  font-size: 0.9375rem;
+}
+
+/* A paragem distingue-se pelo rótulo e pelo contorno, não só pela cor. */
+.flow .stop {
+  grid-column: 2;
+  margin: 12px 0 0;
+  padding: 12px 20px;
+  border: 2px solid var(--color-coral-500);
+  border-radius: var(--radius-full);
+  background: var(--color-coral-50);
+  color: var(--color-neutral-900);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.stop strong {
+  margin-right: 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.group {
+  margin: 28px 0 0;
+}
+
+.group > p {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group li {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-neutral-200);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.group a {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.versions {
+  margin: 28px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.versions > li {
+  margin-bottom: 16px;
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  background: var(--color-neutral-50);
+  font-size: 1rem;
+  scroll-margin-top: 24px;
+}
+
+.versions > li > p:last-child {
+  margin: 0;
+}
+
+.versions ul {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.versions a + a {
+  margin-left: 12px;
+}
+
+.versions .date {
+  margin-bottom: 10px;
+  color: var(--color-neutral-600);
+  font-size: 0.875rem;
+}
+
+.current {
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-blue-800);
+  color: var(--color-neutral-0);
+  font-family: var(--font-inter), var(--font-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+@media (max-width: 719px) {
+  .step {
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .step:not(:last-child)::before {
+    top: 32px;
+    left: 15px;
+  }
+
+  .number {
+    width: 32px;
+    height: 32px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .flow .stop {
+    padding: 10px 14px;
+    border-radius: var(--radius-lg);
+  }
+
+  .stop strong {
+    display: block;
+  }
+
+  .group li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .versions > li {
+    padding: 18px;
+  }
+}

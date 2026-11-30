@@ -31,7 +31,7 @@ export const affordabilityPost = {
     'Juntámos preços das casas e salários desde 1988, e juros desde 1996, e fizemos sempre a mesma conta: quantos anos de salário custa a mesma casa. De 2013, o ano mais barato da série, a 2025 (estimativa), a casa ganhou peso como nunca. Mas foi sempre assim tão difícil? Desenha como achas que era, vê quanto pesava a prestação e quanto do salário leva hoje uma renda.',
   date: '27 de outubro de 2026',
   dataPeriod: '1988–2026',
-  byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
+  byline: { editor: 'João Saro' },
   image: {
     alt: 'Ilustração de casas feitas de pilhas de notas: a de 2013 é baixa, a de 2025 é alta e a de 1990 é um ponto de interrogação',
     src: '/images/publicacoes/casa-em-anos-de-salario/casas-em-salarios.svg',

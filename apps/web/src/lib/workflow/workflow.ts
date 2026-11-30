@@ -1,0 +1,189 @@
+/**
+ * As versões do fluxo editorial. Os artigos indicam a versão com que foram feitos (em vez do modelo de IA)
+ * e a página /como-fazemos explica cada uma. Como e quando mudar de versão: `.claude/skills/artigo-e2e/references/versoes.md`.
+ */
+export const repositoryUrl = 'https://github.com/joaosaro/a-bunch-of-dados'
+
+export type WorkflowFile = { name: string; path: string; role: string }
+
+export type WorkflowFileGroup = {
+  title: string
+  description: string
+  files: readonly WorkflowFile[]
+}
+
+type VersionInfo = {
+  version: string
+  date: string
+  summary: string
+  changes: readonly string[]
+  models: string
+  /**
+   * Onde estão no GitHub os ficheiros desta versão. A versão atual aponta para `main`;
+   * quando deixa de ser a atual, passa a apontar para o último commit em que esteve em vigor.
+   */
+  ref: string
+  /** Os ficheiros públicos de uma versão antiga. Os da atual estão em `currentFileGroups`. */
+  files?: readonly WorkflowFile[]
+}
+
+const skill = (name: string, role: string): WorkflowFile => ({
+  name,
+  path: `.claude/skills/${name}/SKILL.md`,
+  role,
+})
+
+/** Da mais recente para a mais antiga. A primeira é a atual. */
+export const workflowVersions = [
+  {
+    version: '2.0',
+    date: '30 de novembro de 2026',
+    summary:
+      'Skills de base para qualquer assunto, skills de tema por cima e um agente de revisão.',
+    changes: [
+      'As skills de investigação, escrita e revisão passam a estar todas no repositório.',
+      'O método fica nas skills de base; as fontes e as regras de cada assunto ficam nas skills de tema (economia, justiça e desporto).',
+      'A revisão independente passa a ter um agente próprio, definido no repositório.',
+    ],
+    models:
+      'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
+    ref: 'main',
+  },
+  {
+    version: '1.0',
+    date: '21 de novembro de 2026',
+    summary:
+      'O primeiro fluxo de ponta a ponta: três paragens para o editor e revisão por um agente separado.',
+    changes: [
+      'Etapas fixas, da pauta ao arquivo, com o estado de cada artigo guardado em ficheiro.',
+      'Modelo e esforço por etapa, acrescentados a 22 de novembro, durante o primeiro artigo.',
+      'Só a skill que coordena estava no repositório; as de investigação, escrita e revisão não eram públicas.',
+    ],
+    models:
+      'Claude, da Anthropic, no Claude Code. Opus na investigação e na escrita; na revisão final de cada artigo, um modelo diferente do que escreveu.',
+    ref: '7e858dc1f71b66a08708459416b9ed660b34fe0f',
+    files: [skill('artigo-e2e', 'Coordena as etapas e as paragens.')],
+  },
+] as const satisfies readonly VersionInfo[]
+
+export type WorkflowVersion = (typeof workflowVersions)[number]['version']
+
+export const currentVersion = workflowVersions[0]
+
+export const currentFileGroups: readonly WorkflowFileGroup[] = [
+  {
+    title: 'Coordenação',
+    description: 'Decide a ordem, onde ficam os ficheiros e quando parar para o editor.',
+    files: [skill('artigo-e2e', 'Da pauta ao pedido de publicação.')],
+  },
+  {
+    title: 'Base: qualquer assunto',
+    description: 'O método, igual em todos os artigos.',
+    files: [
+      skill(
+        'analista-dados',
+        'Investiga e entrega um dossier em que cada número tem fonte e identificador.',
+      ),
+      skill('jornalista-redator', 'Escreve o artigo só com os factos do dossier.'),
+      skill('editor-dados', 'Verifica números, fontes, raciocínio, língua e legibilidade.'),
+    ],
+  },
+  {
+    title: 'Temas: somam-se à base',
+    description:
+      'Fontes, regras de rigor e verificações de um assunto. Um artigo pode usar mais do que um.',
+    files: [
+      skill('analista-dados-economia', 'Preços, salários, trabalho, habitação e contas públicas.'),
+      skill('analista-dados-justica', 'Leis, tribunais e processos.'),
+      skill('analista-dados-desporto', 'Competições, equipas, jogadores e recordes.'),
+    ],
+  },
+  {
+    title: 'Agente',
+    description: 'Um assistente à parte, que começa sem conhecer o que se passou antes.',
+    files: [
+      {
+        name: 'revisor',
+        path: '.claude/agents/revisor.md',
+        role: 'Faz a revisão independente com a skill editor-dados e as de tema.',
+      },
+    ],
+  },
+]
+
+export type WorkflowStep = {
+  title: string
+  text: string
+  /** Skills ou agente que fazem a etapa. */
+  uses: readonly string[]
+  output: string
+  /** O que o editor decide quando o fluxo para depois desta etapa. */
+  stop?: string
+  /** Quando o trabalho volta atrás. */
+  back?: string
+}
+
+/** As etapas da versão atual. A posição na lista é o número da etapa. */
+export const workflowSteps: readonly WorkflowStep[] = [
+  {
+    title: 'Pauta',
+    text: 'A pergunta do leitor, os temas e dois ou três ângulos possíveis.',
+    uses: ['artigo-e2e'],
+    output: 'Pauta',
+    stop: 'O editor escolhe o ângulo.',
+  },
+  {
+    title: 'Investigação',
+    text: 'Dados das fontes, contas em código e um veredito para cada ideia feita.',
+    uses: ['analista-dados', 'skills de tema'],
+    output: 'Dossier, código e CSV',
+    stop: 'O editor aprova os achados.',
+    back: 'Se o achado principal for fraco, muda-se o ângulo ou investiga-se mais.',
+  },
+  {
+    title: 'Rascunho',
+    text: 'O texto completo e uma lista que liga cada número ao dossier.',
+    uses: ['jornalista-redator'],
+    output: 'Rascunho e mapa de números',
+  },
+  {
+    title: 'Revisão independente',
+    text: 'Um agente que não viu a escrita confere o texto com o dossier e o dossier com as fontes.',
+    uses: ['revisor', 'editor-dados', 'skills de tema'],
+    output: 'Relatório com veredito',
+    back: 'Um erro no dossier volta à investigação; um erro no texto volta ao rascunho.',
+  },
+  {
+    title: 'Construção',
+    text: 'A página, os gráficos e os separadores Dados e Método. Os números vêm dos dados.',
+    uses: ['artigo-e2e'],
+    output: 'Página e testes',
+    back: 'Se um número ou um facto mudar, há nova revisão.',
+  },
+  {
+    title: 'Verificação final',
+    text: 'Testes, leitura no telemóvel, acessibilidade e números comparados com o dossier.',
+    uses: ['artigo-e2e'],
+    output: 'Registo das verificações',
+    stop: 'O editor decide se se publica.',
+  },
+  {
+    title: 'Publicação',
+    text: 'As alterações são propostas no GitHub e o editor junta-as ao site.',
+    uses: ['artigo-e2e'],
+    output: 'Pedido de alteração (pull request)',
+  },
+  {
+    title: 'Arquivo',
+    text: 'Regista-se o que foi publicado e quando as fontes voltam a ter dados.',
+    uses: ['artigo-e2e'],
+    output: 'Estado e índice de artigos',
+  },
+]
+
+export const fileUrl = (ref: string, path: string) => `${repositoryUrl}/blob/${ref}/${path}`
+
+/** A âncora de uma versão em /como-fazemos. */
+export const versionAnchor = (version: WorkflowVersion) => `versao-${version.replace('.', '-')}`
+
+export const versionHref = (version: WorkflowVersion) => `/como-fazemos#${versionAnchor(version)}`

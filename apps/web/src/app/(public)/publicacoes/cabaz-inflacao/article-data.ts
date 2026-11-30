@@ -41,7 +41,7 @@ export const basketPost = {
     'A inflação mede-se com um cabaz de compras que o INE pesa todos os anos. Juntámos esses pesos desde 2002: a comida andou entre 18% e 22% durante quase 20 anos e saltou para o topo com a pandemia; os transportes caíram sobretudo entre 2008 e 2014.',
   date: '26 de outubro de 2026',
   dataPeriod: '2002–2026',
-  byline: { ai: 'Claude Code, com o modelo Opus 5.5', editor: 'João Saro' },
+  byline: { editor: 'João Saro' },
   image: {
     alt: 'Ilustração de um cesto de compras com caixas coloridas cuja largura segue o peso de cada classe no IPC de 2025: comida a coral, a maior, e transportes a azul',
     src: '/images/publicacoes/cabaz-inflacao/cabaz-ilustracao.svg',

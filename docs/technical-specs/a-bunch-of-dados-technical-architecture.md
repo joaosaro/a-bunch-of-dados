@@ -52,7 +52,7 @@ All paths are under `apps/web/src`.
 | `app/(public)/content.ts` | The list of published posts, categories and collections |
 | `app/(public)/publicacoes/<slug>/` | One article: `page.tsx`, optional `dados/` and `metodo/` tabs, `article-data.ts` (post metadata and the numbers the text cites), generated `*-data.ts`, chart adapters, OG image |
 | `app/(public)/page.module.css` | Site and shared article styles. Articles with many specific styles have their own module (`LeiRendas.module.css`, `CasaSalarios.module.css`) |
-| `components/article/` | Article shell and shared article widgets: `TablesTabs`, `SourceList`, `DownloadList`, `ArticlePhoto`, `ModeToggle`, `GuessQuiz`, `HeroCounter`, `TabNote` |
+| `components/article/` | Article shell and shared article widgets: `TablesTabs`, `SourceList`, `DownloadList`, `ModeToggle`, `GuessQuiz`, `HeroCounter`, `TabNote` |
 | `components/charts/` | `ChartContainer` and the `PlotChart` React adapter |
 | `components/social/` | Share image rendering |
 | `lib/format.ts` | Number, currency, percent, date and list formatting in PT-PT |
