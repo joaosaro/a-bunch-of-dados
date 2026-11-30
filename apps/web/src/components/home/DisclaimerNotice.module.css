@@ -1,0 +1,63 @@
+.notice {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 760px;
+  max-height: calc(100vh - 120px);
+  margin-inline: auto;
+  padding: 16px 20px;
+  overflow-y: auto;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-0);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 14%);
+  color: var(--color-text-default);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice a {
+  color: var(--color-blue-800);
+  text-decoration: underline;
+}
+
+.notice button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-blue-800);
+  color: var(--color-neutral-0);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notice a:focus-visible,
+.notice button:focus-visible {
+  outline: var(--stroke-focus) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* No telemóvel fica por cima da barra de separadores. */
+@media (max-width: 719px) {
+  .notice {
+    right: 12px;
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    left: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    max-height: calc(100vh - 180px);
+  }
+}
