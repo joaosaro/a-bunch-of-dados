@@ -295,6 +295,20 @@
   color: var(--color-blue-200);
 }
 
+.disclaimer {
+  width: min(1200px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 20px 0;
+  border-top: 1px solid var(--color-blue-700);
+  color: var(--color-blue-300);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.footer .disclaimer a {
+  text-decoration: underline;
+}
+
 .legal {
   width: min(1200px, 100% - 2 * var(--gutter));
   margin: 0 auto;

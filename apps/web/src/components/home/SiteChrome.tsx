@@ -228,6 +228,16 @@ export function SiteShell({
             </ul>
           </nav>
         </div>
+        <p className={styles.disclaimer}>
+          Os artigos são feitos com inteligência artificial, com o modelo{' '}
+          <a href="https://www.anthropic.com/claude" rel="noreferrer" target="_blank">
+            Claude, da Anthropic
+          </a>
+          . O A Bunch of Dados é uma experiência para brincar com a visualização de dados: não está
+          registado na ERC (Entidade Reguladora para a Comunicação Social) nem pretende substituir o
+          papel importante que tem o jornalismo.{' '}
+          <Link href="/como-fazemos">Como fazemos os artigos</Link>.
+        </p>
         <p className={styles.legal}>© 2026 A Bunch of Dados</p>
       </footer>
 
