@@ -91,10 +91,10 @@
 
 .search {
   display: flex;
-  flex: none;
+  flex: 0 1 280px;
   align-items: center;
   gap: 10px;
-  width: 280px;
+  min-width: 0;
   height: 40px;
   padding: 0 16px;
   border-radius: var(--radius-full);
@@ -114,6 +114,7 @@
   color: var(--color-text-default);
   font: inherit;
   font-size: 0.875rem;
+  text-overflow: ellipsis;
   outline: none;
 }
 
@@ -242,6 +243,11 @@
   width: min(1200px, 100% - 2 * var(--gutter));
   margin-inline: auto;
   padding: 64px 0 48px;
+}
+
+.footerBrand svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .footerBrand p {
@@ -396,7 +402,7 @@
   }
 
   .search {
-    width: 200px;
+    flex-basis: 200px;
   }
 
   .footerInner {
@@ -405,6 +411,27 @@
 
   .footerBrand {
     grid-column: 1 / -1;
+  }
+}
+
+/* Entre o telemóvel e os 900 px o campo de pesquisa não cabe ao lado do menu: fica só o botão. */
+@media (min-width: 720px) and (max-width: 899px) {
+  .headerInner {
+    gap: 20px;
+  }
+
+  .logo svg {
+    width: 224px;
+    height: auto;
+  }
+
+  .search {
+    display: none;
+  }
+
+  .searchButton {
+    display: grid;
+    flex: none;
   }
 }
 
