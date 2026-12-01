@@ -124,6 +124,7 @@ const tfrLabels: YearLabel[] = [
 ]
 const replacementLabel = `${mark}: substituição das gerações`
 const breakLabel = 'quebra de série (população revista)'
+const tfrFocusFrom = 1990
 
 // V3
 const effectBars = (row: ReturnType<typeof decompositionBetween>): EffectBar[] => [
@@ -335,8 +336,9 @@ export default function NatalidadePage() {
         ariaDescription={`ISF do INE: ${dec2(f.tfr.first)} em ${y.first}, abaixo de ${mark} desde ${f.tfr.belowReplacementSince}, ${dec2(f.tfr.min.tfrIne)} em ${f.tfr.min.year}, o mínimo, ${dec2(f.tfr.base)} em ${y.base}, ${dec2(f.tfr.age)} em ${y.age} e ${dec2(f.tfr.last)} em ${y.last}, segundo o INE, via PORDATA. A linha está interrompida entre ${y.transition - 1} e ${y.base}, e ${y.transition} é um ano de transição, com outra população. Referência: ${mark}, a substituição das gerações.`}
         breakLabel={breakLabel}
         caption={`Filhos que uma mulher teria ao ritmo de cada ano. ${y.last}: sem estado indicado (INE, via PORDATA). Até ${y.transition - 1} e desde ${y.base}, duas séries de população diferentes (secção ${sectionNumber('numero-de-2023')}); ${y.transition}, ano de transição, a oco. Fontes: INE via PORDATA; Eurostat (demo_find). Os valores estão na tabela «Nascimentos e ISF» do separador Dados.`}
-        description={`Índice sintético de fecundidade, ${y.first}–${y.last}.`}
+        focusFrom={tfrFocusFrom}
         labels={tfrLabels}
+        measure="Índice sintético de fecundidade"
         replacement={replacementTfr}
         replacementLabel={replacementLabel}
         rows={tfrRows}

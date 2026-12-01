@@ -160,15 +160,23 @@ export function createTfrPlotOptions(
   const withTfr = rows.filter((row): row is BirthsTfrYear & { tfr: number } => row.tfr !== null)
   const from = rows[0]!.year
   const to = rows.at(-1)!.year
-  const max = Math.max(...withTfr.map((row) => row.tfr), replacement)
-  const yMax = niceMax(max * 1.08, 0.5)
+  const max = Math.max(...withTfr.map((row) => row.tfr))
+  // A folga por cima dos 2,1 separa as duas etiquetas do topo e mantém a escala quando se mostram só anos recentes.
+  const yMax = niceMax(Math.max(max * 1.08, replacement * 1.5), 0.5)
   const transition = rows.find((row) => row.basis === 'transição')
   const before = withTfr.filter((row) => row.basis === 'definitiva')
   const after = withTfr.filter((row) => row.basis === 'nova')
   const byYear = new Map(withTfr.map((row) => [row.year, row.tfr]))
+  // Junto à margem esquerda, o texto cresce para dentro do gráfico, para não tapar o eixo.
+  const nearLeft = (year: number) => year - from < (to - from) * 0.15
   const placed = labels
     .filter((label) => byYear.has(label.year))
-    .map((label) => ({ ...label, value: byYear.get(label.year)! }))
+    .map((label) => ({
+      ...label,
+      anchor: nearLeft(label.year) ? ('start' as const) : label.anchor,
+      value: byYear.get(label.year)!,
+    }))
+  const breakOnLeft = transition !== undefined && nearLeft(transition.year)
 
   return {
     width,
@@ -218,9 +226,9 @@ export function createTfrPlotOptions(
             x: (year: number) => year,
             y: () => yMax,
             text: () => breakLabel,
-            textAnchor: 'end',
+            textAnchor: breakOnLeft ? 'start' : 'end',
             lineAnchor: 'top',
-            dx: -5,
+            dx: breakOnLeft ? 5 : -5,
             dy: 4,
             lineWidth: narrow ? 8 : 14,
             fontSize: 11,
