@@ -50,6 +50,34 @@ export const workflowVersions = [
     ref: 'main',
   },
   {
+    version: '2.1',
+    date: '4 de dezembro de 2026',
+    summary: 'Regra para os títulos dos gráficos: uma ideia, em palavras simples.',
+    changes: [
+      'O título de cada gráfico diz a conclusão numa só ideia, com até cerca de 12 palavras e no máximo um número; as contagens, os períodos e as ressalvas passam para a descrição e a legenda.',
+    ],
+    models:
+      'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
+    ref: '3015d06b2541d4814b796112c444ad319a7e7696',
+    files: [
+      skill('artigo-e2e', 'Da pauta ao pedido de publicação.'),
+      skill(
+        'analista-dados',
+        'Investiga e entrega um dossier em que cada número tem fonte e identificador.',
+      ),
+      skill('jornalista-redator', 'Escreve o artigo só com os factos do dossier.'),
+      skill('editor-dados', 'Verifica números, fontes, raciocínio, língua e legibilidade.'),
+      skill('analista-dados-economia', 'Preços, salários, trabalho, habitação e contas públicas.'),
+      skill('analista-dados-justica', 'Leis, tribunais e processos.'),
+      skill('analista-dados-desporto', 'Competições, equipas, jogadores e recordes.'),
+      {
+        name: 'revisor',
+        path: '.claude/agents/revisor.md',
+        role: 'Faz a revisão independente com a skill editor-dados e as de tema.',
+      },
+    ],
+  },
+  {
     version: '2.0',
     date: '30 de novembro de 2026',
     summary:
@@ -63,14 +91,21 @@ export const workflowVersions = [
       'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
     ref: 'c6ada24d78bc5951a7987f93d3da884f185d4924',
     files: [
-      skill('artigo-e2e', 'Coordena as etapas e as paragens.'),
-      skill('analista-dados', 'Investigação.'),
-      skill('jornalista-redator', 'Escrita.'),
-      skill('editor-dados', 'Revisão.'),
-      skill('analista-dados-economia', 'Tema: economia.'),
-      skill('analista-dados-justica', 'Tema: justiça e direito.'),
-      skill('analista-dados-desporto', 'Tema: desporto.'),
-      { name: 'revisor', path: '.claude/agents/revisor.md', role: 'Agente de revisão.' },
+      skill('artigo-e2e', 'Da pauta ao pedido de publicação.'),
+      skill(
+        'analista-dados',
+        'Investiga e entrega um dossier em que cada número tem fonte e identificador.',
+      ),
+      skill('jornalista-redator', 'Escreve o artigo só com os factos do dossier.'),
+      skill('editor-dados', 'Verifica números, fontes, raciocínio, língua e legibilidade.'),
+      skill('analista-dados-economia', 'Preços, salários, trabalho, habitação e contas públicas.'),
+      skill('analista-dados-justica', 'Leis, tribunais e processos.'),
+      skill('analista-dados-desporto', 'Competições, equipas, jogadores e recordes.'),
+      {
+        name: 'revisor',
+        path: '.claude/agents/revisor.md',
+        role: 'Faz a revisão independente com a skill editor-dados e as de tema.',
+      },
     ],
   },
   {

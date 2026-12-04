@@ -7,6 +7,7 @@ import {
   keyFigures as housingFigures,
 } from './publicacoes/preco-das-casas/article-data'
 import { rentLawPost } from './publicacoes/lei-das-rendas/article-data'
+import { oldRentsPost } from './publicacoes/lei-das-rendas-antigas/article-data'
 import { evictionsPost } from './publicacoes/lei-das-rendas-despejos/article-data'
 import { natalidadePost } from './publicacoes/natalidade/article-data'
 import { wagesPost } from './publicacoes/salario-minimo-mediana-media/article-data'
@@ -29,6 +30,7 @@ export {
   featuredPost,
   housingPost,
   natalidadePost,
+  oldRentsPost,
   percentilesPost,
   rentLawPost,
   temperaturaPost,
@@ -40,6 +42,7 @@ export {
 export const allPosts: readonly Post[] = sortNewestFirst([
   temperaturaPost,
   natalidadePost,
+  oldRentsPost,
   evictionsPost,
   rentLawPost,
   affordabilityPost,
@@ -82,7 +85,7 @@ export const categories = categoryCounts(allPosts)
 const seriesInfo: Record<string, SeriesInfo> = {
   'lei-das-rendas': {
     title: 'Lei das rendas',
-    description: 'Da Lei Cristas aos despejos, parte a parte.',
+    description: 'Da Lei Cristas aos despejos e às rendas antigas, parte a parte.',
   },
 }
 
