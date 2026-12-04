@@ -73,6 +73,12 @@ Extensão típica: 800–1500 palavras.
 - **Respeita "o que os dados não permitem dizer".** Nenhuma frase pode sugerir uma causa ou generalização que o dossier exclui.
 - **Casos individuais não generalizam.** O fio B mostra um exemplo; a conclusão vem sempre dos achados.
 
+### Títulos dos gráficos
+O título de um gráfico diz a conclusão em palavras simples, para quem só olha para o gráfico:
+- uma só ideia, até ~12 palavras, no máximo um número;
+- diz de que se trata sem obrigar a ler o texto à volta (❌ «Contratos até 1990: 27 537 são de senhorios públicos ou sem fins lucrativos, e 21 084 inquilinos pediram o comprovativo de baixo rendimento» → ✅ «A maioria das casas antigas de senhorio privado não tem pedido de comprovativo»);
+- as contagens, os períodos e as ressalvas vão para a descrição e a legenda, não para o título.
+
 ---
 
 ## 4. Fio B (alternar ritmo)
@@ -125,5 +131,5 @@ Em `editorial/<slug>/`, só markdown (a página é implementada depois da revis�
 ### Forma
 - [ ] Nenhum brasileirismo; números e datas no formato PT
 - [ ] Pelo menos uma visualização interativa ou surpreendente; nenhuma em 3D ou queijo gigante
-- [ ] Títulos dos gráficos dizem a conclusão
+- [ ] Títulos dos gráficos dizem a conclusão numa só ideia, até ~12 palavras e com no máximo um número
 - [ ] Cada gráfico proposto funciona a 360 px, tem texto alternativo ou tabela e não depende só da cor

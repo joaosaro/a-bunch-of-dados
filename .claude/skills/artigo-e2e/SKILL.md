@@ -2,7 +2,7 @@
 name: artigo-e2e
 description: Produz um artigo do A Bunch of Dados de ponta a ponta neste repositório, da pauta ao PR, encadeando analista-dados (com as skills de tema), jornalista-redator e o agente revisor (editor-dados), com paragens para o editor. Usar quando o utilizador pede um artigo novo, quer continuar um artigo em curso ou pergunta em que ponto está um artigo (estado, status, fase, o que falta, gaps).
 metadata:
-  version: '2.0'
+  version: '2.1'
 ---
 
 # Artigo de ponta a ponta
