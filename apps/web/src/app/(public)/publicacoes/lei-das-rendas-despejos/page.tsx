@@ -876,7 +876,8 @@ export default function DespejosPage() {
           <h2 id="parte-tres-title">Continua na parte 3</h2>
           <p>
             Na <Link href="/publicacoes/lei-das-rendas">parte 1</Link> vimos o que sobrou da Lei
-            Cristas; aqui, quantos despejos há e quanto demoram. Na parte 3, as rendas antigas:
+            Cristas; aqui, quantos despejos há e quanto demoram. Na{' '}
+            <Link href="/publicacoes/lei-das-rendas-antigas">parte 3</Link>, as rendas antigas:
             quantos contratos anteriores a 1990, como o da D. Amélia, ainda existem e quanto pagam.
           </p>
         </aside>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 727" width="1600" height="727" role="img" aria-label="A porta de um prédio antigo, com uma chave comprida na fechadura e uma caderneta de recibos de renda no degrau">
+<rect width="1600" height="727" fill="#e5edfb"/>
+<!-- Sombra da porta (tudo dentro da zona segura, x 470 a 1130) -->
+<path d="M652 650 V196 a156 156 0 0 1 312 0 V650 Z" fill="#262c35" fill-opacity="0.06"/>
+<!-- Aduela de pedra -->
+<path d="M628 640 V180 a172 172 0 0 1 344 0 V640 Z" fill="#f4f5f7" stroke="#262c35" stroke-width="3"/>
+<!-- Folha da porta -->
+<path d="M650 640 V190 a150 150 0 0 1 300 0 V640 Z" fill="#1f3c6e" stroke="#262c35" stroke-width="3"/>
+<!-- Almofadas da porta -->
+<g fill="none" stroke="#6283bb" stroke-width="4" stroke-linejoin="round">
+  <rect x="684" y="250" width="100" height="140" rx="6"/>
+  <rect x="816" y="250" width="100" height="140" rx="6"/>
+  <rect x="684" y="420" width="100" height="160" rx="6"/>
+  <rect x="816" y="420" width="100" height="160" rx="6"/>
+  <path d="M684 210 a116 116 0 0 1 232 0"/>
+</g>
+<!-- Dobradiças -->
+<g fill="#bdc1c8" stroke="#262c35" stroke-width="2">
+  <rect x="646" y="260" width="14" height="40" rx="3"/>
+  <rect x="646" y="500" width="14" height="40" rx="3"/>
+</g>
+<!-- Placa da fechadura -->
+<rect x="878" y="360" width="42" height="84" rx="10" fill="#bdc1c8" stroke="#262c35" stroke-width="3"/>
+<circle cx="899" cy="392" r="6" fill="#262c35"/>
+<!-- Chave comprida na fechadura -->
+<g stroke="#262c35" stroke-width="3" stroke-linejoin="round">
+  <rect x="780" y="384" width="124" height="14" rx="4" fill="#e0654c"/>
+  <path d="M836 398 h12 v18 h-8 v-6 h-4 Z M860 398 h12 v26 h-12 Z" fill="#e0654c"/>
+  <circle cx="752" cy="391" r="30" fill="#e0654c"/>
+  <circle cx="752" cy="391" r="12" fill="#1f3c6e"/>
+</g>
+<!-- Degrau -->
+<rect x="590" y="640" width="420" height="40" rx="4" fill="#d8dbe0" stroke="#262c35" stroke-width="3"/>
+<rect x="610" y="680" width="380" height="14" rx="3" fill="#bdc1c8" stroke="#262c35" stroke-width="3"/>
+<!-- Caderneta de recibos pousada no degrau -->
+<g transform="translate(790 626) rotate(-6)">
+  <rect x="-62" y="-52" width="124" height="56" rx="5" fill="#262c35" fill-opacity="0.08" transform="translate(5 5)"/>
+  <rect x="-62" y="-52" width="124" height="56" rx="5" fill="#ffffff" stroke="#262c35" stroke-width="3"/>
+  <rect x="-62" y="-52" width="26" height="56" rx="5" fill="#e0654c" stroke="#262c35" stroke-width="3"/>
+  <g fill="#d8dbe0"><rect x="-24" y="-40" width="72" height="8" rx="3"/><rect x="-24" y="-24" width="54" height="8" rx="3"/><rect x="-24" y="-8" width="64" height="8" rx="3"/></g>
+</g>
+<!-- Recibo solto, a cair -->
+<g transform="translate(900 560) rotate(18)">
+  <rect x="-30" y="-38" width="60" height="76" rx="4" fill="#ffffff" stroke="#262c35" stroke-width="3"/>
+  <g fill="#d8dbe0"><rect x="-20" y="-26" width="40" height="7" rx="3"/><rect x="-20" y="-12" width="30" height="7" rx="3"/><rect x="-20" y="2" width="36" height="7" rx="3"/></g>
+</g>
+</svg>

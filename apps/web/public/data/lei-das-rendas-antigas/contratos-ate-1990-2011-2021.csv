@@ -1,0 +1,3 @@
+ano_censos,contratos_ate_1990,casas_arrendadas,peso_pct,epocas_somadas,fonte
+2011,268912,778883,34.5,Antes de 1975 + 1975 - 1986 + 1987 - 1990,"INE, Censos 2011, indicador 0006333 (https://www.ine.pt/xurl/indx/0006333). Consulta: 2026-11-30; cálculos nossos"
+2021,151620,922810,16.4,Antes de 1987 + Entre 1987 e 1990,"INE, Censos 2021, indicador 0012508 (https://www.ine.pt/xurl/indx/0012508). Consulta: 2026-11-30; cálculos nossos"
