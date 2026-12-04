@@ -2,7 +2,8 @@
 export const WORDS_PER_MINUTE = 200
 
 // Charts, tables and navigation are scanned rather than read, so they do not count as prose.
-export const NON_PROSE_SELECTOR = 'table, svg, nav, script, style, [aria-hidden="true"]'
+// A <noscript> fallback is markup text when JavaScript runs, so it is left out too.
+export const NON_PROSE_SELECTOR = 'table, svg, nav, script, style, noscript, [aria-hidden="true"]'
 
 export function countWords(text: string) {
   return text.match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu)?.length ?? 0

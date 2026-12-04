@@ -9,7 +9,7 @@ v12, 2026-12-04: decisão do editor: a V7 ganha uma barra «Até ao ano» (1931�
 médias por década (só as décadas já visíveis; a década em curso aparece sem número) e dica atualizadas. Corpo sem
 alterações: a especificação e a dica estão dentro do marcador [V7: …] e não contam para as 500 palavras.
 
-Adenda à v12, 2026-12-04 (decisão do editor): a V7 passa a ter cor pelo ano (gradiente coral → azul → azul-escuro,
+Adenda à v12, 2026-12-04 (decisão do editor): a V7 passa a ter cor pelo ano (gradiente, substituído na v13 por azul-escuro → azul → laranja,
 luminosidade monótona, legenda em barra com 1931, 1960, 1990 e 2026); a profundidade passa a espessura. Na legenda,
 «mais clara» → «mais fina». Corpo sem alterações.
 
@@ -169,8 +169,8 @@ visitas. Com JavaScript desligado, a página mostra a espiral completa em média
 2026: volta incompleta (janeiro a outubro), traço diferente (tracejado ou ponto oco) e rótulo «2026: janeiro a outubro,
 provisório». Os meses desde novembro de 2020 são provisórios: dito na legenda (sem os distinguir só pela cor).
 Cor pelo ano (decisões do editor, 2026-12-04): cada volta tem a cor do seu ano, num gradiente contínuo com três
-âncoras, frio no passado e quente no presente, com as cores que o artigo já usa em V2: azul-900 `#112954` em 1931 (a
-cor mais escura da paleta do site), o azul das mínimas de V2 `#3d6ab0` em 1960 e o laranja (coral-500) das máximas de
+âncoras, frio no passado e quente no presente, com as cores que o artigo já usa em V2: azul-900 `#112954` em 1931 (o
+azul mais escuro usado nos gráficos do site), o azul das mínimas de V2 `#3d6ab0` em 1960 e o laranja (coral-500) das máximas de
 V2 `#e0654c` em 2026, interpolado em OKLab (`lib/charts/theme.ts`). As três âncoras distinguem-se bem, também em
 daltonismo (validador `dataviz`: ΔE ≥ 16 entre vizinhas). A luminosidade sobe sempre, do escuro (1931, L 0,29) para o
 claro (2026, L 0,65), por isso a ordem lê-se também em escala de cinzentos; o troço entre 1960 e 2026 passa por tons

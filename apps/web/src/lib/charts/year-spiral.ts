@@ -230,7 +230,7 @@ export const depthWidth: Record<DepthBand, number> = { far: 0.8, middle: 1, near
 
 /**
  * A faixa de profundidade de um troço, pelo lado do eixo em que fica (o seno do ângulo visto pela câmara). Serve só
- * para desenhar a metade de trás mais clara: não codifica dados.
+ * para desenhar a metade de trás mais fina: não codifica dados.
  */
 export function depthBand(forward: number, r: number): DepthBand {
   if (r <= 0) {
