@@ -19,6 +19,14 @@ export const chartBlue = '#49699f'
 export const chartGold = '#c99a1e'
 
 /**
+ * Rampa ordinal azul de quatro passos (blue-400, 500, 700 e 900 da marca), do valor mais baixo ao mais alto. Validada
+ * com o `validate_palette.js --ordinal` sobre branco: um só tom, claridade a descer, a ponta clara a 2,6:1. O texto
+ * escrito por cima vai escuro no primeiro passo e branco nos outros (`blueRampText`).
+ */
+export const blueRamp = ['#85a2d4', '#6283bb', '#335286', '#112954'] as const
+export const blueRampText = [chartColors.text, '#ffffff', '#ffffff', '#ffffff'] as const
+
+/**
  * Subidas e descidas. Par coral/azul validado para daltonismo sobre fundo claro;
  * o sentido também vai sempre no texto (+/−), nunca só na cor.
  */
