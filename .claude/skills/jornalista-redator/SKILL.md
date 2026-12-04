@@ -51,6 +51,25 @@ Os exemplos desta skill são de economia, mas as regras de forma aplicam-se a qu
 
 ---
 
+## Técnica Veritasium (obrigatória nas duas versões)
+
+Segue a forma de explicar do canal Veritasium, de Derek Muller: quem ouve só uma explicação clara tende a achar que já sabia; aprende quando primeiro se compromete com uma ideia e a vê falhar. Esta é a espinha do artigo e tem prioridade sobre as outras regras de estrutura desta skill (o rigor e os limites de palavras mantêm-se).
+
+Por esta ordem:
+1. **Uma pergunta concreta**, sobre algo que o leitor julga saber. Uma só, não três.
+2. **O leitor compromete-se:** escolhe ou adivinha antes de ver qualquer número que responda. As opções erradas são as intuições plausíveis, não números ao acaso.
+3. **A intuição é levada a sério:** diz porque parece certa.
+4. **A revelação:** o gráfico mostra onde falha (ou confirma, e então diz o que o leitor não esperava).
+5. **O porquê e o como:** só agora vêm o método, as definições e as contas, na medida em que explicam a surpresa.
+6. **Volta à pergunta inicial** e responde-lhe numa frase.
+
+- O título e o subtítulo abrem a pergunta e não dão a resposta que o leitor vai adivinhar.
+- Nada de abrir com o método, com um número solto ou com um resumo.
+- Se o dossier não tiver um equívoco com prova de que é comum, usa a intuição do leitor como pergunta, sem lhe chamar mito nem a atribuir a ninguém.
+- Se nenhum achado surpreender, diz isso ao editor antes de escrever; não fabriques a surpresa.
+
+---
+
 ## Sugestão antes da paragem 2
 
 Quando o `artigo-e2e` a pedir, lê o dossier e, sem escrever o artigo, sugere: 1 ou 2–3 gráficos no Essencial (quais, pelos IDs das propostas, e porquê numa frase) e se vale a pena o Artigo completo. Sugere 1 gráfico, a não ser que A1 não se perceba só com ele. É uma sugestão: quem decide é o editor.
@@ -71,7 +90,7 @@ Há sempre um **Essencial**; o **Artigo completo** só quando o editor o pede.
 
 Os limites são tetos, não metas. Quando não cabe, corta; não resumas tudo em frases densas.
 
-**Essencial:** título e subtítulo, pergunta, número-gancho, um bloco por gráfico de pergunta → visualização → resposta, a ressalva que muda a leitura e as fontes. Tem de ser verdadeiro e completo sem o resto: escreve-o como um artigo próprio, não como resumo do longo. Não leva factos que o completo não tenha. Se houver completo, termina com uma ligação que diga o que ele acrescenta.
+**Essencial:** título e subtítulo, a pergunta, o palpite, um bloco por gráfico de pergunta → visualização → resposta, a ressalva que muda a leitura e as fontes. Tem de ser verdadeiro e completo sem o resto: escreve-o como um artigo próprio, não como resumo do longo. Não leva factos que o completo não tenha. Se houver completo, termina com uma ligação que diga o que ele acrescenta.
 
 **Artigo completo:** segue a estrutura abaixo.
 
@@ -126,6 +145,11 @@ Em `editorial/<slug>/`, só markdown (a página é implementada depois da revis�
 ---
 
 ## 7. Checklist antes de entregar
+
+### Técnica Veritasium
+- [ ] O leitor adivinha antes de ver qualquer número que responda, incluindo no título e no subtítulo
+- [ ] O método só aparece depois da primeira revelação
+- [ ] O fim responde à pergunta do início
 
 ### Extensão
 - [ ] `python3 -I scripts/count-words.py editorial/<slug>/rascunho.md` passa

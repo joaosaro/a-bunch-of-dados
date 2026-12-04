@@ -43,6 +43,7 @@ export const workflowVersions = [
       'Cada artigo novo tem uma versão essencial, que abre por defeito e se lê sozinha.',
       'O editor escolhe, ao aprovar os achados, quantos gráficos leva a versão essencial e se há também um artigo completo num separador próprio.',
       'As duas versões têm um limite de palavras, verificado por um programa.',
+      'O leitor é convidado a adivinhar antes de ver a resposta, e o método só vem depois (técnica do canal Veritasium).',
     ],
     models:
       'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',

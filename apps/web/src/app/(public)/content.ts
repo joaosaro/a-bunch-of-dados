@@ -11,6 +11,7 @@ import { evictionsPost } from './publicacoes/lei-das-rendas-despejos/article-dat
 import { natalidadePost } from './publicacoes/natalidade/article-data'
 import { wagesPost } from './publicacoes/salario-minimo-mediana-media/article-data'
 import { percentilesPost } from './publicacoes/percentis-salarios-rendimento/article-data'
+import { temperaturaPost } from './publicacoes/temperatura-portugal/article-data'
 import type { Post } from '@/lib/article/post'
 import {
   buildPlaylists,
@@ -30,12 +31,14 @@ export {
   natalidadePost,
   percentilesPost,
   rentLawPost,
+  temperaturaPost,
   topScorersPost,
   wagesPost,
 }
 
 /** Todos os artigos, do mais recente para o mais antigo. A ordem vem das datas, não desta lista. */
 export const allPosts: readonly Post[] = sortNewestFirst([
+  temperaturaPost,
   natalidadePost,
   evictionsPost,
   rentLawPost,

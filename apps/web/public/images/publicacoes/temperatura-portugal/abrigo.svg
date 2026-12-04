@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 727" width="1600" height="727" role="img" aria-label="Um abrigo meteorológico numa estação ao ar livre, entre o dia e a noite">
+<rect width="1600" height="727" fill="#ece6f3"/>
+<rect x="800" width="800" height="727" fill="#5e4a7a"/>
+<circle cx="560" cy="200" r="58" fill="#e0654c"/>
+<line x1="636.0" y1="200.0" x2="662.0" y2="200.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<line x1="621.5" y1="244.7" x2="642.5" y2="260.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<line x1="583.5" y1="272.3" x2="591.5" y2="297.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<line x1="536.5" y1="272.3" x2="528.5" y2="297.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<line x1="498.5" y1="244.7" x2="477.5" y2="260.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<line x1="484.0" y1="200.0" x2="458.0" y2="200.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<line x1="498.5" y1="155.3" x2="477.5" y2="140.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<line x1="536.5" y1="127.7" x2="528.5" y2="103.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<line x1="583.5" y1="127.7" x2="591.5" y2="103.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<line x1="621.5" y1="155.3" x2="642.5" y2="140.0" stroke="#e0654c" stroke-width="6" stroke-linecap="round"/>
+<circle cx="1040" cy="200" r="58" fill="#ece6f3"/><circle cx="1068" cy="182" r="52" fill="#5e4a7a"/>
+<circle cx="910" cy="120" r="4" fill="#ece6f3"/>
+<circle cx="960" cy="300" r="3" fill="#ece6f3"/>
+<circle cx="1120" cy="320" r="4" fill="#ece6f3"/>
+<circle cx="1180" cy="110" r="3" fill="#ece6f3"/>
+<circle cx="1270" cy="230" r="4" fill="#ece6f3"/>
+<circle cx="1400" cy="140" r="3" fill="#ece6f3"/>
+<circle cx="1500" cy="300" r="4" fill="#ece6f3"/>
+<circle cx="890" cy="250" r="3" fill="#ece6f3"/>
+<path d="M0 590 Q400 560 800 580 T1600 575 V727 H0 Z" fill="#1f3c6e" fill-opacity="0.18"/>
+<line x1="0" y1="624" x2="1600" y2="624" stroke="#262c35" stroke-width="4"/>
+<rect x="790" y="420" width="20" height="204" fill="#ffffff" stroke="#262c35" stroke-width="4"/>
+<path d="M800 520 L740 624 M800 520 L860 624" stroke="#262c35" stroke-width="4" fill="none"/>
+<rect x="768" y="232" width="64" height="196" fill="#d8dbe0" stroke="#262c35" stroke-width="4"/>
+<path d="M708 240 Q800 168 892 240 Z" fill="#ffffff" stroke="#262c35" stroke-width="4" stroke-linejoin="round"/>
+<path d="M730 262 H870 L892 280 H708 Z" fill="#ffffff" stroke="#262c35" stroke-width="4" stroke-linejoin="round"/>
+<path d="M730 296 H870 L892 314 H708 Z" fill="#ffffff" stroke="#262c35" stroke-width="4" stroke-linejoin="round"/>
+<path d="M730 330 H870 L892 348 H708 Z" fill="#ffffff" stroke="#262c35" stroke-width="4" stroke-linejoin="round"/>
+<path d="M730 364 H870 L892 382 H708 Z" fill="#ffffff" stroke="#262c35" stroke-width="4" stroke-linejoin="round"/>
+<path d="M730 398 H870 L892 416 H708 Z" fill="#ffffff" stroke="#262c35" stroke-width="4" stroke-linejoin="round"/>
+<rect x="752" y="428" width="96" height="18" rx="6" fill="#ffffff" stroke="#262c35" stroke-width="4"/>
+<path d="M940 330 V624 M924 330 H956 M924 624 H956" stroke="#ece6f3" stroke-width="4" fill="none"/>
+<path d="M470 624 l-10 -26 M470 624 v-32 M470 624 l10 -26" stroke="#262c35" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M520 624 l-10 -26 M520 624 v-32 M520 624 l10 -26" stroke="#262c35" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M610 624 l-10 -26 M610 624 v-32 M610 624 l10 -26" stroke="#262c35" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M1000 624 l-10 -26 M1000 624 v-32 M1000 624 l10 -26" stroke="#262c35" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M1070 624 l-10 -26 M1070 624 v-32 M1070 624 l10 -26" stroke="#262c35" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M1130 624 l-10 -26 M1130 624 v-32 M1130 624 l10 -26" stroke="#262c35" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M250 624 l-10 -26 M250 624 v-32 M250 624 l10 -26" stroke="#262c35" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M1350 624 l-10 -26 M1350 624 v-32 M1350 624 l10 -26" stroke="#262c35" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

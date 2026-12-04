@@ -1,0 +1,229 @@
+numero,estacao,altitude_m,lat,lon,mes,tmax_media_c,tmed_c,tmin_media_c,nota,fonte,consulta
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,1,15.3,9.7,4.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,2,16.3,10.4,4.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,3,18.5,12.7,6.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,4,19.7,14.0,8.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,5,22.1,16.3,10.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,6,24.6,18.9,13.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,7,26.1,20.5,14.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,8,27.0,20.9,14.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,9,25.9,19.4,13.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,10,22.9,16.7,10.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,11,18.2,12.5,6.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+726,Alcobaça / E. Fruticultura,35.8,39.548,-8.969,12,16.1,10.6,5.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,1,14.6,10.7,6.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,2,15.6,11.5,7.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,3,17.6,13.5,9.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,4,18.6,14.7,10.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,5,20.8,16.9,13.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,6,22.8,19.1,15.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,7,24.0,20.2,16.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,8,24.5,20.5,16.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,9,23.7,19.5,15.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,10,21.4,17.4,13.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,11,17.3,13.7,10.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+702,"Aveiro, Universidade",3.6,40.635,-8.660,12,15.4,11.6,7.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,1,14.1,9.9,5.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,2,15.7,10.9,6.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,3,18.9,13.4,7.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,4,21.1,15.1,9.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,5,25.3,18.5,11.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,6,30.2,22.2,14.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,7,33.5,24.7,15.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,8,33.4,25.0,16.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,9,29.3,22.3,15.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,10,23.9,18.5,13.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,11,17.9,13.6,9.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+562,Beja,246,38.026,-7.867,12,14.8,10.8,6.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,1,9.1,4.8,0.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,2,11.8,6.3,0.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,3,15.2,9.3,3.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,4,17.1,11.3,5.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,5,21.2,14.8,8.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,6,26.2,19.0,11.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,7,29.8,22.0,14.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,8,29.6,21.8,14.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,9,25.3,18.3,11.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,10,18.9,13.4,7.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,11,12.8,8.2,3.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+575,Bragança,690.7,41.804,-6.743,12,9.7,5.4,1.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,1,14.1,8.6,3.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,2,15.5,9.5,3.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,3,17.8,11.9,5.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,4,19.6,13.7,7.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,5,23.0,16.7,10.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,6,26.1,19.7,13.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,7,28.2,21.2,14.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,8,28.7,21.4,14.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,9,26.9,19.7,12.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,10,22.2,16.1,10.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,11,17.0,11.5,6.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+622,Braga / Merelim,68.4,41.576,-8.451,12,14.9,9.3,3.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,1,12.3,8.3,4.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,2,14.2,9.6,5.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,3,17.4,12.3,7.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,4,19.4,14.1,8.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,5,23.4,17.6,11.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,6,28.7,21.9,15.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,7,32.5,24.9,17.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,8,32.5,25.1,17.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,9,27.9,21.7,15.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,10,21.7,16.9,12.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,11,15.8,11.8,7.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+570,Castelo Branco,386.0,39.839,-7.479,12,12.7,8.9,5.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,1,15.0,10.1,5.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,2,16.4,11.0,5.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,3,19.1,13.5,7.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,4,20.5,14.9,9.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,5,23.3,17.6,11.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,6,26.3,20.3,14.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,7,28.5,22.0,15.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,8,29.1,22.4,15.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,9,27.4,20.7,14.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,10,23.2,17.6,11.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,11,18.0,13.2,8.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+707,Coimbra / Bencanta,26.6,40.213,-8.455,12,15.6,10.9,6.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,1,14.1,9.3,4.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,2,15.7,10.3,5.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,3,18.7,12.7,6.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,4,20.7,14.6,8.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,5,25.0,18.0,10.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,6,30.2,22.0,13.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,7,33.3,24.5,15.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,8,33.5,24.7,16.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,9,29.5,22.1,14.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,10,24.1,18.2,12.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,11,17.6,12.8,7.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+558,Évora,247.6,38.537,-7.888,12,14.6,10.0,5.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,1,16.3,12.3,8.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,2,17.0,12.9,8.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,3,18.9,14.9,10.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,4,20.7,16.6,12.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,5,23.5,19.3,15.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,6,26.8,22.3,17.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,7,29.4,24.5,19.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,8,29.2,24.6,19.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,9,26.4,22.4,18.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,10,23.3,19.6,15.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,11,19.6,15.7,11.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+554,Faro,5,37.017,-7.972,12,17.1,13.4,9.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,1,7.2,4.3,1.5,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,2,8.6,5.3,2.0,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,3,11.8,7.9,3.9,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,4,13.6,9.4,5.2,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,5,17.6,12.9,8.2,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,6,22.6,17.1,11.6,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,7,26.6,20.3,14.0,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,8,26.3,20.3,14.4,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,9,22.0,17.0,12.1,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,10,15.9,12.4,8.8,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,11,10.3,7.4,4.6,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+683,Guarda,1019,40.538,-7.268,12,8.0,5.2,2.4,Normal calculada com dados das estações 082 e 683. Estação com número 683 iniciou em 01/10/1999,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,1,15.1,11.8,8.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,2,16.4,12.8,9.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,3,18.9,14.9,11.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,4,20.4,16.3,12.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,5,23.1,18.8,14.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,6,26.1,21.5,16.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,7,28.2,23.2,18.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,8,28.8,23.8,18.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,9,26.6,22.1,17.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,10,22.8,19.1,15.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,11,18.1,15.0,11.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+535,"Lisboa, Geofisico",77,38.719,-9.150,12,15.4,12.4,9.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,1,11.6,8.7,5.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,2,13.2,9.7,6.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,3,16.3,12.2,8.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,4,18.1,13.6,9.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,5,22.3,17.2,12.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,6,27.4,21.3,15.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,7,31.2,24.3,17.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,8,31.3,24.5,17.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,9,26.8,21.5,16.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,10,20.7,16.9,13.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,11,14.8,11.8,8.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+571,Portalegre,597,39.294,-7.421,12,12.3,9.6,6.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,1,14.0,10.2,6.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,2,15.0,10.9,6.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,3,17.0,12.9,8.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,4,18.1,14.1,10.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,5,20.3,16.3,12.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,6,22.7,18.6,14.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,7,24.3,19.9,15.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,8,24.8,20.2,15.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,9,23.5,19.2,14.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,10,20.7,16.8,12.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,11,16.8,13.1,9.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+545,Porto / Pedras Rubras,67.7,41.232,-8.679,12,14.7,11.1,7.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,1,14.8,10.3,5.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,2,16.6,11.5,6.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,3,19.6,14.1,8.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,4,21.2,15.7,10.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,5,24.6,18.5,12.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,6,28.3,21.5,14.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,7,30.8,23.6,16.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,8,31.5,24.1,16.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,9,29.0,22.2,15.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,10,23.9,18.5,13.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,11,18.1,13.8,9.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+734,Santarém,71.9,39.201,-8.737,12,15.3,11.1,7.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,1,15.5,10.3,5.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,2,16.8,11.2,5.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,3,19.5,13.6,7.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,4,21.1,15.2,9.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,5,24.2,18.0,11.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,6,27.9,21.1,14.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,7,30.2,23.2,16.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,8,30.7,23.6,16.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,9,28.1,21.4,14.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,10,23.8,18.1,12.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,11,18.8,13.8,8.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+770,Setúbal,18.7,38.549,-8.891,12,16.1,11.2,6.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,1,9.9,6.3,2.8,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,2,12.2,7.9,3.5,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,3,15.6,10.6,5.6,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,4,17.4,12.2,7.1,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,5,21.2,15.4,9.7,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,6,25.3,18.9,12.6,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,7,28.8,21.8,14.7,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,8,29.0,21.9,14.9,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,9,25.2,19.1,13.0,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,10,19.3,14.7,10.1,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,11,13.2,9.6,6.0,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+567,Vila Real,561.5,41.274,-7.717,12,10.4,7.0,3.6,Normal calculada com dados das estações 567 e 566. Estação com número 566 iniciou em 01/01/1927 e fim de funcionamento 31/01/1992,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,1,14.4,9.1,3.8,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,2,15.8,9.9,4.0,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,3,18.4,12.3,6.3,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,4,19.7,13.7,7.6,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,5,22.6,16.4,10.2,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,6,25.8,19.2,12.7,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,7,28.1,21.1,14.0,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,8,28.6,21.1,13.6,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,9,26.3,19.2,12.0,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,10,22.0,16.2,10.3,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,11,17.2,12.0,6.9,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+615,Ponte de Lima,40,41.764,-8.571,12,15.1,9.9,4.8,Normal calculada com dados das estações 014 e 615. Estação com número 615 iniciou em 01/01/2000,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,1,10.6,7.3,3.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,2,12.2,8.3,4.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,3,15.2,10.7,6.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,4,16.7,12.0,7.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,5,20.1,15.0,9.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,6,24.3,18.5,12.7,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,7,28.0,21.3,14.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,8,28.3,21.7,15.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,9,24.6,19.1,13.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,10,19.0,15.0,10.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,11,13.4,10.1,6.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+560,Viseu,644.4,40.715,-7.896,12,11.2,8.0,4.8,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,1,14.9,11.7,8.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,2,15.6,12.0,8.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,3,17.6,13.8,9.9,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,4,18.9,15.0,11.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,5,21.4,17.2,13.0,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,6,23.7,19.4,15.2,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,7,24.7,20.4,16.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,8,25.4,21.0,16.5,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,9,24.3,20.2,16.1,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,10,21.9,18.3,14.6,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,11,18.0,14.7,11.4,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
+541,Sines,98,37.955,-8.838,12,15.8,12.6,9.3,,"IPMA, Normais climatológicas 1991-2020 (https://www.ipma.pt/pt/oclima/normais.clima/1991-2020/)",2026-12-04
