@@ -72,8 +72,10 @@ Assinala, com uma explicação de uma linha:
 - Gramática, concordância, pontuação, repetições, pronomes ambíguos.
 
 ### 5. Melhorar a legibilidade
+Num artigo do fluxo, verifica a secção «Técnica Veritasium» da skill `jornalista-redator`; um título, subtítulo ou parágrafo que responda antes de o leitor adivinhar é **bloqueante**. Corre também `python3 -I scripts/count-words.py <caminho do rascunho>`. Se falhar, é uma correção **bloqueante**: diz o que cortar. Com Essencial e Artigo completo, revê os dois: o Essencial tem de ser verdadeiro sozinho, e não pode ter factos que o completo não tenha nem contradizê-lo. Qualquer correção que acrescente texto indica também o que sai para o compensar, se a versão estiver perto do limite.
+
 O leitor é inteligente, mas não é especialista no tema.
-- Respeita a estrutura da casa usada pelo `jornalista-redator`: equívoco → pergunta → resposta, com o resumo no fim. Não passes o achado principal para a primeira frase; confirma que fica claro até ao primeiro gráfico e que o título é verdadeiro sozinho.
+- Respeita a estrutura da casa usada pelo `jornalista-redator`: equívoco → pergunta → resposta, com o resumo no fim no Artigo completo (o Essencial não o tem). Não passes o achado principal para a primeira frase; confirma que fica claro até ao primeiro gráfico e que o título é verdadeiro sozinho.
 - Explica o jargão na primeira vez, numa oração curta.
 - No máximo 2–3 números por frase; passa séries densas para uma tabela ou gráfico.
 - Frases abaixo de ~25 palavras quando possível; uma ideia por parágrafo.

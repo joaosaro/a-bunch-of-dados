@@ -10,6 +10,8 @@ export type ShareLineSpec = {
   caption: string
   series: ReadonlyArray<{ label: string; color: string; values: readonly SharePoint[] }>
   formatValue: (value: number) => string
+  /** Texto das duas marcas do eixo; por omissão, o próprio valor (um ano). */
+  formatTick?: (x: number) => string
 }
 
 export type ShareBarSpec = {
@@ -63,12 +65,16 @@ function isDefined(point: SharePoint): point is { x: number; y: number } {
   return point.y !== null && Number.isFinite(point.y)
 }
 
-function edgeTicks(xs: readonly number[], toPixel: (x: number) => number): ShareTick[] {
+function edgeTicks(
+  xs: readonly number[],
+  toPixel: (x: number) => number,
+  format: (x: number) => string = String,
+): ShareTick[] {
   const [first, last] = extent(xs)
   if (first === undefined || last === undefined) {
     return []
   }
-  return [first, last].map((x) => ({ x: toPixel(x), label: String(x) }))
+  return [first, last].map((x) => ({ x: toPixel(x), label: format(x) }))
 }
 
 // Pushes end labels apart so they never overlap, keeping them inside the chart.
@@ -145,6 +151,7 @@ function layoutLines(
     ticks: edgeTicks(
       all.map((point) => point.x),
       x,
+      spec.formatTick,
     ),
   }
 }

@@ -2,7 +2,7 @@
 name: artigo-e2e
 description: Produz um artigo do A Bunch of Dados de ponta a ponta neste repositório, da pauta ao PR, encadeando analista-dados (com as skills de tema), jornalista-redator e o agente revisor (editor-dados), com paragens para o editor. Usar quando o utilizador pede um artigo novo, quer continuar um artigo em curso ou pergunta em que ponto está um artigo (estado, status, fase, o que falta, gaps).
 metadata:
-  version: '2.1'
+  version: '3.0'
 ---
 
 # Artigo de ponta a ponta
@@ -29,6 +29,14 @@ Cada tema tem uma skill com as suas fontes, regras de rigor e verificações de 
 | Desporto | `analista-dados-desporto` | Desporto |
 
 Um artigo pode ter mais do que um tema (a lei das rendas é economia e justiça). Se nenhum se aplicar (por exemplo, em Cultura ou Sociedade), usa só a skill de base e diz ao editor, na paragem 1, que não há skill de tema; criar uma nova é decisão dele. Os temas ficam no `estado.md` e na linha «temas» do dossier, e quem investiga, corrige ou revê carrega as mesmas skills. O tema não é a categoria: a categoria do site é uma só e está em `apps/web/src/lib/catalog/categories.ts`.
+
+## Duas versões do artigo
+
+Cada artigo novo tem sempre um **Essencial**, que abre por defeito, e pode ter um **Artigo completo**, num separador de fácil acesso. O editor decide na paragem 2 se há completo; regista a decisão no `estado.md`. Sem decisão, há só o Essencial.
+
+O que cada versão leva está em `jornalista-redator`. Os limites de palavras são verificados por `python3 -I scripts/count-words.py editorial/<slug>/rascunho.md`: corre-o no fim do rascunho, depois de cada volta de correções, depois de qualquer mudança de texto pedida pelo editor e na verificação final. Se falhar, corta antes de avançar; não subas o limite.
+
+Os artigos publicados antes da versão 3.0 não têm de ser convertidos, nem quando são atualizados.
 
 ## Versão do fluxo
 
@@ -108,11 +116,16 @@ Só há três paragens. Entre elas, trabalha sem pedir confirmação. Se o utili
 
 ### 1. Investigação
 1. Usa a skill `analista-dados` com o ângulo escolhido e carrega as skills dos temas registados no estado. Num sub-agente, indica no pedido todas essas skills.
-2. **⏸ Paragem 2:** mostra ao editor o essencial do dossier — a pergunta, o veredito de cada equívoco, o achado principal e os secundários, e "o que os dados não permitem dizer". Pergunta se aprova ou o que quer mudar. Se o achado principal for fraco, é agora que se muda de ângulo (volta à etapa 0 ou 1).
+2. **⏸ Paragem 2:** mostra ao editor o essencial do dossier — a pergunta, o veredito de cada equívoco, o achado principal e os secundários, e "o que os dados não permitem dizer". Pergunta se aprova ou o que quer mudar. Antes de perguntar, pede à skill `jornalista-redator` uma sugestão a partir do dossier (ver «Sugestão antes da paragem 2»), com o modelo e o esforço da etapa 2. Faz depois, com a ferramenta `AskUserQuestion` (opções para escolher; só em texto se a ferramenta não existir), estas duas perguntas, com a opção sugerida pelo redator em primeiro lugar, marcada «(sugestão do redator)», e a razão numa frase:
+   - **Gráficos no Essencial:** «1 gráfico» ou «2–3 gráficos». Diz em cada opção que gráficos seriam.
+   - **Artigo completo:** «Só o Essencial» ou «Essencial e Artigo completo». Diz o que o completo acrescentaria.
+
+   Regista as duas respostas no `estado.md`. Sem resposta sobre os gráficos, não avances para o rascunho. Se quiser, mostra o plano de secções com as palavras previstas em cada uma. Se o achado principal for fraco, é agora que se muda de ângulo (volta à etapa 0 ou 1).
 
 ### 2. Rascunho
-1. Usa a skill `jornalista-redator` com o dossier aprovado. Entrega `rascunho.md` e `mapa-numeros.md` em `editorial/<slug>/`.
+1. Usa a skill `jornalista-redator` com o dossier aprovado, e diz-lhe quantos gráficos leva o Essencial e se há Artigo completo. Escreve primeiro o Essencial. Entrega `rascunho.md` e `mapa-numeros.md` em `editorial/<slug>/`.
 2. Se o redator devolver perguntas, volta a `analista-dados` para as acrescentar ao dossier.
+3. Corre a contagem de palavras (ver "Duas versões do artigo").
 
 ### 3. Revisão
 1. Lança o agente `revisor`, novo em cada volta (ver "Modelos e esforço"). Dá-lhe apenas os caminhos de `rascunho.md`, `dossier.md` e `mapa-numeros.md` e o caminho do relatório, `editorial/<slug>/revisao-<n>.md`.
@@ -130,7 +143,7 @@ Segue [references/implementacao.md](references/implementacao.md) e o `AGENTS.md`
 Segue a secção 5 de [references/implementacao.md](references/implementacao.md). Nada passa à publicação sem isto, e o resultado fica no estado.
 
 ### 6. Publicação
-1. **⏸ Paragem 3:** resume ao editor o que vai ser publicado (título, resumo, visualizações, o veredito da revisão) e pergunta se pode publicar.
+1. **⏸ Paragem 3:** resume ao editor o que vai ser publicado (título, resumo, versões e palavras de cada uma, visualizações, o veredito da revisão) e pergunta se pode publicar.
 2. Com o "sim": cria o ramo `joaosaro/<slug>` (se ainda não existir), faz commit com uma mensagem no estilo dos anteriores (o que o artigo mostra e uma lista das peças técnicas) e prepara o PR. Fazer push e abrir o PR só com autorização explícita do editor.
 3. Quem faz o merge é o editor. O deploy segue a configuração Vercel do projeto.
 

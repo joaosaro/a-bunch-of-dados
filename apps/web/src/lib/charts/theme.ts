@@ -1,6 +1,7 @@
 import * as Plot from '@observablehq/plot'
 import type { PlotOptions } from '@observablehq/plot'
 
+import { palette as brandPalette } from '@/lib/brand/tokens'
 import type { HousingPlace } from '@/lib/housing/types'
 
 export const chartColors = {
@@ -17,6 +18,18 @@ export const chartColors = {
  */
 export const chartBlue = '#49699f'
 export const chartGold = '#c99a1e'
+
+/**
+ * Cor pelo ano (espiral de temperatura): frio no passado, quente no presente, com as cores que o artigo já usa.
+ * Azul-900 da marca em 1931, o azul das mínimas da comparação (`#3d6ab0`) em 1960 e o laranja das máximas (coral-500)
+ * em 2026, interpolados em OKLab. A luminosidade sobe sempre (L 0,29 → 0,65); as três âncoras distinguem-se também
+ * em daltonismo; todo o gradiente tem pelo menos 3,4:1 de contraste sobre o branco. Validado com `year-color.test.ts`.
+ */
+export const yearColorStops = [
+  [1931, brandPalette.blue['900']],
+  [1960, '#3d6ab0'],
+  [2026, brandPalette.coral['500']],
+] as const
 
 /**
  * Rampa ordinal azul de quatro passos (blue-400, 500, 700 e 900 da marca), do valor mais baixo ao mais alto. Validada

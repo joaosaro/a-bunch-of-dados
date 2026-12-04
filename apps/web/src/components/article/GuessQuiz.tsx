@@ -4,12 +4,14 @@ import { useId, useState } from 'react'
 
 import styles from '@/app/(public)/page.module.css'
 
-type GuessQuizProps = {
+export type GuessQuizProps = {
   question: string
   options: ReadonlyArray<{ label: string; value: number }>
   actual: number
   /** Texto depois da resposta, a seguir a «Acertaste.» ou «Não foi bem isso.». */
   answer: string
+  /** Chamado quando o leitor responde (por exemplo, para desbloquear o resto do artigo). */
+  onAnswer?: (value: number) => void
 }
 
 /** Escolha múltipla: o leitor compromete-se com um palpite antes de ver o valor real. */
@@ -24,7 +26,7 @@ function optionState(isClosest: boolean, isGuess: boolean, answered: boolean) {
   return isGuess ? styles.quizWrong : undefined
 }
 
-export function GuessQuiz({ question, options, actual, answer }: GuessQuizProps) {
+export function GuessQuiz({ question, options, actual, answer, onAnswer }: GuessQuizProps) {
   const id = useId()
   const [guess, setGuess] = useState<number | null>(null)
   const closest = options.reduce((best, option) =>
@@ -44,7 +46,10 @@ export function GuessQuiz({ question, options, actual, answer }: GuessQuizProps)
               className={state}
               disabled={guess !== null}
               key={option.label}
-              onClick={() => setGuess(option.value)}
+              onClick={() => {
+                setGuess(option.value)
+                onAnswer?.(option.value)
+              }}
               type="button"
             >
               {option.label}

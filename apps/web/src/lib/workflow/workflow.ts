@@ -36,6 +36,20 @@ const skill = (name: string, role: string): WorkflowFile => ({
 /** Da mais recente para a mais antiga. A primeira é a atual. */
 export const workflowVersions = [
   {
+    version: '3.0',
+    date: '4 de dezembro de 2026',
+    summary: 'Uma versão essencial e curta de cada artigo, com o artigo completo opcional.',
+    changes: [
+      'Cada artigo novo tem uma versão essencial, que abre por defeito e se lê sozinha.',
+      'O editor escolhe, ao aprovar os achados, quantos gráficos leva a versão essencial e se há também um artigo completo num separador próprio.',
+      'As duas versões têm um limite de palavras, verificado por um programa.',
+      'O leitor é convidado a adivinhar antes de ver a resposta, e o método só vem depois (técnica do canal Veritasium).',
+    ],
+    models:
+      'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
+    ref: 'main',
+  },
+  {
     version: '2.1',
     date: '4 de dezembro de 2026',
     summary: 'Regra para os títulos dos gráficos: uma ideia, em palavras simples.',
@@ -44,7 +58,24 @@ export const workflowVersions = [
     ],
     models:
       'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
-    ref: 'main',
+    ref: '3015d06b2541d4814b796112c444ad319a7e7696',
+    files: [
+      skill('artigo-e2e', 'Da pauta ao pedido de publicação.'),
+      skill(
+        'analista-dados',
+        'Investiga e entrega um dossier em que cada número tem fonte e identificador.',
+      ),
+      skill('jornalista-redator', 'Escreve o artigo só com os factos do dossier.'),
+      skill('editor-dados', 'Verifica números, fontes, raciocínio, língua e legibilidade.'),
+      skill('analista-dados-economia', 'Preços, salários, trabalho, habitação e contas públicas.'),
+      skill('analista-dados-justica', 'Leis, tribunais e processos.'),
+      skill('analista-dados-desporto', 'Competições, equipas, jogadores e recordes.'),
+      {
+        name: 'revisor',
+        path: '.claude/agents/revisor.md',
+        role: 'Faz a revisão independente com a skill editor-dados e as de tema.',
+      },
+    ],
   },
   {
     version: '2.0',
@@ -165,12 +196,12 @@ export const workflowSteps: readonly WorkflowStep[] = [
     text: 'Dados das fontes, contas em código e um veredito para cada ideia feita.',
     uses: ['analista-dados', 'skills de tema'],
     output: 'Dossier, código e CSV',
-    stop: 'O editor aprova os achados.',
+    stop: 'O editor aprova os achados e escolhe o número de gráficos e se há artigo completo.',
     back: 'Se o achado principal for fraco, muda-se o ângulo ou investiga-se mais.',
   },
   {
     title: 'Rascunho',
-    text: 'O texto completo e uma lista que liga cada número ao dossier.',
+    text: 'A versão essencial, o artigo completo se for pedido e uma lista que liga cada número ao dossier.',
     uses: ['jornalista-redator'],
     output: 'Rascunho e mapa de números',
   },

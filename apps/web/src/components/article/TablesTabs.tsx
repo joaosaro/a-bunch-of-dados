@@ -13,6 +13,10 @@ export type DataTable = {
   rows: readonly (readonly ReactNode[])[]
   /** Classe extra da tabela. */
   className?: string
+  /** Classe do contentor só desta tabela; substitui `wrapClassName`. */
+  wrapClassName?: string
+  /** Controlos só desta tabela (por exemplo um seletor de série), por cima dela e fora do deslocamento. */
+  controls?: ReactNode
 }
 
 type TablesTabsProps = {
@@ -58,7 +62,11 @@ export function TablesTabs({
   }
 
   const panelId = `${id}-${table.key}`
-  const wrapClasses = [styles.tableWrap, scroll ? styles.scrollTable : null, wrapClassName]
+  const wrapClasses = [
+    styles.tableWrap,
+    scroll ? styles.scrollTable : null,
+    table.wrapClassName ?? wrapClassName,
+  ]
     .filter(Boolean)
     .join(' ')
 
@@ -117,6 +125,7 @@ export function TablesTabs({
         id={panelId}
         role="tabpanel"
       >
+        {table.controls}
         <div className={wrapClasses} tabIndex={scroll ? 0 : undefined}>
           <table
             className={

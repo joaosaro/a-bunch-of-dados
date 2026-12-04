@@ -1,0 +1,229 @@
+/* Legenda escrita por cima do gráfico: o nome e o padrão dizem o mesmo que a cor. */
+.legend {
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 12px 18px 0;
+}
+
+.legendItem {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.legendItem svg {
+  flex: none;
+}
+
+/* Tabelas só de números: a segunda coluna alinha à direita, como as outras. */
+table.numbers th:nth-child(2),
+table.numbers td:nth-child(2) {
+  text-align: right;
+}
+
+/* As tabelas são curtas: sem altura máxima, só scroll horizontal. */
+div.fullHeight {
+  max-height: none;
+}
+
+/* V7, a espiral de anos: os botões das séries e da vista na mesma linha, quando cabem. */
+.spiralControls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.spiralControls > div {
+  width: auto;
+}
+
+/* Arrastar na horizontal roda; o deslocamento vertical continua a ser da página. */
+.spiral {
+  cursor: grab;
+  margin-top: 6px;
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.spiral:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.spiralHint {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin: 0;
+  padding: 4px 18px 14px;
+}
+
+.srOnly {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Tabela 4: o seletor de série fica por cima da caixa com deslocamento. */
+.tableToggle {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+div.monthlyWrap {
+  margin-top: 14px;
+}
+
+/* Sem isto, o `overflow: hidden` das tabelas do site impede os cabeçalhos fixos. */
+table.monthly {
+  overflow: visible;
+}
+
+table.monthly th,
+table.monthly td {
+  padding: 8px 9px;
+  white-space: nowrap;
+}
+
+table.monthly td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Os botões da vista são ações, não estados: ao passar o ponteiro não ficam preenchidos como um modo ativo. */
+.spiralControls .viewButtons button:hover {
+  background: var(--panel);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.spiralControls .viewButtons button:disabled {
+  background: var(--panel);
+  border-color: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Médias por década da espiral, por baixo dela quando não cabem ao lado (telemóvel). */
+.decades {
+  color: var(--ink);
+  font-size: 0.85rem;
+  padding: 4px 18px 6px;
+}
+
+.decades li {
+  white-space: nowrap;
+}
+
+.decadesTitle {
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.decades ul {
+  column-gap: 12px;
+  columns: 2;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Séries da espiral: o aviso das séries ainda bloqueadas fica por baixo dos botões. */
+.seriesControl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lockedNote {
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* Sem JavaScript: a espiral estática, vista de lado. */
+.staticSpiral {
+  display: block;
+  height: auto;
+  margin: 6px auto 0;
+  max-width: 640px;
+  width: 100%;
+}
+
+/* Barra «Até ao ano»: a largura do gráfico, com área de toque de 44 px; rótulo e valor escritos. */
+.untilYear {
+  align-items: center;
+  display: grid;
+  gap: 2px 12px;
+  grid-template-columns: auto 1fr;
+  padding: 6px 18px 4px;
+}
+
+.untilYear label {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.untilValue {
+  color: var(--muted);
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  justify-self: end;
+}
+
+.untilYear input {
+  accent-color: var(--ink);
+  grid-column: 1 / -1;
+  height: 44px;
+  margin: 0;
+  touch-action: pan-y;
+  width: 100%;
+}
+
+/* Legenda da cor pelo ano: barra com o gradiente e os anos escritos por baixo (o texto em tinta de texto). */
+.colorLegend {
+  margin: 10px auto 0;
+  max-width: 280px;
+  padding: 0 24px;
+}
+
+.colorBar {
+  border-radius: 4px;
+  height: 8px;
+}
+
+.colorTicks {
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  height: 1.2em;
+  margin-top: 3px;
+  position: relative;
+}
+
+.colorTicks span {
+  position: absolute;
+  transform: translateX(-50%);
+}

@@ -711,6 +711,16 @@
   color: #ffffff;
 }
 
+/* Opção visível mas ainda indisponível: sem preenchimento ao passar o ponteiro. */
+.chartToggle button[aria-disabled='true'],
+.chartToggle button[aria-disabled='true']:hover {
+  background: #ffffff;
+  border-color: rgba(32, 33, 36, 0.14);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .tableOfContents {
   background: var(--surface);
   border: 1px solid rgba(32, 33, 36, 0.1);
