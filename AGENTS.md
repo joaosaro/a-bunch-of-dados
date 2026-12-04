@@ -18,7 +18,7 @@ Check for a running dev server (`pgrep -fl "next dev"`) before `npm run build`: 
 | Path | Holds |
 | --- | --- |
 | `apps/web/src/app/(public)/content.ts` | Published posts, series and collections |
-| `apps/web/src/app/(public)/publicacoes/<slug>/` | One article: page, optional `dados/` and `metodo/` tabs, `article-data.ts`, generated `*-data.ts` |
+| `apps/web/src/app/(public)/publicacoes/<slug>/` | One article: page, optional `completo/`, `dados/` and `metodo/` tabs, `article-data.ts`, generated `*-data.ts` |
 | `apps/web/src/lib/` | Domain logic, formatting and chart creators, with tests |
 | `apps/web/src/lib/catalog/categories.ts` | The site's categories |
 | `apps/web/src/components/` | `article/`, `charts/`, `home/`, `social/`, `brand/` |

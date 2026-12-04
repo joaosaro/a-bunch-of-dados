@@ -36,6 +36,19 @@ const skill = (name: string, role: string): WorkflowFile => ({
 /** Da mais recente para a mais antiga. A primeira é a atual. */
 export const workflowVersions = [
   {
+    version: '3.0',
+    date: '4 de dezembro de 2026',
+    summary: 'Uma versão essencial e curta de cada artigo, com o artigo completo opcional.',
+    changes: [
+      'Cada artigo novo tem uma versão essencial, que abre por defeito e se lê sozinha.',
+      'O editor escolhe, ao aprovar os achados, quantos gráficos leva a versão essencial e se há também um artigo completo num separador próprio.',
+      'As duas versões têm um limite de palavras, verificado por um programa.',
+    ],
+    models:
+      'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
+    ref: 'main',
+  },
+  {
     version: '2.0',
     date: '30 de novembro de 2026',
     summary:
@@ -47,7 +60,17 @@ export const workflowVersions = [
     ],
     models:
       'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
-    ref: 'main',
+    ref: 'c6ada24d78bc5951a7987f93d3da884f185d4924',
+    files: [
+      skill('artigo-e2e', 'Coordena as etapas e as paragens.'),
+      skill('analista-dados', 'Investigação.'),
+      skill('jornalista-redator', 'Escrita.'),
+      skill('editor-dados', 'Revisão.'),
+      skill('analista-dados-economia', 'Tema: economia.'),
+      skill('analista-dados-justica', 'Tema: justiça e direito.'),
+      skill('analista-dados-desporto', 'Tema: desporto.'),
+      { name: 'revisor', path: '.claude/agents/revisor.md', role: 'Agente de revisão.' },
+    ],
   },
   {
     version: '1.0',
@@ -137,12 +160,12 @@ export const workflowSteps: readonly WorkflowStep[] = [
     text: 'Dados das fontes, contas em código e um veredito para cada ideia feita.',
     uses: ['analista-dados', 'skills de tema'],
     output: 'Dossier, código e CSV',
-    stop: 'O editor aprova os achados.',
+    stop: 'O editor aprova os achados e escolhe o número de gráficos e se há artigo completo.',
     back: 'Se o achado principal for fraco, muda-se o ângulo ou investiga-se mais.',
   },
   {
     title: 'Rascunho',
-    text: 'O texto completo e uma lista que liga cada número ao dossier.',
+    text: 'A versão essencial, o artigo completo se for pedido e uma lista que liga cada número ao dossier.',
     uses: ['jornalista-redator'],
     output: 'Rascunho e mapa de números',
   },

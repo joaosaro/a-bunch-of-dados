@@ -57,9 +57,13 @@ Orange = you. Blue = Claude Code. Dotted arrows = going back a step.
 
 When a step's model or effort differs from the session's, `artigo-e2e` runs it in a sub-agent with that model and effort. The three stops always stay in the main session.
 
+## Two versions of an article
+
+Every new article has a short **Essencial** (at most 500 words), shown by default. A full **Artigo completo** (at most 1800 words), on its own tab, is optional. At stop 2 the writer suggests and you pick, from options, one chart or 2–3 for the Essencial, and whether there is a full article. `scripts/count-words.py` checks both limits.
+
 ## Versions
 
-The workflow is versioned (currently 2.0). Articles show the version instead of the AI model. The public explanation is the site page `/como-fazemos`; the rules for changing the number are in [`versoes.md`](../../.claude/skills/artigo-e2e/references/versoes.md).
+The workflow is versioned (currently 3.0). Articles show the version instead of the AI model. The public explanation is the site page `/como-fazemos`; the rules for changing the number are in [`versoes.md`](../../.claude/skills/artigo-e2e/references/versoes.md).
 
 ## What to say
 
@@ -69,7 +73,7 @@ The workflow is versioned (currently 2.0). Articles show the version instead of 
 | «Continua o artigo da habitação» | Pick up where it stopped. |
 | «Em que ponto está o artigo X?» | See the status and what's missing. |
 | «Ângulo B» | Answer stop 1. |
-| «Aprovado» | Answer stop 2 (or say what to change). |
+| «Aprovado, só o essencial» / «Aprovado, com artigo completo» | Answer stop 2 (or say what to change). |
 | «Publica» | Answer stop 3. |
 | «Atualiza os dados do artigo X» | Refresh a published article with new data. |
 
