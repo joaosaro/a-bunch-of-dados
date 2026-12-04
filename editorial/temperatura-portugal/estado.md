@@ -3,7 +3,7 @@
 - **Slug:** temperatura-portugal
 - **Versão do fluxo:** 3.0
 - **Temas:** nenhum (não há skill de tema para clima; criar uma é decisão do editor)
-- **Etapa atual:** 2. Rascunho v13 (subtítulo e introdução) concluído; a seguir, o implementador alinha a página e uma revisão curta
+- **Etapa atual:** 7. Arquivo — PR aberto a 2026-12-04 (https://github.com/joaosaro/a-bunch-of-dados/pull/31); merge pelo editor
 - **Ramo:** joaosaro/clima-portugal
 - **Atualizado em:** 2026-12-04
 
@@ -100,3 +100,5 @@ Notas de implementação (para o editor):
 - V7 (v9), texto que o rascunho não fixava: o título das médias por década («Diferença média por década»), o rótulo do círculo 0 («0 (média de 1931–1960)») e o ano corrente durante a animação. Estes três textos estão agora registados no rascunho (revisão 7, R4); a frase da dica sobre «Repetir» só aparece com o botão (B2).
 - V7, rato e setas chegam à vista de baixo; os botões só inclinam entre a vista de lado e a de cima e desativam-se nesses limites.
 - `TablesTabs` (componente partilhado) ganhou duas opções por tabela, sem mudar as outras páginas: `wrapClassName` e `controls`. As tabelas do site têm `overflow: hidden`, que impede os cabeçalhos fixos; a tabela 4 anula-o localmente (as outras tabelas com deslocamento do site podem ter o mesmo problema; não mexi).
+
+| 2026-12-04 | 6–7. Publicação e arquivo | Opus 5.5 (sessão principal) | Commit e PR #31 a pedido do editor; revisão 12 ainda a correr |
