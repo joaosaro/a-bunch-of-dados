@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { ChartRoles, ChartPalettes, BlueRamp, YearGradient } from './DataVizBlocks'
+
+<Meta title="Data visualisation/Colour" />
+
+# Chart colour
+
+Charts use the brand colours through six roles. Put each chart inside `ChartContainer`: that is where the roles get their values.
+
+## Roles
+
+<ChartRoles />
+
+- Use **one** `comparison` colour per chart. If everything is coral, nothing stands out.
+- Never use coral or gold for text.
+
+## Purpose palettes
+
+Every palette here was checked for colour blindness on a light background. Use one before creating a new one; if you need a new one, validate it the same way and add it to `theme.ts`.
+
+<ChartPalettes />
+
+## Ordinal ramp
+
+Four steps of brand blue, for ordered groups (low to high). Text on the first step is dark, on the others white (`blueRampText`).
+
+<BlueRamp />
+
+## Colour by year
+
+A continuous gradient for time, used by the climate spiral. It runs from brand blue 900 to coral 500, interpolated in OKLab, and gets lighter all the way. Each year keeps at least 3.4:1 contrast on white (`year-color.test.ts`).
+
+<YearGradient />

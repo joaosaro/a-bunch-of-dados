@@ -131,6 +131,9 @@ export function YearSpiralChart({
   // Sem `prefers-reduced-motion` (sabido só no browser), há animação e botão «Repetir».
   const [animated, setAnimated] = useState(false)
   const [decadesBeside, setDecadesBeside] = useState(true)
+  // Modo 3D no ecrã tátil: o dedo roda e inclina, e a página não se desloca por cima da espiral.
+  const [explore, setExplore] = useState(false)
+  const exploreRef = useRef(false)
   // O ano da barra «Até ao ano»: segue a animação e manda nela quando o leitor a mexe.
   const [untilYear, setUntilYear] = useState(anomalies.at(-1)!.year)
   const sliderId = useId()
@@ -243,6 +246,7 @@ export function YearSpiralChart({
           wasPlaying = reveal.playing
         },
       })
+      handleRef.current.setFreeTouch(exploreRef.current)
     }
 
     const observer = new ResizeObserver(() => {
@@ -295,6 +299,12 @@ export function YearSpiralChart({
     const next = rotateCamera(camera, 0, step)
     const floor = Math.min(0, camera.tilt)
     handleRef.current?.setCamera({ ...next, tilt: Math.max(floor, next.tilt) })
+  }
+  const toggleExplore = () => {
+    const next = !exploreRef.current
+    exploreRef.current = next
+    setExplore(next)
+    handleRef.current?.setFreeTouch(next)
   }
   const changeSeries = (next: TemperatureKey) => {
     setKey(next)
@@ -351,6 +361,15 @@ export function YearSpiralChart({
               <button onClick={() => handleRef.current?.setCamera(sideView)} type="button">
                 Repor vista
               </button>
+              {/* Só em ecrãs táteis: com o rato, arrastar já roda e inclina. */}
+              <button
+                aria-pressed={explore}
+                className={`${styles.exploreButton} ${explore ? pageStyles.activeMode : ''}`}
+                onClick={toggleExplore}
+                type="button"
+              >
+                {explore ? 'Concluir 3D' : 'Explorar em 3D'}
+              </button>
             </div>
           </div>
         ) : undefined
@@ -362,7 +381,7 @@ export function YearSpiralChart({
       <div
         aria-describedby={`${descriptionId} ${instructionsId}`}
         aria-label={title}
-        className={styles.spiral}
+        className={`${styles.spiral} ${explore ? styles.spiralFree : ''}`}
         ref={containerRef}
         role="group"
         tabIndex={mounted ? 0 : undefined}

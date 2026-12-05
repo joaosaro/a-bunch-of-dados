@@ -27,6 +27,7 @@ import {
   visibleCount,
   yearZ,
   type SpiralMonth,
+  dragRotation,
 } from './year-spiral'
 import { staticSpiral } from './year-spiral-static'
 
@@ -228,4 +229,13 @@ test('sem JavaScript: a espiral estática, de lado, completa, com o último ano 
     'raio do círculo na escala (arredondado a 0,1 px)',
   )
   assert.ok(view.yearTicks[0]!.y > view.yearTicks[1]!.y, 'o primeiro ano em baixo')
+})
+
+test('dragRotation: no ecrã tátil só inclina no modo 3D; o rato inclina sempre', () => {
+  assert.deepEqual(dragRotation(10, 20, 0.01, { touch: false, free: false }), {
+    yaw: 0.1,
+    tilt: 0.2,
+  })
+  assert.deepEqual(dragRotation(10, 20, 0.01, { touch: true, free: false }), { yaw: 0.1, tilt: 0 })
+  assert.deepEqual(dragRotation(10, 20, 0.01, { touch: true, free: true }), { yaw: 0.1, tilt: 0.2 })
 })

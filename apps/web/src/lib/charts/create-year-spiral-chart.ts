@@ -7,6 +7,7 @@ import {
   clearOfPoints,
   depthBand,
   depthWidth,
+  dragRotation,
   leftmostOnRing,
   monthDirection,
   nearestPoint,
@@ -96,6 +97,11 @@ export type YearSpiralHandle = {
   showAll: () => void
   /** Desenha até um ano (nunca antes do primeiro) e para a animação, se estiver a correr. */
   setRevealYear: (year: number) => void
+  /**
+   * Modo 3D no ecrã tátil: o dedo também inclina. Quem monta muda o `touch-action` do contentor para `none` enquanto
+   * estiver ligado (senão o browser fica com o arrasto vertical para deslocar a página).
+   */
+  setFreeTouch: (free: boolean) => void
   destroy: () => void
 }
 
@@ -120,7 +126,7 @@ const pathOf = (points: ReadonlyArray<{ x: number; y: number }>) =>
 /**
  * Espiral de anos em SVG, com D3 e projeção ortográfica feita à mão. Monta-se dentro de `container`, que deve receber
  * o foco do teclado e ter `touch-action: pan-y`. Rato: arrastar roda (horizontal) e inclina (vertical). Toque: só o
- * arrasto horizontal roda. Teclado: setas esquerda/direita rodam, cima/baixo inclinam. Passar o ponteiro (ou tocar
+ * arrasto horizontal roda, a não ser no modo 3D (`setFreeTouch`), em que o dedo também inclina. Teclado: setas esquerda/direita rodam, cima/baixo inclinam. Passar o ponteiro (ou tocar
  * sem arrastar) mostra o mês mais perto. Não há rotação automática; a única animação é a de entrada (`play`), que
  * desenha um ano de cada vez, nunca começa vazia e deixa rodar enquanto corre.
  */
@@ -570,6 +576,7 @@ export function createYearSpiralChart(
   }
 
   let drag: { id: number; x: number; y: number; moved: boolean; touch: boolean } | null = null
+  let freeTouch = false
   const local = (event: PointerEvent) => {
     const box = container.getBoundingClientRect()
     return { x: event.clientX - box.left, y: event.clientY - box.top }
@@ -603,8 +610,9 @@ export function createYearSpiralChart(
       }
       drag.x = event.clientX
       drag.y = event.clientY
-      // No ecrã tátil, só o arrasto horizontal roda: o vertical é da página (touch-action: pan-y).
-      changeCamera(rotateCamera(camera, dx * dragSpeed, drag.touch ? 0 : dy * dragSpeed))
+      // No ecrã tátil, o arrasto vertical é da página (touch-action: pan-y), a não ser no modo 3D.
+      const turn = dragRotation(dx, dy, dragSpeed, { touch: drag.touch, free: freeTouch })
+      changeCamera(rotateCamera(camera, turn.yaw, turn.tilt))
       return
     }
     if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
@@ -725,6 +733,9 @@ export function createYearSpiralChart(
     play,
     showAll,
     setRevealYear,
+    setFreeTouch(free) {
+      freeTouch = free
+    },
     destroy() {
       cancelAnimationFrame(frame)
       cancelAnimationFrame(playFrame)

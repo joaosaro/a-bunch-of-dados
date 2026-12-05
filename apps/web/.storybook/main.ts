@@ -1,5 +1,6 @@
 import type { StorybookConfig } from '@storybook/nextjs-vite'
 import { dirname } from 'path'
+import remarkGfm from 'remark-gfm'
 import { fileURLToPath } from 'url'
 
 /** Resolves a package's folder; needed inside an npm workspace. */
@@ -10,7 +11,11 @@ function getAbsolutePath(value: string) {
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
   addons: [
-    getAbsolutePath('@storybook/addon-docs'),
+    {
+      // Markdown tables in the docs pages need GitHub-flavoured Markdown.
+      name: getAbsolutePath('@storybook/addon-docs'),
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+    },
     getAbsolutePath('@storybook/addon-a11y'),
     getAbsolutePath('@storybook/addon-vitest'),
   ],

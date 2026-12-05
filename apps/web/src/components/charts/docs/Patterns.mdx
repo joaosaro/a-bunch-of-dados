@@ -1,0 +1,25 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { FillPatterns } from './DataVizBlocks'
+
+<Meta title="Data visualisation/Patterns" />
+
+# Fill patterns
+
+Fills tell groups apart without relying on colour. They come from `src/lib/charts/patterns.ts` and work in both kinds of chart:
+
+- **Observable Plot:** add `patternDefsMark(patterns)` as a mark, then fill with `patternFill(id)`.
+- **D3:** call `appendPatternDefs(svg, patterns)`.
+
+<FillPatterns />
+
+## Rules
+
+- **Solid** for the main group, **hatch** for the group to compare, **dots** for "other" or context.
+- Pattern ids must be unique on the page. Prefix them with the chart's name.
+- A pattern adds to colour, it doesn't replace the label: still write the group name or value.
+
+## In use
+
+- `create-warming-by-month-chart.ts`: maximums solid coral, minimums hatched blue.
+- `create-reason-shift-chart.ts`: solid, dots and hatch for three reasons.
+- `create-rented-street-waffle.ts`: each group of houses has its own fill.

@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { ChartTypeGallery } from './ChartTypeGallery'
+
+<Meta title="Data visualisation/Chart types" />
+
+# Chart types
+
+The charts the site already has, grouped by the job they do. Use these names when you talk about a chart, and check whether one of these fits before building a new one. Each card gives the chart's code (in `src/lib/charts/` or `src/components/article/`) and the article that uses it. The drawings show the shape only; their data is made up.
+
+## Change over time
+
+<ChartTypeGallery group="Change over time" />
+
+## Compare categories
+
+<ChartTypeGallery group="Compare categories" />
+
+## Before and after
+
+<ChartTypeGallery group="Before and after" />
+
+## Part of a whole
+
+<ChartTypeGallery group="Part of a whole" />
+
+## Ranges and timelines
+
+<ChartTypeGallery group="Ranges and timelines" />
+
+## The reader takes part
+
+<ChartTypeGallery group="The reader takes part" />
+
+## Not built yet
+
+Formats in the `jornalista-redator` list with no code yet: slope chart, bump chart, beeswarm, small multiples, hex map, Sankey, treemap. If you build one, add a card here.
