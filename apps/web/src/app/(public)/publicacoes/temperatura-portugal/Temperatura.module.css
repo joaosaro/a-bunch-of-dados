@@ -48,9 +48,26 @@ div.fullHeight {
 .spiral {
   cursor: grab;
   margin-top: 6px;
+
+  /* Ao redesenhar (rodar, inclinar, animação), o browser não ancora a página a uma linha da espiral e não a desloca. */
+  overflow-anchor: none;
   position: relative;
   touch-action: pan-y;
   user-select: none;
+}
+
+/* Modo 3D no ecrã tátil: o dedo roda e inclina, e a página não se desloca por cima da espiral. */
+.spiral.spiralFree {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+  touch-action: none;
+}
+
+/* O botão do modo 3D só aparece em ecrãs táteis: com o rato, arrastar já inclina. */
+@media (hover: hover) and (pointer: fine) {
+  .exploreButton {
+    display: none;
+  }
 }
 
 .spiral:focus-visible {

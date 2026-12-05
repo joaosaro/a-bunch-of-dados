@@ -140,7 +140,7 @@ export default function TemperaturaPortugalPage() {
         decades={f.spiral.decades}
         decadesTitle="Diferença média por década"
         hint={{
-          base: 'Arrasta para rodar e inclinar; os botões «Inclinar mais» e «Inclinar menos» fazem o mesmo, e as setas também, com o gráfico em foco. Passa o ponteiro ou toca num ponto para ver o mês. A barra «Até ao ano» mostra a espiral até ao ano que escolheres; com a barra em foco, as setas mudam um ano.',
+          base: 'Arrasta para rodar e inclinar (num ecrã tátil, toca primeiro em «Explorar em 3D» e depois em «Concluir 3D» para voltar a deslocar a página); os botões «Inclinar mais» e «Inclinar menos» fazem o mesmo, e as setas também, com o gráfico em foco. Passa o ponteiro ou toca num ponto para ver o mês. A barra «Até ao ano» mostra a espiral até ao ano que escolheres; com a barra em foco, as setas mudam um ano.',
           locked:
             'As máximas e as mínimas ficam disponíveis depois de responderes à pergunta abaixo.',
           unlocked: 'O seletor «Máxima / Média / Mínima» troca de série para comparar.',

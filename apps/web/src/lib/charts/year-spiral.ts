@@ -126,6 +126,19 @@ export function rotateCamera(camera: Camera, deltaYaw: number, deltaTilt: number
   return clampCamera({ yaw: camera.yaw + deltaYaw, tilt: camera.tilt + deltaTilt })
 }
 
+/**
+ * A rotação de um arrasto (em píxeis) com uma dada velocidade (radianos por píxel). O rato roda e inclina sempre; no
+ * ecrã tátil o arrasto vertical é da página, a não ser no modo 3D (`free`), em que o dedo também inclina.
+ */
+export function dragRotation(
+  dx: number,
+  dy: number,
+  speed: number,
+  { touch, free }: { touch: boolean; free: boolean },
+) {
+  return { yaw: dx * speed, tilt: touch && !free ? 0 : dy * speed }
+}
+
 /** A câmara depois de uma tecla de seta; `null` se a tecla não roda. */
 export function cameraAfterKey(camera: Camera, key: string): Camera | null {
   switch (key) {
