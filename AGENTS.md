@@ -9,7 +9,7 @@ Run from the repository root.
 - `npm run dev` (http://localhost:3000)
 - `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`
 - `npm run format`
-- `npm run storybook` (brand foundations and components)
+- `npm run storybook` (brand foundations, data visualisation and components)
 
 Check for a running dev server (`pgrep -fl "next dev"`) before `npm run build`: the build overwrites `.next` and the dev pages lose their CSS.
 

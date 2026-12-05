@@ -35,6 +35,8 @@ const preview: Preview = {
         order: [
           'Foundations',
           ['Introduction', 'Logo', 'Colour', 'Typography', 'Space and shape'],
+          'Data visualisation',
+          ['Introduction', 'Colour', 'Patterns', 'Chart types', "Do and don't"],
           'Components',
         ],
       },

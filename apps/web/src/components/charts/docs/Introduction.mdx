@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Data visualisation/Introduction" />
+
+# Data visualisation
+
+How the site draws charts: the rules, the colours and fills, and the chart types it already has. The brand foundations say what the site looks like; these pages say how a chart uses them.
+
+## Principles
+
+- **The reader gets the idea in five seconds.** A chart answers one question, and its title is the answer in plain words.
+- **Restrained colour.** One strong colour for the subject, grey for the context. Coral marks the outlier.
+- **Never colour alone.** Every difference shown in colour is also shown another way: a label, a dash, a fill pattern, a + or −.
+- **Exact values get a table or text.** When numbers matter, add a table (`TablesTabs`) or an accessible description.
+- **Mobile first.** Everything is readable at 360 px.
+- **Keyboard-safe.** Anything you can drag, hover or turn also works from the keyboard, and animations respect reduced motion.
+
+## Who decides what
+
+| Question                                              | Where it is answered                                      |
+| ----------------------------------------------------- | --------------------------------------------------------- |
+| Which chart fits the story, its title, honesty limits | `jornalista-redator` skill, `references/visualizacoes.md` |
+| Code rules: Plot or D3, where the code goes           | `AGENTS.md`, section "Data visualisation"                 |
+| Colours, fills, chart types already built             | These pages                                               |
+
+## Where things live
+
+- **Chart creators:** `src/lib/charts/create-*.ts`. Plain TypeScript, no React, with tests. One purpose-specific function per chart.
+- **Theme:** `src/lib/charts/theme.ts` (colours, margins, `withChartTheme`).
+- **Fill patterns:** `src/lib/charts/patterns.ts`.
+- **Number formatting:** `src/lib/format.ts`.
+- **React side:** `src/components/charts/` (`ChartContainer`, `PlotChart`). Adapters stay thin: mount into a ref, respond to size, clean up.
+- **Article widgets:** `src/components/article/` (`TablesTabs`, `GuessQuiz`, `HeroCounter`, `ModeToggle`, …). Reuse them, never copy them.
