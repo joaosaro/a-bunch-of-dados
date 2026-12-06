@@ -92,22 +92,26 @@ const firstMonth = `${monthName(f.spiral.first.month)} de ${f.spiral.first.year}
 const spiralYears = [f.spiral.first.year, ...spiral.middleYears, thisYear.year]
 const monthlyTableName = `«Todos os meses desde ${f.firstYear}»`
 const signedWhole = (value: number) => signedDecimal(Math.round(value), 0)
-/** O rótulo de um círculo: o 0 diz que é a média de referência; só o último leva a unidade. */
-function ringLabel(ring: number, index: number) {
+/** Os rótulos dos círculos: só −2, a média e +2, +4 (com todos, ficam colados); a unidade vai no último. */
+function ringLabel(ring: number) {
   if (ring === spiral.reference) {
-    return `${signedWhole(ring)} (média de ${reference})`
+    return 'média'
   }
-  return index === spiral.rings.length - 1 ? `${signedWhole(ring)} °C` : signedWhole(ring)
+  if (!spiral.labelledRings.includes(ring)) {
+    return ''
+  }
+  return ring === spiral.labelledRings.at(-1) ? `${signedWhole(ring)} °C` : signedWhole(ring)
 }
-const spiralRings = spiral.rings.map((ring, index) => ({
+const spiralRings = spiral.rings.map((ring) => ({
   value: ring,
-  label: ringLabel(ring, index),
+  label: ringLabel(ring),
   emphasis: ring === spiral.reference,
 }))
 const ringStep = spiral.rings[1]! - spiral.rings[0]!
 const lastDecade = f.spiral.decades.at(-1)!
 const together = f.spiral.decades.find((row) => row.decade === spiral.togetherUntil)!
 const spiralDescription = `Espiral com uma volta por ano, de ${firstMonth}, em baixo, a ${f.last.text}, em cima. Cada volta tem um ponto por mês; a distância a um círculo de referência é a diferença entre a temperatura do mês e a média desse mês em ${reference}. Vista de lado, as voltas são traços; nas décadas recentes estendem-se para lá do círculo de referência. De mês para mês, os valores variam muito. Mostra a temperatura média; depois de responderes à pergunta seguinte, também as máximas e as mínimas. Os valores exatos estão no separador Dados, na tabela ${monthlyTableName}, e no CSV.`
+const spiralWallLabels = { reference: `média ${reference}`, outward: 'mais quente' }
 /** A frase da legenda que muda com a série: o intervalo dos meses. */
 const seriesRange = {
   tmax: 'Nas máximas',
@@ -116,7 +120,7 @@ const seriesRange = {
 } as const
 /** A legenda: «A mesma escala nas três séries» só depois de desbloquear (antes, só se vê a média). */
 const spiralCaption = (key: keyof typeof seriesRange, unlocked: boolean) =>
-  `Cada volta é um ano, de ${f.firstYear} (em baixo) a ${thisYear.year} (em cima); cada ponto, a temperatura de um mês comparada com a média desse mês em ${reference}. O centro não é ${degrees(spiral.reference, 0)}. O círculo mais grosso (${signedWhole(spiral.reference)}) é a média de ${reference} de cada mês: para fora, mais quente; para dentro, mais frio. Círculos de ${ringStep} em ${ringStep} °C. ${seriesRange[key]}, os meses vão de ${signedDecimal(f.spiral.extremes[key].min)} a ${signedDecimal(f.spiral.extremes[key].max)} °C.${unlocked ? ' A mesma escala nas três séries.' : ''} A tendência lê-se nas médias por década, não num mês. Na vista inicial, de lado, só se leem janeiro e julho. A metade de trás de cada volta é mais fina, só para dar profundidade. Provisório desde ${f.series.bulletinsStartText}; ${thisYear.year} só até ${f.last.name}. Valores exatos no separador Dados (${monthlyTableName}) ou no CSV. Fonte: IPMA; cálculo próprio.`
+  `Cada volta é um ano, de ${f.firstYear} (em baixo) a ${thisYear.year} (em cima); cada ponto, a temperatura de um mês comparada com a média desse mês em ${reference}. O centro não é ${degrees(spiral.reference, 0)}. O círculo mais grosso é a média de ${reference} de cada mês: para fora, mais quente; para dentro, mais frio. Círculos de ${ringStep} em ${ringStep} °C. ${seriesRange[key]}, os meses vão de ${signedDecimal(f.spiral.extremes[key].min)} a ${signedDecimal(f.spiral.extremes[key].max)} °C.${unlocked ? ' A mesma escala nas três séries.' : ''} A tendência lê-se nas médias por década, não num mês. Na vista inicial, de lado, só se leem janeiro e julho, e as paredes a tracejado marcam a média; os valores dos círculos aparecem ao inclinar bastante. A metade de trás de cada volta é mais fina, só para dar profundidade. Provisório desde ${f.series.bulletinsStartText}; ${thisYear.year} só até ${f.last.name}. Valores exatos no separador Dados (${monthlyTableName}) ou no CSV. Fonte: IPMA; cálculo próprio.`
 const captionsFor = (unlocked: boolean) => ({
   tmax: spiralCaption('tmax', unlocked),
   tmed: spiralCaption('tmed', unlocked),
@@ -155,6 +159,7 @@ export default function TemperaturaPortugalPage() {
         unlockedText="Já podes ver as máximas e as mínimas na espiral"
         untilLabel="Até ao ano"
         yearTicks={spiralYears}
+        wallLabels={spiralWallLabels}
       />
 
       <div className={styles.articleBody}>
