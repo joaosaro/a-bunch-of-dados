@@ -80,6 +80,7 @@ type YearSpiralChartProps = {
   scale: RadialScale
   rings: ReadonlyArray<{ value: number; label: string; emphasis?: boolean }>
   yearTicks: readonly number[]
+  wallLabels: { reference: string; outward: string }
 }
 
 const monthLabels = [1, 4, 7, 10].map((month) => [month, monthName(month).slice(0, 3)] as const)
@@ -120,6 +121,7 @@ export function YearSpiralChart({
   scale,
   rings,
   yearTicks,
+  wallLabels,
 }: YearSpiralChartProps) {
   const { unlocked } = useSeriesUnlock()
   const [chosen, setKey] = useState<TemperatureKey>(defaultSeries)
@@ -221,6 +223,7 @@ export function YearSpiralChart({
         scale,
         rings,
         yearTicks,
+        wallLabels,
         formatValue: signedDegrees,
         monthName,
         monthLabels,
@@ -291,7 +294,17 @@ export function YearSpiralChart({
       handleRef.current?.destroy()
       handleRef.current = null
     }
-  }, [scale, rings, yearTicks, lastLabel, completeText, decadesTitle, firstYear, lastYear])
+  }, [
+    scale,
+    rings,
+    yearTicks,
+    wallLabels,
+    lastLabel,
+    completeText,
+    decadesTitle,
+    firstYear,
+    lastYear,
+  ])
 
   // Os botões inclinam entre a vista de lado e a de cima (o rato e as setas também chegam à vista de baixo).
   const tilt = (step: number) => {
@@ -392,6 +405,7 @@ export function YearSpiralChart({
           decadesTitle={decadesTitle}
           lastLabel={lastLabel}
           spiral={staticView}
+          wallLabels={wallLabels}
           title={title}
         />
       </noscript>
@@ -488,14 +502,15 @@ function StaticSpiralView({
   lastLabel,
   decades,
   decadesTitle,
+  wallLabels,
 }: {
+  wallLabels: { reference: string; outward: string }
   spiral: StaticSpiral
   title: string
   lastLabel: string
   decades: ReadonlyArray<{ from: number; label: string }>
   decadesTitle: string
 }) {
-  const thin = spiral.rings.filter((ring) => !ring.emphasis)
   return (
     <>
       <svg
@@ -507,7 +522,7 @@ function StaticSpiralView({
         <g fill="none" stroke="var(--chart-muted)">
           {spiral.rings.map((ring) => (
             <line
-              key={ring.label}
+              key={ring.x1}
               strokeOpacity={ring.emphasis ? 0.9 : 0.5}
               x1={ring.x1}
               x2={ring.x2}
@@ -565,21 +580,26 @@ function StaticSpiralView({
               {tick.label}
             </text>
           ))}
-          {spiral.rings.map((ring) => {
-            const row = ring.emphasis ? 2 : thin.indexOf(ring) % 2
-            return (
+          {spiral.walls.map((wall, index) => (
+            <g key={wall.x}>
               <text
-                fill={ring.emphasis ? 'var(--chart-text)' : undefined}
-                fontWeight={ring.emphasis ? 700 : undefined}
-                key={ring.label}
+                fill="var(--chart-text)"
+                fontWeight={700}
                 textAnchor="middle"
-                x={ring.labelX}
-                y={spiral.floorY + 15 + row * 13}
+                x={wall.x}
+                y={spiral.floorY + 15}
               >
-                {ring.label}
+                {wallLabels.reference}
               </text>
-            )
-          })}
+              <text
+                textAnchor={index === 0 ? 'end' : 'start'}
+                x={wall.x + (index === 0 ? -4 : 4)}
+                y={spiral.floorY + 29}
+              >
+                {index === 0 ? `← ${wallLabels.outward}` : `${wallLabels.outward} →`}
+              </text>
+            </g>
+          ))}
           <text
             fill="var(--chart-text)"
             fontWeight={700}

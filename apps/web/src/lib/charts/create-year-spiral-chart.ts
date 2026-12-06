@@ -71,6 +71,11 @@ export type YearSpiralOptions = YearSpiralSeries & {
   formatValue: (value: number) => string
   /** Texto do eixo central (vazio: o centro não tem valor). */
   baseLabel?: string
+  /**
+   * Na vista de lado, em vez dos valores dos círculos: o nome da referência, por baixo de cada parede do cilindro, e o
+   * sentido para fora («mais quente»), dos dois lados.
+   */
+  wallLabels?: { reference: string; outward: string }
   /** Título das médias por década, por cima delas. */
   decadesTitle?: string
   /** Nome do mês na dica (por extenso). */
@@ -246,6 +251,16 @@ export function createYearSpiralChart(
       : label().text(ring.label),
   )
   const baseLabel = label().text(options.baseLabel ?? '')
+  const wallNames = [0, 1].map(() =>
+    label(palette.text)
+      .attr('font-weight', 700)
+      .text(options.wallLabels?.reference ?? ''),
+  )
+  const outward = options.wallLabels?.outward
+  const wallArrows = [
+    label(palette.muted, 'end').text(outward ? `← ${outward}` : ''),
+    label(palette.muted, 'start').text(outward ? `${outward} →` : ''),
+  ]
   // Médias por década, à direita, fora da espiral: só se houver espaço (ver `decadesFit`).
   const showDecades = decadesFit(layout)
   const decadesGroup = svg.append('g').style('display', showDecades ? 'inline' : 'none')
@@ -424,31 +439,38 @@ export function createYearSpiralChart(
     const above = (x: number, y: number, text: string) =>
       Math.max(12, clearOfPoints(visible, { x, y, halfWidth: textHalf(text) }, -1, 6))
 
-    // Valores dos círculos à direita, por baixo do chão e da base da espiral, numa linha comum; com os círculos
-    // muito juntos, um sim um não desce uma linha.
-    const ringSpots = options.rings.map((ring, index) => {
-      const right = at(rightmostOnRing(radiusOf(ring.value, options.scale), floorZ, camera))
-      return { right, text: ringLabels[index]!.text() }
-    })
-    const ringGap =
-      options.rings.length > 1
-        ? Math.abs(
-            radiusOf(options.rings[1]!.value, options.scale) -
-              radiusOf(options.rings[0]!.value, options.scale),
-          ) * layout.scale
-        : Infinity
-    const stagger = ringGap < 30
-    const ringBaseline = Math.max(
-      ...ringSpots.map(({ right, text }) => below(right.x, right.y + 15, text)),
-    )
-    // O círculo destacado (a referência) tem o rótulo mais comprido: fica numa linha só sua, por baixo dos outros.
-    const thin = options.rings.filter((ring) => !ring.emphasis)
-    for (const [index, { right }] of ringSpots.entries()) {
-      const ring = options.rings[index]!
-      const thinRows = stagger ? 2 : 1
-      const row = ring.emphasis ? thinRows : thin.indexOf(ring) % thinRows
-      const y = ringBaseline + row * 13
-      ringLabels[index]!.attr('x', right.x).attr('y', Math.min(layout.height - 4, y))
+    // De lado ou pouco inclinada, os círculos estão demasiado achatados para se distinguirem: ficam só os nomes das
+    // paredes. A partir de cerca de 45°, cada valor escreve-se em cima da linha do seu círculo, todos na mesma diagonal,
+    // em baixo à direita.
+    const flattening = Math.abs(Math.sin(camera.tilt))
+    const wallsOnly = Boolean(options.wallLabels && emphasis) && flattening < 0.69
+    const floorCentre = at({ x: 0, y: 0, z: floorZ })
+    for (const [index, ring] of options.rings.entries()) {
+      const node = ringLabels[index]!.style('display', wallsOnly ? 'none' : 'inline')
+      if (wallsOnly) {
+        continue
+      }
+      // O ponto do círculo cuja direção, desfeito o achatamento, está mais perto dos 45°.
+      const offDiagonal = (point: { x: number; y: number }) =>
+        Math.abs(
+          Math.atan2((point.y - floorCentre.y) / flattening, point.x - floorCentre.x) - Math.PI / 4,
+        )
+      const spot = ringPoints(radiusOf(ring.value, options.scale), floorZ, 144)
+        .map(at)
+        .reduce((best, point) => (offDiagonal(point) < offDiagonal(best) ? point : best))
+      node.attr('x', spot.x).attr('y', spot.y + 4)
+    }
+    for (const node of [...wallNames, ...wallArrows]) {
+      node.style('display', wallsOnly ? 'inline' : 'none')
+    }
+    if (wallsOnly && emphasis) {
+      const radius = radiusOf(emphasis.value, options.scale)
+      for (const [index, side] of [leftmostOnRing, rightmostOnRing].entries()) {
+        const foot = at(side(radius, floorZ, camera))
+        const y = Math.min(layout.height - 18, below(foot.x, foot.y + 15, wallNames[index]!.text()))
+        wallNames[index]!.attr('x', foot.x).attr('y', y)
+        wallArrows[index]!.attr('x', foot.x + (index === 0 ? -4 : 4)).attr('y', y + 14)
+      }
     }
     baseLabel
       .attr('x', axisBottom.x)

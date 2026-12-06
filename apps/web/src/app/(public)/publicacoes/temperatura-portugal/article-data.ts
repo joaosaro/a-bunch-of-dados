@@ -70,6 +70,8 @@ export const spiral = {
   togetherUntil: 1990,
   reference: 0,
   rings: [-4, -2, 0, 2, 4, 6],
+  /** Os círculos com o valor escrito, além da média. */
+  labelledRings: [-2, 2, 4] as readonly number[],
   /** Anos marcados na régua vertical, além do primeiro e do último. */
   middleYears: [1960, 1990],
 } as const
