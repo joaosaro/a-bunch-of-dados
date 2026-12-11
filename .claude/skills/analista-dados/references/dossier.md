@@ -38,7 +38,7 @@ formato: dossier v1 · temas: <economia, justiça, desporto> · preparado em: <d
 Divergências entre fontes, revisões, quebras de série, limitações.
 
 ## 6. Material para o fio B
-- <caso>: <descrição>. Números: N8, N9. (Fictício: sim/não)
+- <caso concreto dos dados ou, só para comparar situações, personagem-tipo>: <descrição>. Números: N8, N9. (Fictício: sim/não)
 
 ## 7. Propostas de visualização
 | ID | Conclusão que o gráfico mostra | Dados | Restrições de honestidade | Bom para "adivinha primeiro"? |

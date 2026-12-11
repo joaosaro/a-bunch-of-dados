@@ -1,5 +1,6 @@
 import { basketPost } from './publicacoes/cabaz-inflacao/article-data'
 import { affordabilityPost } from './publicacoes/casa-em-anos-de-salario/article-data'
+import { chuvaPost } from './publicacoes/chuva-portugal/article-data'
 import { featuredPost } from './publicacoes/golos-mundiais/article-data'
 import { topScorersPost } from './publicacoes/melhores-marcadores-mundiais/article-data'
 import {
@@ -26,6 +27,7 @@ import { formatDecimal } from '@/lib/format'
 export {
   affordabilityPost,
   basketPost,
+  chuvaPost,
   evictionsPost,
   featuredPost,
   housingPost,
@@ -40,6 +42,7 @@ export {
 
 /** Todos os artigos, do mais recente para o mais antigo. A ordem vem das datas, não desta lista. */
 export const allPosts: readonly Post[] = sortNewestFirst([
+  chuvaPost,
   temperaturaPost,
   natalidadePost,
   oldRentsPost,
@@ -54,11 +57,14 @@ export const allPosts: readonly Post[] = sortNewestFirst([
   featuredPost,
 ])
 
-/** O artigo em destaque na primeira página é sempre o mais recente. */
-export const highlightPost: Post = allPosts[0]!
+/** Artigos que o editor ainda não pôs em destaque: entram nas listas, mas não no destaque da primeira página. */
+const notHighlighted: readonly Post[] = [chuvaPost]
+
+/** O artigo em destaque na primeira página: o mais recente, salvo os que o editor deixou fora do destaque. */
+export const highlightPost: Post = allPosts.find((post) => !notHighlighted.includes(post))!
 
 /** «Novo» = saiu na semana do artigo mais recente (sem relógio: a primeira página é estática). */
-export const isNewPost = (post: Post) => isNew(post, highlightPost)
+export const isNewPost = (post: Post) => isNew(post, allPosts[0]!)
 
 /** O número em grande da primeira página, tirado dos dados do artigo. */
 export const numberOfTheWeek = {

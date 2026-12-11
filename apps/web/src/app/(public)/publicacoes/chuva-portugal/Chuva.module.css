@@ -1,0 +1,162 @@
+.drawArea {
+  min-height: 320px;
+  user-select: none;
+}
+
+.drawArea svg:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: -3px;
+}
+
+.drawActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 12px;
+
+  /* A mesma margem lateral do título e da legenda do ChartContainer. */
+  padding: 0 18px;
+}
+
+.revealButton {
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 10px 18px;
+}
+
+.revealButton:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.drawHelp {
+  color: var(--muted);
+  flex: 1 1 260px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.drawResult {
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 12px 0 0;
+  min-height: 1.5em;
+  padding: 0 18px 16px;
+}
+
+.legend {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  gap: 4px 0;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0 18px;
+}
+
+.legend li.legendLabel {
+  align-items: flex-start;
+  color: var(--muted);
+  flex-basis: 100%;
+  margin-bottom: 2px;
+}
+
+.legend li {
+  align-items: center;
+  display: inline-flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+  gap: 2px;
+  margin-right: 6px;
+  min-width: 52px;
+}
+
+.swatch {
+  display: block;
+  height: 12px;
+  width: 100%;
+}
+
+.numbers td,
+.numbers th {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fullHeight {
+  max-height: none;
+}
+
+/* Alinhamento das tabelas do separador Dados: números à direita, texto à esquerda (a tabela base só põe as duas
+   primeiras colunas à esquerda). */
+table.secondNumeric th:nth-child(2),
+table.secondNumeric td:nth-child(2) {
+  text-align: right;
+}
+
+table.lastText th:last-child,
+table.lastText td:last-child,
+table.thirdText th:nth-child(3),
+table.thirdText td:nth-child(3) {
+  text-align: left;
+}
+
+/* A chave da linha dos 100% em V2 «Décadas» (o eixo de categorias não deixa pô-la dentro do gráfico). */
+.chartKey {
+  align-items: center;
+  display: flex;
+  font-size: 0.75rem;
+  font-weight: 700;
+  gap: 6px;
+  margin: 0 0 4px;
+  padding: 0 18px;
+}
+
+.dashKey {
+  border-top: 1.5px dashed var(--ink);
+  display: inline-block;
+  width: 24px;
+}
+
+/* V4: a linha «Como ler» e a legenda das duas camadas (forma e cor), por cima do gráfico. */
+.capitalsFrame {
+  container-type: inline-size;
+}
+
+.howToRead {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 12px 0 6px;
+  padding: 0 18px;
+}
+
+.layerKey {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  gap: 4px 18px;
+  list-style: none;
+  margin: 0 0 4px;
+  padding: 0 18px;
+}
+
+.layerKey li {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+/* As anotações de quadrante só vão para a legenda quando o gráfico usa a versão estreita (menos de 560 px). */
+@container (min-width: 560px) {
+  .narrowOnly {
+    display: none;
+  }
+}

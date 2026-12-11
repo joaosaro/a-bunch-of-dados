@@ -6,7 +6,13 @@ import { arc, pie } from 'd3'
 import type { ReactNode } from 'react'
 
 import { temperatureColors } from '@/lib/charts/create-warming-by-month-chart'
-import { chartColors, changeColors, yearColorStops } from '@/lib/charts/theme'
+import {
+  blueSteps,
+  blueStepsText,
+  chartColors,
+  changeColors,
+  yearColorStops,
+} from '@/lib/charts/theme'
 import { yearColor } from '@/lib/charts/year-color'
 
 import { ChartContainer } from '../ChartContainer'
@@ -48,6 +54,9 @@ const spiralSegments = (() => {
   }
   return segments
 })()
+
+/** Bars against a reference: two years in the series colour, the rest grey. */
+const barFill = (i: number) => ([3, 6].includes(i) ? P : M)
 
 /** Waffle cells: 12 coral, 18 blue, the rest empty. */
 const waffleFill = (i: number) => {
@@ -184,11 +193,103 @@ const groups: Array<{ title: string; types: ChartType[] }> = [
           </Thumb>
         ),
       },
+      {
+        name: 'Bars against a reference',
+        use: 'One value per year from zero, with a dashed reference (the normal, a period mean). The years the story is about in colour, the rest grey; provisional years hatched.',
+        code: 'create-annual-rain-chart',
+        articles: 'chuva-portugal',
+        drawing: (
+          <Thumb patterns={[{ kind: 'hatch', color: M }]}>
+            {(fill) => (
+              <>
+                <Base />
+                {[40, 30, 52, 22, 44, 36, 26, 48, 34, 38].map((h, i) => (
+                  <rect
+                    fill={i >= 8 ? fill(0) : barFill(i)}
+                    height={h}
+                    key={i}
+                    stroke={i >= 8 ? M : undefined}
+                    width={7}
+                    x={10 + i * 10.5}
+                    y={64 - h}
+                  />
+                ))}
+                <line stroke={T} strokeDasharray="4,3" x1={6} x2={114} y1={28} y2={28} />
+              </>
+            )}
+          </Thumb>
+        ),
+      },
     ],
   },
   {
     title: 'Compare categories',
     types: [
+      {
+        name: 'Heatmap with values',
+        use: 'A grid (city × month) where every cell has its value written; five classes of one blue, so colour only helps.',
+        code: 'create-rain-calendar-chart',
+        articles: 'chuva-portugal',
+        drawing: (
+          <Thumb>
+            {() =>
+              [
+                [4, 3, 2, 0, 1, 3],
+                [3, 2, 1, 0, 0, 2],
+                [2, 1, 0, 0, 0, 1],
+              ].flatMap((row, r) =>
+                row.map((step, c) => (
+                  <g key={`${r}-${c}`}>
+                    <rect
+                      fill={blueSteps[step]}
+                      height={18}
+                      width={16}
+                      x={8 + c * 18}
+                      y={8 + r * 20}
+                    />
+                    <rect
+                      fill={blueStepsText[step]}
+                      height={2}
+                      width={7}
+                      x={12.5 + c * 18}
+                      y={16 + r * 20}
+                    />
+                  </g>
+                )),
+              )
+            }
+          </Thumb>
+        ),
+      },
+      {
+        name: 'Labelled scatter',
+        use: 'Two measures per item, both axes from zero; the subject in coral, the rest grey, every point named (a label column with leader lines where they crowd).',
+        code: 'create-capitals-rain-chart',
+        articles: 'chuva-portugal',
+        drawing: (
+          <Thumb>
+            {() => (
+              <>
+                <Base />
+                <line stroke={G} x1={8} x2={8} y1={6} y2={64} />
+                {[
+                  [70, 30],
+                  [76, 26],
+                  [80, 34],
+                  [66, 38],
+                  [90, 14],
+                ].map(([x, y]) => (
+                  <g key={`${x}-${y}`}>
+                    <line stroke={M} x1={x} x2={98} y1={y} y2={y! - 2} />
+                    <circle cx={x} cy={y} fill={M} r={3} stroke="white" />
+                  </g>
+                ))}
+                <circle cx={34} cy={18} fill={C} r={4.5} stroke="white" />
+              </>
+            )}
+          </Thumb>
+        ),
+      },
       {
         name: 'Horizontal bar',
         use: 'Ranking items with long names.',
@@ -445,6 +546,40 @@ const groups: Array<{ title: string; types: ChartType[] }> = [
   {
     title: 'Ranges and timelines',
     types: [
+      {
+        name: 'Estimates with intervals',
+        use: 'A value and its 95% interval per row, on one shared axis with the zero marked; rows whose interval crosses zero say so in words.',
+        code: 'create-trend-windows-chart',
+        articles: 'chuva-portugal',
+        drawing: (
+          <Thumb>
+            {() => (
+              <>
+                {[
+                  [20, 92, 50],
+                  [36, 100, 66],
+                  [10, 84, 40],
+                  [58, 76, 66],
+                ].map(([a, b, m], i) => (
+                  <g key={i}>
+                    <line
+                      stroke={P}
+                      strokeLinecap="round"
+                      strokeWidth={2}
+                      x1={a}
+                      x2={b}
+                      y1={12 + i * 15}
+                      y2={12 + i * 15}
+                    />
+                    <circle cx={m} cy={12 + i * 15} fill={T} r={3} stroke="white" />
+                  </g>
+                ))}
+                <line stroke={T} x1={70} x2={70} y1={4} y2={68} />
+              </>
+            )}
+          </Thumb>
+        ),
+      },
       {
         name: 'Range bands',
         use: 'Where values fall: groups, thresholds, the median.',

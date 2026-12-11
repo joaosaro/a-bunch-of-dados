@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks'
-import { ChartRoles, ChartPalettes, BlueRamp, YearGradient } from './DataVizBlocks'
+import { ChartRoles, ChartPalettes, BlueRamp, BlueSteps, YearGradient } from './DataVizBlocks'
 
 <Meta title="Data visualisation/Colour" />
 
@@ -25,6 +25,12 @@ Every palette here was checked for colour blindness on a light background. Use o
 Four steps of brand blue, for ordered groups (low to high). Text on the first step is dark, on the others white (`blueRampText`).
 
 <BlueRamp />
+
+## Heatmap ramp
+
+Five steps of brand blue (400, 600, 700, 800, 900) for a heatmap with the value written in every cell (`blueSteps` in `theme.ts`, used by `create-rain-calendar-chart.ts`). Values go in classes of equal width, so the legend lists each range. The steps skip the middle blue, where neither dark text nor white reaches 4.5:1: dark text on the first step and white on the others (`blueStepsText`) always reach at least 5.4:1.
+
+<BlueSteps />
 
 ## Colour by year
 

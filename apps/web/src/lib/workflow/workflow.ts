@@ -36,6 +36,27 @@ const skill = (name: string, role: string): WorkflowFile => ({
 /** Da mais recente para a mais antiga. A primeira é a atual. */
 export const workflowVersions = [
   {
+    version: '4.0',
+    date: '9 de dezembro de 2026',
+    summary:
+      'Um só artigo outra vez, contado com gráficos, e cada gráfico mostra a resposta, não só os dados.',
+    changes: [
+      'Acaba a versão essencial obrigatória: cada artigo volta a ser um só, com até 1800 palavras, verificadas por um programa.',
+      'Os gráficos vêm primeiro: cada um fica logo abaixo da pergunta que o introduz, e o texto só faz a pergunta e explica o que o gráfico mostra.',
+      'Pedir um palpite ao leitor passa a ser opcional: só quando a resposta surpreende mesmo e se responde por intuição, nunca com grandezas físicas absolutas. Nenhum gráfico nem a sua resposta ficam escondidos atrás de um palpite.',
+      'Ao aprovar os achados, o editor escolhe que gráficos entram no artigo, a partir de uma sugestão de quem escreve.',
+      'No texto não há personagens inventadas: a escala humana vem dos gráficos e de casos concretos, como uma cidade, um ano ou um mês. Uma personagem só entra para comparar situações diferentes lado a lado, como senhorio e inquilino.',
+      'Antes de escolher o formato, o gráfico parte da pergunta e transforma os dados para lhe responder: uma faixa em vez de dezenas de linhas, séries agrupadas por padrão, a distância a uma meta ou ao normal, os anos sobrepostos num só ciclo para comparar estações.',
+      'Os dados completos continuam acessíveis, num modo alternativo, numa tabela ou na descarga.',
+      'Regras de clareza novas: barras sempre a partir do zero, sem eixos duplos, incerteza mostrada como intervalo ou frequência, no máximo uma ou duas anotações por gráfico.',
+      'A revisão independente passa a verificar estas regras.',
+      'Os artigos publicados com a versão 3.0 mantêm a versão essencial e o artigo completo.',
+    ],
+    models:
+      'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
+    ref: 'main',
+  },
+  {
     version: '3.0',
     date: '4 de dezembro de 2026',
     summary: 'Uma versão essencial e curta de cada artigo, com o artigo completo opcional.',
@@ -47,7 +68,24 @@ export const workflowVersions = [
     ],
     models:
       'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
-    ref: 'main',
+    ref: '545ccc0faf418fe478b2f2da02cfc0da7ca1054b',
+    files: [
+      skill('artigo-e2e', 'Da pauta ao pedido de publicação.'),
+      skill(
+        'analista-dados',
+        'Investiga e entrega um dossier em que cada número tem fonte e identificador.',
+      ),
+      skill('jornalista-redator', 'Escreve o artigo só com os factos do dossier.'),
+      skill('editor-dados', 'Verifica números, fontes, raciocínio, língua e legibilidade.'),
+      skill('analista-dados-economia', 'Preços, salários, trabalho, habitação e contas públicas.'),
+      skill('analista-dados-justica', 'Leis, tribunais e processos.'),
+      skill('analista-dados-desporto', 'Competições, equipas, jogadores e recordes.'),
+      {
+        name: 'revisor',
+        path: '.claude/agents/revisor.md',
+        role: 'Faz a revisão independente com a skill editor-dados e as de tema.',
+      },
+    ],
   },
   {
     version: '2.1',
@@ -196,12 +234,12 @@ export const workflowSteps: readonly WorkflowStep[] = [
     text: 'Dados das fontes, contas em código e um veredito para cada ideia feita.',
     uses: ['analista-dados', 'skills de tema'],
     output: 'Dossier, código e CSV',
-    stop: 'O editor aprova os achados e escolhe o número de gráficos e se há artigo completo.',
+    stop: 'O editor aprova os achados e escolhe que gráficos entram no artigo.',
     back: 'Se o achado principal for fraco, muda-se o ângulo ou investiga-se mais.',
   },
   {
     title: 'Rascunho',
-    text: 'A versão essencial, o artigo completo se for pedido e uma lista que liga cada número ao dossier.',
+    text: 'O artigo, contado com gráficos, e uma lista que liga cada número ao dossier.',
     uses: ['jornalista-redator'],
     output: 'Rascunho e mapa de números',
   },

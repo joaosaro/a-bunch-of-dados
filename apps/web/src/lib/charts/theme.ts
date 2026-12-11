@@ -17,6 +17,15 @@ export const chartColors = {
  * Cores sem token CSS, usadas onde o par coral/teal não chega. Validadas para daltonismo sobre fundo claro.
  */
 export const chartBlue = '#49699f'
+/**
+ * Cinzento neutro dos pontos «de fundo» (neutral-500 da marca, 3,8:1 sobre o branco). Com o azul de `chartColors.primary`
+ * e o coral de `comparison`, validado com o `validate_palette.js --pairs all` sobre branco: azul e cinzento a ΔE 24,6
+ * em protanopia e 25,9 com visão normal; o par mais próximo é coral e cinzento (ΔE 9,0 em protanopia, 17,5 normal),
+ * acima do mínimo de 8. O azul escuro e o cinzento ficam fora da faixa de luminosidade e do mínimo de croma do
+ * validador por serem, de propósito, a tinta da marca e um neutro; por isso a cor nunca é a única pista (legenda,
+ * nomes e fonte na dica).
+ */
+export const chartNeutral = brandPalette.neutral['500']
 export const chartGold = '#c99a1e'
 
 /**
@@ -38,6 +47,16 @@ export const yearColorStops = [
  */
 export const blueRamp = ['#85a2d4', '#6283bb', '#335286', '#112954'] as const
 export const blueRampText = [chartColors.text, '#ffffff', '#ffffff', '#ffffff'] as const
+
+/**
+ * Rampa de cinco classes para mapas de calor com o valor escrito em cada célula (blue-400, 600, 700, 800 e 900 da
+ * marca), do valor mais baixo ao mais alto. Validada com o `validate_palette.js --ordinal` sobre branco (um só tom,
+ * claridade a descer, a ponta clara a 2,6:1). Os passos saltam o azul do meio, onde nem o texto escuro nem o branco
+ * chegam a 4,5:1: assim o valor escrito tem sempre pelo menos 5,4:1 (escuro no primeiro passo, branco nos outros,
+ * `blueStepsText`).
+ */
+export const blueSteps = ['#85a2d4', '#49699f', '#335286', '#1f3c6e', '#112954'] as const
+export const blueStepsText = [chartColors.text, '#ffffff', '#ffffff', '#ffffff', '#ffffff'] as const
 
 /**
  * Subidas e descidas. Par coral/azul validado para daltonismo sobre fundo claro;
