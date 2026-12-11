@@ -1,16 +1,16 @@
 import Link from 'next/link'
 
 import { CategoryPanel, PlaylistCard, PostCard, SoonCategories } from '@/components/home/Cards'
-import { LeadThumbnails } from '@/components/home/LeadThumbnails'
+import { LeadGridFiltered } from '@/components/home/LeadGridFiltered'
 import { SiteShell } from '@/components/home/SiteChrome'
 import { isoDate } from '@/lib/catalog/catalog'
 import { longDate } from '@/lib/catalog/dates'
 
 import {
+  allPosts,
   categories,
   highlightPost,
   isNewPost,
-  leadThumbnailPosts,
   numberOfTheWeek,
   playlists,
   postBySlug,
@@ -44,12 +44,13 @@ export default function HomePage() {
         </div>
 
         <div className={styles.lead}>
-          <LeadThumbnails
-            items={[lead, ...leadThumbnailPosts].map((post) => ({
+          <LeadGridFiltered
+            items={[lead, ...allPosts.filter((post) => post !== lead)].map((post) => ({
               post,
               isNew: isNewPost(post),
               seriesTitle: seriesTitleOf(post),
             }))}
+            variant="destaque"
           />
 
           <div className={styles.side}>
