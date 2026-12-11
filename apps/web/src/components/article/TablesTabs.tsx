@@ -17,6 +17,8 @@ export type DataTable = {
   wrapClassName?: string
   /** Controlos só desta tabela (por exemplo um seletor de série), por cima dela e fora do deslocamento. */
   controls?: ReactNode
+  /** Nota só desta tabela, por baixo dela (antes da nota comum). */
+  note?: ReactNode
 }
 
 type TablesTabsProps = {
@@ -153,6 +155,7 @@ export function TablesTabs({
             </tbody>
           </table>
         </div>
+        {table.note}
         {note}
       </div>
     </section>

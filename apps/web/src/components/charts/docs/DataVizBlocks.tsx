@@ -8,6 +8,8 @@ import { temperatureColors } from '@/lib/charts/create-warming-by-month-chart'
 import { createPatternDefs, patternFill, type PatternSpec } from '@/lib/charts/patterns'
 import {
   blueRamp,
+  blueSteps,
+  blueStepsText,
   chartBlue,
   chartColors,
   chartGold,
@@ -163,6 +165,21 @@ export function BlueRamp() {
         {blueRamp.map((colour, index) => (
           <span className={styles.rampStep} key={colour} style={{ background: colour }}>
             <code className={index === 0 ? styles.onLight : styles.onDark}>{colour}</code>
+          </span>
+        ))}
+      </div>
+    </ChartContainer>
+  )
+}
+
+/** The five-step blue ramp for heatmaps with values written in the cells, low to high. */
+export function BlueSteps() {
+  return (
+    <ChartContainer>
+      <div className={styles.ramp} role="img" aria-label="Blue ramp in five steps, light to dark">
+        {blueSteps.map((colour, index) => (
+          <span className={styles.rampStep} key={colour} style={{ background: colour }}>
+            <code style={{ color: blueStepsText[index] }}>{colour}</code>
           </span>
         ))}
       </div>

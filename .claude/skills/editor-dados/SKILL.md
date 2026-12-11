@@ -61,6 +61,8 @@ Assinala, com uma explicação de uma linha:
 - previsões apresentadas como factos; falta de quem previu e quando
 - falta de escala num número grande
 - opinião apresentada como facto — mantém a opinião, mas marca-a como a visão do autor
+- gráficos enganadores: barras ou áreas que não começam em zero; linha com eixo cortado sem nota; eixos duplos; valores a comparar codificados em área, ângulo ou tom
+- gráfico que mostra os dados em bruto quando a pergunta pede uma transformação (faixa, grupos, distância à referência, anos sobrepostos num ciclo), ou um resumo sem acesso aos dados completos — recomendação, segundo a secção «Mostrar a resposta, não só os dados» de `.claude/skills/jornalista-redator/references/visualizacoes.md`
 - tudo o que as skills de tema pedem
 
 ### 4. Rever o português (PT-PT)
@@ -72,15 +74,16 @@ Assinala, com uma explicação de uma linha:
 - Gramática, concordância, pontuação, repetições, pronomes ambíguos.
 
 ### 5. Melhorar a legibilidade
-Num artigo do fluxo, verifica a secção «Técnica Veritasium» da skill `jornalista-redator`; um título, subtítulo ou parágrafo que responda antes de o leitor adivinhar é **bloqueante**. Corre também `python3 -I scripts/count-words.py <caminho do rascunho>`. Se falhar, é uma correção **bloqueante**: diz o que cortar. Com Essencial e Artigo completo, revê os dois: o Essencial tem de ser verdadeiro sozinho, e não pode ter factos que o completo não tenha nem contradizê-lo. Qualquer correção que acrescente texto indica também o que sai para o compensar, se a versão estiver perto do limite.
+Num artigo do fluxo, verifica a secção «Técnica Veritasium» da skill `jornalista-redator`: um título, subtítulo ou parágrafo que responda antes de a pergunta ser posta é **bloqueante**, e também um gráfico ou a sua resposta escondidos atrás de um palpite ou de um botão «revelar» (cada gráfico fica logo abaixo da pergunta que o introduz). O palpite do leitor é opcional: a falta de palpites nunca é problema. Um palpite cuja resposta não surpreende, ou que pede uma grandeza física absoluta (mm, °C, km) em vez de uma comparação intuitiva, é recomendação: tira-o. Corre também `python3 -I scripts/count-words.py <caminho do rascunho>` (até 1800 palavras no artigo). Se falhar, é uma correção **bloqueante**: diz o que cortar. Verifica a secção «Os gráficos primeiro» da mesma skill: um achado defendido só em texto, sem gráfico, ou parágrafos que repetem em prosa o que o gráfico já mostra, são recomendações de corte. Qualquer correção que acrescente texto indica também o que sai para o compensar, se o artigo estiver perto do limite. Num artigo publicado com a versão 3.0 (com Essencial e Artigo completo), o Essencial tem ainda de ser verdadeiro sozinho e não pode ter factos que o completo não tenha nem contradizê-lo.
 
 O leitor é inteligente, mas não é especialista no tema.
-- Respeita a estrutura da casa usada pelo `jornalista-redator`: equívoco → pergunta → resposta, com o resumo no fim no Artigo completo (o Essencial não o tem). Não passes o achado principal para a primeira frase; confirma que fica claro até ao primeiro gráfico e que o título é verdadeiro sozinho.
+- Respeita a estrutura da casa usada pelo `jornalista-redator`: equívoco → pergunta → resposta, com o resumo no fim. Não passes o achado principal para a primeira frase; confirma que fica claro até ao primeiro gráfico e que o título é verdadeiro sozinho.
 - Explica o jargão na primeira vez, numa oração curta.
 - No máximo 2–3 números por frase; passa séries densas para uma tabela ou gráfico.
 - Frases abaixo de ~25 palavras quando possível; uma ideia por parágrafo.
 - Dá escala e contexto a cada número grande.
 - Prefere a voz ativa e sujeitos concretos.
+- Fio B (secção 4 do `jornalista-redator`): a falta de casos ou de personagens nunca é problema. Uma personagem inventada onde não há situações diferentes a comparar é recomendação de corte: troca-a por um caso concreto dos dados (uma cidade, um ano, um mês) ou deixa o gráfico falar.
 - Mantém a voz e o argumento do autor; não acrescentes afirmações tuas.
 
 ## Entrega
@@ -90,7 +93,7 @@ O leitor é inteligente, mas não é especialista no tema.
 3. **Rigor** — lista dos problemas de raciocínio, com a correção sugerida.
 4. **Revisão linguística** — agrupada: Ortografia/AO90, Brasileirismos, Números e unidades, Gramática.
 5. **Legibilidade** — as 3–5 mudanças que mais valem, com antes → depois.
-6. **Texto revisto** — o artigo completo corrigido. Marca as mudanças de substância (factos, números, sentido) com notas **[EDITOR: …]**; aplica as de língua sem as marcar.
+6. **Texto revisto** — o artigo inteiro corrigido. Marca as mudanças de substância (factos, números, sentido) com notas **[EDITOR: …]**; aplica as de língua sem as marcar.
 7. **Fontes consultadas** — todas as fontes primárias usadas, com ligação e data de acesso.
 
 Numa **revisão parcial** (só o que mudou desde a revisão anterior), diz no veredito o que viste e o que ficou de fora.

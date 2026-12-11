@@ -1,0 +1,14 @@
+periodo,anos,media_mm,desvio_padrao_mm,declive_mm_por_decada,ic95_inferior,ic95_superior,p_ols,p_mann_kendall,declive_sen_mm_por_decada,variacao_ajustada_no_periodo_mm,fonte,consulta
+2000-2025,26,812.3,190.8,-18.4,-123.2,86.4,0.72,0.791,-18.1,-46.0,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+2000-2024,25,802.2,187.5,-46.0,-154.0,62.1,0.388,0.441,-62.8,-110.3,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+2001-2025,25,801.2,185.8,7.2,-101.6,116.1,0.892,0.834,5.9,17.4,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+2000-2022,23,805.3,195.3,-50.8,-179.4,77.8,0.421,0.46,-66.4,-111.7,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+2005-2025,21,789.5,183.0,61.5,-77.0,200.0,0.364,0.291,87.4,123.0,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+2000-2012,13,802.0,214.0,-205.9,-544.0,132.2,0.207,0.161,-262.0,-247.1,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+2013-2025,13,822.6,172.6,-37.7,-330.8,255.3,0.782,0.951,-33.5,-45.3,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+1931-2025,95,894.1,212.9,-19.6,-35.0,-4.2,0.013,0.028,-18.6,-184.4,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+1961-2025,65,871.7,200.7,-34.3,-59.6,-9.0,0.009,0.023,-30.7,-219.5,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+1967-2016,50,863.9,188.7,-23.9,-60.8,13.1,0.2,0.262,-23.3,-116.9,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+1961-1990,30,933.2,206.4,-59.5,-147.3,28.2,0.176,0.225,-46.4,-172.7,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+1991-2020,30,819.3,189.9,-25.0,-107.9,57.9,0.542,0.592,-18.4,-72.5,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08
+2000-2020,21,811.4,202.9,-48.3,-203.6,107.0,0.523,0.526,-62.1,-96.6,"IPMA, série Portugal Continental 1931–2020 + boletins anuais 2021–2025 (provisórios)",2026-12-08

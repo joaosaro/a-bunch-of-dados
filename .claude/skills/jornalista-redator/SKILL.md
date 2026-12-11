@@ -1,6 +1,6 @@
 ---
 name: jornalista-redator
-description: Transforma um dossier de investigação num artigo online em PT-PT, com gancho, pergunta antes da resposta, fio B e visualizações, sem acrescentar factos; entrega o rascunho e o mapa de números. Usar para escrever ou reescrever um artigo a partir de um dossier, de qualquer tema.
+description: Transforma um dossier de investigação num artigo online em PT-PT, com gancho, pergunta antes da resposta, casos concretos e visualizações, sem acrescentar factos; entrega o rascunho e o mapa de números. Usar para escrever ou reescrever um artigo a partir de um dossier, de qualquer tema.
 ---
 
 # Jornalista redator
@@ -11,7 +11,7 @@ Não investigas. Os factos vêm do dossier; o teu trabalho é a forma.
 
 Regras de ouro:
 1. **Piada na forma, zero piada nos números.**
-2. **O leitor só quer a resposta depois de ter a pergunta.** Primeiro mostra-lhe que não sabe (equívoco), depois faz a pergunta, só então explica — e alterna o argumento com um fio humano para nunca cansar.
+2. **O leitor só quer a resposta depois de ter a pergunta.** Primeiro mostra-lhe que não sabe (equívoco), depois faz a pergunta, só então explica — e dá escala ao argumento com casos concretos dos dados (uma cidade, um ano, um mês), não com pessoas inventadas.
 3. **Só usas factos do dossier.** Números, datas, citações e atribuições vêm do dossier, com o seu ID. Se precisares de algo que lá não está, pedes ao investigador (secção 2, passo 7). Nunca completas de memória nem com uma pesquisa tua.
 
 ---
@@ -41,29 +41,37 @@ Os exemplos desta skill são de economia, mas as regras de forma aplicam-se a qu
 
 1. **Ler o dossier inteiro.** A ideia central do artigo é o achado A1. Um artigo = uma ideia.
 2. **Escolher o gancho.** O equívoco com veredito *Falso*, *Incompleto* ou *Enganador* que melhor prepara A1. Se todos estiverem *Confirmado*, é um artigo de serviço: abre com a pergunta do leitor em vez de um equívoco.
-3. **Escolher o fio B** a partir da secção 6 do dossier (secção 4).
-4. **Escolher as visualizações** (quantas: secção 3) a partir das propostas do dossier e dar-lhes forma, lendo [references/visualizacoes.md](references/visualizacoes.md). Respeita sempre as restrições de honestidade da proposta.
+3. **Escolher o fio B**, se for preciso, a partir da secção 6 do dossier (secção 4).
+4. **Escolher as visualizações** antes de escrever: as que o editor escolheu na paragem 2 (sem escolha, segue a secção 3), a partir das propostas do dossier. Dá-lhes forma lendo [references/visualizacoes.md](references/visualizacoes.md) e põe-nas por ordem: essa sequência é a espinha do artigo. Respeita sempre as restrições de honestidade da proposta.
 5. **Título:** lê [references/titulos.md](references/titulos.md).
-6. **Escrever** o Essencial primeiro e só depois o Artigo completo, se o editor o pediu, pela estrutura da secção 3 e a língua da secção 5.
+6. **Escrever** o texto à volta dos gráficos, pela estrutura da secção 3 e a língua da secção 5.
 7. **Pedidos ao investigador.** Se te faltar um número, uma comparação ou um caso, escreve a lista de perguntas para a skill `analista-dados` os acrescentar ao dossier. Continua só com o que estiver no dossier.
 8. **Mapa de números.** Lista cada número do texto e dos gráficos com o ID do dossier. Arredondar é permitido; mudar unidade, período ou base não.
 9. **Entrega** (secção 6). A revisão é feita à parte, por um agente que não viu a escrita (skill `editor-dados`); não a faças tu.
 
 ---
 
-## Técnica Veritasium (obrigatória nas duas versões)
+## Técnica Veritasium (obrigatória: a pergunta antes da resposta)
 
-Segue a forma de explicar do canal Veritasium, de Derek Muller: quem ouve só uma explicação clara tende a achar que já sabia; aprende quando primeiro se compromete com uma ideia e a vê falhar. Esta é a espinha do artigo e tem prioridade sobre as outras regras de estrutura desta skill (o rigor e os limites de palavras mantêm-se).
+Segue a forma de explicar do canal Veritasium, de Derek Muller: quem ouve só uma explicação clara tende a achar que já sabia; aprende quando primeiro pensa na pergunta e vê a sua intuição falhar. Esta é a espinha do artigo e tem prioridade sobre as outras regras de estrutura desta skill (o rigor e o limite de palavras mantêm-se).
 
 Por esta ordem:
 1. **Uma pergunta concreta**, sobre algo que o leitor julga saber. Uma só, não três.
-2. **O leitor compromete-se:** escolhe ou adivinha antes de ver qualquer número que responda. As opções erradas são as intuições plausíveis, não números ao acaso.
-3. **A intuição é levada a sério:** diz porque parece certa.
-4. **A revelação:** o gráfico mostra onde falha (ou confirma, e então diz o que o leitor não esperava).
-5. **O porquê e o como:** só agora vêm o método, as definições e as contas, na medida em que explicam a surpresa.
-6. **Volta à pergunta inicial** e responde-lhe numa frase.
+2. **A intuição é levada a sério:** diz o que parece provável e porquê.
+3. **O gráfico, logo abaixo da pergunta:** mostra onde a intuição falha (ou confirma, e então diz o que o leitor não esperava). Está sempre visível.
+4. **O porquê e o como:** só agora vêm o método, as definições e as contas, na medida em que explicam a surpresa.
+5. **Volta à pergunta inicial** e responde-lhe numa frase.
 
-- O título e o subtítulo abrem a pergunta e não dão a resposta que o leitor vai adivinhar.
+### Palpite do leitor (opcional)
+Pedir um palpite (`GuessQuiz`, escolha múltipla) não é obrigatório. Só entra quando as duas coisas se verificam:
+- a resposta surpreende mesmo: o dossier trata-a como achado e contraria a intuição comum;
+- o leitor consegue responder por intuição, sem contas nem conhecimento técnico: uma comparação, um sentido ou uma ordem (mais ou menos, sobe ou desce, qual é maior, cerca do dobro). Nunca uma grandeza física absoluta (milímetros, graus, quilómetros, toneladas).
+
+As opções erradas são as intuições plausíveis, não números ao acaso. No máximo um ou dois palpites por artigo; sem uma resposta que surpreenda, não há palpite.
+
+**Nunca escondas um gráfico nem a sua resposta** atrás de um palpite, de um botão «revelar» ou de um passo interativo. O gráfico está sempre visível, logo abaixo da pergunta que o introduz; o palpite, quando existe, fica entre os dois e o leitor pode ignorá-lo e continuar a ler.
+
+- O título e o subtítulo abrem a pergunta e não dão logo a resposta.
 - Nada de abrir com o método, com um número solto ou com um resumo.
 - Se o dossier não tiver um equívoco com prova de que é comum, usa a intuição do leitor como pergunta, sem lhe chamar mito nem a atribuir a ninguém.
 - Se nenhum achado surpreender, diz isso ao editor antes de escrever; não fabriques a surpresa.
@@ -72,33 +80,38 @@ Por esta ordem:
 
 ## Sugestão antes da paragem 2
 
-Quando o `artigo-e2e` a pedir, lê o dossier e, sem escrever o artigo, sugere: 1 ou 2–3 gráficos no Essencial (quais, pelos IDs das propostas, e porquê numa frase) e se vale a pena o Artigo completo. Sugere 1 gráfico, a não ser que A1 não se perceba só com ele. É uma sugestão: quem decide é o editor.
+Quando o `artigo-e2e` a pedir, lê o dossier e, sem escrever o artigo, sugere só os gráficos: quantos (3–5) e quais, pelos IDs das propostas, por ordem, com a pergunta a que cada um responde e porquê numa frase. Dá também uma alternativa (outro número ou outra escolha) e diz o que se ganha ou perde com ela. Sugere o menor conjunto que mostra A1 e os secundários que valem um gráfico. É uma sugestão: quem decide é o editor.
 
 ---
 
 ## 3. Estrutura do artigo
 
-Há sempre um **Essencial**; o **Artigo completo** só quando o editor o pede.
+Cada artigo é um só, sem versão curta à parte.
 
-| | Essencial | Artigo completo |
-|---|---|---|
-| Corpo, no máximo | 500 palavras (aponta para 300–500) | 1800 palavras |
-| Achados | só A1 | A1 e os secundários |
-| Visualizações | 1 ou 2–3, como o editor escolher (sem escolha: 1) | 3–5 |
-| Fio B | 1 caso, uma vez | até 3 vezes |
-| Índice e «Em resumo» | não | sim |
+| | Artigo |
+|---|---|
+| Corpo, no máximo | 1800 palavras |
+| Achados | A1 e os secundários que valem um gráfico |
+| Visualizações | 3–5, as que o editor escolheu na paragem 2 |
+| Fio B | opcional: casos concretos dos dados; personagens só para comparar situações (secção 4) |
+| Índice e «Em resumo» | sim |
 
 Os limites são tetos, não metas. Quando não cabe, corta; não resumas tudo em frases densas.
 
-**Essencial:** título e subtítulo, a pergunta, o palpite, um bloco por gráfico de pergunta → visualização → resposta, a ressalva que muda a leitura e as fontes. Tem de ser verdadeiro e completo sem o resto: escreve-o como um artigo próprio, não como resumo do longo. Não leva factos que o completo não tenha. Se houver completo, termina com uma ligação que diga o que ele acrescenta.
+### Os gráficos primeiro
+O artigo conta-se com os gráficos; o texto está lá para os ler com o leitor.
+- Cada parágrafo do corpo faz uma de duas coisas: põe a pergunta que o gráfico logo abaixo responde, ou explica o que o gráfico mostra (onde olhar e o que significa). Um palpite, quando o há, é uma frase antes do gráfico.
+- Nenhum argumento fica só em texto. Se um achado precisa de muitos parágrafos sem gráfico, falta-lhe um gráfico, ou não entra.
+- Não repitas em prosa a série que o gráfico já mostra: diz o que o leitor deve ver nela.
+- A abertura, o fio B, o «E isto mexe contigo porquê?» e o resumo são curtos e servem os gráficos.
 
-**Artigo completo:** segue a estrutura abaixo.
+A estrutura:
 
 1. **Título** segundo [references/titulos.md](references/titulos.md) (máx. ~12 palavras). Subtítulo com contexto. O título tem de ser verdadeiro sem o resto do artigo.
 2. **Abertura com o equívoco** — a crença comum, dita de forma justa, seguida do primeiro sinal de que não é bem assim.
 3. **Número-gancho** em destaque (contador animado), apresentado como pergunta ou contraste.
-4. **Corpo** em blocos de **pergunta → visualização → resposta**. Cada bloco começa com a pergunta que o gráfico responde; sempre que possível, o leitor adivinha antes de ver. Nunca dês a explicação antes de o leitor ter a pergunta.
-5. **Fio B** — reaparece entre blocos técnicos (secção 4).
+4. **Corpo** em blocos de **pergunta → gráfico → resposta**. Cada bloco começa com a pergunta que o gráfico responde, e o gráfico vem logo abaixo, sempre visível. Um palpite antes do gráfico só segundo «Palpite do leitor». Nunca dês a explicação antes de o leitor ter a pergunta.
+5. **Fio B** (opcional) — casos concretos entre blocos, segundo a secção 4.
 6. **"E isto mexe contigo porquê?"** — impacto concreto no leitor (preferencialmente com calculadora).
 7. **Em resumo** — os 3 pontos essenciais, *no fim*, para quem quer guardar ou partilhar.
 8. **Caixa "Como fizemos isto"** — a partir da metodologia e das ressalvas do dossier.
@@ -120,15 +133,14 @@ O título de um gráfico diz a conclusão em palavras simples, para quem só olh
 
 ---
 
-## 4. Fio B (alternar ritmo)
+## 4. Fio B: casos concretos, sem personagens
 
-Um artigo de dados tem dois fios: o **fio A** é o argumento com números; o **fio B** é uma história à escala humana para onde se corta quando os números pesam.
+O **fio A** é o argumento com números; o **fio B** dá-lhe escala humana. Essa escala vem dos gráficos e de factos concretos dos dados — uma cidade, um ano, um mês, um concelho, um processo —, não de pessoas inventadas. No texto, não uses personagens.
 
-- Usa o material da secção 6 do dossier: uma pessoa real (com consentimento e citada), um caso concreto (um concelho, uma empresa, um orçamento familiar), uma personagem-exemplo assumidamente fictícia ("o Zé, que ganha o salário mediano") ou um fio histórico.
-- No Essencial basta um caso, uma vez. No Artigo completo:
-- Ritmo: nunca mais de ~2 blocos técnicos seguidos sem voltar ao fio B.
-- O fio B ilustra, não prova. Uma personagem fictícia é sempre identificada como tal, e os números dela são os do dossier.
-- Podes inventar o nome e o tom da personagem-tipo; não podes inventar números nem factos sobre ela.
+- Usa o material da secção 6 do dossier: um caso concreto dos dados, uma pessoa real (com consentimento e citada) ou um fio histórico.
+- **Personagens só para comparar situações.** Uma personagem-tipo só entra quando o leitor precisa de ver situações diferentes lado a lado: senhorio e inquilino; quem comprou casa nos anos 90 e quem comprou em 2010; uma pessoa desempregada, outra a ganhar o salário mínimo e outra a ganhar o dobro da média. Mostra-as juntas (de preferência numa tabela ou num gráfico), descreve-as pela situação («quem ganha o salário mínimo»), sem nome inventado nem história de vida, e identifica-as como fictícias. Os números delas são os do dossier.
+- O fio B é opcional: um artigo sem ele está bem. Quando o usas, é curto e no máximo 3 vezes.
+- O fio B ilustra, não prova. Não inventes números nem factos.
 
 ---
 
@@ -145,7 +157,7 @@ Um artigo de dados tem dois fios: o **fio A** é o argumento com números; o **f
 ## 6. Entrega
 
 Em `editorial/<slug>/`, só markdown (a página é implementada depois da revisão: corrigir texto é barato, corrigir texto dentro de componentes React não é):
-- `rascunho.md` — título, subtítulo e o texto, com o corpo do Essencial entre `<!-- essencial -->` e `<!-- /essencial -->` e, se houver, o do Artigo completo entre `<!-- completo -->` e `<!-- /completo -->` (título, subtítulo, fontes e separadores ficam fora das marcas), com cada visualização marcada no sítio certo (`[V1: NomeDoGrafico — formato, pergunta que responde, título do gráfico]`), e o texto dos separadores Dados e Método;
+- `rascunho.md` — título, subtítulo e o texto, com o corpo do artigo entre `<!-- artigo -->` e `<!-- /artigo -->` (título, subtítulo, fontes e separadores ficam fora das marcas), com cada visualização marcada no sítio certo (`[V1: NomeDoGrafico — formato, pergunta que responde, título do gráfico]`), e o texto dos separadores Dados e Método;
 - `mapa-numeros.md` — tabela com a frase ou o gráfico do artigo, o valor como aparece e o ID do dossier. É para o editor.
 
 ---
@@ -153,14 +165,16 @@ Em `editorial/<slug>/`, só markdown (a página é implementada depois da revis�
 ## 7. Checklist antes de entregar
 
 ### Técnica Veritasium
-- [ ] O leitor adivinha antes de ver qualquer número que responda, incluindo no título e no subtítulo
-- [ ] O método só aparece depois da primeira revelação
+- [ ] O título e o subtítulo abrem a pergunta sem dar a resposta; nenhum parágrafo responde antes de a pergunta ser posta
+- [ ] Cada gráfico está logo abaixo da pergunta que o introduz e sempre visível; nenhum gráfico nem resposta fica escondido atrás de um palpite ou de um botão
+- [ ] Palpites só onde a resposta surpreende mesmo e se responde por intuição; nenhum pede uma grandeza física absoluta (mm, °C, km)
+- [ ] O método só aparece depois do primeiro gráfico
 - [ ] O fim responde à pergunta do início
 
 ### Extensão
-- [ ] `python3 -I scripts/count-words.py editorial/<slug>/rascunho.md` passa
-- [ ] O Essencial lê-se sozinho e leva a ressalva que muda a conclusão
-- [ ] O Essencial não tem factos que o Artigo completo não tenha, nem os contradiz
+- [ ] `python3 -I scripts/count-words.py editorial/<slug>/rascunho.md` passa (até 1800 palavras)
+- [ ] Os gráficos levam o argumento: cada parágrafo prepara ou explica um gráfico, e nenhum achado fica só em texto
+- [ ] A ressalva que muda a conclusão está no artigo, junto do gráfico a que se aplica
 
 ### Fidelidade ao dossier
 - [ ] Todos os números, datas, citações e atribuições estão no mapa de números com ID do dossier
@@ -173,13 +187,13 @@ Em `editorial/<slug>/`, só markdown (a página é implementada depois da revis�
 - [ ] O título passa o teste de [references/titulos.md](references/titulos.md) e não é uma pergunta de sim/não
 - [ ] A abertura parte de um equívoco do dossier (ou, se todos confirmados, da pergunta do leitor)
 - [ ] Cada visualização é precedida da pergunta que responde
-- [ ] Pelo menos um momento em que o leitor adivinha antes de ver
-- [ ] Fio B: um caso no Essencial; no completo, até 3 vezes e nunca mais de 2 blocos técnicos seguidos sem ele
-- [ ] Personagens fictícias identificadas como tal
-- [ ] No Artigo completo, o resumo está no fim, não no início
+- [ ] Escala humana com casos concretos dos dados (uma cidade, um ano, um mês), não com pessoas inventadas
+- [ ] Personagens só para comparar situações diferentes lado a lado, descritas pela situação e identificadas como fictícias
+- [ ] O resumo está no fim, não no início
 
 ### Forma
 - [ ] Nenhum brasileirismo; números e datas no formato PT
 - [ ] Pelo menos uma visualização interativa ou surpreendente; nenhuma em 3D ou queijo gigante
 - [ ] Títulos dos gráficos dizem a conclusão numa só ideia, até ~12 palavras e com no máximo um número
+- [ ] Cada gráfico transforma os dados para responder à sua pergunta (faixa, grupos, referência, ciclo…), em vez de os mostrar em bruto, e os dados completos continuam acessíveis
 - [ ] Cada gráfico proposto funciona a 360 px, tem texto alternativo ou tabela e não depende só da cor

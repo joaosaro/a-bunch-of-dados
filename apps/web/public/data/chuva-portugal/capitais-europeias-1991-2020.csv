@@ -1,0 +1,13 @@
+cidade,estacao,anos_completos,anos_em_falta,precipitacao_media_anual_mm,dias_rr_1mm_media_anual,mm_por_dia_de_chuva,usar_no_grafico,fonte,consulta
+Madrid,Madrid/Retiro,29,1995,420.5,59.3,7.1,sim,"ECA&D, série diária combinada STAID 230 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Paris,Paris/Orly,30,,622.2,108.6,5.7,sim,"ECA&D, série diária combinada STAID 11249 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Londres,Londres/Heathrow,30,,616.3,111.7,5.5,sim,"ECA&D, série diária combinada STAID 1860 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Berlim,Berlim/Dahlem,30,,582.3,106.0,5.5,sim,"ECA&D, série diária combinada STAID 41 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Amesterdão,Amesterdão/Schiphol,30,,850.8,133.6,6.4,sim,"ECA&D, série diária combinada STAID 593 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Dublin,Dublin/Phoenix Park,24,2006 2007 2009 2010 2011 2012,778.2,140.9,5.5,não (mais de um ano incompleto),"ECA&D, série diária combinada STAID 121 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Viena,Viena/Hohe Warte,30,,674.1,96.3,7.0,sim,"ECA&D, série diária combinada STAID 16 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Copenhaga,Copenhaga/aeroporto,30,,637.8,112.3,5.7,sim,"ECA&D, série diária combinada STAID 25254 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Estocolmo,Estocolmo,30,,546.4,100.8,5.4,sim,"ECA&D, série diária combinada STAID 10 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Varsóvia,Varsóvia/Okecie,30,,549.7,98.6,5.6,sim,"ECA&D, série diária combinada STAID 209 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Budapeste,Budapeste,30,,525.4,75.3,7.0,sim,"ECA&D, série diária combinada STAID 64 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08
+Roma,Roma/Collegio Romano,30,,733.3,74.4,9.9,sim,"ECA&D, série diária combinada STAID 16926 (https://www.ecad.eu/dailydata/predefinedseries.php)",2026-12-08

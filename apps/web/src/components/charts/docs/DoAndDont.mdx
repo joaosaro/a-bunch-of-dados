@@ -5,7 +5,9 @@ import { DoDontGallery } from './DoDontGallery'
 
 # Do and don't
 
-Lessons from the published articles. The data in the drawings is made up; each "don't" breaks one rule on purpose.
+Lessons from the published articles and from data-visualisation guides (FT Visual Vocabulary, data.europa.eu, Datawrapper). The data in the drawings is made up; each "don't" breaks one rule on purpose.
+
+The first six pairs are about style. The next six are about **showing the answer, not only the data**: before choosing a chart, decide which transformation answers the question (a range, groups, a gap to a reference, years folded onto one cycle). The editorial version of these rules, which the writer follows when proposing charts, is in `.claude/skills/jornalista-redator/references/visualizacoes.md`.
 
 <DoDontGallery />
 
@@ -13,6 +15,10 @@ Lessons from the published articles. The data in the drawings is made up; each "
 
 - **Question first.** Ask the question before the chart, and let the reader guess. Never explain the answer before the reader has the question.
 - **Source and date** under every chart.
+- **Keep the full data reachable.** A summary (band, groups, average) hides detail: the reader can still see every value through a mode toggle, a table or the CSV download.
+- **Uncertainty is shown, not hidden.** An estimate carries its interval or band; a probability reads best as a frequency ("in 20 years like this, 3…").
+- **Compare positions before sizes.** Values the reader must compare go in bars, dots or lines, not in areas, angles or shades (Cleveland & McGill).
+- **One or two annotations per chart**, each saying where to look and what it means. Bands go behind the data, reference lines above it, text above everything.
 - **Exact values** go in a table or a text description, never only in a hover tooltip.
 - **Provisional or incomplete data** is labelled, and a half year is never compared with full years.
 - **Keyboard and motion.** Drag, hover and rotate also work from the keyboard. Animations respect reduced motion.
@@ -21,4 +27,5 @@ Lessons from the published articles. The data in the drawings is made up; each "
 ## Use with care
 
 - **3D.** The editorial list says to avoid it. The climate spiral is the exception: the third dimension is time, it opens in a flat side view, and the same data is in a 2D chart and a table. Any new 3D chart needs the same reasons.
-- **Dual axes** and **bar chart races** (at most one per article).
+- **Bar chart races** (at most one per article).
+- **Line charts that don't start at zero.** Allowed when zero means nothing or hides the change; say so in a note, or add a full-axis chart next to the zoomed one.

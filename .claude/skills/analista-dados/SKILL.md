@@ -20,9 +20,9 @@ Entrega o dossier e para. Quem decide o passo seguinte é o utilizador ou a skil
 3. **Dados.** Vai buscar os dados à fonte primária (secção 2). Faz as contas em código, nunca de cabeça (ver «Neste repositório»).
 4. **Verificação.** Aplica a secção 3 a cada número. Se duas fontes divergirem, explica porquê (definição, data, revisão).
 5. **Veredito dos equívocos.** Para cada crença: *Falso*, *Incompleto*, *Enganador* ou *Confirmado*, com os números que o sustentam. Se os dados confirmarem tudo o que o leitor já pensa, diz isso claramente: ou é um artigo de serviço, ou propõe outro ângulo.
-6. **Achados.** Um achado principal, que tem de bastar para o Essencial, e até 3 secundários (só os que justificariam um Artigo completo; não há mínimo), cada um como frase factual ligada aos IDs dos números que o sustentam. Regista também **o que os dados não permitem dizer** (causalidade não demonstrada, amostras pequenas, séries curtas).
-7. **Material para o fio B.** Casos à escala humana com números calculados a partir dos mesmos dados: uma personagem-tipo ("quem ganha o salário mediano") recalculada para cada achado, um concelho, uma empresa, um orçamento familiar, um processo, um jogador. Personagens-tipo são assinaladas como fictícias. O jornalista decide a narrativa; tu dás os números.
-8. **Propostas de visualização.** Para cada gráfico possível: a conclusão que tem de mostrar, o CSV, as restrições de honestidade (eixo em zero, termos reais, PPC…) e se é bom candidato a "adivinha primeiro" (números que contrariam a intuição). O formato final é escolha do jornalista.
+6. **Achados.** Um achado principal e até 3 secundários (só os que se mostram num gráfico próprio; não há mínimo), cada um como frase factual ligada aos IDs dos números que o sustentam. Regista também **o que os dados não permitem dizer** (causalidade não demonstrada, amostras pequenas, séries curtas).
+7. **Material para o fio B.** Casos concretos tirados dos mesmos dados: uma cidade, um concelho, um ano, um mês, uma empresa, um processo, um jogador. Personagens-tipo só quando o artigo compara situações diferentes lado a lado (senhorio e inquilino; quem comprou casa nos anos 90 e quem comprou em 2010; quem está desempregado, ganha o salário mínimo ou ganha o dobro da média), recalculadas para cada achado e assinaladas como fictícias. O jornalista decide a narrativa; tu dás os números.
+8. **Propostas de visualização.** Para cada gráfico possível: a conclusão que tem de mostrar, o CSV, as restrições de honestidade (eixo em zero, termos reais, PPC…) e se é bom candidato a "adivinha primeiro" (só se a resposta surpreende mesmo e o leitor a pode dar por intuição, como comparação ou sentido; nunca uma grandeza física absoluta). O formato final é escolha do jornalista.
 9. **Entrega.** Monta o dossier (secção 4), corre a checklist (secção 6) e entrega.
 
 ---
@@ -95,6 +95,6 @@ O jornalista não pode acrescentar factos por conta própria; quando lhe falta a
 - [ ] Regras e verificações de cada skill de tema carregada cumpridas
 - [ ] Revisões, dados provisórios e quebras de série nas ressalvas
 - [ ] "O que os dados não permitem dizer" preenchido
-- [ ] Material do fio B calculado a partir dos mesmos dados; fictícios assinalados
+- [ ] Material do fio B calculado a partir dos mesmos dados; personagens só para comparar situações, assinaladas como fictícias
 - [ ] Cada proposta de visualização tem CSV e restrições de honestidade
 - [ ] CSV e código guardados nos caminhos de «Neste repositório»
