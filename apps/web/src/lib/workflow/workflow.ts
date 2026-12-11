@@ -37,7 +37,7 @@ const skill = (name: string, role: string): WorkflowFile => ({
 export const workflowVersions = [
   {
     version: '4.0',
-    date: '9 de dezembro de 2026',
+    date: '11 de dezembro de 2026',
     summary:
       'Um só artigo outra vez, contado com gráficos, e cada gráfico mostra a resposta, não só os dados.',
     changes: [

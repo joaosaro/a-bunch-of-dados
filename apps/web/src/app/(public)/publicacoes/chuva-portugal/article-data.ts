@@ -553,7 +553,7 @@ export const chuvaPost = {
   category: 'Sociedade',
   title: 'Chove menos do que antigamente. Desde quando?',
   summary: `Quanto choveu em Portugal continental em cada ano desde ${drawFrom}, comparado com as décadas anteriores, com outras capitais europeias e entre cidades.`,
-  date: '9 de dezembro de 2026',
+  date: '11 de dezembro de 2026',
   dataPeriod: `${periodText(firstYear, lastYear)} (${periodText(provisionalFrom, lastYear)} provisório)`,
   byline: { workflow: '4.0', editor: 'João Saro' },
   image: {
