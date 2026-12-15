@@ -45,9 +45,9 @@ Check for a running dev server (`pgrep -fl "next dev"`) before `npm run build`: 
 
 ## Editorial workflow
 
-- Never research or write a site article outside the `artigo-e2e` skill. It covers brief, research, draft, independent review, build, final checks and publication.
+- Never research or write a site article outside the `artigo-e2e` skill. It covers the brief, research, construction (text, charts and page), independent review and close (final checks and publication). "Editor" always means the human; "revisor" is the automatic reviewer agent.
 - Skills live in `.claude/skills/` and the reviewer agent in `.claude/agents/revisor.md`:
-  - Core, any theme: `analista-dados` (research and dossier), `jornalista-redator` (draft), `editor-dados` (review).
+  - Core, any theme: `analista-dados` (research and dossier), `jornalista-redator` (text and construction), `visualizacao-dados` (charts), `revisor-dados` (review).
   - Themes, added on top of the core: `analista-dados-economia`, `analista-dados-justica`, `analista-dados-desporto` (sources, rigour rules, review checks).
 - Put method in a core skill and anything specific to a subject in its theme skill. Don't repeat one in the other.
 - Working files (brief, dossier, draft, review reports, status) live in `editorial/<slug>/`; see `editorial/README.md`.

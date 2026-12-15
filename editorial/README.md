@@ -11,9 +11,9 @@ editorial/<slug>/
   estado.md          ← em que etapa está, decisões, pendentes
   pauta.md           ← pergunta do leitor e ângulos
   dossier.md         ← investigação (formato dossier v1)
-  rascunho.md        ← texto do artigo antes de ir para o código
+  rascunho.md        ← texto do artigo; qualquer mudança faz-se primeiro aqui e depois na página
   mapa-numeros.md    ← cada número do texto → ID do dossier
-  revisao-1.md       ← relatório do editor (revisao-2.md, se houver segunda volta)
+  revisao-1.md       ← relatório do revisor, o agente (revisao-2.md, se houver segunda volta)
 ```
 
 Os dados e o código não ficam aqui: o script vai para `scripts/build-<slug>.py` e os CSV para `apps/web/public/data/<slug>/`. O dossier aponta para eles.

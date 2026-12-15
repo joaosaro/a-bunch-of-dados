@@ -1,11 +1,13 @@
 ---
 name: analista-dados-justica
-description: Fontes oficiais, regras de rigor e verificações de revisão para temas de justiça e direito em Portugal (leis e as suas versões, tribunais, durações de processos, trabalho parlamentar). Usar em conjunto com analista-dados (investigação) ou editor-dados (revisão) quando o tema envolve leis ou tribunais.
+description: Fontes oficiais, regras de rigor e verificações de revisão para temas de justiça e direito em Portugal (leis e as suas versões, tribunais, durações de processos, trabalho parlamentar). Usar em conjunto com analista-dados (investigação), jornalista-redator (construção) ou revisor-dados (revisão) quando o tema envolve leis ou tribunais.
 ---
 
 # Tema: justiça e direito
 
-Complemento de tema. O método e o formato do dossier estão em `analista-dados`; a revisão está em `editor-dados`. Se estás a investigar ou a rever e ainda não carregaste a skill de base, carrega-a.
+Complemento de tema. O método e o formato do dossier estão em `analista-dados`; a escrita está em `jornalista-redator` e a revisão em `revisor-dados`. Se ainda não carregaste a skill de base da tua etapa, carrega-a.
+
+Ao construir o artigo, usa as regras de rigor e as verificações na revisão para escolher as palavras, as unidades e os gráficos certos. As fontes são para quem investiga e para quem revê: quem escreve não vai buscar factos.
 
 ## Fontes (por ordem de preferência)
 
@@ -31,7 +33,7 @@ Complemento de tema. O método e o formato do dossier estão em `analista-dados`
 
 ## Verificações na revisão
 
-Além das de `editor-dados`:
+Além das de `revisor-dados`:
 - Cada regra citada está na versão em vigor na data de que o texto fala.
 - Nenhuma generalização («passa sempre pelo juiz», «só neste caso») sem verificar exceções e vias alternativas.
 - Propostas não aparecem como lei em vigor, e o estado do processo está atualizado.

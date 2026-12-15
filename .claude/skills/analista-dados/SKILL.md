@@ -72,7 +72,7 @@ Em qualquer tema:
 
 ## 4. Formato do dossier
 
-O dossier segue o formato **dossier v1**, o contrato com o `jornalista-redator` e o `editor-dados`. Lê [references/dossier.md](references/dossier.md) antes de o montar.
+O dossier segue o formato **dossier v1**, o contrato com o `jornalista-redator` e o `revisor-dados`. Lê [references/dossier.md](references/dossier.md) antes de o montar.
 
 ---
 

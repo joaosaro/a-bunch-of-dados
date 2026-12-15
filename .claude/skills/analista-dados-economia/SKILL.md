@@ -1,11 +1,13 @@
 ---
 name: analista-dados-economia
-description: Fontes oficiais, regras de rigor e verificações de revisão para temas de economia portuguesa e europeia (preços, salários, trabalho, habitação, contas públicas). Usar em conjunto com analista-dados (investigação) ou editor-dados (revisão) quando o tema é económico.
+description: Fontes oficiais, regras de rigor e verificações de revisão para temas de economia portuguesa e europeia (preços, salários, trabalho, habitação, contas públicas). Usar em conjunto com analista-dados (investigação), jornalista-redator (construção) ou revisor-dados (revisão) quando o tema é económico.
 ---
 
 # Tema: economia
 
-Complemento de tema. O método e o formato do dossier estão em `analista-dados`; a revisão está em `editor-dados`. Se estás a investigar ou a rever e ainda não carregaste a skill de base, carrega-a.
+Complemento de tema. O método e o formato do dossier estão em `analista-dados`; a escrita está em `jornalista-redator` e a revisão em `revisor-dados`. Se ainda não carregaste a skill de base da tua etapa, carrega-a.
+
+Ao construir o artigo, usa as regras de rigor e as verificações na revisão para escolher as palavras, as unidades e os gráficos certos. As fontes são para quem investiga e para quem revê: quem escreve não vai buscar factos.
 
 ## Fontes (por ordem de preferência)
 
@@ -37,7 +39,7 @@ Complemento de tema. O método e o formato do dossier estão em `analista-dados`
 
 ## Verificações na revisão
 
-Além das de `editor-dados`:
+Além das de `revisor-dados`:
 - **Unidades:** nominal vs real (preços constantes), € vs % do PIB, milhões vs mil milhões, per capita, PPC.
 - **Ajustes:** dados corrigidos de sazonalidade vs brutos; inflação total vs subjacente; IPC vs IHPC.
 - **Âmbito:** Portugal vs Continente, área do euro vs UE27, setor público vs administrações públicas.
