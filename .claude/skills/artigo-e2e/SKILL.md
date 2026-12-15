@@ -130,7 +130,7 @@ O texto, os gráficos e a página são uma só etapa, com a mesma pessoa a condu
 1. Escreve `rascunho.md` e `mapa-numeros.md` em `editorial/<slug>/` e corre a contagem de palavras (ver «Um só artigo»). Se faltar um número, `analista-dados` acrescenta-o ao dossier. Se a resposta não existir nos dados e isso mudar o artigo, para como na etapa 1.
 2. Passa logo à página, sem paragem, segundo [references/construcao.md](references/construcao.md) e o `AGENTS.md`. O `rascunho.md` continua a ser a fonte do texto: uma frase muda primeiro lá e só depois na página.
 3. **⏸ Paragem 2:** dá ao editor o endereço local da página a funcionar e, no chat, um resumo curto:
-   - o título, a pergunta, o veredito de cada equívoco, o achado principal e os secundários, e "o que os dados não permitem dizer";
+   - o título e duas alternativas de formas diferentes, a pergunta, o veredito de cada equívoco, o achado principal e os secundários, e "o que os dados não permitem dizer";
    - os gráficos do artigo, por ordem, com a pergunta a que cada um responde, e as propostas do dossier que ficaram de fora e porquê;
    - o que ainda não foi revisto: diz que a revisão independente vem a seguir.
 

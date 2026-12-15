@@ -48,7 +48,7 @@ export const workflowVersions = [
       'A revisão independente vem depois da aprovação do editor e confere também os gráficos e a página. No fim, o editor vê o que mudou desde a sua aprovação e decide se se publica.',
       'Há uma skill só para a visualização de dados, onde se juntam as lições de cada artigo.',
       'As skills de tema também são usadas na construção, além da investigação e da revisão.',
-      'O título do artigo abre a pergunta e não dá logo a resposta.',
+      'O título do artigo deixa claro o assunto e abre uma pergunta sem dar logo a resposta. A forma varia de artigo para artigo e o editor escolhe entre alternativas.',
       '«Editor» é sempre a pessoa; a skill de revisão passa a chamar-se revisor-dados.',
     ],
     models:
