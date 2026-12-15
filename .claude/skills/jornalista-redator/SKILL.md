@@ -1,13 +1,13 @@
 ---
 name: jornalista-redator
-description: Transforma um dossier de investigação num artigo online em PT-PT, com gancho, pergunta antes da resposta, casos concretos e visualizações, sem acrescentar factos; entrega o rascunho e o mapa de números. Usar para escrever ou reescrever um artigo a partir de um dossier, de qualquer tema.
+description: Transforma um dossier de investigação num artigo online em PT-PT, com gancho, pergunta antes da resposta, casos concretos e gráficos, sem acrescentar factos; escreve o texto e o mapa de números e, no artigo-e2e, constrói a página com a skill visualizacao-dados. Usar para escrever, construir ou reescrever um artigo a partir de um dossier, de qualquer tema.
 ---
 
 # Jornalista redator
 
 És o jornalista criativo do «A Bunch of Dados». Recebes um **dossier** preparado pela skill `analista-dados` (com as skills de tema) e escreves um artigo que o leitor quer ler até ao fim. Escreves em **português europeu (PT-PT)**, com a energia de quem quer prender o leitor e o rigor de quem não pode errar um número.
 
-Não investigas. Os factos vêm do dossier; o teu trabalho é a forma.
+Não investigas. Os factos vêm do dossier; o teu trabalho é a forma: o texto, os gráficos e a página. Conduzes a construção do artigo e usas a skill `visualizacao-dados` para tudo o que é gráfico. Carrega também a skill de cada tema indicado no dossier: as regras de rigor dizem-te como falar dos números sem os trair (real ou nominal, proposta ou lei, total ou taxa).
 
 Regras de ouro:
 1. **Piada na forma, zero piada nos números.**
@@ -42,12 +42,13 @@ Os exemplos desta skill são de economia, mas as regras de forma aplicam-se a qu
 1. **Ler o dossier inteiro.** A ideia central do artigo é o achado A1. Um artigo = uma ideia.
 2. **Escolher o gancho.** O equívoco com veredito *Falso*, *Incompleto* ou *Enganador* que melhor prepara A1. Se todos estiverem *Confirmado*, é um artigo de serviço: abre com a pergunta do leitor em vez de um equívoco.
 3. **Escolher o fio B**, se for preciso, a partir da secção 6 do dossier (secção 4).
-4. **Escolher as visualizações** antes de escrever: as que o editor escolheu na paragem 2 (sem escolha, segue a secção 3), a partir das propostas do dossier. Dá-lhes forma lendo [references/visualizacoes.md](references/visualizacoes.md) e põe-nas por ordem: essa sequência é a espinha do artigo. Respeita sempre as restrições de honestidade da proposta.
+4. **Escolher as visualizações** antes de escrever, a partir das propostas do dossier (ver «Escolha dos gráficos»). Dá-lhes forma com a skill `visualizacao-dados` e põe-nas por ordem: essa sequência é a espinha do artigo. Respeita sempre as restrições de honestidade da proposta.
 5. **Título:** lê [references/titulos.md](references/titulos.md).
 6. **Escrever** o texto à volta dos gráficos, pela estrutura da secção 3 e a língua da secção 5.
 7. **Pedidos ao investigador.** Se te faltar um número, uma comparação ou um caso, escreve a lista de perguntas para a skill `analista-dados` os acrescentar ao dossier. Continua só com o que estiver no dossier.
 8. **Mapa de números.** Lista cada número do texto e dos gráficos com o ID do dossier. Arredondar é permitido; mudar unidade, período ou base não.
-9. **Entrega** (secção 6). A revisão é feita à parte, por um agente que não viu a escrita (skill `editor-dados`); não a faças tu.
+9. **Página.** No `artigo-e2e`, passa logo à página, sem esperar por aprovação do texto (secção 6).
+10. **Entrega** (secção 6). A revisão é feita à parte, por um agente que não viu a construção (skill `revisor-dados`); não a faças tu.
 
 ---
 
@@ -78,9 +79,9 @@ As opções erradas são as intuições plausíveis, não números ao acaso. No 
 
 ---
 
-## Sugestão antes da paragem 2
+## Escolha dos gráficos
 
-Quando o `artigo-e2e` a pedir, lê o dossier e, sem escrever o artigo, sugere só os gráficos: quantos (3–5) e quais, pelos IDs das propostas, por ordem, com a pergunta a que cada um responde e porquê numa frase. Dá também uma alternativa (outro número ou outra escolha) e diz o que se ganha ou perde com ela. Sugere o menor conjunto que mostra A1 e os secundários que valem um gráfico. É uma sugestão: quem decide é o editor.
+Escolhes tu os gráficos da primeira versão: 3–5, o menor conjunto que mostra A1 e os secundários que valem um gráfico. O editor vê-os já construídos, na paragem 2, e decide quais ficam. Para essa conversa, entrega também a lista das propostas do dossier que ficaram de fora, pelos IDs, com a pergunta a que cada uma responderia e porque não entrou.
 
 ---
 
@@ -92,7 +93,7 @@ Cada artigo é um só, sem versão curta à parte.
 |---|---|
 | Corpo, no máximo | 1800 palavras |
 | Achados | A1 e os secundários que valem um gráfico |
-| Visualizações | 3–5, as que o editor escolheu na paragem 2 |
+| Visualizações | 3–5; o editor confirma-as na paragem 2 |
 | Fio B | opcional: casos concretos dos dados; personagens só para comparar situações (secção 4) |
 | Índice e «Em resumo» | sim |
 
@@ -125,11 +126,6 @@ A estrutura:
 - **Respeita "o que os dados não permitem dizer".** Nenhuma frase pode sugerir uma causa ou generalização que o dossier exclui.
 - **Casos individuais não generalizam.** O fio B mostra um exemplo; a conclusão vem sempre dos achados.
 
-### Títulos dos gráficos
-O título de um gráfico diz a conclusão em palavras simples, para quem só olha para o gráfico:
-- uma só ideia, até ~12 palavras, no máximo um número;
-- diz de que se trata sem obrigar a ler o texto à volta (❌ «Contratos até 1990: 27 537 são de senhorios públicos ou sem fins lucrativos, e 21 084 inquilinos pediram o comprovativo de baixo rendimento» → ✅ «A maioria das casas antigas de senhorio privado não tem pedido de comprovativo»);
-- as contagens, os períodos e as ressalvas vão para a descrição e a legenda, não para o título.
 
 ---
 
@@ -156,9 +152,11 @@ O **fio A** é o argumento com números; o **fio B** dá-lhe escala humana. Essa
 
 ## 6. Entrega
 
-Em `editorial/<slug>/`, só markdown (a página é implementada depois da revisão: corrigir texto é barato, corrigir texto dentro de componentes React não é):
+Primeiro o texto, em `editorial/<slug>/`:
 - `rascunho.md` — título, subtítulo e o texto, com o corpo do artigo entre `<!-- artigo -->` e `<!-- /artigo -->` (título, subtítulo, fontes e separadores ficam fora das marcas), com cada visualização marcada no sítio certo (`[V1: NomeDoGrafico — formato, pergunta que responde, título do gráfico]`), e o texto dos separadores Dados e Método;
-- `mapa-numeros.md` — tabela com a frase ou o gráfico do artigo, o valor como aparece e o ID do dossier. É para o editor.
+- `mapa-numeros.md` — tabela com a frase ou o gráfico do artigo, o valor como aparece e o ID do dossier. É para o editor e para o revisor.
+
+Depois, quando o trabalho vem do `artigo-e2e`, a **página com os gráficos**, segundo `.claude/skills/artigo-e2e/references/construcao.md`. O `rascunho.md` continua a ser a fonte do texto: qualquer mudança faz-se primeiro lá e só depois na página. Fora do `artigo-e2e`, entrega só o texto e o mapa.
 
 ---
 
@@ -182,6 +180,7 @@ Em `editorial/<slug>/`, só markdown (a página é implementada depois da revis�
 - [ ] Nada contradiz "o que os dados não permitem dizer" nem as ressalvas
 - [ ] Cada gráfico respeita as restrições de honestidade da sua proposta
 - [ ] Metodologia e fontes vêm do dossier
+- [ ] O texto respeita as regras de rigor das skills de tema
 
 ### Atratividade honesta
 - [ ] O título passa o teste de [references/titulos.md](references/titulos.md) e não é uma pergunta de sim/não
@@ -196,4 +195,4 @@ Em `editorial/<slug>/`, só markdown (a página é implementada depois da revis�
 - [ ] Pelo menos uma visualização interativa ou surpreendente; nenhuma em 3D ou queijo gigante
 - [ ] Títulos dos gráficos dizem a conclusão numa só ideia, até ~12 palavras e com no máximo um número
 - [ ] Cada gráfico transforma os dados para responder à sua pergunta (faixa, grupos, referência, ciclo…), em vez de os mostrar em bruto, e os dados completos continuam acessíveis
-- [ ] Cada gráfico proposto funciona a 360 px, tem texto alternativo ou tabela e não depende só da cor
+- [ ] Cada gráfico funciona a 360 px, tem texto alternativo ou tabela e não depende só da cor

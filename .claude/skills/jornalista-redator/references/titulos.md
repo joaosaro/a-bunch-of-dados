@@ -1,17 +1,17 @@
 # Títulos
 
-**Regra:** por defeito, uma **afirmação com contraste** (equívoco + achado). Perguntas só do tipo **"porquê/como"** e com premissa verdadeira. **Nunca** perguntas de sim/não.
+**Regra:** o título **abre a pergunta e não dá logo a resposta**. Por defeito, um **facto verdadeiro seguido da pergunta que fica em aberto**. Também serve uma pergunta **"porquê/como"** com premissa verdadeira. **Nunca** perguntas de sim/não. O achado principal (A1) não aparece no título nem no subtítulo: é o que o artigo vai mostrar.
 
 > ⚠️ Os exemplos abaixo ilustram a *forma*, não são factos verificados. Cada título real sai do dossier.
 
-**Afirmação com contraste (o padrão)**
-| ❌ Fraco | ✅ Melhor | Porquê |
+**Facto + pergunta em aberto (o padrão)**
+| ❌ Evitar | ✅ Melhor | Porquê |
 |---|---|---|
-| A evolução da dívida pública 2010–2025 | A dívida nunca foi tão alta. Medida como deve ser, desceu. | Opõe o equívoco ao achado |
-| Salários reais em Portugal | Ganhas mais do que em 2015. Compras menos. | Fala com o leitor; duas metades em tensão |
-| Rendas por concelho em 2026 | Afinal, Lisboa não é o concelho mais caro para arrendar | "Afinal" sinaliza o equívoco desfeito |
-| Inflação desacelera em setembro | A inflação abrandou. Os preços não. | Desfaz a confusão comum entre taxa e nível |
-| Taxa de poupança das famílias | Os portugueses poupam pouco. Exceto quando têm medo. | Promete um padrão concreto |
+| Chove menos desde os anos 70 | Chove menos do que antigamente. Desde quando? | O facto é verdadeiro sozinho; a data fica para o artigo |
+| Portugal aqueceu mais de dia do que de noite | Portugal continental aqueceu. Mais de dia ou de noite? | O leitor arrisca uma resposta antes de ler |
+| Um despejo demora X meses | Despejar não é rápido nem impossível. Quanto tempo demora, afinal? | Desfaz dois equívocos e deixa a pergunta aberta |
+| Ganhas mais do que em 2015. Compras menos. | Ganhas mais do que em 2015. E quanto consegues comprar? | A segunda metade era o achado; passou a pergunta |
+| Rendas por concelho em 2026 | Lisboa é cara para arrendar. Que concelhos a ultrapassam? | Um tema não cria tensão; uma pergunta sim |
 
 **Pergunta "porquê/como" com premissa verdadeira**
 | ❌ Fraco | ✅ Melhor | Porquê |
@@ -31,7 +31,8 @@
 **Teste antes de fechar o título**
 1. Quem lê só o título fica a acreditar em algo verdadeiro?
 2. Há tensão ou surpresa, e não apenas um tema?
-3. O artigo paga a promessa por inteiro?
-4. Se tem número ou superlativo, está no dossier, com o mesmo ID e na mesma unidade?
+3. A pergunta fica em aberto, sem o título nem o subtítulo darem a resposta?
+4. O artigo responde-lhe por inteiro?
+5. Se tem número ou superlativo, está no dossier, com o mesmo ID e na mesma unidade?
 
 Os "X" nos exemplos substituem-se sempre por valores do dossier — nunca copies números dos exemplos.

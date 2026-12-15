@@ -36,6 +36,26 @@ const skill = (name: string, role: string): WorkflowFile => ({
 /** Da mais recente para a mais antiga. A primeira é a atual. */
 export const workflowVersions = [
   {
+    version: '5.0',
+    date: '15 de dezembro de 2026',
+    summary:
+      'Um fluxo mais simples, em cinco etapas: o editor vê o artigo já construído antes da revisão independente e outra vez depois dela.',
+    changes: [
+      'O texto, os gráficos e a página passam a ser feitos numa só etapa, a construção.',
+      'O editor aprova os achados e escolhe os gráficos a ver o artigo a funcionar, e não a partir de uma lista.',
+      'A pauta é uma conversa: o editor e a IA iteram até o ângulo ficar fechado.',
+      'A investigação só para se faltarem dados, se o achado principal for fraco ou contrariar o ângulo, ou se for precisa outra abordagem.',
+      'A revisão independente vem depois da aprovação do editor e confere também os gráficos e a página. No fim, o editor vê o que mudou desde a sua aprovação e decide se se publica.',
+      'Há uma skill só para a visualização de dados, onde se juntam as lições de cada artigo.',
+      'As skills de tema também são usadas na construção, além da investigação e da revisão.',
+      'O título do artigo abre a pergunta e não dá logo a resposta.',
+      '«Editor» é sempre a pessoa; a skill de revisão passa a chamar-se revisor-dados.',
+    ],
+    models:
+      'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e na construção; um modelo diferente do que construiu na revisão (Sonnet, se a construção for do Opus); Sonnet e Haiku no fecho.',
+    ref: 'main',
+  },
+  {
     version: '4.0',
     date: '11 de dezembro de 2026',
     summary:
@@ -54,7 +74,24 @@ export const workflowVersions = [
     ],
     models:
       'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e no rascunho; um modelo diferente do que escreveu na revisão (Sonnet, se o rascunho for do Opus); Sonnet e Haiku nas etapas seguintes.',
-    ref: 'main',
+    ref: '588cd71796283857e7f9797bbef1072cd0fa3579',
+    files: [
+      skill('artigo-e2e', 'Da pauta ao pedido de publicação.'),
+      skill(
+        'analista-dados',
+        'Investiga e entrega um dossier em que cada número tem fonte e identificador.',
+      ),
+      skill('jornalista-redator', 'Escreve o artigo só com os factos do dossier.'),
+      skill('editor-dados', 'Verifica números, fontes, raciocínio, língua e legibilidade.'),
+      skill('analista-dados-economia', 'Preços, salários, trabalho, habitação e contas públicas.'),
+      skill('analista-dados-justica', 'Leis, tribunais e processos.'),
+      skill('analista-dados-desporto', 'Competições, equipas, jogadores e recordes.'),
+      {
+        name: 'revisor',
+        path: '.claude/agents/revisor.md',
+        role: 'Faz a revisão independente com a skill editor-dados e as de tema.',
+      },
+    ],
   },
   {
     version: '3.0',
@@ -181,8 +218,12 @@ export const currentFileGroups: readonly WorkflowFileGroup[] = [
         'analista-dados',
         'Investiga e entrega um dossier em que cada número tem fonte e identificador.',
       ),
-      skill('jornalista-redator', 'Escreve o artigo só com os factos do dossier.'),
-      skill('editor-dados', 'Verifica números, fontes, raciocínio, língua e legibilidade.'),
+      skill('jornalista-redator', 'Escreve e constrói o artigo só com os factos do dossier.'),
+      skill('visualizacao-dados', 'Escolhe e desenha os gráficos, com o que já se aprendeu.'),
+      skill(
+        'revisor-dados',
+        'Verifica números, fontes, raciocínio, gráficos, língua e legibilidade.',
+      ),
     ],
   },
   {
@@ -202,7 +243,7 @@ export const currentFileGroups: readonly WorkflowFileGroup[] = [
       {
         name: 'revisor',
         path: '.claude/agents/revisor.md',
-        role: 'Faz a revisão independente com a skill editor-dados e as de tema.',
+        role: 'Faz a revisão independente com a skill revisor-dados e as de tema.',
       },
     ],
   },
@@ -214,7 +255,7 @@ export type WorkflowStep = {
   /** Skills ou agente que fazem a etapa. */
   uses: readonly string[]
   output: string
-  /** O que o editor decide quando o fluxo para depois desta etapa. */
+  /** O que o editor decide quando o fluxo para nesta etapa. */
   stop?: string
   /** Quando o trabalho volta atrás. */
   back?: string
@@ -224,57 +265,39 @@ export type WorkflowStep = {
 export const workflowSteps: readonly WorkflowStep[] = [
   {
     title: 'Pauta',
-    text: 'A pergunta do leitor, os temas e dois ou três ângulos possíveis.',
+    text: 'A pergunta do leitor, os temas e dois ou três ângulos, discutidos com o editor.',
     uses: ['artigo-e2e'],
-    output: 'Pauta',
-    stop: 'O editor escolhe o ângulo.',
+    output: 'Pauta com o ângulo escolhido',
+    stop: 'O editor itera sobre os ângulos e escolhe um.',
   },
   {
     title: 'Investigação',
     text: 'Dados das fontes, contas em código e um veredito para cada ideia feita.',
     uses: ['analista-dados', 'skills de tema'],
     output: 'Dossier, código e CSV',
-    stop: 'O editor aprova os achados e escolhe que gráficos entram no artigo.',
-    back: 'Se o achado principal for fraco, muda-se o ângulo ou investiga-se mais.',
-  },
-  {
-    title: 'Rascunho',
-    text: 'O artigo, contado com gráficos, e uma lista que liga cada número ao dossier.',
-    uses: ['jornalista-redator'],
-    output: 'Rascunho e mapa de números',
-  },
-  {
-    title: 'Revisão independente',
-    text: 'Um agente que não viu a escrita confere o texto com o dossier e o dossier com as fontes.',
-    uses: ['revisor', 'editor-dados', 'skills de tema'],
-    output: 'Relatório com veredito',
-    back: 'Um erro no dossier volta à investigação; um erro no texto volta ao rascunho.',
+    back: 'Se faltarem dados ou o achado principal for fraco, o editor decide se muda o ângulo ou se investiga mais.',
   },
   {
     title: 'Construção',
-    text: 'A página, os gráficos e os separadores Dados e Método. Os números vêm dos dados.',
-    uses: ['artigo-e2e'],
-    output: 'Página e testes',
-    back: 'Se um número ou um facto mudar, há nova revisão.',
+    text: 'O texto, os gráficos e a página, com uma lista que liga cada número ao dossier.',
+    uses: ['jornalista-redator', 'visualizacao-dados', 'skills de tema'],
+    output: 'Primeira versão do artigo, a funcionar',
+    stop: 'O editor aprova os achados, escolhe os gráficos e pede mudanças.',
   },
   {
-    title: 'Verificação final',
-    text: 'Testes, leitura no telemóvel, acessibilidade e números comparados com o dossier.',
-    uses: ['artigo-e2e'],
-    output: 'Registo das verificações',
-    stop: 'O editor decide se se publica.',
+    title: 'Revisão independente',
+    text: 'Um agente que não viu a construção confere o artigo com o dossier e o dossier com as fontes.',
+    uses: ['revisor', 'revisor-dados', 'skills de tema'],
+    output: 'Relatório com veredito',
+    back: 'Um erro no dossier volta à investigação; um erro no texto ou num gráfico volta à construção.',
   },
   {
-    title: 'Publicação',
-    text: 'As alterações são propostas no GitHub e o editor junta-as ao site.',
+    title: 'Fecho',
+    text: 'Testes, leitura no telemóvel, acessibilidade e números comparados com o dossier. Depois, as alterações são propostas no GitHub e o editor junta-as ao site.',
     uses: ['artigo-e2e'],
     output: 'Pedido de alteração (pull request)',
-  },
-  {
-    title: 'Arquivo',
-    text: 'Regista-se o que foi publicado e quando as fontes voltam a ter dados.',
-    uses: ['artigo-e2e'],
-    output: 'Estado e índice de artigos',
+    stop: 'O editor vê o que mudou desde a sua aprovação e decide se se publica.',
+    back: 'Se um número, um facto ou um gráfico mudar, há nova revisão.',
   },
 ]
 
