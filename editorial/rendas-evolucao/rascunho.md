@@ -13,7 +13,7 @@ Os marcadores [Gn], [V3], [HeroCounter], [SectionLinks] e [EDITOR] não são tex
 
 **Subtítulo:** Rendas e salários em Portugal, Lisboa, Porto, Coimbra, Braga e Faro, descontada a inflação: em todos os contratos e só nos novos.
 
-**Imagem:** ilustração própria, uma balança com uma casa de um lado e moedas do outro.
+**Imagem:** fotografia de Jakub Żerdzicki no Unsplash (RVk8EwpRwNs), escolhida pelo editor: chave, casa vermelha em miniatura e calculadora. Recortada para 4:3, com a chave ao centro.
 
 ---
 

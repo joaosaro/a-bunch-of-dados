@@ -319,9 +319,12 @@ export const rentsPost = {
   dataPeriod: `${census.first}–${flow.last}`,
   byline: { workflow: '5.0', editor: 'João Saro' },
   image: {
-    alt: 'Ilustração de uma balança com uma casa num prato e uma pilha de moedas no outro.',
-    src: '/images/publicacoes/rendas-evolucao/balanca-renda-salario.svg',
-    caption: 'Ilustração: a renda de um lado, o salário do outro.',
+    alt: 'Uma chave junto a casas em miniatura, ao lado de uma calculadora',
+    credit: 'Jakub Żerdzicki',
+    creditUrl: 'https://unsplash.com/@jakubzerdzicki',
+    photoUrl:
+      'https://unsplash.com/pt-br/fotografias/chave-e-calculadora-da-casa-para-imoveis-RVk8EwpRwNs',
+    src: '/images/publicacoes/rendas-evolucao/house-key-calculator-jakub-zerdzicki.jpg',
   },
   slug: '/publicacoes/rendas-evolucao',
   tabs: ['dados', 'metodo'] as const,

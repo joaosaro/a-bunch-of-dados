@@ -30,6 +30,7 @@
 - 2026-12-16 — Corrigir no mesmo PR, em `casa-em-anos-de-salario`, a frase «A série dos contratos novos só começa em 2020». Feito. Também a frase do método sobre o salário mediano por concelho, com ligação para este artigo. Falta decidir a caixa «parte 2».
 - 2026-12-16 — Aceites a R1 da revisão 1 (nova resposta da secção 4) e a troca da caixa «Continua na parte 2» de `casa-em-anos-de-salario` por «E quem arrenda?», com ligação para este artigo. As três correções a esse artigo ficam feitas.
 - 2026-12-16 — **Publica** (paragem 3), com autorização para push e PR. `casa-em-anos-de-salario` fica sem nota de atualização: os números dele não mudaram.
+- 2026-12-16 — Capa: fotografia de Jakub Żerdzicki (Unsplash, RVk8EwpRwNs), em vez da ilustração da balança.
 
 ## Aprovado pelo editor
 - Paragem 2, 2026-12-16: título, achados, conclusão e gráficos G1, G2 (três separadores) e G5. Commit local `0fb01e6`.
