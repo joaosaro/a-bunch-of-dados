@@ -214,7 +214,18 @@ const gapPeriodsTable: DataTable = {
   className: local.text,
   label: 'Três grandes, por período',
   caption: 'A mesma conta, somando os jogos de cada período. Os períodos são os da cobra.',
-  head: ['Período', 'De', 'A', 'Épocas', 'Clubes', 'Jogos', 'Vitórias', 'Parte de vitórias'],
+  head: [
+    'Período',
+    'De',
+    'A',
+    'Épocas',
+    'Clubes',
+    'Jogos',
+    'Vitórias',
+    'Empates',
+    'Derrotas',
+    'Parte de vitórias',
+  ],
   rows: bigThreeGapPeriods.map((row) => [
     periodName(row.period),
     row.from,
@@ -225,6 +236,8 @@ const gapPeriodsTable: DataTable = {
       : `${row.fewestClubs} a ${row.mostClubs}`,
     formatInteger(row.games),
     formatInteger(row.won),
+    formatInteger(row.drawn),
+    formatInteger(row.lost),
     formatRate(row.wonShare),
   ]),
   note: note(

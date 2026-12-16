@@ -118,16 +118,9 @@ export default function CampeonatosNacionaisPage() {
           {porto.core!.seasons}. A regra é escolha nossa, e as fronteiras das eras dependem dela.
         </p>
         <p>
-          Os troços ligados, com «tri», «tetra» ou «penta», são títulos seguidos do mesmo clube: por{' '}
-          {f.streaks.count} vezes, um clube ganhou três ou mais.{' '}
-          {capitalized(f.streaks.longest.titles)} seguidos, só o {f.streaks.longest.club}, de{' '}
-          {range(f.streaks.longest)}.
-        </p>
-        <p>
-          A grossura da cobra é outra conta, e pode enganar: a era do Sporting começa fina, com{' '}
-          {f.thickness.eraStart.titles} títulos nas {f.arrivalSpan} épocas à volta, e em{' '}
-          {f.thickness.before.season}, ainda sem dono, o {f.thickness.before.club} tinha{' '}
-          {f.thickness.before.titles}.
+          Os troços ligados, com «tri», «tetra» ou «penta», são campeonatos seguidos do mesmo clube:
+          houve {f.streaks.count} séries de três ou mais. {capitalized(f.streaks.longest.titles)}{' '}
+          seguidos, só o {f.streaks.longest.club}, de {range(f.streaks.longest)}.
         </p>
         <p>
           As setas marcam a chegada de presidentes e treinadores, quase todos ligados a uma mudança
@@ -136,19 +129,13 @@ export default function CampeonatosNacionaisPage() {
           causa.
         </p>
         <p>
-          Fora das eras, não há dono. Entre a era do Sporting e a do Benfica, de {range(f.tight)},
-          quase tudo se decidiu no limite: em {word(f.tight.level, true)} das{' '}
-          {word(f.tight.seasons, true)} épocas, o campeão acabou com os mesmos pontos do segundo; na
-          outra, teve mais um.
-        </p>
-        <p>
           E agora? Pela mesma regra, ninguém manda desde {f.open.from}: o Benfica ganhou{' '}
           {titlesOf('Benfica')} campeonatos, o FC Porto {titlesOf('FC Porto')} e o Sporting{' '}
           {titlesOf('Sporting')}. São {f.open.seasons} épocas, o período sem dono mais longo dos{' '}
-          {f.seasons} campeonatos, e continua em aberto. De {range(f.unrepeated)}, o campeão mudou{' '}
-          {word(f.unrepeated.seasons, true)} épocas seguidas, a série mais longa de sempre. Acabou
-          em {f.unrepeated.next.season}, quando o {f.unrepeated.last}, campeão em {f.unrepeated.to},
-          voltou a ganhar.
+          {f.seasons} campeonatos, e continua em aberto. De {range(f.changes)}, o campeão mudou{' '}
+          {word(f.changes.seasons, true)} épocas seguidas, a série mais longa até hoje. Acabou em{' '}
+          {f.changes.next.season}, quando o {f.changes.last}, campeão em {f.changes.to}, voltou a
+          ganhar.
         </p>
 
         {heading(1)}
@@ -201,9 +188,9 @@ export default function CampeonatosNacionaisPage() {
           Não: a distância aumentou. De {range(middle)}, com ou sem dono, andou sempre à volta dos{' '}
           {formatRate(usualWonShare, 0)}: entre {formatRate(middle.lowest.wonShare)} e{' '}
           {formatRate(middle.highest.wonShare)}, conforme o período. Desde {last.from}, os três
-          grandes ganham {formatRate(last.wonShare)} desses jogos, e as derrotas (
-          {formatRate(f.gap.lastLostShare)}) também são as mais baixas de todos os períodos. Uma
-          época solta pode enganar: já em {middle.bestSeason.season} tinham ganho{' '}
+          grandes ganham {formatRate(last.wonShare)} desses jogos e perdem só{' '}
+          {formatRate(f.gap.lastLostShare)}, a parte mais baixa de todos os períodos. Uma época
+          solta pode enganar: já em {middle.bestSeason.season} tinham ganho{' '}
           {formatRate(middle.bestSeason.wonShare)}. Num período inteiro, só os primeiros campeonatos
           ficam perto, com {formatRate(first.wonShare)}.
         </p>

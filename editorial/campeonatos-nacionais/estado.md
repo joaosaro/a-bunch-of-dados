@@ -3,7 +3,7 @@
 - **Slug:** campeonatos-nacionais
 - **Versão do fluxo:** 5.0
 - **Temas:** desporto
-- **Etapa atual:** 3. Revisão independente (volta 2, parcial)
+- **Etapa atual:** 4. Fecho (verificação final por fazer; espera o sim do editor)
 - **Ramo:** joaosaro/campeonatos-nacionais
 - **Atualizado em:** 2026-12-16
 
@@ -41,14 +41,17 @@
 - 2026-12-16 — (paragem 2, secção 4) Cortar o primeiro parágrafo, repetido no resumo; a secção abre com o exemplo da idade.
 - 2026-12-16 — Avanço do campeão de 1986/87 corrigido de 2 para 3 pontos (coordenador): a classificação final e os jogos desmentem a lista da RSSSF.
 - 2026-12-16 — (paragem 2) **Secções 3 e 4 aprovadas** («excelente»), com uma mudança: Belenenses em azul claro na cobra (também na imagem de abertura). Seguem os commits locais e a revisão.
+- 2026-12-16 — (depois da revisão, questão a questão) Título **mantido**; grossura mantida e parágrafo que a explicava cortado; setas mantidas como estão; parágrafo das cinco épocas de 1954/55 a 1958/59 cortado.
+- 2026-12-16 — O editor quer saber **antes** o que se vai lançar (revisões, sub-agentes) e dar o sim.
 
 ## Aprovado pelo editor
 - 2026-12-16 — Paragem 2: título, achados e gráficos G1 (cobra), G2 (régua) e G3 (três grandes contra os outros). Commit local `c6ab7a4`.
 <!-- Paragem 2: data, gráficos aprovados (V1, V2…) e SHA do commit local. Paragem 3: data do "publica". -->
 
 ## Pendente
-- Revisão 1 (`revisao-1.md`): «Publicar com correções», 4 bloqueantes. Aplicados: minutos da formação (N51), série de mudanças de campeão (N19), números no JSX, língua, derrotas e início da subida na secção 3. Volta 2, parcial, em curso (`revisao-2.md`).
-- Para o editor decidir na paragem 3, recomendações da revisão 1 não aplicadas por mexerem no que aprovou: (a) título, que a revisão considera bloqueante por adiantar o achado; (b) tirar a grossura da cobra; (c) tirar as setas das chegadas; (d) cortar ou marcar na cobra as cinco épocas de 1954–59.
+- Revisões 1 e 2 fechadas: todos os bloqueantes resolvidos, e o título mantido por decisão do editor. Aplicada a redação sugerida na volta 2. Não aplicado: escala dos 10 768 minutos (seria um número derivado novo).
+- Verificação final com build: o build precisa de parar o `next dev` da porta 3001.
+- Por fazer commit: decisões depois da revisão e redação da volta 2.
 - Não aplicado: frase própria para 5 títulos na régua (secção aprovada; a lista já mostra a diferença). Versão do fluxo: fica 5.0, decidido a 2026-12-16.
 - Peso da página (dois desenhos da cobra no HTML): medir no build, na verificação final.
 - Coleção «Futebol fora do relvado»: perguntar se o artigo entra.
@@ -70,7 +73,7 @@
 | 2026-12-16 | 2. Construção, ronda 9 | Opus 5.5 (sessão principal) | Régua de 5 a 9; secção 3 retirada; 767 palavras; 291 testes |
 | 2026-12-16 | 2. Construção, ronda 10 | Opus / alto (sub-agente novo) | Fosso desde 1934/35; corte na secção 4; 796 palavras; 294 testes |
 | 2026-12-16 | 3. Revisão, volta 1 | Sonnet / alto (agente `revisor`) | Publicar com correções; 4 bloqueantes; correções aplicadas, 811 palavras, 295 testes |
-| 2026-12-16 | 3. Revisão, volta 2 (parcial) | Sonnet / alto (agente `revisor`, novo) | Em curso |
+| 2026-12-16 | 3. Revisão, volta 2 (parcial) | Sonnet / alto (agente `revisor`, novo) | Correções confirmadas; só o título por decidir; 730 palavras, 295 testes depois dos cortes |
 
 ## Lições sobre gráficos
 <!-- O que o editor ou a revisão mudou num gráfico e a regra que daí se tira. No fecho, propõe as que servem para outros artigos. -->

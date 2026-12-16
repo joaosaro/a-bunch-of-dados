@@ -1,5 +1,6 @@
-# Rascunho: campeonatos-nacionais — versão 9
+# Rascunho: campeonatos-nacionais — versão 10
 
+v10, 2026-12-16: decisões do editor depois da revisão: saem os parágrafos da grossura e das cinco épocas de 1954/55 a 1958/59. Redação da revisão 2.
 v9, 2026-12-16: correções da revisão 1 (série de mudanças de campeão, derrotas dos três grandes, minutos da formação, língua).
 v8, 2026-12-16: decisões do editor. A secção 3 passa a comparar todos os campeonatos, de 1934/35 a 2025/26, pelos sete períodos da cobra (N86–N95); mudam o resumo, Dados e Método. Sai o primeiro parágrafo da secção 4, que o «Em resumo» repete.
 v7, 2026-12-16: decisões do editor. Sai a secção 3 («Quem chegou antes das mudanças?») e o seu gráfico, por ser redundante com a cobra; a secção 1 explica as setas. A régua vai de 5 a 9.
@@ -42,15 +43,11 @@ Houve três donos, um de cada vez. O **Sporting** ganhou 8 dos 11 campeonatos de
 
 O que é uma era? Aqui, pelo menos 7 títulos em 10 épocas seguidas. Depois, a era alarga-se a títulos vizinhos do mesmo clube, se a percentagem de campeonatos ganhos, arredondada, não baixar. Este segundo passo nasceu do caso do FC Porto e só muda essa era: sem ele, começaria em 1987/88, com 18 em 26. A regra é escolha nossa, e as fronteiras das eras dependem dela.
 
-Os troços ligados, com «tri», «tetra» ou «penta», são títulos seguidos do mesmo clube: por 11 vezes, um clube ganhou três ou mais. Cinco seguidos, só o FC Porto, de 1994/95 a 1998/99.
-
-A grossura da cobra é outra conta, e pode enganar: a era do Sporting começa fina, com 4 títulos nas 10 épocas à volta, e em 1940/41, ainda sem dono, o Benfica tinha 6.
+Os troços ligados, com «tri», «tetra» ou «penta», são campeonatos seguidos do mesmo clube: houve 11 séries de três ou mais. Cinco seguidos, só o FC Porto, de 1994/95 a 1998/99.
 
 As setas marcam a chegada de presidentes e treinadores, quase todos ligados a uma mudança no clube: um estádio, um centro de estágio, uma equipa técnica diferente. Só marcámos chegadas depois das quais o clube ganhou mais vezes: mostram a ordem das coisas, não a causa.
 
-Fora das eras, não há dono. Entre a era do Sporting e a do Benfica, de 1954/55 a 1958/59, quase tudo se decidiu no limite: em quatro das cinco épocas, o campeão acabou com os mesmos pontos do segundo; na outra, teve mais um.
-
-E agora? Pela mesma regra, ninguém manda desde 2013/14: o Benfica ganhou 6 campeonatos, o FC Porto 4 e o Sporting 3. São 13 épocas, o período sem dono mais longo dos 92 campeonatos, e continua em aberto. De 2017/18 a 2023/24, o campeão mudou sete épocas seguidas, a série mais longa de sempre. Acabou em 2024/25, quando o Sporting, campeão em 2023/24, voltou a ganhar.
+E agora? Pela mesma regra, ninguém manda desde 2013/14: o Benfica ganhou 6 campeonatos, o FC Porto 4 e o Sporting 3. São 13 épocas, o período sem dono mais longo dos 92 campeonatos, e continua em aberto. De 2017/18 a 2023/24, o campeão mudou sete épocas seguidas, a série mais longa até hoje. Acabou em 2024/25, quando o Sporting, campeão em 2023/24, voltou a ganhar.
 
 ## 2. E se a regra fosse outra?
 
@@ -68,7 +65,7 @@ Se nenhum dos três grandes manda, talvez os outros clubes se tenham aproximado.
 
 [G3 (V4): BigThreeGapChart — um ponto por época e um traço por período da cobra, com a percentagem escrita, de 0 a 100%; eras na cor do clube, períodos sem dono a cinzento, o último em destaque; a distância para os outros diminuiu?; título: «Os três grandes não ganhavam tanto aos outros desde os primeiros campeonatos»]
 
-Não: a distância aumentou. De 1943/44 a 2012/13, com ou sem dono, andou sempre à volta dos 70%: entre 67,7% e 73,1%, conforme o período. Desde 2013/14, os três grandes ganham 78,7% desses jogos, e as derrotas (7,9%) também são as mais baixas de todos os períodos. Uma época solta pode enganar: já em 1962/63 tinham ganho 81,8%. Num período inteiro, só os primeiros campeonatos ficam perto, com 77,7%.
+Não: a distância aumentou. De 1943/44 a 2012/13, com ou sem dono, andou sempre à volta dos 70%: entre 67,7% e 73,1%, conforme o período. Desde 2013/14, os três grandes ganham 78,7% desses jogos e perdem só 7,9%, a parte mais baixa de todos os períodos. Uma época solta pode enganar: já em 1962/63 tinham ganho 81,8%. Num período inteiro, só os primeiros campeonatos ficam perto, com 77,7%.
 
 Mas esses tinham só 8 a 12 clubes, e os três ainda não estavam tão à parte: o Belenenses, que aqui conta como um dos outros, acabou nos três primeiros em 5 das 9 épocas. Hoje, o título troca de mãos, mas só entre os mesmos três. Porque é que a distância aumentou, não investigámos.
 
@@ -106,7 +103,7 @@ Tabelas: Campeões; Eras e períodos sem dono; Três ou mais seguidos; Outras re
 - **O segundo passo.** Nasceu do caso do FC Porto, por decisão do editor. Com o primeiro, a era ia de 1987/88 a 2012/13: 18 títulos em 26 épocas, 69,2%. Com o segundo, começa em 1984/85: 20 em 29, 69,0%. Depende do arredondamento: com uma casa decimal, a percentagem já baixa e a era não se alargava. Nas eras do Sporting e do Benfica, qualquer extensão faz baixar a percentagem arredondada.
 - **Outras regras.** A nossa é uma escolha; testámos outras oito, com os mesmos dois passos. O segundo só volta a mudar alguma coisa com 5 em 10, outra vez na era do FC Porto. Quatro estão na régua do artigo (5, 6, 8 e 9 títulos em 10 épocas); as outras quatro (5 em 8, 6 em 8, 8 em 12, 9 em 12) estão só na tabela «Outras regras» do separador Dados. As pontas da série estão cortadas: antes de 1934/35 não há campeonato e o período atual pode ainda vir a fazer parte de uma era.
 - **A grossura da cobra.** Para cada época, contámos os títulos do clube mais ganhador em 10 épocas: as cinco anteriores, a própria e as quatro seguintes. Nas pontas da lista, contam as primeiras ou as últimas 10. O valor vai de 4 a 8. No desenho, cada época leva também um pouco das vizinhas, para o corpo não ter degraus: por isso dá uma ideia, não um valor exato, que está no separador Dados. Não é a regra das eras: em 1940/41, 1979/80, 2014/15 e 2018/19, sem dono, o Benfica tinha 6 títulos, mais do que os 4 ou 5 do clube mais ganhador em algumas épocas no início ou no fim das eras do Sporting e do FC Porto.
-- **Tri, tetra e penta.** Três, quatro e cinco títulos seguidos do mesmo clube.
+- **Tri, tetra e penta.** Três, quatro e cinco títulos seguidos do mesmo clube. Na série mais longa de campeões sempre diferentes, contamos só as épocas em que o campeão mudou. Quem conta também a primeira, 2016/17, em que o Benfica repetiu, chega a oito.
 - **As chegadas.** Entra quem está ligado a uma mudança concreta no clube, com fonte, e cujo clube passou a ganhar uma parte maior dos campeonatos do que nas 10 épocas antes. Há uma exceção, por decisão do editor: Jorge Jesus, no Benfica, para quem não encontrámos uma mudança concreta documentada. Escolher só quem subiu faz parte da regra: por isso a tabela «Chegadas» do separador Dados tem também outros treinadores, para comparar. As setas da cobra apontam para a data da chegada, que pode ser a meio da época anterior à primeira contada; quando só sabemos o ano, apontam para o início da primeira época contada.
 - **Que épocas contam.** A primeira é a do primeiro campeonato que começou já com a pessoa no cargo. Para um presidente, conta o mandato todo, incluindo a época da saída. Para um treinador, conta a passagem, incluindo a época da saída, e mais duas épocas. Um regresso que comece nessas duas épocas, ou logo a seguir, junta-se à mesma passagem: é o caso de Pedroto, que voltou em 1982. Contam todos os campeonatos do clube, com qualquer treinador. Como as contas têm durações diferentes, comparámos partes, e não totais.
 - **As duas épocas a mais.** São escolha nossa, para incluir o que um treinador deixa: os dois campeonatos do Benfica logo a seguir à saída de Jesus são o exemplo. Refizemos a conta com 0, 1 e 3. Nenhuma das onze contas muda de sentido. Mudam três das comparações: sem épocas a mais, Quique Flores fica em 0 em 1; com três, Stessl deixa de descer e Jesus no Sporting passa a subir, cada um com um título de outro treinador.

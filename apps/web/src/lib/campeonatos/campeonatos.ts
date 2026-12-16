@@ -109,6 +109,10 @@ type GamesRecord = { won: number; games: number }
 export const wonShareOf = (rows: readonly GamesRecord[]) =>
   rows.reduce((sum, row) => sum + row.won, 0) / rows.reduce((sum, row) => sum + row.games, 0)
 
+/** A mesma conta com as derrotas. */
+export const lostShareOf = (rows: ReadonlyArray<{ lost: number; games: number }>) =>
+  rows.reduce((sum, row) => sum + row.lost, 0) / rows.reduce((sum, row) => sum + row.games, 0)
+
 /** O valor mais alto dessa parte em `size` épocas seguidas. */
 export const highestWindow = (rows: readonly GamesRecord[], size: number) =>
   Math.max(

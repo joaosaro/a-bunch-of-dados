@@ -1,6 +1,6 @@
-# Mapa de números: campeonatos-nacionais — versão 8
+# Mapa de números: campeonatos-nacionais — versão 10
 
-Cada número do `rascunho.md` (v8, 2026-12-16) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `championships-data.ts` (gerado) e das contas em `article-data.ts` e `lib/campeonatos/campeonatos.ts`; `campeonatos.test.ts` compara-os com os CSV.
+Cada número do `rascunho.md` (v10, 2026-12-16) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `championships-data.ts` (gerado) e das contas em `article-data.ts` e `lib/campeonatos/campeonatos.ts`; `campeonatos.test.ts` compara-os com os CSV.
 
 **Arred.** = arredondado do valor do dossier (mesma unidade, período e base). **Calc.** = conta simples com números do dossier.
 
@@ -19,8 +19,6 @@ Cada número do `rascunho.md` (v8, 2026-12-16) e dos gráficos, com o ID do `dos
 | 1 | 7 títulos em 10 épocas seguidas | regra | N22 | escolha nossa, dito no parágrafo |
 | 1 | a era alarga-se se a percentagem, arredondada, não baixar; sem isso, a do FC Porto começaria em 1987/88, com 18 em 26 | 69,2% e 69,0%; só muda essa era | N82, N83 | nasceu do caso do FC Porto, dito no texto |
 | 1 | 11 vezes três ou mais seguidos; cinco só o FC Porto, 1994/95 a 1998/99 | 11 (7 tri, 3 tetra, 1 penta) | N20 | datas em `mini-ciclos.csv` |
-| 1 | grossura: 4 no início da era do Sporting (1943/44), 6 em 1940/41, do Benfica, sem dono | 4; 6 | N78, N79 | |
-| 1 | 1954/55 a 1958/59: quatro das cinco épocas com os mesmos pontos, a outra com mais um | 0, 0, 1, 0, 0 | N29, N15, A3 | |
 | 1 | desde 2013/14: Benfica 6, FC Porto 4, Sporting 3; 13 épocas, o mais longo sem dono | 13; 6, 4, 3 | N17, N14–N16, A2 | |
 | 1 | 2017/18 a 2023/24: o campeão mudou sete épocas seguidas, a série mais longa | 7 | N19 | |
 | 1 | acabou em 2024/25, quando o Sporting, campeão em 2023/24, voltou a ganhar | — | N19, `campeoes-por-epoca.csv` | |
@@ -68,3 +66,4 @@ Cada número do `rascunho.md` (v8, 2026-12-16) e dos gráficos, com o ID do `dos
 | Método | 4 das 70 épocas acima do período atual | N93 |
 | Dados e Método | 83,3% no primeiro período sem os jogos contra o Belenenses (220 em 264) | N95 |
 | Método | AG da FPF, junho de 2022 | secção 5, F6, F7 |
+| Método, 2013/14: 73,1% na primeira época do último período | 57 em 78 jogos | `tres-grandes-contra-os-outros.csv` |

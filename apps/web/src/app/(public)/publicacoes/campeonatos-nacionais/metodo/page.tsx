@@ -88,7 +88,9 @@ export default function CampeonatosNacionaisMetodoPage() {
           </li>
           <li>
             <strong>Tri, tetra e penta.</strong> Três, quatro e cinco títulos seguidos do mesmo
-            clube.
+            clube. Na série mais longa de campeões sempre diferentes, contamos só as épocas em que o
+            campeão mudou. Quem conta também a primeira, 2016/17, em que o Benfica repetiu, chega a
+            oito.
           </li>
           <li>
             <strong>As chegadas.</strong> Entra quem está ligado a uma mudança concreta no clube,

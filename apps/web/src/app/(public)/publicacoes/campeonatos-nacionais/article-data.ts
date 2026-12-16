@@ -7,6 +7,7 @@ import {
   cumulativeTitles,
   highestWindow,
   longestRunOfChanges,
+  lostShareOf,
   seasonPosition,
   titlesInSeasons,
   titlesUntil,
@@ -68,17 +69,11 @@ const open = requireValue(
   ownerless.find((period) => period.to === lastSeason.season),
   'o período em aberto',
 )
-const tight = requireValue(
-  ownerless.find((period) => period.from === '1954/55'),
-  'o período entre o Sporting e o Benfica',
-)
-const tightSeasons = championships.filter((row) => row.period === tight.id)
 const titles = titlesUntil(championships, championships.length)
-/** Que parte dos jogos os três grandes perderam. */
-export const lostShareOf = (rows: ReadonlyArray<{ lost: number; games: number }>) =>
-  rows.reduce((sum, row) => sum + row.lost, 0) / rows.reduce((sum, row) => sum + row.games, 0)
+/** «À volta dos 70%»: o valor redondo à volta do qual andaram os períodos do meio. */
+export const usualWonShare = 0.7
 
-const unrepeated = longestRunOfChanges(championships)
+const changes = longestRunOfChanges(championships)
 const longestStreak = streaks.reduce((best, row) => (row.titles > best.titles ? row : best))
 const arrivalOf = (id: string) =>
   requireValue(
@@ -142,17 +137,13 @@ export const figures = {
   eraTitles: owned.reduce((sum, period) => sum + eraOf(period.owner).ownTitles, 0),
   streaks: { count: streaks.length, longest: longestStreak },
   open,
-  tight: {
-    ...tight,
-    level: tightSeasons.filter((row) => row.gap === 0).length,
-    byOne: tightSeasons.filter((row) => row.gap === 1).length,
-  },
-  unrepeated: {
-    from: championships[unrepeated.from]!.season,
-    to: championships[unrepeated.to]!.season,
-    seasons: unrepeated.to - unrepeated.from + 1,
-    last: championships[unrepeated.to]!.champion,
-    next: championships[unrepeated.to + 1]!,
+  /** A série mais longa de épocas em que o campeão mudou. */
+  changes: {
+    from: championships[changes.from]!.season,
+    to: championships[changes.to]!.season,
+    seasons: changes.to - changes.from + 1,
+    last: championships[changes.to]!.champion,
+    next: championships[changes.to + 1]!,
   },
   /** A grossura da cobra e as épocas em que não acompanha a regra das eras. */
   thickness: {
@@ -529,11 +520,7 @@ const claims: ReadonlyArray<[boolean, string]> = [
     'o período em aberto é o mais longo sem dono',
   ],
   [
-    f.tight.level + f.tight.byOne === f.tight.seasons,
-    '1954/55 a 1958/59: todos por um ponto ou menos',
-  ],
-  [
-    f.unrepeated.next.champion === f.unrepeated.last,
+    f.changes.next.champion === f.changes.last,
     'a série de mudanças de campeão acabou com uma repetição',
   ],
   [
@@ -606,7 +593,8 @@ const claims: ReadonlyArray<[boolean, string]> = [
     'os três grandes contra os outros: os mesmos períodos da cobra, até ao que está em aberto',
   ],
   [
-    f.gap.middle.lowest.wonShare > 0.67 && f.gap.middle.highest.wonShare < 0.74,
+    Math.abs(f.gap.middle.lowest.wonShare - usualWonShare) < 0.04 &&
+      Math.abs(f.gap.middle.highest.wonShare - usualWonShare) < 0.04,
     'de 1943/44 a 2012/13, todos os períodos andam à volta dos 70%',
   ],
   [
@@ -646,8 +634,6 @@ export const championshipsPost = {
 export const portugalCup = { from: 1922, to: 1938 } as const
 /** A idade do exemplo da última secção. */
 export const exampleAge = 10
-/** «À volta dos 70%»: o valor redondo à volta do qual andaram os períodos do meio. */
-export const usualWonShare = 0.7
 
 export const cupClaimUrl =
   'https://www.noticiasaominuto.com/desporto/2025288/ag-da-fpf-rejeita-recontagem-dos-titulos-de-campeao-nacional'

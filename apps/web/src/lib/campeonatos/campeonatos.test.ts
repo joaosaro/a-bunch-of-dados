@@ -7,7 +7,6 @@ import {
   eraRules,
   extraTests,
   figures,
-  lostShareOf,
   snake,
 } from '../../app/(public)/publicacoes/campeonatos-nacionais/article-data'
 import {
@@ -27,6 +26,7 @@ import {
   arrivalTitles,
   highestWindow,
   longestRunOfChanges,
+  lostShareOf,
   marginText,
   seasonPosition,
   titlesInSeasons,
@@ -112,7 +112,6 @@ test('the figures of the article are those of the dossier', () => {
       ['1984/85', '2012/13', 20, 29],
     ],
   )
-  assert.deepEqual([figures.tight.level, figures.tight.byOne], [4, 1])
   assert.deepEqual(
     bigThreeGapPeriods.map((period) => formatRate(period.wonShare)),
     ['77,7%', '71,0%', '67,9%', '69,4%', '73,1%', '67,7%', '78,7%'],
@@ -379,9 +378,14 @@ test('a coach is not credited with titles the club won after he left', () => {
 })
 
 test('the big three lost a smaller share of games in the last period than in any other', () => {
-  const shares = bigThreeGapPeriods.map(({ from, to }) =>
-    lostShareOf(bigThreeGap.filter((row) => row.season >= from && row.season <= to)),
-  )
+  const shares = bigThreeGapPeriods.map((period) => {
+    const seasons = bigThreeGap.filter(
+      (row) => row.season >= period.from && row.season <= period.to,
+    )
+    assert.equal(period.won + period.drawn + period.lost, period.games)
+    assert.equal(lostShareOf(seasons), period.lost / period.games)
+    return lostShareOf(seasons)
+  })
   assert.equal(Math.min(...shares), shares.at(-1))
   assert.equal(formatRate(figures.gap.lastLostShare), '7,9%')
   assert.equal(formatRate(figures.gap.firstOfLast.wonShare), '73,1%')

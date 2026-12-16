@@ -137,7 +137,7 @@ ARRIVALS = [
      "verdict": "exceção",
      "source": "Maisfutebol (cronologia); SL Benfica, 2020; DN, 2018"},
     {"id": "amorim", "person": "Ruben Amorim", "role": "treinador", "club": "Sporting",
-     "arrival": "2020-03-05", "exit": "2024-11-10", "spells": [(2020, 2024)], "change": "Lançou jovens da Academia: dez jogadores lá formados foram campeões em 2020/21 e, juntos, fizeram 10 768 minutos até à 32.ª jornada.",
+     "arrival": "2020-03-05", "exit": "2024-11-10", "spells": [(2020, 2024)], "change": "Lançou jovens da Academia: dez jogadores lá formados foram campeões em 2020/21 e, juntos, somaram 10 768 minutos até à 32.ª jornada.",
      "verdict": "em aberto",
      "source": "DN, 5 mar. 2020, 13 mai. 2021 e 10 nov. 2024; A Bola, 12 nov. 2024"},
     {"id": "varandas", "person": "Frederico Varandas", "role": "presidente", "club": "Sporting",
@@ -553,7 +553,8 @@ def gap_periods(gap, periods):
         chosen = [g for g in gap if period["from"] <= g["year"] <= period["to"]]
         out.append({"period": period["id"], "owner": period["owner"], "from": chosen[0]["season"], "to": chosen[-1]["season"], "seasons": len(chosen),
                     "fewestClubs": min(g["clubs"] for g in chosen), "mostClubs": max(g["clubs"] for g in chosen),
-                    "won": sum(g["won"] for g in chosen), "games": sum(g["games"] for g in chosen), "wonShare": won_share(chosen)})
+                    "won": sum(g["won"] for g in chosen), "drawn": sum(g["drawn"] for g in chosen), "lost": sum(g["lost"] for g in chosen),
+                    "games": sum(g["games"] for g in chosen), "wonShare": won_share(chosen)})
     return out
 
 
@@ -648,8 +649,8 @@ def main():
           ["epoca", "clubes", "jogos", "vitorias", "empates", "derrotas", "parte_de_vitorias", "benfica", "fc_porto", "sporting", "fonte"],
           [[g["season"], g["clubs"], g["games"], g["won"], g["drawn"], g["lost"], g["wonShare"], *(g["byClub"][c] for c in BIG_THREE),
             gap_source(g["year"])] for g in gap])
-    write("tres-grandes-por-periodo.csv", ["periodo", "dono", "de", "ate", "epocas", "clubes_minimo", "clubes_maximo", "jogos", "vitorias", "parte_de_vitorias", "fonte"],
-          [[g["period"], g["owner"] or "sem dono", g["from"], g["to"], g["seasons"], g["fewestClubs"], g["mostClubs"], g["games"], g["won"], g["wonShare"],
+    write("tres-grandes-por-periodo.csv", ["periodo", "dono", "de", "ate", "epocas", "clubes_minimo", "clubes_maximo", "jogos", "vitorias", "empates", "derrotas", "parte_de_vitorias", "fonte"],
+          [[g["period"], g["owner"] or "sem dono", g["from"], g["to"], g["seasons"], g["fewestClubs"], g["mostClubs"], g["games"], g["won"], g["drawn"], g["lost"], g["wonShare"],
             gap_source(start_year(g["from"]), start_year(g["to"]))] for g in gap_totals])
 
     period_rows = [{"id": p["id"], "owner": p["owner"], "from": label(p["from"]), "to": label(p["to"]), "seasons": p["seasons"],
@@ -791,6 +792,8 @@ export type BigThreeGapPeriod = {{
   fewestClubs: number
   mostClubs: number
   won: number
+  drawn: number
+  lost: number
   games: number
   wonShare: number
 }}
