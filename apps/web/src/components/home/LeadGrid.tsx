@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { PhotoCredit } from '@/components/article/PhotoCredit'
 import { isoDate } from '@/lib/catalog/catalog'
 import { categoryByName } from '@/lib/catalog/categories'
 import { shortDate } from '@/lib/catalog/dates'
@@ -74,14 +75,7 @@ export function LeadCard({ item, large = false }: { item: LeadGridItem; large?: 
         </p>
         {large && post.image.credit ? (
           <p className={styles.credit}>
-            Foto de{' '}
-            <a href={post.image.creditUrl} rel="noreferrer" target="_blank">
-              {post.image.credit}
-            </a>{' '}
-            na{' '}
-            <a href={post.image.photoUrl} rel="noreferrer" target="_blank">
-              Unsplash
-            </a>
+            <PhotoCredit image={post.image} />
           </p>
         ) : null}
       </div>

@@ -36,6 +36,19 @@ const skill = (name: string, role: string): WorkflowFile => ({
 /** Da mais recente para a mais antiga. A primeira é a atual. */
 export const workflowVersions = [
   {
+    version: '5.1',
+    date: '16 de dezembro de 2026',
+    summary: 'Mudanças mais rápidas depois da primeira versão, sem mexer na revisão independente.',
+    changes: [
+      'Depois da primeira versão, quem faz cada mudança e com que esforço depende do tamanho dela: as pequenas são feitas logo, as médias por um assistente novo com esforço médio, e só os factos, dados ou regras novos pedem esforço alto.',
+      'Em cada ronda verifica-se só o que mudou. A verificação completa corre antes da revisão independente e outra vez antes de publicar.',
+      'Enquanto um assistente trabalha numa etapa, o editor recebe um ponto da situação de 5 em 5 minutos.',
+    ],
+    models:
+      'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e na construção, com esforço médio nas rondas de mudanças; um modelo diferente do que construiu na revisão (Sonnet, se a construção for do Opus); Sonnet e Haiku no fecho.',
+    ref: 'main',
+  },
+  {
     version: '5.0',
     date: '15 de dezembro de 2026',
     summary:
@@ -53,7 +66,28 @@ export const workflowVersions = [
     ],
     models:
       'Claude, da Anthropic, no Claude Code. Por defeito: Opus na pauta, na investigação e na construção; um modelo diferente do que construiu na revisão (Sonnet, se a construção for do Opus); Sonnet e Haiku no fecho.',
-    ref: 'main',
+    ref: '394841bab05c46cf47e77edee1c9716414101f6d',
+    files: [
+      skill('artigo-e2e', 'Da pauta ao pedido de publicação.'),
+      skill(
+        'analista-dados',
+        'Investiga e entrega um dossier em que cada número tem fonte e identificador.',
+      ),
+      skill('jornalista-redator', 'Escreve e constrói o artigo só com os factos do dossier.'),
+      skill('visualizacao-dados', 'Escolhe e desenha os gráficos, com o que já se aprendeu.'),
+      skill(
+        'revisor-dados',
+        'Verifica números, fontes, raciocínio, gráficos, língua e legibilidade.',
+      ),
+      skill('analista-dados-economia', 'Preços, salários, trabalho, habitação e contas públicas.'),
+      skill('analista-dados-justica', 'Leis, tribunais e processos.'),
+      skill('analista-dados-desporto', 'Competições, equipas, jogadores e recordes.'),
+      {
+        name: 'revisor',
+        path: '.claude/agents/revisor.md',
+        role: 'Faz a revisão independente com a skill revisor-dados e as de tema.',
+      },
+    ],
   },
   {
     version: '4.0',

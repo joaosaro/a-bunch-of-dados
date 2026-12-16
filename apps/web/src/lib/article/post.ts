@@ -19,7 +19,12 @@ export type Post = {
     credit?: string
     creditUrl?: string
     photoUrl?: string
-    /** Legenda de uma ilustração própria (as fotos usam o crédito). */ caption?: string
+    /** Onde a foto está publicada; sem este campo, é a Unsplash. */
+    photoSource?: string
+    /** Para as licenças que obrigam a identificá-las e a dizer o que se alterou. */
+    license?: { name: string; url: string; changes?: string }
+    /** Legenda: sozinha numa ilustração própria, antes do crédito numa foto. */
+    caption?: string
   }
   /** Quem escreveu e quem reviu, quando o artigo foi feito sobretudo por IA. */
   byline?: { workflow?: WorkflowVersion; editor: string }

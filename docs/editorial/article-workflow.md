@@ -49,6 +49,7 @@ Orange = you. Blue = Claude Code. Dotted arrows = going back a step.
 | 0 Angles | `artigo-e2e` (main session) | Opus · medium | `pauta.md` | ⏸ iterate, choose |
 | 1 Research | `analista-dados` + theme skills | Opus · high | `dossier.md`, `scripts/build-<slug>.py`, CSV | only if there's a data problem |
 | 2 Construction | `jornalista-redator` + `visualizacao-dados` + theme skills | Opus · high | `rascunho.md`, `mapa-numeros.md`, page, charts, Dados and Método tabs | ⏸ approve findings, pick charts |
+| 2 Change rounds | small: main session; medium or new facts: a fresh sub-agent | small: session's; medium: Opus · medium; new facts, data or counting rules: Opus · high | only what changed is checked; the full check runs before the review | ask for changes |
 | 3 Independent review | `revisor` agent (`revisor-dados` + theme skills) | a model different from the construction's (Sonnet if it was Opus) · high | `revisao-<n>.md` | |
 | 4 Close | `artigo-e2e` | checks: Sonnet · medium; publishing: Haiku or Sonnet · low | checks in `estado.md`, commit, PR (push only with your OK) | ⏸ see changes, «publica»; merge |
 
@@ -60,7 +61,7 @@ Every article has a single version (at most 1800 words), plus the Dados and Mét
 
 ## Versions
 
-The workflow is versioned (currently 5.0). Articles show the version instead of the AI model. The public explanation is the site page `/como-fazemos`; the rules for changing the number are in [`versoes.md`](../../.claude/skills/artigo-e2e/references/versoes.md).
+The workflow is versioned (currently 5.1). Articles show the version instead of the AI model. The public explanation is the site page `/como-fazemos`; the rules for changing the number are in [`versoes.md`](../../.claude/skills/artigo-e2e/references/versoes.md).
 
 ## What to say
 
@@ -95,7 +96,7 @@ You don't need these to make an article.
 | Page, tabs, charts, article data | `apps/web/src/app/(public)/publicacoes/<slug>/` |
 | List of articles | `apps/web/src/app/(public)/content.ts` |
 
-The status file `editorial/<slug>/estado.md` is what lets any session continue an article.
+The status file `editorial/<slug>/estado.md` is what lets any session continue an article. While a sub-agent works on a stage, the main session posts a short progress update every 5 minutes.
 
 ### All skills and when to use them alone
 

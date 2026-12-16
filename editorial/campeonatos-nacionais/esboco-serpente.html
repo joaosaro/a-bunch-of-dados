@@ -1,0 +1,40 @@
+<!doctype html><html lang="pt-PT"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Esboço: a serpente dos campeões</title>
+<style>body{font:16px/1.45 system-ui;color:#112;max-width:760px;margin:24px auto;padding:0 12px}h1{font-size:24px;margin:0}h2{font-size:18px;margin:36px 0 2px}p{margin:4px 0 10px;color:#445}svg{width:100%;height:auto;display:block}.c{position:sticky;top:0;background:#fff;padding:8px 0;display:flex;gap:10px;align-items:center;z-index:2}input{flex:1}button{font:inherit;padding:4px 12px}#y{min-width:5em;font-weight:700}text{font-family:system-ui}</style>
+<h1>Esboço: a serpente dos campeões</h1><p>Uma casa por época, 1934/35 a 2025/26. Dados da RSSSF, ainda por verificar.</p>
+<div class="c"><button id="p">Ver crescer</button><input id="r" type="range" min="1" max="92" value="92" aria-label="Até à época"><span id="y"></span></div>
+<p id="n" aria-live="off"></p>
+<h2>1. Serpentina com eras</h2><p>Halo: período em que um clube ganhou pelo menos 7 títulos em 10 épocas seguidas. Contorno fino: três ou mais títulos seguidos. ■ Presidente ou ▸ treinador que chegou: campeonatos do clube nas 10 épocas antes → nas 10 depois.</p><p><label><input type="checkbox" id="ct" checked style="flex:none"> Chegadas</label></p><svg id="a" viewBox="-12 0 744 1200" role="img" aria-label="Serpentina de campeões por época"></svg>
+<h2>2. Serpentina que engorda</h2><p>Grossura: títulos do campeão nas últimas 10 épocas.</p><svg id="b" viewBox="-12 0 744 1200" role="img" aria-label="Serpentina com grossura variável"></svg>
+<h2>3. Três pistas</h2><p>A cobra muda de pista quando muda o campeão.</p><svg id="d" viewBox="0 0 720 1500" role="img" aria-label="Campeões em pistas por clube"></svg>
+<script>
+const s="PBBBPPSBBSBLSSSBSSSSBPBSPBBSBBBSBBBSBBBSBBBPPSBSBBPPBPBPBPPBPPPPPSXSPPBPPPPBPPPBBBBPBPSPBSSP",N=s.length
+const col={B:'#c8453a',P:'#2f5fa8',S:'#2e8b62',L:'#6b7280',X:'#111827'},nm={B:'Benfica',P:'FC Porto',S:'Sporting',L:'Belenenses',X:'Boavista'},lt={B:'B',P:'P',S:'S',L:'Be',X:'Bo'}
+const ep=i=>(1934+i)+'/'+String((1935+i)%100).padStart(2,'0')
+// eras: união das janelas de 10 épocas com >=7 títulos, aparada ao primeiro e último título
+const eras=[];for(const c of 'BPS'){const m=Array(N).fill(0);for(let i=0;i+10<=N;i++)if([...s.slice(i,i+10)].filter(x=>x==c).length>=7)for(let j=i;j<i+10;j++)m[j]=1
+ for(let i=0;i<N;i++)if(m[i]){let j=i;while(j<N&&m[j])j++;let a=i,b=j-1;while(s[a]!=c)a++;while(s[b]!=c)b--;eras.push({c,a,b,t:[...s.slice(a,b+1)].filter(x=>x==c).length});i=j}}
+const runs=[];for(let i=0;i<N;){let j=i;while(j<N&&s[j]==s[i])j++;if(j-i>=3)runs.push({c:s[i],a:i,b:j-1});i=j}
+const rn={3:'tri',4:'tetra',5:'penta'}
+const per=[];{let q=0;for(const e of [...eras].sort((x,y)=>x.a-y.a)){if(e.a>q)per.push({a:q,b:e.a-1});per.push(e);q=e.b+1}if(q<N)per.push({a:q,b:N-1})}
+document.title+=' | '+runs.map(u=>nm[u.c]+' '+ep(u.a)+'-'+ep(u.b)+' '+(u.b-u.a+1)).join('; ')+' || '+eras.map(e=>nm[e.c]+' '+ep(e.a)+'-'+ep(e.b)+' '+e.t+'/'+(e.b-e.a+1)).join('; ')
+const K=10,X=i=>{const r=i/K|0,k=i%K;return 63+66*(r%2?K-1-k:k)},Y=i=>62+120*(i/K|0)
+function path(a,b){let d=`M${X(a)},${Y(a)}`;for(let i=a+1;i<=b;i++){if(Y(i)!=Y(i-1)){const o=X(i)>360?1:-1;d+=`C${X(i)+o*52},${Y(i-1)} ${X(i)+o*52},${Y(i)} ${X(i)},${Y(i)}`}else d+=`L${X(i)},${Y(i)}`}return d}
+const T=(x,y,t,z=12,f='#445',w=400,an='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" font-weight="${w}" text-anchor="${an}">${t}</text>`
+const dom=i=>[...s.slice(Math.max(0,i-9),i+1)].filter(x=>x==s[i]).length
+const ent=[[1946,'S','■ Ribeiro Ferreira'],[1954,'B','▸ Otto Glória'],[1959,'B','▸ Guttmann'],[1976,'P','▸ Pedroto'],[1982,'P','■ Pinto da Costa'],[2003,'B','■ LF Vieira'],[2009,'B','▸ Jesus']]
+const cnt=(c,a,b)=>[...s.slice(Math.max(0,a-1934),b-1934)].filter(x=>x==c).length
+function serp(n,fat){let o='';if(!fat)for(const e of eras)if(e.a<n)o+=`<path d="${path(e.a,Math.min(e.b,n-1))}" fill="none" stroke="${col[e.c]}" stroke-opacity=".2" stroke-width="54" stroke-linecap="round"/>`
+ if(!fat)for(const u of runs)if(u.b<n){const q=path(u.a,u.b);o+=`<path d="${q}" fill="none" stroke="${col[u.c]}" stroke-width="43" stroke-linecap="round"/><path d="${q}" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round"/>`;const m=(u.a+u.b)/2,k=Y(u.a)==Y(u.b)?(X(u.a)+X(u.b))/2:X(u.b),v=Y(u.b);o+=T(k,v-31,rn[u.b-u.a+1],12,col[u.c],600)}
+ if(!fat)for(const e of per)if(e.a<n){const right=X(e.a)>400;o+=T(X(e.a)+(right?24:-24),Y(e.a)-(e.c?33:33),e.c?'Era: '+nm[e.c]:'Sem dono',e.c?14:12,e.c?col[e.c]:'#667',e.c?700:400,right?'end':'start')}
+ for(let i=1;i<n;i++)o+=`<path d="${path(i-1,i)}" fill="none" stroke="${s[i]==s[i-1]?col[s[i]]:'#c9cdd4'}" stroke-width="${s[i]==s[i-1]?(fat?8+5*Math.min(dom(i),dom(i-1)):30):6}"/>`
+ for(let i=0;i<n;i++){const r=fat?8+3*dom(i):17;o+=`<g><title>${ep(i)}: ${nm[s[i]]}</title><circle cx="${X(i)}" cy="${Y(i)}" r="${r}" fill="${col[s[i]]}"/>${T(X(i),Y(i)+5,lt[s[i]],14,'#fff',700)}${T(X(i),Y(i)+38,ep(i).slice(2),11)}</g>`}
+ if(!fat&&ct.checked)for(const[y,c,m]of ent)if(y-1934<n){const x=Math.max(50,X(y-1934));o+=T(x,Y(y-1934)+55,m,12,col[c],700)+T(x,Y(y-1934)+70,cnt(c,y-10,y)+' → '+cnt(c,y,y+10),12,col[c],700)}
+ return o}
+function lanes(n){const L={S:150,B:330,P:510,X:660,L:660},V=i=>50+15.4*i;let o='';for(const c of 'SBP')o+=T(L[c],22,nm[c],16,col[c],700)+`<line x1="${L[c]}" x2="${L[c]}" y1="36" y2="1465" stroke="#e5e7eb"/>`;o+=T(660,22,'Outros',16,'#445',700)
+ for(let i=0;i<N;i+=10)o+=T(8,V(i)+4,ep(i),13,'#667',400,'start');let d='';for(let i=1;i<n;i++){const a=L[s[i-1]],b=L[s[i]],m=(V(i-1)+V(i))/2;o+=`<path d="M${a},${V(i-1)}C${a},${m} ${b},${m} ${b},${V(i)}" fill="none" stroke="${a==b?col[s[i]]:'#b8bec8'}" stroke-width="${a==b?16:5}" stroke-linecap="round"/>`}
+ for(let i=0;i<n;i++)o+=`<g><title>${ep(i)}: ${nm[s[i]]}</title><circle cx="${L[s[i]]}" cy="${V(i)}" r="8" fill="${col[s[i]]}"/></g>`;return o}
+function draw(){const n=+r.value;a.innerHTML=serp(n,0);b.innerHTML=serp(n,1);d.innerHTML=lanes(n);y.textContent=ep(n-1);document.getElementById('n').innerHTML=['B','P','S','L','X'].map(c=>`<b style="color:${col[c]}">${nm[c]} (${lt[c]})</b> ${[...s.slice(0,n)].filter(x=>x==c).length}`).join(' · ')}
+const r=document.getElementById('r'),a=document.getElementById('a'),b=document.getElementById('b'),d=document.getElementById('d'),y=document.getElementById('y');let t
+const ct=document.getElementById('ct');ct.onchange=()=>draw()
+r.oninput=()=>{clearInterval(t);draw()};document.getElementById('p').onclick=()=>{clearInterval(t);r.value=1;draw();t=setInterval(()=>{r.value=+r.value+1;draw();if(+r.value>=N)clearInterval(t)},130)};draw()
+</script></html>

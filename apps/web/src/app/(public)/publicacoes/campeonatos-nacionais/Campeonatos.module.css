@@ -1,0 +1,510 @@
+/* O bloco da época acompanha a cobra, que é mais alta do que o ecrã: `clip` corta como `hidden`, mas deixa-o colar. */
+.snakeFigure > figure {
+  overflow: clip;
+}
+
+.bar {
+  align-items: center;
+  background: var(--panel, #ffffff);
+  display: flex;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 18px 2px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.bar button {
+  font-size: 0.82rem;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.bar input {
+  accent-color: var(--ink);
+  flex: 1 1 0;
+  height: 44px;
+  margin: 0;
+  min-width: 0;
+  touch-action: pan-y;
+}
+
+.season {
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+/* A contagem dos títulos até à época da barra: serve também de legenda dos clubes. */
+.score {
+  color: var(--muted);
+  display: flex;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.score li {
+  align-items: center;
+  display: inline-flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.score strong {
+  color: var(--ink);
+}
+
+.clubLetter {
+  border-radius: 3px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  line-height: 17px;
+  min-width: 17px;
+  padding: 0 3px;
+  text-align: center;
+}
+
+/* O palco: a cobra larga ou a do telemóvel, conforme o espaço. A altura vem do desenho, por isso a página não salta. */
+.stage {
+  container-type: inline-size;
+  overflow-anchor: none;
+  position: relative;
+}
+
+.snakeDrawing {
+  display: block;
+  font-family: inherit;
+  height: auto;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.snakeDrawing.narrow {
+  max-width: 420px;
+}
+
+@container (max-width: 739px) {
+  .notes.wide,
+  .snakeDrawing.wide {
+    display: none;
+  }
+}
+
+@container (min-width: 740px) {
+  .notes.narrow,
+  .snakeDrawing.narrow {
+    display: none;
+  }
+}
+
+.onBand {
+  font-weight: 700;
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+/* A sombra de uma era. O verde é mais claro do que as outras cores e leva mais tinta, para as três pesarem o mesmo. */
+.halo {
+  fill: color-mix(in srgb, var(--club) 22%, var(--panel, #ffffff));
+  stroke: color-mix(in srgb, var(--club) 22%, var(--panel, #ffffff));
+  stroke-linejoin: round;
+  stroke-width: 3;
+  transition: opacity 0.35s;
+}
+
+.halo[data-owner='Sporting'] {
+  fill: color-mix(in srgb, var(--club) 34%, var(--panel, #ffffff));
+  stroke: color-mix(in srgb, var(--club) 34%, var(--panel, #ffffff));
+}
+
+.snakeDrawing[data-counting] .halo {
+  opacity: 0.35;
+}
+
+/*
+ * Com uma explicação aberta: a cheio, os títulos que contam; a meio, as outras épocas da conta; o resto quase apagado.
+ * Cores opacas, e não transparência: dentro de uma série os troços sobrepõem-se um pouco.
+ */
+.snakeDrawing [data-season] {
+  fill: var(--club);
+  transition: fill 0.35s;
+}
+
+.snakeDrawing [data-season][data-tone='half'] {
+  fill: color-mix(in srgb, var(--club) 42%, var(--panel, #ffffff));
+}
+
+.snakeDrawing [data-season][data-tone='low'] {
+  fill: color-mix(in srgb, var(--club) 13%, var(--panel, #ffffff));
+}
+
+.onBand text[data-tone='half'],
+.onBand [data-tone='half'] text {
+  fill: var(--ink);
+}
+
+.onBand text[data-tone='low'],
+.onBand [data-tone='low'] text {
+  fill: color-mix(in srgb, var(--muted) 60%, var(--panel, #ffffff));
+}
+
+.snakeDrawing [data-from] {
+  transition: opacity 0.35s;
+}
+
+.snakeDrawing [data-hidden] {
+  opacity: 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0;
+  padding: 8px 18px 0;
+}
+
+/* Os botões dos nomes, por cima do desenho e com a mesma forma. Só eles recebem o ponteiro. */
+.notes {
+  --note-width: min(320px, calc(100% - 16px));
+  inset: 0 0 auto;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.notes.narrow {
+  max-width: 420px;
+}
+
+.notes button {
+  pointer-events: auto;
+}
+
+.noteButton {
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink);
+  cursor: pointer;
+  margin: -4px;
+  padding: 4px;
+  position: absolute;
+}
+
+.noteButton:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.noteButton:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 1px;
+}
+
+.noteIcon {
+  align-items: center;
+  aspect-ratio: 1;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  display: flex;
+  font-size: 0.65rem;
+  font-weight: 800;
+  justify-content: center;
+  line-height: 1;
+  margin-left: 2px;
+  position: absolute;
+  top: 4px;
+}
+
+.notePanel {
+  background: var(--panel, #ffffff);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 16%);
+  color: var(--ink);
+  box-sizing: border-box;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  padding: 12px 14px;
+  pointer-events: auto;
+  position: absolute;
+  width: var(--note-width);
+  z-index: 2;
+}
+
+.notePanel p {
+  margin: 0;
+}
+
+.notePanel p + p {
+  margin-top: 5px;
+}
+
+.noteTitle {
+  font-weight: 750;
+}
+
+/* As setas traçam-se quando a cobra lá passa: `pathLength` 1, por isso 1 é a seta toda por desenhar. */
+.arrow path,
+.arrowOpen path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.arrow path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.55s 0.1s;
+}
+
+.arrowMask path {
+  stroke: #ffffff;
+  stroke-width: 5;
+}
+
+.snakeDrawing [data-hidden] .arrow path {
+  stroke-dashoffset: 1;
+}
+
+.tip {
+  background: var(--panel, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 12%);
+  color: var(--ink);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  margin-top: -14px;
+  padding: 6px 9px;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, -100%);
+  width: 208px;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snakeDrawing [data-season],
+  .snakeDrawing [data-from],
+  .arrow path {
+    transition: none;
+  }
+}
+
+@media print {
+  .bar,
+  .hint,
+  .notes {
+    display: none;
+  }
+}
+
+.srOnly {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Com menos espaço, o botão, a barra e a época na primeira linha e a contagem na segunda. */
+@media (max-width: 1000px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 0 10px;
+    min-height: 78px;
+    padding: 6px 14px 4px;
+  }
+
+  .score {
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+}
+
+/* No telemóvel, a contagem fica só com as letras dos clubes. */
+@media (max-width: 600px) {
+  .clubName {
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    width: 1px;
+  }
+}
+
+/* A régua das eras. O lugar dos controlos fica guardado antes de haver JavaScript, para a página não saltar. */
+.ruler {
+  padding: 16px 18px 14px;
+}
+
+.rule {
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.rule strong {
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 9px;
+}
+
+.rulerControl {
+  color: var(--muted);
+  font-size: 0.82rem;
+  max-width: 440px;
+  min-height: 92px;
+}
+
+.rulerControl input {
+  accent-color: var(--ink);
+  display: block;
+  height: 32px;
+  margin: 8px 0 0;
+  width: 100%;
+}
+
+.rulerTicks,
+.rulerEnds {
+  display: flex;
+  justify-content: space-between;
+  line-height: 1.45;
+}
+
+/* Cada número por baixo do sítio onde o botão da régua para. */
+.rulerTicks {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+
+.rulerTicks span {
+  text-align: center;
+  width: 16px;
+}
+
+.rulerTicks [data-current] {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.rulerStage {
+  container-type: inline-size;
+}
+
+.rulerDrawing {
+  display: block;
+  font-family: inherit;
+  height: auto;
+  margin: 8px auto 0;
+  max-width: 820px;
+  width: 100%;
+}
+
+.rulerDrawing.narrow {
+  max-width: 400px;
+}
+
+@container (max-width: 559px) {
+  .rulerDrawing.wide {
+    display: none;
+  }
+}
+
+@container (min-width: 560px) {
+  .rulerDrawing.narrow {
+    display: none;
+  }
+}
+
+.rulerDrawing [data-season] path {
+  fill: var(--owner, color-mix(in srgb, var(--muted) 26%, var(--panel, #ffffff)));
+  transition: fill 0.35s;
+}
+
+/* O espaço da resposta mais comprida (duas linhas e cinco eras), para a página não saltar com a régua. */
+.rulerAnswer {
+  margin-top: 12px;
+  min-height: calc(2 * 1.45rem + 10px + var(--rows) * (1.35rem + 4px));
+}
+
+.rulerChange {
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0 0 10px;
+}
+
+.rulerEras {
+  align-content: start;
+  display: grid;
+  font-size: 0.9rem;
+  gap: 4px;
+  line-height: 1.5;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rulerEras li {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.rulerEras i {
+  border-radius: 3px;
+  flex: none;
+  height: 12px;
+  width: 12px;
+}
+
+@media (max-width: 600px) {
+  .rulerAnswer {
+    min-height: calc(4 * 1.45rem + 10px + var(--rows) * (1.23rem + 4px));
+  }
+
+  .rulerEras {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rulerDrawing [data-season] path {
+    transition: none;
+  }
+}
+
+@media print, (scripting: none) {
+  .rulerControl {
+    display: none;
+  }
+}
+
+/* As tabelas de texto: a segunda coluna alinha à esquerda, ao contrário das tabelas de números do site. */
+table.text th,
+table.text td {
+  text-align: left;
+}
+
+table.text td {
+  font-variant-numeric: tabular-nums;
+}

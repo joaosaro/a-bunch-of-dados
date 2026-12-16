@@ -1,5 +1,6 @@
 import { basketPost } from './publicacoes/cabaz-inflacao/article-data'
 import { affordabilityPost } from './publicacoes/casa-em-anos-de-salario/article-data'
+import { championshipsPost } from './publicacoes/campeonatos-nacionais/article-data'
 import { chuvaPost } from './publicacoes/chuva-portugal/article-data'
 import { featuredPost } from './publicacoes/golos-mundiais/article-data'
 import { topScorersPost } from './publicacoes/melhores-marcadores-mundiais/article-data'
@@ -28,6 +29,7 @@ import { formatDecimal } from '@/lib/format'
 export {
   affordabilityPost,
   basketPost,
+  championshipsPost,
   chuvaPost,
   evictionsPost,
   featuredPost,
@@ -44,6 +46,7 @@ export {
 
 /** Todos os artigos, do mais recente para o mais antigo. A ordem vem das datas, não desta lista. */
 export const allPosts: readonly Post[] = sortNewestFirst([
+  championshipsPost,
   rentsPost,
   chuvaPost,
   temperaturaPost,
