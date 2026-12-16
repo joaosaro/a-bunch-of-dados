@@ -3,7 +3,7 @@
 - **Slug:** campeonatos-nacionais
 - **Versão do fluxo:** 5.0
 - **Temas:** desporto
-- **Etapa atual:** 4. Fecho — paragem 3 (à espera do «publica»)
+- **Etapa atual:** publicado — PR aberto a 2026-12-16 ([#39](https://github.com/joaosaro/a-bunch-of-dados/pull/39)), à espera do merge do editor
 - **Ramo:** joaosaro/campeonatos-nacionais
 - **Atualizado em:** 2026-12-16
 
@@ -74,6 +74,7 @@
 | 2026-12-16 | 2. Construção, ronda 10 | Opus / alto (sub-agente novo) | Fosso desde 1934/35; corte na secção 4; 796 palavras; 294 testes |
 | 2026-12-16 | 3. Revisão, volta 1 | Sonnet / alto (agente `revisor`) | Publicar com correções; 4 bloqueantes; correções aplicadas, 811 palavras, 295 testes |
 | 2026-12-16 | 3. Revisão, volta 2 (parcial) | Sonnet / alto (agente `revisor`, novo) | Correções confirmadas; só o título por decidir; 730 palavras, 295 testes depois dos cortes |
+| 2026-12-16 | 4. Fecho | Opus 5.5 (sessão principal) | Foto de capa, destaque na primeira página, build, commit, push e PR #39 |
 
 ## Lições sobre gráficos
 <!-- O que o editor ou a revisão mudou num gráfico e a regra que daí se tira. No fecho, propõe as que servem para outros artigos. -->
