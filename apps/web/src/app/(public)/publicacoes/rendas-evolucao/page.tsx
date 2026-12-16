@@ -133,8 +133,8 @@ export default function RendasEvolucaoPage() {
 
         {heading(1)}
         <p>
-          Que parte do salário médio leva a renda, e quanto mudou? O gráfico começa por todos os
-          contratos; os separadores mostram só os novos e os valores em euros.
+          Que parte do salário médio bruto leva a renda, e quanto mudou? O gráfico começa por todos
+          os contratos; os separadores mostram só os novos e os valores em euros.
         </p>
       </div>
       <RentWageChart
@@ -148,7 +148,7 @@ export default function RendasEvolucaoPage() {
         <p>
           <strong>Em todos os contratos,</strong> a renda média pesa mais do que pesava nos seis
           locais. No país, passou de {wholeShare(stock.portugal.first.shareOfMean!)} para{' '}
-          {wholeShare(stock.portugal.last.shareOfMean!)} do salário médio: a renda subiu{' '}
+          {wholeShare(stock.portugal.last.shareOfMean!)} do salário médio bruto: a renda subiu{' '}
           {wholeShare(stock.portugal.rent)}, de {formatInteger(stock.portugal.first.realRent)} para{' '}
           {euros(stock.portugal.last.realRent)}, e o salário {wholeShare(stock.portugal.wage)}. Sem
           descontar a inflação, seriam {signedPct(stock.portugal.nominalRent)} e{' '}
@@ -181,7 +181,7 @@ export default function RendasEvolucaoPage() {
         <p>
           <strong>Nos contratos novos,</strong> o peso é maior e também subiu nos seis locais. Uma
           casa de {f.burden.area} m², arrendada à mediana por m² de cada local, levava em{' '}
-          {flow.first} {wholeShare(f.burden.first.portugal)} do salário médio no país e{' '}
+          {flow.first} {wholeShare(f.burden.first.portugal)} do salário médio bruto no país e{' '}
           {wholeShare(f.burden.first.lisbon)} em Lisboa. Em {flow.last}, já ia em cerca de{' '}
           {wholeShare(f.burden.portugal.shareOfMean)} e {wholeShare(f.burden.lisbon.shareOfMean)},
           com o salário de {flow.last} estimado. Uma parte pequena da diferença vem de o INE ter
@@ -238,17 +238,17 @@ export default function RendasEvolucaoPage() {
           <li>
             <strong>Todos os contratos:</strong> de {census.first} a {census.last}, a renda média
             passou de {wholeShare(stock.portugal.first.shareOfMean!)} para{' '}
-            {wholeShare(stock.portugal.last.shareOfMean!)} do salário médio no país, e de{' '}
+            {wholeShare(stock.portugal.last.shareOfMean!)} do salário médio bruto no país, e de{' '}
             {wholeShare(stock.lisbon.first.shareOfMean!)} para{' '}
             {wholeShare(stock.lisbon.last.shareOfMean!)} em Lisboa.
           </li>
           <li>
             <strong>Contratos novos:</strong> em {flow.last}, uma casa de {f.burden.area} m² levava
-            cerca de {wholeShare(f.burden.portugal.shareOfMean)} do salário médio no país e{' '}
+            cerca de {wholeShare(f.burden.portugal.shareOfMean)} do salário médio bruto no país e{' '}
             {wholeShare(f.burden.lisbon.shareOfMean)} em Lisboa.
           </li>
           <li>
-            <strong>Com o salário mediano:</strong> cerca de{' '}
+            <strong>Com o salário mediano bruto:</strong> cerca de{' '}
             {wholeShare(f.burden.portugal.shareOfMedian!)} no país e{' '}
             {wholeShare(f.burden.lisbon.shareOfMedian!)} em Lisboa.
           </li>
