@@ -1,5 +1,6 @@
-# Rascunho: rendas-evolucao — versão 6
+# Rascunho: rendas-evolucao — versão 7
 
+v7, 2026-12-16 (depois de publicado): «bruto» na secção 2 e no resumo, a pedido do editor. Nenhum número muda.
 v6, 2026-12-16: correções da revisão 1 (B1, B2, R2, R3, R4, R7, L8 e língua). A R1 (resposta da secção 4) foi aceite pelo editor.
 v5, 2026-12-16: sai, a pedido do editor, a comparação com o índice de rendas do INE (gráfico, texto, conclusão, tabela e CSV). A secção 2 fica com um gráfico de três separadores.
 v4, 2026-12-15: saem, a pedido do editor, as secções «Contratos recentes, até 2021» e «Contratos novos, desde 2017», com os seus gráficos (V3 e G4). Os dados ficam no separador Dados; a subida dos contratos novos passa a uma frase na secção 3.
@@ -37,11 +38,11 @@ Em 2025, o contrato novo já ia em 650 euros no país e 1 182 em Lisboa. Da rend
 
 ## 2. Quanto do salário leva a renda?
 
-Que parte do salário médio leva a renda, e quanto mudou? O gráfico começa por todos os contratos; os separadores mostram só os novos e os valores em euros.
+Que parte do salário médio bruto leva a renda, e quanto mudou? O gráfico começa por todos os contratos; os separadores mostram só os novos e os valores em euros.
 
 [G2: RentWageChart — seis painéis, três separadores. «Todos os contratos» (abre aqui): renda média em % do salário médio, 2001–2021; título: «De 2001 a 2021, a renda média passou a pesar mais no salário nos seis locais». «Contratos novos»: 70 m² em % do salário médio, 2017–2025; título: «Desde 2017, uma renda nova passou a pesar mais no salário nos seis locais». «Valores (€)»: salário médio, contrato novo e renda média, euros de 2025; título: «Em euros: o salário, a renda de um contrato novo e a média de todos os contratos»]
 
-**Em todos os contratos,** a renda média pesa mais do que pesava nos seis locais. No país, passou de 14% para 22% do salário médio: a renda subiu 99%, de 198 para 394 euros, e o salário 22%. Sem descontar a inflação, seriam +172% e +67%: descontá-la encolhe as duas subidas, mas não muda qual subiu mais.
+**Em todos os contratos,** a renda média pesa mais do que pesava nos seis locais. No país, passou de 14% para 22% do salário médio bruto: a renda subiu 99%, de 198 para 394 euros, e o salário 22%. Sem descontar a inflação, seriam +172% e +67%: descontá-la encolhe as duas subidas, mas não muda qual subiu mais.
 
 A maior mudança é a de Lisboa: de 9% para 23% do salário médio de quem trabalha no concelho. Em 2001, a renda média (190 euros) era mais baixa do que a do país, porque havia lá mais contratos antigos, de rendas muito baixas. Com um ponto de partida tão baixo, a subida em percentagem dispara. Em 2021 era a mais alta dos seis locais (555 euros).
 
@@ -49,7 +50,7 @@ Então a renda de cada inquilino duplicou? Não necessariamente: a média compar
 
 [HeroCounter: 65% — das casas arrendadas em 2021 tinham um contrato assinado desde 2012. Pagavam, em média, 487 euros por mês, em euros de 2025; as outras, 223.]
 
-**Nos contratos novos,** o peso é maior e também subiu nos seis locais. Uma casa de 70 m², arrendada à mediana por m² de cada local, levava em 2017 23% do salário médio no país e 37% em Lisboa. Em 2025, já ia em cerca de 33% e 45%, com o salário de 2025 estimado. Uma parte pequena da diferença vem de o INE ter mudado o método. Descontada a inflação, a renda por m² subiu entre 65% e 70% no país, conforme o ano em que se passa de um método para o outro, e o salário médio 22%.
+**Nos contratos novos,** o peso é maior e também subiu nos seis locais. Uma casa de 70 m², arrendada à mediana por m² de cada local, levava em 2017 23% do salário médio bruto no país e 37% em Lisboa. Em 2025, já ia em cerca de 33% e 45%, com o salário de 2025 estimado. Uma parte pequena da diferença vem de o INE ter mudado o método. Descontada a inflação, a renda por m² subiu entre 65% e 70% no país, conforme o ano em que se passa de um método para o outro, e o salário médio 22%.
 
 ## 3. E para quem ganha o salário mediano?
 
@@ -71,9 +72,9 @@ Estes números dizem quanto subiram as rendas, não porquê. E se pensas em comp
 
 ### Em resumo
 
-- **Todos os contratos:** de 2001 a 2021, a renda média passou de 14% para 22% do salário médio no país, e de 9% para 23% em Lisboa.
-- **Contratos novos:** em 2025, uma casa de 70 m² levava cerca de 33% do salário médio no país e 45% em Lisboa.
-- **Com o salário mediano:** cerca de 44% no país e 61% em Lisboa.
+- **Todos os contratos:** de 2001 a 2021, a renda média passou de 14% para 22% do salário médio bruto no país, e de 9% para 23% em Lisboa.
+- **Contratos novos:** em 2025, uma casa de 70 m² levava cerca de 33% do salário médio bruto no país e 45% em Lisboa.
+- **Com o salário mediano bruto:** cerca de 44% no país e 61% em Lisboa.
 
 <!-- /artigo -->
 
