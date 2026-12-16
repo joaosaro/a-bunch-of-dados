@@ -21,7 +21,7 @@ Os marcadores [Gn], [HeroCounter] e [SectionLinks] não são texto do artigo.
 
 **Subtítulo:** Os 92 campeonatos de futebol desde 1934/35, época a época: quem mandou e quando.
 
-**Imagem:** ilustração própria (SVG), a cobra do artigo, sem texto, com os 92 campeões.
+**Imagem:** foto do Estádio Nacional, no Jamor, em 2006 (Koshelyev, Wikimedia Commons, CC BY-SA 3.0), recortada e com a cor da categoria. Legenda: «O Estádio Nacional, no Jamor, em 2006.»
 
 ---
 

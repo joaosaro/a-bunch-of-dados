@@ -14,6 +14,7 @@ import { categoryByName, type CategoryName } from '@/lib/catalog/categories'
 import { parsePostDate, shortDate } from '@/lib/catalog/dates'
 
 import styles from './ArticleShell.module.css'
+import { PhotoCredit } from './PhotoCredit'
 import { ReadingProgress } from './ReadingProgress'
 import { ReadingTime } from './ReadingTime'
 import { SectionLinks } from './SectionLinks'
@@ -209,18 +210,8 @@ function HeaderImage({ category, image }: { category: string; image: Post['image
       <figcaption>
         {isPhoto ? (
           <>
-            Foto de{' '}
-            <a href={image.creditUrl} rel="noreferrer" target="_blank">
-              {image.credit}
-            </a>{' '}
-            na{' '}
-            {image.photoUrl ? (
-              <a href={image.photoUrl} rel="noreferrer" target="_blank">
-                Unsplash
-              </a>
-            ) : (
-              'Unsplash'
-            )}
+            {image.caption ? `${image.caption} ` : null}
+            <PhotoCredit image={image} />
           </>
         ) : (
           image.caption

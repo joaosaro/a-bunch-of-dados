@@ -43,6 +43,9 @@
 - 2026-12-16 — (paragem 2) **Secções 3 e 4 aprovadas** («excelente»), com uma mudança: Belenenses em azul claro na cobra (também na imagem de abertura). Seguem os commits locais e a revisão.
 - 2026-12-16 — (depois da revisão, questão a questão) Título **mantido**; grossura mantida e parágrafo que a explicava cortado; setas mantidas como estão; parágrafo das cinco épocas de 1954/55 a 1958/59 cortado.
 - 2026-12-16 — O editor quer saber **antes** o que se vai lançar (revisões, sub-agentes) e dar o sim.
+- 2026-12-16 — (paragem 3) Imagem de abertura: só algo gratuito e sem pedir autorização. Saiu a foto de 1947 da Gulbenkian (CC BY-NC-ND). Escolha do coordenador, reversível: foto a cores do Jamor (Koshelyev, Wikimedia Commons, CC BY-SA 3.0), com o filtro da categoria, em vez da cobra.
+- 2026-12-16 — (paragem 3) O artigo passa a destaque da primeira página.
+- 2026-12-16 — (paragem 3) O editor mandou fazer commit, push e abrir o PR. O artigo fica fora da coleção «Futebol fora do relvado».
 
 ## Aprovado pelo editor
 - 2026-12-16 — Paragem 2: título, achados e gráficos G1 (cobra), G2 (régua) e G3 (três grandes contra os outros). Commit local `c6ab7a4`.
@@ -52,7 +55,6 @@
 - Revisões 1 e 2 fechadas: todos os bloqueantes resolvidos, e o título mantido por decisão do editor. Aplicada a redação sugerida na volta 2. Não aplicado: escala dos 10 768 minutos (seria um número derivado novo).
 - Não aplicado: frase própria para 5 títulos na régua (secção aprovada; a lista já mostra a diferença). Versão do fluxo: fica 5.0, decidido a 2026-12-16.
 - Tempo de leitura: o site mostra «10 min» porque conta também as fontes e as descrições para leitores de ecrã, em todos os artigos. Decisão do editor, fora deste artigo.
-- Coleção «Futebol fora do relvado»: perguntar se o artigo entra.
 - O site da FPF recusa acesso automático (403): convém o editor abrir à mão a lista de vencedores e o comunicado da AG de 29 de junho de 2022.
 
 ## Histórico
@@ -87,3 +89,5 @@
 - **Requisitos de publicação:** título, resumo, conclusão, período (1934/35–2025/26), categoria (Desporto), visualização principal e fontes.
 - **Acessibilidade:** todos os gráficos têm nome e descrição; nada depende só da cor. Não foi testado com um leitor de ecrã.
 - **Peso:** 120 kB comprimidos no HTML (o das rendas tem 64 kB, o da temperatura 95 kB).
+
+2026-12-16, depois da troca da imagem e do destaque (sessão principal, Opus 5.5): 295 testes, lint, typecheck e build sem erros; cabeçalho do artigo e primeira página vistos em computador e em ecrã estreito. O texto do artigo não mudou.

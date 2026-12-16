@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
+import { PhotoCredit } from '@/components/article/PhotoCredit'
 import type { Post } from '@/lib/article/post'
 
 import { NewBadge, PostMeta } from './Cards'
@@ -41,14 +42,7 @@ export function LeadThumbnails({ items }: { items: readonly LeadItem[] }) {
         </div>
         {post.image.credit ? (
           <p className={styles.credit}>
-            Foto de{' '}
-            <a href={post.image.creditUrl} rel="noreferrer" target="_blank">
-              {post.image.credit}
-            </a>{' '}
-            na{' '}
-            <a href={post.image.photoUrl} rel="noreferrer" target="_blank">
-              Unsplash
-            </a>
+            <PhotoCredit image={post.image} />
           </p>
         ) : null}
         <div className={styles.metaRow}>
