@@ -7,6 +7,7 @@ import {
   eraRules,
   extraTests,
   figures,
+  lostShareOf,
   snake,
 } from '../../app/(public)/publicacoes/campeonatos-nacionais/article-data'
 import {
@@ -25,7 +26,7 @@ import {
   arrivalPosition,
   arrivalTitles,
   highestWindow,
-  longestWithoutRepeat,
+  longestRunOfChanges,
   marginText,
   seasonPosition,
   titlesInSeasons,
@@ -171,9 +172,11 @@ test('counts the titles up to a season', () => {
   )
 })
 
-test('the longest run without a repeat ends where the champion wins again', () => {
-  const run = longestWithoutRepeat(championships)
-  assert.equal(championships[run.from]!.season, '2016/17')
+test('the longest run of new champions starts after a repeat and ends where the champion wins again', () => {
+  const run = longestRunOfChanges(championships)
+  assert.equal(championships[run.from]!.season, '2017/18')
+  assert.equal(championships[run.from - 1]!.champion, championships[run.from - 2]!.champion)
+  assert.equal(run.to - run.from + 1, 7)
   assert.equal(championships[run.to]!.season, '2023/24')
   assert.equal(championships[run.to + 1]!.champion, championships[run.to]!.champion)
 
@@ -181,8 +184,8 @@ test('the longest run without a repeat ends where the champion wins again', () =
     [...letters].map((letter) => ({
       champion: ({ B: 'Benfica', P: 'FC Porto' } as Record<string, Club>)[letter]!,
     }))
-  assert.deepEqual(longestWithoutRepeat(clubs('BBPBPPB')), { from: 1, to: 4 })
-  assert.deepEqual(longestWithoutRepeat(clubs('BPB')), { from: 0, to: 2 })
+  assert.deepEqual(longestRunOfChanges(clubs('BBPBPPB')), { from: 2, to: 4 })
+  assert.deepEqual(longestRunOfChanges(clubs('BPB')), { from: 1, to: 2 })
 })
 
 test('the periods of the gap chart are those of the snake and add up the published seasons', () => {
@@ -373,4 +376,13 @@ test('a coach is not credited with titles the club won after he left', () => {
   assert.equal(label('ribeiro-ferreira'), '6 títulos em 7 épocas')
   assert.equal(label('pinto-da-costa'), '23 títulos em 42 épocas')
   assert.equal(label('vieira'), '7 títulos em 17 épocas')
+})
+
+test('the big three lost a smaller share of games in the last period than in any other', () => {
+  const shares = bigThreeGapPeriods.map(({ from, to }) =>
+    lostShareOf(bigThreeGap.filter((row) => row.season >= from && row.season <= to)),
+  )
+  assert.equal(Math.min(...shares), shares.at(-1))
+  assert.equal(formatRate(figures.gap.lastLostShare), '7,9%')
+  assert.equal(formatRate(figures.gap.firstOfLast.wonShare), '73,1%')
 })

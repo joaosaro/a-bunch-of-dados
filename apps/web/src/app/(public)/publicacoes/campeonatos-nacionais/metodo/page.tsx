@@ -105,9 +105,9 @@ export default function CampeonatosNacionaisMetodoPage() {
             com a pessoa no cargo. Para um presidente, conta o mandato todo, incluindo a época da
             saída. Para um treinador, conta a passagem, incluindo a época da saída, e mais {extra}{' '}
             épocas. Um regresso que comece nessas {extra} épocas, ou logo a seguir, junta-se à mesma
-            passagem: é o caso de Pedroto, que voltou em 1982; não é o de Jesus, que voltou ao
-            Benfica em 2020. Contam todos os campeonatos do clube, com qualquer treinador. Como as
-            contas têm durações diferentes, comparámos partes, e não totais.
+            passagem: é o caso de Pedroto, que voltou em 1982. Contam todos os campeonatos do clube,
+            com qualquer treinador. Como as contas têm durações diferentes, comparámos partes, e não
+            totais.
           </li>
           <li>
             <strong>As {extra} épocas a mais.</strong> São escolha nossa, para incluir o que um
@@ -129,9 +129,11 @@ export default function CampeonatosNacionaisMetodoPage() {
           <li>
             <strong>Os três grandes contra os outros.</strong> Todos os jogos de campeonato de
             Benfica, FC Porto e Sporting contra os restantes clubes, sem os jogos entre os três. Um
-            empate conta como jogo não ganho. A percentagem de cada período é o total de vitórias a
-            dividir pelo total de jogos. Os resultados vêm das tabelas da RSSSF até 1993/94 e do
-            football-data.co.uk desde 1994/95. Cada tabela da RSSSF foi conferida com a
+            empate conta como jogo não ganho. No último período, a subida só começa na segunda
+            época: em {f.gap.firstOfLast.season}, a primeira, ainda foram{' '}
+            {formatRate(f.gap.firstOfLast.wonShare)}. A percentagem de cada período é o total de
+            vitórias a dividir pelo total de jogos. Os resultados vêm das tabelas da RSSSF até
+            1993/94 e do football-data.co.uk desde 1994/95. Cada tabela da RSSSF foi conferida com a
             classificação final da época; de 1994/95 a 2004/05, as duas fontes coincidem. Os
             períodos são os da cobra, mas a conclusão não depende deles: em {anyWindow.seasons}{' '}
             épocas seguidas, quaisquer que sejam, de {middle.from} a {middle.to}, os três grandes

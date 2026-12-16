@@ -77,20 +77,20 @@ export function cumulativeTitles(champions: readonly Champion[], club: Club) {
 }
 
 /**
- * A série mais longa de épocas sem dois títulos seguidos do mesmo clube. O primeiro campeão da série pode ter ganho
- * também a época anterior, e o último pode ganhar a seguinte: só se comparam épocas de dentro da série.
+ * A série mais longa de épocas seguidas em que o campeão foi outro do que na época anterior. A época antes da série não
+ * entra: pode ela própria ter sido uma repetição.
  */
-export function longestWithoutRepeat(champions: ReadonlyArray<{ champion: Club }>): Span {
-  let best: Span = { from: 0, to: 0 }
-  let from = 0
+export function longestRunOfChanges(champions: ReadonlyArray<{ champion: Club }>): Span {
+  let best: Span = { from: 1, to: 0 }
+  let from = 1
   for (let index = 1; index <= champions.length; index += 1) {
     if (index < champions.length && champions[index]!.champion !== champions[index - 1]!.champion) {
       continue
     }
-    if (index - 1 - from > best.to - best.from) {
+    if (index - from > best.to - best.from + 1) {
       best = { from, to: index - 1 }
     }
-    from = index
+    from = index + 1
   }
   return best
 }

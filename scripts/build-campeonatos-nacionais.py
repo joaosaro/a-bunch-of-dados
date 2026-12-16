@@ -137,7 +137,7 @@ ARRIVALS = [
      "verdict": "exceção",
      "source": "Maisfutebol (cronologia); SL Benfica, 2020; DN, 2018"},
     {"id": "amorim", "person": "Ruben Amorim", "role": "treinador", "club": "Sporting",
-     "arrival": "2020-03-05", "exit": "2024-11-10", "spells": [(2020, 2024)], "change": "Lançou jovens da Academia: dez jogadores lá formados foram campeões em 2020/21, com 26,3% dos minutos da equipa até à 32.ª jornada.",
+     "arrival": "2020-03-05", "exit": "2024-11-10", "spells": [(2020, 2024)], "change": "Lançou jovens da Academia: dez jogadores lá formados foram campeões em 2020/21 e, juntos, fizeram 10 768 minutos até à 32.ª jornada.",
      "verdict": "em aberto",
      "source": "DN, 5 mar. 2020, 13 mai. 2021 e 10 nov. 2024; A Bola, 12 nov. 2024"},
     {"id": "varandas", "person": "Frederico Varandas", "role": "presidente", "club": "Sporting",

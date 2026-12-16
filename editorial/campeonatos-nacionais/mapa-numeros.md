@@ -22,13 +22,14 @@ Cada número do `rascunho.md` (v8, 2026-12-16) e dos gráficos, com o ID do `dos
 | 1 | grossura: 4 no início da era do Sporting (1943/44), 6 em 1940/41, do Benfica, sem dono | 4; 6 | N78, N79 | |
 | 1 | 1954/55 a 1958/59: quatro das cinco épocas com os mesmos pontos, a outra com mais um | 0, 0, 1, 0, 0 | N29, N15, A3 | |
 | 1 | desde 2013/14: Benfica 6, FC Porto 4, Sporting 3; 13 épocas, o mais longo sem dono | 13; 6, 4, 3 | N17, N14–N16, A2 | |
-| 1 | 2016/17 a 2023/24: oito épocas sem dois títulos seguidos do mesmo clube, a série mais longa | 8 | N19 | só compara épocas de dentro da série |
+| 1 | 2017/18 a 2023/24: o campeão mudou sete épocas seguidas, a série mais longa | 7 | N19 | |
 | 1 | acabou em 2024/25, quando o Sporting, campeão em 2023/24, voltou a ganhar | — | N19, `campeoes-por-epoca.csv` | |
 | 2 | com 5 a 8 em 10: Benfica cobre 1959/60–1976/77; FC Porto cobre 1989/90–1998/99 e 2002/03–2012/13 | secção 5, «O que é robusto» | N21–N23 | vale também nas outras quatro regras |
 | 2 | com 9 ninguém tem era; nunca um clube ganhou tanto em 10 épocas | máximo 8 | N85 | |
 | 2 | com 8 em 10, o Sporting fica sem era | — | N23 | |
 | 2 | 6 em 10: Benfica de 2009/10 a 2022/23, a começar dentro da do FC Porto; com 7 e 8, ninguém desde 2013/14 | 7/14 | N21–N23, A2 | |
 | 2 | Campeonato de Portugal, 1922 a 1938; o Sporting reclama os que ganhou; nenhuma das três eras muda | 0 eras alteradas | N28, E2, F7 | |
+| 3 | derrotas: 7,9%, a parte mais baixa de todos os períodos | 91 em 1158 | N97 | |
 | 3 | de 1943/44 a 2012/13, entre 67,7% e 73,1%, conforme o período; «à volta dos 70%» | 71,0; 67,9; 69,4; 73,1; 67,7 | N87–N91 | |
 | 3 | 78,7% desde 2013/14 | 78,7 | N74 | |
 | 3 | 81,8% em 1962/63 | 81,8 | N93 | a mais alta entre 1943/44 e 2012/13 |
@@ -45,7 +46,7 @@ Cada número do `rascunho.md` (v8, 2026-12-16) e dos gráficos, com o ID do `dos
 | G1, grossura e dica | títulos do clube mais ganhador nas 10 épocas à volta, de 4 a 8 | N78 |
 | G1, chegadas e explicações | datas, épocas contadas, títulos, com quem e antes | N30, N32, N36, N38, N40–N42, N48, N49; tabela das chegadas |
 | G1, dica | pontos de avanço e segundo classificado | `campeoes-por-epoca.csv`; ressalvas de 1944/45 e 2007/08 |
-| G2, régua | eras com 6, 7 e 8 títulos em 10 épocas (datas e contagens em `robustez-das-eras.csv`); o que muda em cada regra é calculado dessas eras | N21–N23, N8–N10 |
+| G2, régua | eras com 5 a 9 títulos em 10 épocas (datas e contagens em `robustez-das-eras.csv`); o que muda em cada regra é calculado dessas eras | N21–N23, N8–N10 |
 | G3, três grandes | por época e nos sete períodos; entre 8 e 20 clubes | N74, N75, N77, N86–N91, `tres-grandes-contra-os-outros.csv`, `tres-grandes-por-periodo.csv` |
 | Imagem de partilha | 38, 31 e 21 títulos, acumulados | N2–N4 |
 
@@ -54,7 +55,7 @@ Cada número do `rascunho.md` (v8, 2026-12-16) e dos gráficos, com o ID do `dos
 | Onde | Como aparece | ID |
 |---|---|---|
 | Dados, campeões | 2 pontos por vitória até 1994/95, 3 depois; 1944/45; 6 pontos em 2007/08 | secção 5 |
-| Dados, mudança de Amorim | dez jogadores da Academia, 26,3% dos minutos | N51 |
+| Dados, mudança de Amorim | dez jogadores da Academia, 10 768 minutos até à 32.ª jornada | N51 |
 | Dados, chegadas | todas as contas | N30–N49, N64–N67 |
 | Dados e Método | épocas a mais: 0, 1, 2 e 3 | N80, N81 |
 | Dados e Método | Camacho, Guttmann no FC Porto, Szabo e Cândido de fora | secção 5 |

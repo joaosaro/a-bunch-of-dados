@@ -9,6 +9,9 @@ import {
   championshipsSources,
   consultedText,
   cupClaimUrl,
+  exampleAge,
+  portugalCup,
+  usualWonShare,
   figures,
   gapTicks,
   ofClub,
@@ -115,9 +118,10 @@ export default function CampeonatosNacionaisPage() {
           {porto.core!.seasons}. A regra é escolha nossa, e as fronteiras das eras dependem dela.
         </p>
         <p>
-          Os blocos sem cortes mostram ciclos mais curtos: por {f.streaks.count} vezes, um clube
-          ganhou três ou mais campeonatos seguidos. {capitalized(f.streaks.longest.titles)}{' '}
-          seguidos, só o {f.streaks.longest.club}, de {range(f.streaks.longest)}.
+          Os troços ligados, com «tri», «tetra» ou «penta», são títulos seguidos do mesmo clube: por{' '}
+          {f.streaks.count} vezes, um clube ganhou três ou mais.{' '}
+          {capitalized(f.streaks.longest.titles)} seguidos, só o {f.streaks.longest.club}, de{' '}
+          {range(f.streaks.longest)}.
         </p>
         <p>
           A grossura da cobra é outra conta, e pode enganar: a era do Sporting começa fina, com{' '}
@@ -141,10 +145,10 @@ export default function CampeonatosNacionaisPage() {
           E agora? Pela mesma regra, ninguém manda desde {f.open.from}: o Benfica ganhou{' '}
           {titlesOf('Benfica')} campeonatos, o FC Porto {titlesOf('FC Porto')} e o Sporting{' '}
           {titlesOf('Sporting')}. São {f.open.seasons} épocas, o período sem dono mais longo dos{' '}
-          {f.seasons} campeonatos, e continua em aberto. De {range(f.unrepeated)} houve{' '}
-          {word(f.unrepeated.seasons, true)} épocas sem dois títulos seguidos do mesmo clube, a
-          série mais longa de sempre. Acabou em {f.unrepeated.next.season}, quando o{' '}
-          {f.unrepeated.last}, campeão em {f.unrepeated.to}, voltou a ganhar.
+          {f.seasons} campeonatos, e continua em aberto. De {range(f.unrepeated)}, o campeão mudou{' '}
+          {word(f.unrepeated.seasons, true)} épocas seguidas, a série mais longa de sempre. Acabou
+          em {f.unrepeated.next.season}, quando o {f.unrepeated.last}, campeão em {f.unrepeated.to},
+          voltou a ganhar.
         </p>
 
         {heading(1)}
@@ -169,11 +173,11 @@ export default function CampeonatosNacionaisPage() {
         </p>
         <p>
           O resto depende da regra. Com {strictest.minTitles}, o Sporting fica sem era; com{' '}
-          {tooStrict.minTitles}, ficam todos, porque nunca um clube ganhou tanto em {f.rule.window}{' '}
-          épocas. E «ninguém manda desde {f.open.from}» deixa de ser verdade com uma regra mais
-          larga: com {f.looser.minTitles}, o Benfica teria uma era de {range(f.looser.era)}, que
-          começa ainda dentro da do FC Porto. Já somar o Campeonato de Portugal, a prova a eliminar
-          de 1922 a 1938, como o{' '}
+          {tooStrict.minTitles}, ficam todos sem era, porque nunca um clube ganhou tanto em{' '}
+          {f.rule.window} épocas. E «ninguém manda desde {f.open.from}» deixa de ser verdade com uma
+          regra mais larga: com {f.looser.minTitles}, o Benfica teria uma era de{' '}
+          {range(f.looser.era)}, que começa ainda dentro da do FC Porto. Já somar o Campeonato de
+          Portugal, a prova a eliminar de {portugalCup.from} a {portugalCup.to}, como o{' '}
           <a href={cupClaimUrl} rel="noreferrer" target="_blank">
             Sporting reclama
           </a>
@@ -194,10 +198,12 @@ export default function CampeonatosNacionaisPage() {
       />
       <div className={styles.articleBody}>
         <p>
-          Não: a distância aumentou. De {range(middle)}, com ou sem dono, andou sempre à volta dos
-          70%: entre {formatRate(middle.lowest.wonShare)} e {formatRate(middle.highest.wonShare)},
-          conforme o período. Desde {last.from}, os três grandes ganham {formatRate(last.wonShare)}{' '}
-          desses jogos. Uma época solta pode enganar: já em {middle.bestSeason.season} tinham ganho{' '}
+          Não: a distância aumentou. De {range(middle)}, com ou sem dono, andou sempre à volta dos{' '}
+          {formatRate(usualWonShare, 0)}: entre {formatRate(middle.lowest.wonShare)} e{' '}
+          {formatRate(middle.highest.wonShare)}, conforme o período. Desde {last.from}, os três
+          grandes ganham {formatRate(last.wonShare)} desses jogos, e as derrotas (
+          {formatRate(f.gap.lastLostShare)}) também são as mais baixas de todos os períodos. Uma
+          época solta pode enganar: já em {middle.bestSeason.season} tinham ganho{' '}
           {formatRate(middle.bestSeason.wonShare)}. Num período inteiro, só os primeiros campeonatos
           ficam perto, com {formatRate(first.wonShare)}.
         </p>
@@ -210,7 +216,7 @@ export default function CampeonatosNacionaisPage() {
 
         {heading(3)}
         <p>
-          A resposta que te vem à cabeça pode depender da idade. Quem fez 10 anos em{' '}
+          A resposta que te vem à cabeça pode depender da idade. Quem fez {exampleAge} anos em{' '}
           {gapYear(benfica.from) + 1} viu o Benfica ganhar {benfica.ownTitles} campeonatos em{' '}
           {benfica.seasons}. Quem os fez em {gapYear(porto.from) + 1} viu o FC Porto ganhar{' '}
           {porto.ownTitles} em {porto.seasons}. Os dois têm razão, cada um no seu tempo.

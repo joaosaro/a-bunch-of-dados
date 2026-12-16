@@ -3,7 +3,7 @@
 - **Slug:** campeonatos-nacionais
 - **Versão do fluxo:** 5.0
 - **Temas:** desporto
-- **Etapa atual:** 2. Construção — paragem 2 (à espera do editor)
+- **Etapa atual:** 3. Revisão independente (volta 2, parcial)
 - **Ramo:** joaosaro/campeonatos-nacionais
 - **Atualizado em:** 2026-12-16
 
@@ -43,12 +43,14 @@
 - 2026-12-16 — (paragem 2) **Secções 3 e 4 aprovadas** («excelente»), com uma mudança: Belenenses em azul claro na cobra (também na imagem de abertura). Seguem os commits locais e a revisão.
 
 ## Aprovado pelo editor
+- 2026-12-16 — Paragem 2: título, achados e gráficos G1 (cobra), G2 (régua) e G3 (três grandes contra os outros). Commit local `c6ab7a4`.
 <!-- Paragem 2: data, gráficos aprovados (V1, V2…) e SHA do commit local. Paragem 3: data do "publica". -->
 
 ## Pendente
-- Paragem 2: rondas 2 a 4 aplicadas (corte do G4, Jesus, Amorim com Varandas, cobra C, regra híbrida e popovers); falta a aprovação do editor. Com ela: commit local do artigo, commit separado do fluxo 5.1 (skill, `workflow.ts`, `fingerprint.json`, `docs/editorial/article-workflow.md`), SHA em «Aprovado pelo editor» e etapa 3 (revisor, Sonnet).
+- Revisão 1 (`revisao-1.md`): «Publicar com correções», 4 bloqueantes. Aplicados: minutos da formação (N51), série de mudanças de campeão (N19), números no JSX, língua, derrotas e início da subida na secção 3. Volta 2, parcial, em curso (`revisao-2.md`).
+- Para o editor decidir na paragem 3, recomendações da revisão 1 não aplicadas por mexerem no que aprovou: (a) título, que a revisão considera bloqueante por adiantar o achado; (b) tirar a grossura da cobra; (c) tirar as setas das chegadas; (d) cortar ou marcar na cobra as cinco épocas de 1954–59.
+- Não aplicado: frase própria para 5 títulos na régua (secção aprovada; a lista já mostra a diferença). Versão do fluxo: fica 5.0, decidido a 2026-12-16.
 - Peso da página (dois desenhos da cobra no HTML): medir no build, na verificação final.
-- O editor pediu para **esperar** antes da revisão independente (2026-12-16). Commits também por fazer.
 - Coleção «Futebol fora do relvado»: perguntar se o artigo entra.
 - O site da FPF recusa acesso automático (403): convém o editor abrir à mão a lista de vencedores e o comunicado da AG de 29 de junho de 2022.
 
@@ -67,6 +69,8 @@
 | 2026-12-16 | 2. Construção, ronda 8 | Opus / médio (sub-agente novo) | Régua e cobra simplificada na secção 2; 1222 palavras; 292 testes, lint e typecheck sem erros |
 | 2026-12-16 | 2. Construção, ronda 9 | Opus 5.5 (sessão principal) | Régua de 5 a 9; secção 3 retirada; 767 palavras; 291 testes |
 | 2026-12-16 | 2. Construção, ronda 10 | Opus / alto (sub-agente novo) | Fosso desde 1934/35; corte na secção 4; 796 palavras; 294 testes |
+| 2026-12-16 | 3. Revisão, volta 1 | Sonnet / alto (agente `revisor`) | Publicar com correções; 4 bloqueantes; correções aplicadas, 811 palavras, 295 testes |
+| 2026-12-16 | 3. Revisão, volta 2 (parcial) | Sonnet / alto (agente `revisor`, novo) | Em curso |
 
 ## Lições sobre gráficos
 <!-- O que o editor ou a revisão mudou num gráfico e a regra que daí se tira. No fecho, propõe as que servem para outros artigos. -->

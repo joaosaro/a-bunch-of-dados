@@ -6,7 +6,7 @@ import {
   arrivalTitles,
   cumulativeTitles,
   highestWindow,
-  longestWithoutRepeat,
+  longestRunOfChanges,
   seasonPosition,
   titlesInSeasons,
   titlesUntil,
@@ -74,7 +74,11 @@ const tight = requireValue(
 )
 const tightSeasons = championships.filter((row) => row.period === tight.id)
 const titles = titlesUntil(championships, championships.length)
-const unrepeated = longestWithoutRepeat(championships)
+/** Que parte dos jogos os três grandes perderam. */
+export const lostShareOf = (rows: ReadonlyArray<{ lost: number; games: number }>) =>
+  rows.reduce((sum, row) => sum + row.lost, 0) / rows.reduce((sum, row) => sum + row.games, 0)
+
+const unrepeated = longestRunOfChanges(championships)
 const longestStreak = streaks.reduce((best, row) => (row.titles > best.titles ? row : best))
 const arrivalOf = (id: string) =>
   requireValue(
@@ -186,6 +190,10 @@ export const figures = {
   gap: {
     first: gapFirst,
     last: gapLast,
+    /** Derrotas por jogo no último período; um teste confirma que é a parte mais baixa de todos. */
+    lastLostShare: lostShareOf(bigThreeGap.filter((row) => row.season >= gapLast.from)),
+    /** A primeira época do último período, ainda dentro do que era normal. */
+    firstOfLast: bigThreeGap.find((row) => row.season === gapLast.from)!,
     middle: {
       from: gapMiddle[0]!.season,
       to: gapMiddle.at(-1)!.season,
@@ -526,7 +534,7 @@ const claims: ReadonlyArray<[boolean, string]> = [
   ],
   [
     f.unrepeated.next.champion === f.unrepeated.last,
-    'a série sem repetições acabou com uma repetição',
+    'a série de mudanças de campeão acabou com uma repetição',
   ],
   [
     streaks.filter((row) => row.titles === f.streaks.longest.titles).length === 1,
@@ -633,6 +641,13 @@ export const championshipsPost = {
   slug: '/publicacoes/campeonatos-nacionais',
   tabs: ['dados', 'metodo'] as const,
 } satisfies Post
+
+/** O Campeonato de Portugal, a prova a eliminar que não conta como campeonato nacional. */
+export const portugalCup = { from: 1922, to: 1938 } as const
+/** A idade do exemplo da última secção. */
+export const exampleAge = 10
+/** «À volta dos 70%»: o valor redondo à volta do qual andaram os períodos do meio. */
+export const usualWonShare = 0.7
 
 export const cupClaimUrl =
   'https://www.noticiasaominuto.com/desporto/2025288/ag-da-fpf-rejeita-recontagem-dos-titulos-de-campeao-nacional'
