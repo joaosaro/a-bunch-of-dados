@@ -3,7 +3,7 @@
 - **Slug:** campeonatos-nacionais
 - **Versão do fluxo:** 5.0
 - **Temas:** desporto
-- **Etapa atual:** 4. Fecho (verificação final por fazer; espera o sim do editor)
+- **Etapa atual:** 4. Fecho — paragem 3 (à espera do «publica»)
 - **Ramo:** joaosaro/campeonatos-nacionais
 - **Atualizado em:** 2026-12-16
 
@@ -50,10 +50,8 @@
 
 ## Pendente
 - Revisões 1 e 2 fechadas: todos os bloqueantes resolvidos, e o título mantido por decisão do editor. Aplicada a redação sugerida na volta 2. Não aplicado: escala dos 10 768 minutos (seria um número derivado novo).
-- Verificação final com build: o build precisa de parar o `next dev` da porta 3001.
-- Por fazer commit: decisões depois da revisão e redação da volta 2.
 - Não aplicado: frase própria para 5 títulos na régua (secção aprovada; a lista já mostra a diferença). Versão do fluxo: fica 5.0, decidido a 2026-12-16.
-- Peso da página (dois desenhos da cobra no HTML): medir no build, na verificação final.
+- Tempo de leitura: o site mostra «10 min» porque conta também as fontes e as descrições para leitores de ecrã, em todos os artigos. Decisão do editor, fora deste artigo.
 - Coleção «Futebol fora do relvado»: perguntar se o artigo entra.
 - O site da FPF recusa acesso automático (403): convém o editor abrir à mão a lista de vencedores e o comunicado da AG de 29 de junho de 2022.
 
@@ -82,4 +80,10 @@
 - 2026-12-16 — G1: as pessoas marcam-se com anotações e setas para o momento exato, não com símbolos e legenda.
 
 ## Verificação final
-<!-- Preenchido na etapa 4: testes, lint, typecheck, build, revisão visual, números vs dossier, requisitos de publicação. -->
+2026-12-16, sobre o commit `1f76876` (sessão principal, Opus 5.5):
+- **Testes, lint, typecheck e build:** sem erros; 295 testes.
+- **Página em produção (`next start`), a 1280 e a 360 px:** artigo, Dados e Método abrem, sem deslocamento lateral; a cobra cresce até às 92 épocas, os 8 popovers abrem dentro do ecrã e a régua responde de 5 a 9. Único erro na consola: o script de estatísticas da Vercel, que só existe no site publicado.
+- **Texto e números:** os parágrafos da página são iguais aos do rascunho; números conferidos nas revisões 1 e 2; 730 palavras (limite 1800).
+- **Requisitos de publicação:** título, resumo, conclusão, período (1934/35–2025/26), categoria (Desporto), visualização principal e fontes.
+- **Acessibilidade:** todos os gráficos têm nome e descrição; nada depende só da cor. Não foi testado com um leitor de ecrã.
+- **Peso:** 120 kB comprimidos no HTML (o das rendas tem 64 kB, o da temperatura 95 kB).
