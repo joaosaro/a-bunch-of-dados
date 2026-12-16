@@ -31,6 +31,11 @@ import { RentSharesChart } from './RentCharts'
 import { SalaryDrawIt } from './SalaryDrawIt'
 import { SalaryYearsChart } from './SalaryYearsChart'
 import styles from '../../page.module.css'
+import {
+  figures as rentFigures,
+  rentsPost,
+  weight as rentWeight,
+} from '../rendas-evolucao/article-data'
 
 const years = (value: number | null) => formatDecimal(value ?? 0)
 const pct = (value: number | null) => formatRate(value ?? 0, 0)
@@ -380,21 +385,19 @@ export default function CasaEmAnosDeSalarioPage() {
         <p>
           Em {leaseLatest.year}, um contrato novo de {rentArea} m² já custava{' '}
           {euros(leaseLatest.rent)}, {pct(leaseLatest.share)} do salário médio. A série dos
-          contratos novos só começa em 2020, por isso não sabemos se em 1990 era pior. Sabemos que,
-          entre {stock2001.year} e 2021, mesmo a renda média de todos os contratos subiu mais
-          depressa do que o salário.
+          contratos novos que usamos aqui só começa em 2020 (com o método antigo do INE, há dados
+          desde 2017), por isso não sabemos se em 1990 era pior. Sabemos que, entre {stock2001.year}{' '}
+          e 2021, mesmo a renda média de todos os contratos subiu mais depressa do que o salário.
         </p>
 
-        <aside className={styles.scopeAside} aria-labelledby="parte-dois-title">
-          <h2 id="parte-dois-title">Continua na parte 2</h2>
+        <aside className={styles.scopeAside} aria-labelledby="quem-arrenda-title">
+          <h2 id="quem-arrenda-title">E quem arrenda?</h2>
           <p>
-            A Sara adiou a compra e foi à procura de casa para arrendar. Fomos atrás dela e, pelo
-            caminho, percebemos que medir uma renda de Lisboa com o salário do país inteiro não é
-            justo para ninguém. Estamos a ir buscar o salário de quem trabalha em cada cidade.
-          </p>
-          <p>
-            Na parte 2: quanto de um salário mediano leva um contrato novo em Lisboa, no Porto e em
-            Coimbra, e o que muda quando se arrenda a dois. A Sara ainda não assinou nada.
+            Fomos buscar o salário de quem trabalha em cada cidade. Em Lisboa, em {rentWeight.last},
+            um contrato novo de {rentFigures.burden.area} m² levava cerca de{' '}
+            {pct(rentFigures.burden.lisbon.shareOfMedian ?? 0)} do salário mediano bruto (estimado).
+            A comparação com o Porto, Coimbra, Braga e Faro está aqui:{' '}
+            <Link href={rentsPost.slug}>{rentsPost.title}</Link>
           </p>
         </aside>
 

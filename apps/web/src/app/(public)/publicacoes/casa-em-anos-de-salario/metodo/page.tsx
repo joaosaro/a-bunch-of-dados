@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { formatNumber, formatDecimal, formatRate } from '@/lib/format'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
@@ -15,6 +17,7 @@ import {
   rentArea,
 } from '../article-data'
 import styles from '../../../page.module.css'
+import { rentsPost } from '../../rendas-evolucao/article-data'
 
 const index2015 = (year: number) =>
   formatNumber((effortAt(year).yearsOfMeanWage / effortAt(2015).yearsOfMeanWage) * 100, {
@@ -162,8 +165,9 @@ export default function CasaEmAnosDeSalarioMetodoPage() {
             <strong>Arrendar ou comprar.</strong> Para Portugal e para os concelhos de Lisboa, Porto
             e Coimbra, em {lastFullYear}: renda mediana por m² dos contratos novos contra o preço
             mediano por m² das casas vendidas, ambos nos 12 meses até dezembro, para {rentArea} m².
-            O salário é o mediano nacional, para todos os locais. Não há salário mediano por
-            concelho na mesma fonte e na mesma definição. A entrada são os{' '}
+            O salário é o mediano nacional, para todos os locais. O INE também publica o salário
+            mediano por concelho, mas só de 2021 a 2024: a comparação por concelho está no artigo{' '}
+            <Link href={rentsPost.slug}>sobre as rendas e os salários</Link>. A entrada são os{' '}
             {formatNumber((1 - loan.loanToValue) * 100, { maximumFractionDigits: 0 })}% do preço que
             o banco não empresta, sem impostos nem custos.
           </li>
