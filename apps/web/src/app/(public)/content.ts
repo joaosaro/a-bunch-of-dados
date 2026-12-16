@@ -61,7 +61,7 @@ export const allPosts: readonly Post[] = sortNewestFirst([
 ])
 
 /** Artigos que o editor ainda não pôs em destaque: entram nas listas, mas não no destaque da primeira página. */
-const notHighlighted: readonly Post[] = [rentsPost, chuvaPost]
+const notHighlighted: readonly Post[] = [chuvaPost]
 
 /** O artigo em destaque na primeira página: o mais recente, salvo os que o editor deixou fora do destaque. */
 export const highlightPost: Post = allPosts.find((post) => !notHighlighted.includes(post))!

@@ -31,6 +31,7 @@
 - 2026-12-16 — Aceites a R1 da revisão 1 (nova resposta da secção 4) e a troca da caixa «Continua na parte 2» de `casa-em-anos-de-salario` por «E quem arrenda?», com ligação para este artigo. As três correções a esse artigo ficam feitas.
 - 2026-12-16 — **Publica** (paragem 3), com autorização para push e PR. `casa-em-anos-de-salario` fica sem nota de atualização: os números dele não mudaram.
 - 2026-12-16 — Capa: fotografia de Jakub Żerdzicki (Unsplash, RVk8EwpRwNs), em vez da ilustração da balança.
+- 2026-12-16 — O artigo é o destaque da primeira página.
 
 ## Aprovado pelo editor
 - Paragem 2, 2026-12-16: título, achados, conclusão e gráficos G1, G2 (três separadores) e G5. Commit local `0fb01e6`.
