@@ -94,6 +94,16 @@ Como aplicar:
 - **Revisão (etapa 3):** usa sempre o agente `revisor` (`.claude/agents/revisor.md`), que já fixa Sonnet e esforço alto. Se o texto ou os gráficos foram feitos com Sonnet (está no estado), passa `model: opus`.
 - **Registo:** no histórico do `estado.md`, indica o modelo e o esforço usados em cada etapa (e se foi num sub-agente). Ao fim de alguns artigos, os relatórios de revisão mostram onde aparecem os erros e onde vale a pena mudar o esforço.
 
+## Avisos enquanto um sub-agente trabalha
+
+Sempre que lançares um sub-agente numa etapa (investigação, construção, revisão, correções ou fecho), a sessão principal dá o estado ao editor **de 5 em 5 minutos**, sem ele pedir:
+1. Ao lançar o sub-agente, diz a etapa, as skills, o modelo, o esforço e o tempo estimado, e agenda o aviso com `CronCreate` (`*/5 * * * *`, recorrente). Um só aviso por artigo: se já houver um, não cries outro. Se a ferramenta não existir, diz ao editor que não haverá avisos automáticos.
+2. Cada aviso tem 3 a 6 linhas: etapa, skill, modelo e esforço; o que já está feito; o que falta; tempo estimado. Se nada mudou desde o anterior, basta uma linha.
+3. Tira o estado dos ficheiros do artigo (`git status`, datas e conteúdo de `editorial/<slug>/`, página, capturas). Não leias a transcrição do sub-agente, não o interrompas e não dês resultados por certos antes do relatório dele.
+4. Quando não houver sub-agentes a trabalhar no artigo, e sempre antes de uma paragem, apaga o aviso com `CronDelete`.
+
+O texto do agendamento tem de se perceber sozinho: o slug, a pasta do repositório, estas regras e a ordem de se apagar quando já não houver sub-agentes.
+
 ## Quando o editor pede o estado
 
 Quando o editor pergunta em que ponto está um artigo («estado», «status», «em que fase estamos?»), segue [references/pedido-de-estado.md](references/pedido-de-estado.md).
