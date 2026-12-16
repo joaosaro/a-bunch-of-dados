@@ -3,7 +3,7 @@
 - **Slug:** rendas-evolucao
 - **Versão do fluxo:** 5.0
 - **Temas:** economia
-- **Etapa atual:** 4. Fecho — paragem 3
+- **Etapa atual:** publicado (PR aberto a 2026-12-16: https://github.com/joaosaro/a-bunch-of-dados/pull/37; o merge é do editor)
 - **Ramo:** joaosaro/rendas-evolucao
 - **Atualizado em:** 2026-12-16
 
@@ -50,6 +50,7 @@
 | 2026-12-16 | 2. Construção, versões 4 e 5 | Opus 5.5 / sessão principal | Cortes e gráficos pedidos pelo editor, secção a secção; cerca de 780 palavras; 262 testes, lint e typecheck sem erros |
 | 2026-12-16 | 3. Revisão 1 | Sonnet / alto (agente revisor) | Publicar com correções: 2 bloqueantes (B1, B2), aplicadas, com R2, R3, R4, R7, R12, R13, L8 e língua; 828 palavras; 262 testes |
 | 2026-12-16 | 3. Revisão 2 (parcial) | Sonnet / alto (agente revisor) | Publicar com correções menores, 0 bloqueantes; R1–R5 aplicadas, só de redação e registo. INE sem resposta; o 1 696 € de 2025 (0011137) e a renda por m² (0014698) tinham sido lidos no INE a 2026-12-15 |
+| 2026-12-16 | 4. Fecho | Opus 5.5 / sessão principal | Verificação final, push e PR (https://github.com/joaosaro/a-bunch-of-dados/pull/37) |
 
 ## Lições sobre gráficos
 - 2026-12-16 — Renda contra salário lê-se melhor em % do salário do que em subida percentual: com uma base muito baixa (rendas antigas), a subida assusta e engana.
