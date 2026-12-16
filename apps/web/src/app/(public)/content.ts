@@ -1,5 +1,6 @@
 import { basketPost } from './publicacoes/cabaz-inflacao/article-data'
 import { affordabilityPost } from './publicacoes/casa-em-anos-de-salario/article-data'
+import { championshipsPost } from './publicacoes/campeonatos-nacionais/article-data'
 import { chuvaPost } from './publicacoes/chuva-portugal/article-data'
 import { featuredPost } from './publicacoes/golos-mundiais/article-data'
 import { topScorersPost } from './publicacoes/melhores-marcadores-mundiais/article-data'
@@ -28,6 +29,7 @@ import { formatDecimal } from '@/lib/format'
 export {
   affordabilityPost,
   basketPost,
+  championshipsPost,
   chuvaPost,
   evictionsPost,
   featuredPost,
@@ -45,6 +47,7 @@ export {
 /** Todos os artigos, do mais recente para o mais antigo. A ordem vem das datas, não desta lista. */
 export const allPosts: readonly Post[] = sortNewestFirst([
   rentsPost,
+  championshipsPost,
   chuvaPost,
   temperaturaPost,
   natalidadePost,
@@ -61,7 +64,7 @@ export const allPosts: readonly Post[] = sortNewestFirst([
 ])
 
 /** Artigos que o editor ainda não pôs em destaque: entram nas listas, mas não no destaque da primeira página. */
-const notHighlighted: readonly Post[] = [chuvaPost]
+const notHighlighted: readonly Post[] = [championshipsPost, chuvaPost]
 
 /** O artigo em destaque na primeira página: o mais recente, salvo os que o editor deixou fora do destaque. */
 export const highlightPost: Post = allPosts.find((post) => !notHighlighted.includes(post))!

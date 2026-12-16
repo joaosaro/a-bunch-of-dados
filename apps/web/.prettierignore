@@ -23,6 +23,7 @@ src/app/(public)/publicacoes/cabaz-inflacao/everyday-prices-data.ts
 src/app/(public)/publicacoes/cabaz-inflacao/price-history-data.ts
 src/app/(public)/publicacoes/chuva-portugal/chuva-portugal-data.ts
 src/app/(public)/publicacoes/rendas-evolucao/rents-wages-data.ts
+src/app/(public)/publicacoes/campeonatos-nacionais/championships-data.ts
 src/styles/brand-tokens.css
 src/lib/brand/tokens.ts
 src/lib/brand/logo-geometry.ts

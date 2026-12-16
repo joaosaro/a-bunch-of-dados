@@ -620,6 +620,30 @@ const groups: Array<{ title: string; types: ChartType[] }> = [
         ),
       },
       {
+        name: 'Ribbon snake',
+        use: 'One slice per season along a winding ribbon that gets thicker when one side dominates. It grows when it reaches the screen; hand-drawn arrows point at events.',
+        code: 'champions-snake',
+        articles: 'campeonatos-nacionais',
+        drawing: (
+          <Thumb>
+            {() => (
+              <>
+                <path d="M8,19L40,15V27L8,23Z" fill={P} />
+                <path
+                  d="M41,15C62,13 78,9 92,10A20,20 0 0 1 92,62L78,61V47L92,48A7,7 0 0 0 92,28C80,28 60,28 41,27Z"
+                  fill={C}
+                />
+                <path d="M77,47V61L42,59V50Z" fill={P} />
+                <circle cx={40} cy={54.5} fill={P} r={6} />
+                <circle cx={38} cy={52} fill="white" r={1.5} />
+                <circle cx={38} cy={57} fill="white" r={1.5} />
+                <path d="M22,40C30,42 48,38 56,30M50,31L56,30L55,36" fill="none" stroke={T} />
+              </>
+            )}
+          </Thumb>
+        ),
+      },
+      {
         name: 'Timeline',
         use: 'Deadlines and periods, such as those of laws.',
         code: 'create-transition-deadline-chart',
@@ -698,6 +722,36 @@ const groups: Array<{ title: string; types: ChartType[] }> = [
                   stroke={C}
                   strokeWidth={2}
                 />
+              </>
+            )}
+          </Thumb>
+        ),
+      },
+      {
+        name: 'Rule ruler',
+        use: 'The reader moves a slider that changes the definition, and one small ribbon answers. Use it when a result depends on a choice, instead of showing every version at once.',
+        code: 'era-ruler',
+        articles: 'campeonatos-nacionais',
+        drawing: (
+          <Thumb>
+            {() => (
+              <>
+                <line
+                  stroke={G}
+                  strokeLinecap="round"
+                  strokeWidth={4}
+                  x1={12}
+                  x2={76}
+                  y1={12}
+                  y2={12}
+                />
+                <circle cx={44} cy={12} fill={T} r={5} />
+                <g fill="none" strokeWidth={10}>
+                  <path d="M10,32H96A10,10 0 0 1 96,56H10" stroke={G} />
+                  <path d="M26,32H58" stroke={P} />
+                  <path d="M74,32H96A10,10 0 0 1 96,56H84" stroke={C} />
+                  <path d="M58,56H24" stroke={P} />
+                </g>
               </>
             )}
           </Thumb>
