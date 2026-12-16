@@ -119,8 +119,8 @@ export default function RendasEvolucaoMetodoPage() {
             {signedPct(f.flow.braga.realRiseLinked2024)} em Braga (em vez de{' '}
             {signedPct(f.flow.braga.realRise)}) e {signedPct(f.flow.lisbon.realRiseLinked2024)} em
             Lisboa (em vez de {signedPct(f.flow.lisbon.realRise)}). Qualquer que seja o ano de
-            ligação, entre {flowLinkYear} e {flow.lastWage}, a subida nunca baixa mais de{' '}
-            {formatInteger(f.flow.linkSpread * 100)} pontos, Braga fica à frente e a renda sobe mais
+            ligação, entre {flowLinkYear} e {flow.lastWage}, a subida baixa no máximo{' '}
+            {formatDecimal(f.flow.linkSpread * 100)} pontos, Braga fica à frente e a renda sobe mais
             do que o salário nos seis locais.
           </li>
           <li>

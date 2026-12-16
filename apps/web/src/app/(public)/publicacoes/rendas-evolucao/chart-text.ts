@@ -87,7 +87,7 @@ const leaseShareText: ChartText = {
         `${place}: ${leaseShareAt('old', place, flow.first)} em ${flow.first} e ${leaseShareAt('current', place, flow.last)} em ${flow.last}`,
     )
     .join('; ')}.`,
-  caption: `A mesma escala em todos os painéis, até 50% (no separador «Todos os contratos», até 30%). Renda: mediana por m² dos contratos assinados e declarados às Finanças, vezes ${formatInteger(f.burden.area)} m². Linha fina: método antigo do INE, até ${flowLinkYear}. O atual dá valores um pouco mais altos. Salário: 14 salários repartidos por 12 meses. Tracejado: estimativa. ${wageNote} Uma percentagem é igual com ou sem inflação. Fontes: INE, Quadros de Pessoal. ${consulted}`,
+  caption: `A mesma escala em todos os painéis, maior do que a do separador «Todos os contratos». Renda: mediana por m² dos contratos assinados e declarados às Finanças, vezes ${formatInteger(f.burden.area)} m². Linha fina: método antigo do INE, até ${flowLinkYear}. O atual dá valores um pouco mais altos. Salário: 14 salários repartidos por 12 meses. Tracejado: estimativa. ${wageNote} Uma percentagem é igual com ou sem inflação. Fontes: INE, Quadros de Pessoal. ${consulted}`,
 }
 
 const wageIn = (place: Place, year: number) => euros(inPlace(wageEuroSeries, place, year).euros)
@@ -118,7 +118,7 @@ const burdenOf = (place: Place, wage: 'median' | 'mean') =>
   burden.find((bar) => bar.place === place && bar.wage === wage)!
 
 export const burdenText: ChartText = {
-  title: `Em Lisboa, uma renda nova leva cerca de ${wholeShare(burdenOf('Lisboa', 'median').after)} do salário mediano bruto`,
+  title: `Em Lisboa, um contrato novo de ${formatInteger(f.burden.area)} m² leva cerca de ${wholeShare(burdenOf('Lisboa', 'median').after)} do salário mediano bruto`,
   description: `Parte do salário mensal bruto que levava um contrato novo de ${formatInteger(f.burden.area)} m² em ${weight.last}, com o salário estimado. O traço branco marca ${weight.first}.`,
   ariaDescription: `${burdenPlaces
     .map((place) => {

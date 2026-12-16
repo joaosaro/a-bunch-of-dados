@@ -1,5 +1,6 @@
-# Rascunho: rendas-evolucao — versão 5
+# Rascunho: rendas-evolucao — versão 6
 
+v6, 2026-12-16: correções da revisão 1 (B1, B2, R2, R3, R4, R7, L8 e língua). A R1 (resposta da secção 4) foi aceite pelo editor.
 v5, 2026-12-16: sai, a pedido do editor, a comparação com o índice de rendas do INE (gráfico, texto, conclusão, tabela e CSV). A secção 2 fica com um gráfico de três separadores.
 v4, 2026-12-15: saem, a pedido do editor, as secções «Contratos recentes, até 2021» e «Contratos novos, desde 2017», com os seus gráficos (V3 e G4). Os dados ficam no separador Dados; a subida dos contratos novos passa a uma frase na secção 3.
 v1, 2026-12-15: primeiro rascunho (etapa 2), a partir do `dossier.md` (N1–N223) e das decisões do editor em `estado.md`.
@@ -24,7 +25,7 @@ Os marcadores [Gn], [V3], [HeroCounter], [SectionLinks] e [EDITOR] não são tex
 
 «As rendas sobem sempre muito mais do que os salários.» Os números parecem dar razão à frase: em julho de 2025, [o ECO escrevia](https://eco.sapo.pt/2025/07/02/rendas-aumentaram-ate-76-em-cinco-anos-veja-aqui-a-sua-regiao/) que, desde 2020, a «mediana das rendas escalou acima do crescimento dos salários». Mas quanto, e é assim em todas as cidades?
 
-Primeiro, uma distinção. **Todos os contratos** são as rendas que se pagam num dado momento, das casas arrendadas há 40 anos às arrendadas ontem (os economistas chamam-lhe *stock*). **Contratos novos** são só os assinados em cada ano e declarados às Finanças, não os preços dos anúncios (o *fluxo*).
+Primeiro, uma distinção. **Todos os contratos** são as rendas que se pagam num dado momento, das casas arrendadas há décadas às arrendadas ontem (os economistas chamam-lhe *stock*). **Contratos novos** são só os assinados em cada ano e declarados às Finanças, não os preços dos anúncios (o *fluxo*).
 
 Os valores deste artigo estão em euros de 2025, descontada a inflação. Que distância vai de uma renda à outra?
 
@@ -44,27 +45,27 @@ Que parte do salário médio leva a renda, e quanto mudou? O gráfico começa po
 
 A maior mudança é a de Lisboa: de 9% para 23% do salário médio de quem trabalha no concelho. Em 2001, a renda média (190 euros) era mais baixa do que a do país, porque havia lá mais contratos antigos, de rendas muito baixas. Com um ponto de partida tão baixo, a subida em percentagem dispara. Em 2021 era a mais alta dos seis locais (555 euros).
 
-Então a renda de cada inquilino duplicou? Não. O que puxa a média para cima são os contratos novos, mais caros do que os antigos.
+Então a renda de cada inquilino duplicou? Não necessariamente: a média compara, em cada data, casas diferentes. O que a puxa para cima são os contratos novos, mais caros do que os antigos.
 
-[HeroCounter: 65% — das casas arrendadas em 2021 tinham um contrato assinado depois do Censo de 2011. Pagavam, em média, 487 euros por mês, em euros de 2025; as outras, 223.]
+[HeroCounter: 65% — das casas arrendadas em 2021 tinham um contrato assinado desde 2012. Pagavam, em média, 487 euros por mês, em euros de 2025; as outras, 223.]
 
-**Nos contratos novos,** o peso é maior e também subiu nos seis locais. Uma casa de 70 m², arrendada pela mediana por m² de cada local, levava em 2017 23% do salário médio no país e 37% em Lisboa. Em 2025, já ia em cerca de 33% e 45%. Uma parte pequena da diferença vem de o INE ter mudado o método. Descontada a inflação, a renda por m² subiu 70% no país, e o salário médio 22%.
+**Nos contratos novos,** o peso é maior e também subiu nos seis locais. Uma casa de 70 m², arrendada à mediana por m² de cada local, levava em 2017 23% do salário médio no país e 37% em Lisboa. Em 2025, já ia em cerca de 33% e 45%, com o salário de 2025 estimado. Uma parte pequena da diferença vem de o INE ter mudado o método. Descontada a inflação, a renda por m² subiu entre 65% e 70% no país, conforme o ano em que se passa de um método para o outro, e o salário médio 22%.
 
 ## 3. E para quem ganha o salário mediano?
 
 O salário médio é puxado para cima por quem ganha muito. O mediano é o de quem está a meio: metade ganha menos, metade ganha mais. Com esse salário, quanto pesa uma renda nova?
 
-[G5: RentBurdenChart — barras desde zero, salário mediano e médio em 2025 (estimativa), com a marca de 2021; que parte do salário leva um contrato novo?; título: «Em Lisboa, uma renda nova leva cerca de 61% do salário mediano bruto»]
+[G5: RentBurdenChart — barras desde zero, salário mediano e médio em 2025 (estimativa), com a marca de 2021; que parte do salário leva um contrato novo?; título: «Em Lisboa, um contrato novo de 70 m² leva cerca de 61% do salário mediano bruto»]
 
 Em 2025, levava cerca de 61% do salário mediano em Lisboa e 55% no Porto. Nos outros locais, entre 39% e 47%. Desde 2021, o peso subiu nos seis locais, mas em Lisboa e no Porto quase não mexe desde 2023.
 
-Os salários de 2025 são uma estimativa: os últimos publicados por concelho são de 2024, e aumentámo-los 5,7%, a subida do país. São brutos: do que chega à conta, a fatia é maior. E são os de quem trabalha no concelho, não os de quem lá vive.
+Os salários de 2025 são uma estimativa: os últimos publicados por concelho são de 2024, e aumentámo-los em 5,7%, a subida do país. São brutos: do que chega à conta, a fatia é maior. São os de quem trabalha no concelho, não os de quem lá vive, e são de uma só pessoa: numa casa pode entrar mais do que um salário.
 
 ## 4. Então, as rendas sobem mais do que os salários?
 
-Sim, nos seis locais. Nos contratos novos, a renda passou de 23% para cerca de 33% do salário médio no país, entre 2017 e 2025. Na média de todos os contratos, de 14% para 22%, entre 2001 e 2021.
+Sim, nos dois retratos que medimos e nos seis locais: nos contratos novos, desde 2017, e na média de todos os contratos, até 2021. Não medimos a renda de quem fica na mesma casa.
 
-**E isto mexe contigo porquê?** Se arrendas a mesma casa há muito tempo, a subida da média não é a da tua renda: vem sobretudo dos contratos novos. Se vais assinar agora, olha para os contratos novos.
+**E isto mexe contigo porquê?** Se arrendas a mesma casa há muito tempo, a subida da média pode não ser a da tua renda: vem sobretudo dos contratos novos. Se vais assinar agora, olha para os contratos novos.
 
 Estes números dizem quanto subiram as rendas, não porquê. E se pensas em comprar, também comparámos o preço das casas com os salários: [Como é que a casa passou de 6 para quase 11 anos de salário em 12 anos?](/publicacoes/casa-em-anos-de-salario)
 
@@ -80,7 +81,7 @@ Estes números dizem quanto subiram as rendas, não porquê. E se pensas em comp
 
 ## Separador Dados
 
-Os números do artigo, em tabelas, em euros de 2025 e em euros de cada ano: todos os contratos (com os Censos de 1981 e 1991 e as estimativas entre Censos assinaladas), o país desde 2002, novos contra antigos (V2 do dossier), contratos recentes nos Censos, contratos novos por m² nas duas metodologias e a subida encadeada, salários (2025 estimado) e peso de 70 m² (2021 a 2025). A inferência da renda média em 2025 e o seu teste têm tabela própria, sempre com o nome de inferência. Descarga dos 17 CSV.
+Os números do artigo, em tabelas, em euros de 2025 e em euros de cada ano: todos os contratos (com os Censos de 1981 e 1991 e as estimativas entre Censos assinaladas), novos contra antigos (V2 do dossier), contratos recentes nos Censos, contratos novos por m² nas duas metodologias e a subida encadeada, salários (2025 estimado) e peso de 70 m² (2021 a 2025). A inferência da renda média em 2025 e o seu teste têm tabela própria, sempre com o nome de inferência. Descarga dos 16 CSV.
 
 ## Separador Método: Como fizemos isto
 

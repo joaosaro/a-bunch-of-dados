@@ -1,6 +1,6 @@
-# Mapa de números: rendas-evolucao — versão 5
+# Mapa de números: rendas-evolucao — versão 6
 
-Cada número do `rascunho.md` (v5, 2026-12-16) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `rents-wages-data.ts` (gerado) e das contas em `article-data.ts` e `lib/rents/rents.ts`. Subidas e euros são reais (euros de 2025, IPC total), salvo indicação.
+Cada número do `rascunho.md` (v6, 2026-12-16) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `rents-wages-data.ts` (gerado) e das contas em `article-data.ts` e `lib/rents/rents.ts`. Subidas e euros são reais (euros de 2025, IPC total), salvo indicação.
 
 **Arred.** = arredondado do valor do dossier (mesma unidade, período e base). **Calc.** = conta simples com números do dossier. **Est.** = inclui o salário estimado de 2025.
 
@@ -21,16 +21,20 @@ Cada número do `rascunho.md` (v5, 2026-12-16) e dos gráficos, com o ID do `dos
 | 2 | país: de 14% para 22% do salário médio | 13,7%; 22,2% | N51, N52 | Arred. |
 | 2 | Lisboa: de 9% para 23% do salário médio | 8,6%; 23,0% | N53, N54 | Arred. |
 | 2 | a maior mudança é a de Lisboa | +14,4 pontos, contra +5,6 a +8,8 nos outros | N51–N62 | Calc. |
-| 2 | «a renda de cada inquilino duplicou? Não» | +98,8% é a média | N192, E4 | |
+| 2 | «a renda de cada inquilino duplicou? Não necessariamente» | +98,8% é a média de casas diferentes | N192, E4 | |
 | HeroCounter | 65%; 487 e 223 euros de 2025 | 64,9%; 487; 223 | N80, N251, N252 | em vez dos 413 e 189 nominais (N81, N82) |
-| 2 | país 2017–2025, contratos novos: 70% contra 22%; subiu mais nos seis locais | +69,5%; +21,8%; restantes locais | N269–N274, N281–N286 | Arred.; Est. |
+| 2 | país 2017–2025, contratos novos: entre 65% e 70%, contra 22% | +64,6% a +69,5%; +21,8% | N269, N281 | Arred.; Est. |
+| 2 | uma parte pequena da diferença vem do método | +3,2% a +6,3% no país; +0,7% a +2,4% em Lisboa | N141, N142 | |
 | 3 | 2025: 61% Lisboa, 55% Porto, 39% a 47% nos outros | 61,0; 55,1; 39,3 a 46,9 | N299–N304 | Arred.; Est. |
 | 2 | salário médio, 2017: 23% no país, 37% em Lisboa | 23,3%; 36,6% | N341, N342 | Metodologia 2021 |
 | 2 | salário médio, 2025: 33% no país, 45% em Lisboa | 33,5%; 45,2% | N305, N306 | Arred. (33,45 → 33); Est. |
 | 3 | subiu nos seis desde 2021 | 2021 contra 2025 | N172, N174, N176, N178, N180, N182, N299–N304 | Est. |
 | 3 | Lisboa e Porto quase não mexem desde 2023 | 62,7 → 61,0; 54,9 → 55,1 | N216, N217, N300, N301 | Est. |
 | 3 | +5,7%, a subida do país | +5,7% | N224 | |
-| 4 e Resumo | 14% → 22%; 9% → 23%; 23% → 33%; 45%; mediano: 44% no país, 61% em Lisboa | ver acima; 44,4%; 61,0% | N51–N54, N341, N305, N306, N299, N300 | Est. |
+| HeroCounter | «desde 2012» | épocas 2012–2016 e 2017–2021 do Censo 2021 | N80 | |
+| 4 | «Sim, nos dois retratos… nos seis locais» | sobe nos seis, nos dois | N51–N62; N305–N310, N341–N346 | |
+| Caixa em `casa-em-anos-de-salario` | 61% em Lisboa, 2025 | 61,0% | N300 | Arred.; Est. |
+| Resumo | 14% → 22%; 9% → 23%; 23% → 33%; 45%; mediano: 44% no país, 61% em Lisboa | ver acima; 44,4%; 61,0% | N51–N54, N341, N305, N306, N299, N300 | Est. |
 
 ## Gráficos
 
@@ -51,7 +55,7 @@ Cada número do `rascunho.md` (v5, 2026-12-16) e dos gráficos, com o ID do `dos
 | 39% em vez de 42% no país; 65% em vez de 75% em Lisboa (nominal) | N210, N211 |
 | 14% (titulares ativos, 1981) | N26 |
 | Metodologia 2026: 6% acima no país, 2% em Lisboa (2024) | N141, N142 |
-| ligar em 2024: país +65%, Braga +75%, Lisboa +42%; diferença máxima de 9 pontos (Faro) | N269–N274 |
+| ligar em 2024: país +65%, Braga +75%, Lisboa +42%; diferença máxima de 9,3 pontos (Faro) | N269–N274 |
 | 1 604 e 1 696 euros; +5,7% | N224 |
 | erro do salário de 2025: 0,9% e 4,1% (médio); 1,5% e 3,0% (mediano) | N225, N226 |
 | +5,6% em `casa-em-anos-de-salario` | ressalva «Salário de 2025» |

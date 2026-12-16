@@ -315,7 +315,7 @@ export const rentsPost = {
   title: 'Quanto subiram as rendas e os salários, de Braga a Faro?',
   summary:
     'Rendas e salários em Portugal, Lisboa, Porto, Coimbra, Braga e Faro, descontada a inflação: em todos os contratos e só nos novos.',
-  date: '15 de dezembro de 2026',
+  date: '16 de dezembro de 2026',
   dataPeriod: `${census.first}–${flow.last}`,
   byline: { workflow: '5.0', editor: 'João Saro' },
   image: {

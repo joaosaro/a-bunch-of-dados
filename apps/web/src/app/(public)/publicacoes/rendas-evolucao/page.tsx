@@ -95,7 +95,7 @@ export default function RendasEvolucaoPage() {
         </p>
         <p>
           Primeiro, uma distinção. <strong>Todos os contratos</strong> são as rendas que se pagam
-          num dado momento, das casas arrendadas há 40 anos às arrendadas ontem (os economistas
+          num dado momento, das casas arrendadas há décadas às arrendadas ontem (os economistas
           chamam-lhe <em>stock</em>). <strong>Contratos novos</strong> são só os assinados em cada
           ano e declarados às Finanças, não os preços dos anúncios (o <em>fluxo</em>).
         </p>
@@ -164,14 +164,15 @@ export default function RendasEvolucaoPage() {
           mais alta dos seis locais ({euros(stock.lisbon.last.realRent)}).
         </p>
         <p>
-          Então a renda de cada inquilino duplicou? Não. O que puxa a média para cima são os
-          contratos novos, mais caros do que os antigos.
+          Então a renda de cada inquilino duplicou? Não necessariamente: a média compara, em cada
+          data, casas diferentes. O que a puxa para cima são os contratos novos, mais caros do que
+          os antigos.
         </p>
       </div>
 
       <HeroCounter
         fractionDigits={0}
-        label={`das casas arrendadas em ${census.last} tinham um contrato assinado depois do Censo de ${census.middle}. Pagavam, em média, ${euros(stock.newMean)} por mês, em euros de ${realYear}; as outras, ${formatInteger(stock.oldMean)}.`}
+        label={`das casas arrendadas em ${census.last} tinham um contrato assinado desde ${census.middle + 1}. Pagavam, em média, ${euros(stock.newMean)} por mês, em euros de ${realYear}; as outras, ${formatInteger(stock.oldMean)}.`}
         suffix="%"
         value={Math.round(stock.newShare * 100)}
       />
@@ -179,12 +180,14 @@ export default function RendasEvolucaoPage() {
       <div className={styles.articleBody}>
         <p>
           <strong>Nos contratos novos,</strong> o peso é maior e também subiu nos seis locais. Uma
-          casa de {f.burden.area} m², arrendada pela mediana por m² de cada local, levava em{' '}
+          casa de {f.burden.area} m², arrendada à mediana por m² de cada local, levava em{' '}
           {flow.first} {wholeShare(f.burden.first.portugal)} do salário médio no país e{' '}
           {wholeShare(f.burden.first.lisbon)} em Lisboa. Em {flow.last}, já ia em cerca de{' '}
-          {wholeShare(f.burden.portugal.shareOfMean)} e {wholeShare(f.burden.lisbon.shareOfMean)}.
-          Uma parte pequena da diferença vem de o INE ter mudado o método. Descontada a inflação, a
-          renda por m² subiu {wholeShare(portugal.realRise)} no país, e o salário médio{' '}
+          {wholeShare(f.burden.portugal.shareOfMean)} e {wholeShare(f.burden.lisbon.shareOfMean)},
+          com o salário de {flow.last} estimado. Uma parte pequena da diferença vem de o INE ter
+          mudado o método. Descontada a inflação, a renda por m² subiu entre{' '}
+          {wholeShare(portugal.realRiseLow)} e {wholeShare(portugal.realRiseHigh)} no país, conforme
+          o ano em que se passa de um método para o outro, e o salário médio{' '}
           {wholeShare(portugal.realWageRise)}.
         </p>
 
@@ -205,24 +208,22 @@ export default function RendasEvolucaoPage() {
         </p>
         <p>
           Os salários de {flow.last} são uma estimativa: os últimos publicados por concelho são de{' '}
-          {flow.lastWage}, e aumentámo-los {formatPct(f.wageEstimate.growth * 100)}, a subida do
-          país. São brutos: do que chega à conta, a fatia é maior. E são os de quem trabalha no
-          concelho, não os de quem lá vive.
+          {flow.lastWage}, e aumentámo-los em {formatPct(f.wageEstimate.growth * 100)}, a subida do
+          país. São brutos: do que chega à conta, a fatia é maior. São os de quem trabalha no
+          concelho, não os de quem lá vive, e são de uma só pessoa: numa casa pode entrar mais do
+          que um salário.
         </p>
 
         {heading(3)}
         <p>
-          Sim, nos seis locais. Nos contratos novos, a renda passou de{' '}
-          {wholeShare(f.burden.first.portugal)} para cerca de{' '}
-          {wholeShare(f.burden.portugal.shareOfMean)} do salário médio no país, entre {flow.first} e{' '}
-          {flow.last}. Na média de todos os contratos, de{' '}
-          {wholeShare(stock.portugal.first.shareOfMean!)} para{' '}
-          {wholeShare(stock.portugal.last.shareOfMean!)}, entre {census.first} e {census.last}.
+          Sim, nos dois retratos que medimos e nos seis locais: nos contratos novos, desde{' '}
+          {flow.first}, e na média de todos os contratos, até {census.last}. Não medimos a renda de
+          quem fica na mesma casa.
         </p>
         <p>
           <strong>E isto mexe contigo porquê?</strong> Se arrendas a mesma casa há muito tempo, a
-          subida da média não é a da tua renda: vem sobretudo dos contratos novos. Se vais assinar
-          agora, olha para os contratos novos.
+          subida da média pode não ser a da tua renda: vem sobretudo dos contratos novos. Se vais
+          assinar agora, olha para os contratos novos.
         </p>
         <p>
           Estes números dizem quanto subiram as rendas, não porquê. E se pensas em comprar, também
