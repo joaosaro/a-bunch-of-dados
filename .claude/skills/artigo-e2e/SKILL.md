@@ -2,7 +2,7 @@
 name: artigo-e2e
 description: Produz um artigo do A Bunch of Dados de ponta a ponta neste repositório, da pauta ao PR, encadeando analista-dados, jornalista-redator com visualizacao-dados e o agente revisor (revisor-dados), sempre com as skills de tema e com paragens para o editor. Usar quando o utilizador pede um artigo novo, quer continuar um artigo em curso ou pergunta em que ponto está um artigo (estado, status, fase, o que falta, gaps).
 metadata:
-  version: '5.0'
+  version: '5.1'
 ---
 
 # Artigo de ponta a ponta
@@ -82,7 +82,8 @@ Valores por defeito. O editor pode mudá-los para um artigo; regista a mudança 
 |---|---|---|---|
 | 0. Pauta | Opus | médio | Escolher o ângulo conta, mas é uma conversa com o editor |
 | 1. Investigação | Opus | alto | É onde nascem os erros: estimar, emendar séries ou corrigir composição pede cuidado |
-| 2. Construção | Opus | alto | Voz, título, PT-PT natural e gráficos interessantes, feitos por quem conhece a história |
+| 2. Construção: primeira versão | Opus | alto | Voz, título, PT-PT natural e gráficos interessantes, feitos por quem conhece a história |
+| 2. Construção: rondas de mudanças | ver «Rondas de mudanças» | médio, salvo factos novos | Um ajuste pede rapidez; a revisão independente vem depois |
 | 3. Revisão independente | **Diferente do que construiu**: Sonnet; Opus se a construção foi feita com outro modelo | alto | Modelo diferente + agente novo = verificação independente. Nunca baixar |
 | 4. Fecho: verificação final | Sonnet | médio | Correr testes e comparar números exige cuidado, não raciocínio profundo |
 | 4. Fecho: publicação e arquivo | Haiku ou Sonnet | baixo | Commit, PR, estado e índice |
@@ -103,6 +104,21 @@ Sempre que lançares um sub-agente numa etapa (investigação, construção, rev
 4. Quando não houver sub-agentes a trabalhar no artigo, e sempre antes de uma paragem, apaga o aviso com `CronDelete`.
 
 O texto do agendamento tem de se perceber sozinho: o slug, a pasta do repositório, estas regras e a ordem de se apagar quando já não houver sub-agentes.
+
+## Rondas de mudanças
+
+Depois da primeira versão, nas paragens 2 e 3, escolhe quem faz cada pedido do editor pelo tamanho da mudança, e não pela etapa:
+
+| Mudança | Quem faz | Modelo e esforço |
+|---|---|---|
+| Pequena: uma frase, uma etiqueta, uma cor, tirar um elemento | Sessão principal, diretamente | Os da sessão |
+| Média: redesenhar um gráfico, reescrever uma secção | Sub-agente novo | Opus, médio |
+| Factos, dados ou regras de contagem novos | Sub-agente novo, com `analista-dados` e as skills de tema | Opus, alto |
+
+- **Sub-agente novo, e não o da ronda anterior:** dá-lhe só os ficheiros e as decisões de que precisa. Um sub-agente reaproveitado traz todo o contexto das rondas anteriores e fica mais lento. Se o mesmo ainda estiver a trabalhar, junta-lhe o pedido em vez de lançares outro sobre os mesmos ficheiros.
+- **Junta pedidos:** se o editor fizer vários seguidos, trata-os numa só ronda.
+- **Verifica só o que mudou:** testes, `typecheck` e capturas do que foi tocado. Os testes, o lint, o typecheck, a contagem de palavras e as capturas completas correm uma vez, antes do commit que segue para a revisão, e outra na verificação final.
+- **Não muda:** o texto passa primeiro pelo `rascunho.md`, um número novo passa pelo dossier, e as decisões ficam no `estado.md`.
 
 ## Quando o editor pede o estado
 
