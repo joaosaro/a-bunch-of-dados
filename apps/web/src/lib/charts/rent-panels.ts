@@ -75,8 +75,8 @@ export function panelLayout(
 }
 
 /**
- * A renda média inferida depois do último Censo: faixa clara (o intervalo), linha de pontos e marcador vazio. É um desenho
- * próprio, diferente do ponto cheio (Censo) e do tracejado (estimativa entre Censos).
+ * A renda inferida depois do último Censo: linha a tracejado, marcador vazio e faixa (o desvio possível). A faixa e o
+ * marcador só aparecem aqui: é o que a separa do tracejado simples das estimativas entre Censos.
  */
 export function inferredMarks(
   points: readonly InferredPoint[],
@@ -94,7 +94,7 @@ export function inferredMarks(
       y2: 'high',
       z: 'place',
       fill: rentColors.stock,
-      fillOpacity: 0.22,
+      fillOpacity: 0.28,
     }),
     Plot.link(points, {
       ...facet,
@@ -104,8 +104,7 @@ export function inferredMarks(
       y2: 'value',
       stroke: rentColors.stock,
       strokeWidth: 2.25,
-      strokeLinecap: 'round',
-      strokeDasharray: '0.1,4.5',
+      strokeDasharray: estimateDash,
     }),
     Plot.dot(points, {
       ...facet,

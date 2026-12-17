@@ -7,6 +7,7 @@ import {
   figures,
   leaseShareSeries,
   rentsDownloads,
+  medianFlowSeries,
   stockFlowSeries,
   stockShareSeries,
   wageEuroSeries,
@@ -15,8 +16,11 @@ import {
   flowLinkYear,
   flowRises,
   inferenceTests,
+  inferredMedians,
   inferredStock,
   localWages,
+  medianStock,
+  medianTests,
   newLeaseBurden,
   newLeaseRentsByYear,
   recentLeaseRises,
@@ -356,6 +360,52 @@ test('a inferência de 2025 bate com o CSV, está arredondada e vem marcada como
       Math.max(...inferenceTests.filter((r) => r.place === place).map((r) => Math.abs(r.error)))
     assert.equal(item.margin, Math.max(worst(item.place), worst('Portugal')))
   })
+})
+
+test('a renda mediana dos Censos fica dentro do escalão e bate com o CSV', () => {
+  const rows = data('stock-renda-mediana-censos.csv')
+  assert.equal(rows.length, medianStock.length)
+  rows.forEach((row, index) => {
+    const item = medianStock[index]!
+    assert.deepEqual(
+      [row.local, Number(row.ano), Number(row.renda_mediana_interpolada_eur_mes)],
+      [item.place, item.year, item.rent],
+    )
+    assert.ok(item.low <= item.rent && item.rent <= item.high, `${item.place} ${item.year}`)
+  })
+})
+
+test('a mediana inferida bate com o CSV e a margem é o maior erro do teste, ou o do país', () => {
+  const rows = data('stock-2025-mediana-inferencia.csv')
+  const worst = (place: string) =>
+    Math.max(...medianTests.filter((r) => r.place === place).map((r) => Math.abs(r.error)))
+  assert.equal(rows.length, rentPlaces.length)
+  rows.forEach((row, index) => {
+    const item = inferredMedians[index]!
+    assert.deepEqual(
+      [
+        row.local,
+        Number(row.renda_mediana_inferida_eur_mes),
+        Number(row.minimo),
+        Number(row.maximo),
+      ],
+      [item.place, item.rent, item.low, item.high],
+    )
+    assert.match(row.estado!, /INFERÊNCIA NOSSA/)
+    assert.equal(item.margin, Math.max(worst(item.place), worst('Portugal')))
+    assert.ok(item.low <= item.indexOnly + 5 && item.indexOnly < item.exact, item.place)
+  })
+})
+
+test('o primeiro gráfico só tem Censos a cheio e a inferência parte do último', () => {
+  for (const basis of ['real', 'nominal'] as const) {
+    const { stock, inferred } = medianFlowSeries[basis]
+    assert.ok(stock.every((point) => !point.estimated && point.euros % 10 === 0))
+    for (const point of inferred) {
+      const census = stock.find((p) => p.place === point.place && p.year === 2021)!
+      assert.deepEqual(point.from, { year: 2021, value: census.euros })
+    }
+  }
 })
 
 test('o teste da inferência parte e chega às rendas dos Censos', () => {

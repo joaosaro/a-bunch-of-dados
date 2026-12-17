@@ -26,6 +26,7 @@ export const metadata = articleTabMetadata(rentsPost, 'metodo')
 
 const f = figures
 const { tests } = f.inferred
+const medianTests = f.median.tests
 const euros = (value: number) => `${formatInteger(value)} euros`
 
 export default function RendasEvolucaoMetodoPage() {
@@ -47,10 +48,49 @@ export default function RendasEvolucaoMetodoPage() {
             {wholeShare(f.topBracket.lisbon.published)}). A conclusão não muda.
           </li>
           <li>
-            <strong>Anos entre Censos.</strong> São estimativas: ligámos os pontos dos Censos com a
-            forma do índice de rendas do INE, que não existe por concelho. A linha tracejada de cada
-            cidade não traz, por isso, informação local. A renda média de 2025 é outra conta,
-            explicada a seguir.
+            <strong>A renda mediana de todos os contratos (primeiro gráfico).</strong> O INE publica
+            a média, mas não encontrámos a mediana. Calculámo-la com o número de casas em cada
+            escalão de renda, como se as rendas estivessem espalhadas por igual dentro do escalão.
+            Em {census.last}, a do país cai no topo do escalão de{' '}
+            {formatInteger(f.median.bracket.low)} a {formatInteger(f.median.bracket.high)} euros da
+            época ({formatInteger(f.median.bracket.realLow)} a{' '}
+            {formatInteger(f.median.bracket.realHigh)} em euros de {realYear}). Como é uma
+            aproximação, arredondámos às dezenas. Entre Censos, a linha só liga os pontos.
+          </li>
+          <li>
+            <strong>A renda mediana em {flow.last} (inferência nossa).</strong> Usa as mesmas peças
+            da renda média, explicada mais abaixo, mas junta as casas por escalão de renda em vez
+            das médias.
+          </li>
+          <li>
+            <strong>Como testámos a mediana.</strong> Fizemos a mesma conta de um Censo para o
+            seguinte, de duas maneiras. A primeira usava a parte de contratos novos da década
+            anterior, como se não soubéssemos quantos havia. O erro foi de{' '}
+            {signedPct(medianTests.blindFirst.low)} a {signedPct(medianTests.blindFirst.high)} em{' '}
+            {census.middle} (falhou sobretudo em Lisboa e no Porto) e de{' '}
+            {signedPct(medianTests.blindLast.low)} a {signedPct(medianTests.blindLast.high)} em{' '}
+            {census.last}. A segunda usa a parte medida em cada Censo: de{' '}
+            {signedPct(medianTests.firstDecade.low)} a {signedPct(medianTests.firstDecade.high)} em{' '}
+            {census.middle} e de {signedPct(medianTests.lastDecade.low)} a{' '}
+            {signedPct(medianTests.lastDecade.high)} em {census.last}, pior do que a primeira nesse
+            ano. Depois de vermos os resultados, escolhemos a segunda, porque para {flow.last} temos
+            o número de contratos novos do INE.
+          </li>
+          <li>
+            <strong>O desvio da mediana.</strong> É o maior erro de cada local na segunda maneira,
+            nunca menos do que o do país ({wholeShare(f.median.portugal.margin)}). O maior é o do
+            Porto ({wholeShare(f.median.porto.margin)}), seguido do de Lisboa (
+            {wholeShare(f.median.lisbon.margin)}). Em baixo, conta também a hipótese de a renda só
+            ter acompanhado o índice. Não é uma margem estatística, e o teste é otimista: usa a
+            parte de contratos novos e o ritmo das saídas que os Censos mediram, e em {flow.last} os
+            dois são estimados. Em {census.last}, o método ficou acima do Censo nos seis locais, por
+            isso os valores de {flow.last} podem estar um pouco altos.
+          </li>
+          <li>
+            <strong>Anos entre Censos (renda média).</strong> São estimativas: ligámos os pontos dos
+            Censos com a forma do índice de rendas do INE, que não existe por concelho. A linha
+            tracejada de cada cidade não traz, por isso, informação local. A renda média de 2025 é
+            outra conta, explicada a seguir.
           </li>
           <li>
             <strong>A renda média em {flow.last} (inferência nossa).</strong> Não encontrámos uma

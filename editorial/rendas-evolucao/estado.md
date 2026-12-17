@@ -33,6 +33,7 @@
 - 2026-12-16 — Capa: fotografia de Jakub Żerdzicki (Unsplash, RVk8EwpRwNs), em vez da ilustração da balança.
 - 2026-12-16 — O artigo é o destaque da primeira página.
 - 2026-12-16 — Depois do merge do PR #37: dizer «bruto» na secção 2 e no resumo. PR próprio.
+- 2026-12-17 — O editor pede mediana com mediana no G1. A renda de todos os contratos passa a mediana (calculada com os escalões dos Censos), com inferência até 2025 a tracejado e faixa de desvio. O editor soube que o primeiro teste falhou em Lisboa e no Porto e escolheu seguir com o segundo, com os dois no Método. A secção 2 fica com a renda média. Revisão 3 feita: B1, B2 e R1–R7 aplicadas, menos a etiqueta de 2021 a 360 px (R4), que não cabe ao lado da inferência; B3 (título «Desde 2021, …») aplicada, mostrada ao editor, que mandou fazer o commit.
 
 ## Aprovado pelo editor
 - Paragem 2, 2026-12-16: título, achados, conclusão e gráficos G1, G2 (três separadores) e G5. Commit local `0fb01e6`.
@@ -54,8 +55,13 @@
 | 2026-12-16 | 3. Revisão 1 | Sonnet / alto (agente revisor) | Publicar com correções: 2 bloqueantes (B1, B2), aplicadas, com R2, R3, R4, R7, R12, R13, L8 e língua; 828 palavras; 262 testes |
 | 2026-12-16 | 3. Revisão 2 (parcial) | Sonnet / alto (agente revisor) | Publicar com correções menores, 0 bloqueantes; R1–R5 aplicadas, só de redação e registo. INE sem resposta; o 1 696 € de 2025 (0011137) e a renda por m² (0014698) tinham sido lidos no INE a 2026-12-15 |
 | 2026-12-16 | 4. Fecho | Opus 5.5 / sessão principal | Verificação final, push e PR (https://github.com/joaosaro/a-bunch-of-dados/pull/37) |
+| 2026-12-17 | 2. Mudança no G1 (mediana) | Opus 5.5 / sessão principal | Dados, gráfico, texto, Método e Dados |
+| 2026-12-17 | 3. Revisão 3 (parcial) | Sonnet / alto (agente revisor) | Publicar com correções: 3 bloqueantes (B1–B3), de redação; contas confirmadas |
 
 ## Lições sobre gráficos
+- 2026-12-17 — Comparar a mesma medida dos dois lados (mediana com mediana), e dizer a medida na legenda.
+- 2026-12-17 — Uma inferência tem de se ver no desenho: tracejado, faixa de desvio e a palavra na etiqueta.
+- 2026-12-17 — A verificação de um título deve cobrir todos os anos que o gráfico desenha, não só os das pontas.
 - 2026-12-16 — Renda contra salário lê-se melhor em % do salário do que em subida percentual: com uma base muito baixa (rendas antigas), a subida assusta e engana.
 - 2026-12-16 — Cortar cedo as comparações laterais: um índice que só existe para o país não ajuda a comparar cidades.
 - 2026-12-15 — O editor quer valores reais por defeito, com os nominais num botão, e séries até ao último ano completo, mesmo que parte seja estimativa assinalada.
@@ -67,3 +73,5 @@
 - O texto da página é igual ao do `rascunho.md`; 821 palavras; os 16 CSV descarregam.
 - Requisitos de publicação cumpridos: título, resumo, conclusão, período, categoria única (Habitação), visualização principal e fontes.
 - Data do artigo: 16 de dezembro de 2026 (acertar se for publicado noutro dia).
+
+2026-12-17, mudança do G1 para a mediana (Opus 5.5, sessão principal): 298 testes, lint, typecheck e build sem erros; G1 visto a 1280 e a 360 px, em valores reais; 902 palavras.

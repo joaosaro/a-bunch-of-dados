@@ -203,6 +203,23 @@ def quantile(counts, bounds, q=0.5):
     raise ValueError("Distribuição vazia")
 
 
+def spread(counts, bounds, weight=1.0, factor=1.0):
+    """Casas por escalão, com peso, e rendas atualizadas por `factor`: [(de, até, casas)]. O escalão aberto só fecha a lista."""
+    tops = [*bounds[1:], bounds[-1] * 2]
+    return [(low * factor, high * factor, count * weight) for low, high, count in zip(bounds, tops, counts)]
+
+
+def mixed_median(parts):
+    """Mediana de várias distribuições por escalões juntas (uniforme dentro de cada escalão)."""
+    target = sum(count for *_, count in parts) / 2
+    below = lambda rent: sum(count * min(1, max(0, (rent - low) / (high - low))) for low, high, count in parts)
+    low, high = 0.0, max(top for _, top, _ in parts)
+    for _ in range(60):
+        middle = (low + high) / 2
+        low, high = (middle, high) if below(middle) < target else (low, middle)
+    return low
+
+
 def bracket_values(bounds):
     return [(a + b) / 2 for a, b in zip(bounds, bounds[1:])] + [bounds[-1] * OPEN_BRACKET]
 
@@ -636,6 +653,82 @@ def main():
           [[*r.values(), "Cálculo nosso com INE, Censos (0003888, 0006333, 0012508) e IPC das rendas (0014641). Usa informação do fim de cada "
             f"década: a renda dos contratos novos e o ritmo das saídas de 2011 a 2021. {consulted}"] for r in inference_tests])
 
+    # 5a2. Renda mediana de todos os contratos: nos Censos, interpolada no escalão; em 2025, inferida com a mesma receita da
+    # média, mas juntando as distribuições por escalão em vez das médias.
+    median_stock = []
+    for place in PLACES:
+        for year in CENSUS_YEARS:
+            value, low, high = quantile(brackets[year, place]["Total"], bounds[year])
+            median_stock.append({
+                "place": place, "year": year, "rent": round(value, 1), "realRent": round(real(value, year), 1), "low": low, "high": high,
+                "realLow": round(real(low, year), 1), "realHigh": round(real(high, year), 1),
+            })
+    write("stock-renda-mediana-censos.csv",
+          ["local", "ano", "renda_mediana_interpolada_eur_mes", "renda_mediana_eur_2025", "escalao_desde", "escalao_ate",
+           "escalao_desde_eur_2025", "escalao_ate_eur_2025", "fonte"],
+          [[*r.values(), f"INE, Censos {r['year']}, indicador {CENSUS_BRACKETS[r['year']]}; mediana interpolada no escalão (cálculo nosso). {consulted}"]
+           for r in median_stock])
+    counts_of = lambda year, place, periods: add(*(brackets[year, place][period] for period in periods))
+    median_at = {(r["place"], r["year"]): r["rent"] for r in median_stock}
+    median_tests = []
+    for place in PLACES:
+        kept = stays[place]
+        young, middle = (group(2011, place, periods)[0] for periods in (["2006 - 2011"], ["2001 - 2005"]))
+        kept_recent = (young * kept["young"] + middle * kept["middle"]) / (young + middle)
+        cohorts_2001 = [(["Antes de 1975", "Entre 1975 e 1986", "Entre 1987 e 1990"], kept["old"]), (recent_2001, kept_recent)]
+        cohorts_2011 = [(AGE_2011[age], kept[age]) for age in AGE_2011]
+        for start, end, cohorts, signed, newest in ((2001, 2011, cohorts_2001, recent_2001, recent_2011),
+                                                    (2011, 2021, cohorts_2011, recent_2011, recent_2021)):
+            index = cpi_rents[end] / cpi_rents[start]
+            old = [(counts_of(start, place, periods), keep) for periods, keep in cohorts]
+            old_total = sum(sum(counts) * keep for counts, keep in old)
+            new = counts_of(end, place, newest)
+
+            def predict(share):
+                parts = spread(new, bounds[end], share / sum(new))
+                for counts, keep in old:
+                    parts += spread(counts, bounds[start], keep * (1 - share) / old_total, index)
+                return mixed_median(parts)
+
+            actual = median_at[place, end]
+            # `predicted`: com a parte de contratos novos medida no Censo (em 2025 vem da contagem do INE). `blind`: com a da
+            # década anterior, como no teste da média.
+            predicted = predict(sum(new) / sum(brackets[end, place]["Total"]))
+            blind = predict(group(start, place, signed)[0] / group(start, place, ["Total"])[0])
+            index_only = median_at[place, start] * index
+            median_tests.append({
+                "place": place, "from": start, "to": end, "actual": actual, "predicted": round(predicted, 1),
+                "error": round(predicted / actual - 1, 4), "blind": round(blind, 1), "blindError": round(blind / actual - 1, 4),
+                "indexOnly": round(index_only, 1), "indexError": round(index_only / actual - 1, 4),
+            })
+    worst_median = {place: max(abs(r["error"]) for r in median_tests if r["place"] == place) for place in PLACES}
+    inferred_median = []
+    for mean_row in inferred:
+        place = mean_row["place"]
+        index = cpi_rents[ESTIMATED_YEAR] / cpi_rents[2021]
+        parts = spread(counts_of(2021, place, AGE_2021["young"]), bounds[2021], 1 + mean_row["newCountGrowth"], 1 + mean_row["newRentGrowth"])
+        for age, periods in AGE_2021.items():
+            parts += spread(counts_of(2021, place, periods), bounds[2021], stays[place][age] ** EXIT_YEARS, index)
+        rent, index_only = mixed_median(parts), median_at[place, 2021] * index
+        margin = max(worst_median[place], worst_median["Portugal"])
+        base_real = real(median_at[place, 2021], 2021)
+        inferred_median.append({
+            "place": place, "year": ESTIMATED_YEAR, "rent": tens(rent), "low": tens(min(index_only, rent * (1 - margin))),
+            "high": tens(rent / (1 - margin)), "exact": round(rent, 1), "indexOnly": round(index_only, 1), "margin": round(margin, 4),
+            "newShare": mean_row["newShare"], "realRise": round(rent / base_real - 1, 4),
+        })
+    write("stock-2025-mediana-inferencia.csv",
+          ["local", "ano", "renda_mediana_inferida_eur_mes", "minimo", "maximo", "valor_sem_arredondar", "so_com_o_indice_de_rendas", "margem",
+           "parte_contratos_desde_abril_2021", "subida_real_desde_2021", "estado", "fonte"],
+          [[*r.values(), "INFERÊNCIA NOSSA, não é um dado do INE",
+            "Cálculo nosso com INE, Censos 2011 e 2021 (0006333, 0012508), novos contratos (0009631, 0012600, 0014698; número: 0009632, "
+            f"0012601, 0014697) e IPC das rendas (0014641). Euros de 2025. {consulted}"] for r in inferred_median])
+    write("stock-2025-mediana-teste-da-inferencia.csv",
+          ["local", "de", "a", "renda_mediana_no_censo", "prevista_com_a_parte_nova_do_censo", "erro", "prevista_com_a_parte_nova_da_decada_anterior",
+           "erro_com_a_parte_nova_da_decada_anterior", "prevista_so_com_o_indice", "erro_so_com_o_indice", "fonte"],
+          [[*r.values(), "Cálculo nosso com INE, Censos (0003888, 0006333, 0012508) e IPC das rendas (0014641). Usa informação do fim de cada "
+            f"década. A margem de 2025 vem da coluna «erro». {consulted}"] for r in median_tests])
+
     # 5b. Subida do fluxo, 2017→2025: Metodologia 2021 até ao ano de ligação, Metodologia 2026 depois
     linked = []
     deflator = cpi[FLOW_START] / cpi[FLOW_END]
@@ -778,6 +871,55 @@ export type InferenceTestRow = {{
   indexError: number
 }}
 export const inferenceTests: readonly InferenceTestRow[] = {ts(inference_tests)}
+
+/**
+ * Renda mediana de todos os contratos nos Censos, €/mês por casa, interpolada dentro do escalão (cálculo nosso). `low` e
+ * `high`: limites do escalão; com `real`, em euros de 2025.
+ */
+export type MedianStockRow = {{
+  place: RentPlace
+  year: number
+  rent: number
+  realRent: number
+  low: number
+  high: number
+  realLow: number
+  realHigh: number
+}}
+export const medianStock: readonly MedianStockRow[] = {ts(median_stock)}
+
+/** INFERÊNCIA, não é um dado do INE: renda mediana de todos os contratos em 2025, arredondada às dezenas, com intervalo. */
+export type InferredMedianRow = {{
+  place: RentPlace
+  year: number
+  rent: number
+  low: number
+  high: number
+  exact: number
+  indexOnly: number
+  margin: number
+  newShare: number
+  realRise: number
+}}
+export const inferredMedians: readonly InferredMedianRow[] = {ts(inferred_median)}
+
+/**
+ * O teste da mediana de um Censo para o seguinte. `error`: com a parte de contratos novos medida no Censo (dá a margem).
+ * `blindError`: com a parte da década anterior.
+ */
+export type MedianTestRow = {{
+  place: RentPlace
+  from: number
+  to: number
+  actual: number
+  predicted: number
+  error: number
+  blind: number
+  blindError: number
+  indexOnly: number
+  indexError: number
+}}
+export const medianTests: readonly MedianTestRow[] = {ts(median_tests)}
 
 /** 2001 = 100. O IPC só existe para o país. */
 export type IndexRow = {{
@@ -950,6 +1092,9 @@ export const newLeaseBurden: readonly BurdenRow[] = {ts(burden)}
     for r in inferred:
         print(r, {age: round(value, 2) for age, value in stays[r["place"]].items()})
     for r in inference_tests:
+        print(r)
+    print("== Renda mediana de todos os contratos: Censos, 2025 e teste")
+    for r in [*median_stock, *inferred_median, *median_tests]:
         print(r)
     print("== Estimativas entre Censos: maior diferença para uma interpolação geométrica simples")
     for place in PLACES:

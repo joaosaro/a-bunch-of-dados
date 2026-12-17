@@ -9,6 +9,7 @@ import {
   leaseShares,
   rentPlaces,
   rise,
+  roundedMedians,
   stockAndFlow,
   stockShares,
   wageEuros,
@@ -20,8 +21,11 @@ import {
   flowLinkYear,
   flowRises,
   inferenceTests,
+  inferredMedians,
   inferredStock,
   localWages,
+  medianStock,
+  medianTests,
   newLeaseBurden,
   newLeaseRentsByYear,
   recentLeaseRises,
@@ -128,6 +132,20 @@ const inferredAt = (place: Place) =>
   )
 const testsOf = (to: number) => inferenceTests.filter((row) => row.to === to)
 
+const inferredMedianAt = (place: Place) =>
+  requireValue(
+    inferredMedians.find((row) => row.place === place),
+    `renda mediana inferida, ${place}`,
+  )
+/** A renda mediana de todos os contratos nos Censos, às dezenas. */
+const censusMedians = roundedMedians(medianStock)
+const medianAt = (place: Place, year: number) =>
+  requireValue(
+    censusMedians.find((row) => row.place === place && row.year === year),
+    `renda mediana, ${place}, ${year}`,
+  ).realRent
+const medianTestsOf = (to: number) => medianTests.filter((row) => row.to === to)
+
 /** As linhas e barras dos gráficos, prontas para os componentes, em valores reais e nominais. */
 export const stockFlowSeries = byBasis((basis) => ({
   inferred: inferredFrom(inferredStock, stockRents, { census: census.last, basis }),
@@ -138,6 +156,18 @@ export const stockFlowSeries = byBasis((basis) => ({
     current: currentMethod,
     basis,
   }),
+}))
+/** O primeiro gráfico: a mediana de todos os contratos contra a renda de um contrato novo, também mediana. */
+export const medianFlowSeries = byBasis((basis) => ({
+  ...stockFlowSeries[basis],
+  inferred: inferredFrom(inferredMedians, censusMedians, { census: census.last, basis }),
+  stock: stockAndFlow(censusMedians, [], {
+    from: census.first,
+    link: flowLinkYear,
+    old: oldMethod,
+    current: currentMethod,
+    basis,
+  }).stock,
 }))
 export const stockShareSeries = stockShares(stockRents, localWages, {
   from: census.first,
@@ -196,6 +226,26 @@ export const figures = {
       firstDecade: range(testsOf(census.middle).map((row) => row.error)),
     },
   },
+  /** A renda mediana de todos os contratos: o último Censo, a inferência de 2025 e o teste. */
+  median: {
+    census: {
+      portugal: medianAt('Portugal', census.last),
+      lisbon: medianAt('Lisboa', census.last),
+    },
+    bracket: requireValue(
+      medianStock.find((row) => row.place === 'Portugal' && row.year === census.last),
+      'escalão da mediana, Portugal',
+    ),
+    portugal: inferredMedianAt('Portugal'),
+    lisbon: inferredMedianAt('Lisboa'),
+    porto: inferredMedianAt('Porto'),
+    tests: {
+      lastDecade: range(medianTestsOf(census.last).map((row) => row.error)),
+      firstDecade: range(medianTestsOf(census.middle).map((row) => row.error)),
+      blindLast: range(medianTestsOf(census.last).map((row) => row.blindError)),
+      blindFirst: range(medianTestsOf(census.middle).map((row) => row.blindError)),
+    },
+  },
   flow: {
     portugal: flowRiseOf('Portugal'),
     lisbon: flowRiseOf('Lisboa'),
@@ -238,10 +288,37 @@ const claims: ReadonlyArray<[boolean, string]> = [
   [
     rentPlaces.every(
       (place) =>
-        burdenAt(place, census.last).realRent > stockAt(place, census.last).realRent &&
-        burdenAt(place, flow.last).realRent > stockAt(place, census.last).realRent,
+        // Contra o limite de cima do desvio em 2025, e não só contra o valor central.
+        burdenAt(place, census.last).realRent > medianAt(place, census.last) &&
+        burdenAt(place, flow.last).realRent > inferredMedianAt(place).high,
     ),
-    'um contrato novo custa mais do que a média de todos os contratos nos seis locais',
+    'um contrato novo custa mais do que a renda mediana de todos os contratos nos seis locais',
+  ],
+  [
+    // O título vale para todos os anos desenhados desde o último Censo, nas duas vistas, contra o cimo da faixa.
+    (['real', 'nominal'] as const).every((basis) =>
+      medianFlowSeries[basis].inferred.every((point) =>
+        medianFlowSeries[basis].current
+          .filter((lease) => lease.place === point.place && lease.year >= point.from.year)
+          .every((lease) => {
+            const elapsed = (lease.year - point.from.year) / (point.year - point.from.year)
+            return lease.euros > point.from.value + (point.high - point.from.value) * elapsed
+          }),
+      ),
+    ),
+    'desde 2021, o contrato novo fica acima da faixa da mediana em todos os anos',
+  ],
+  [
+    medianTests.every((row) => row.to !== census.last || row.error > 0) &&
+      f.median.tests.lastDecade.high > f.median.tests.blindLast.high,
+    'em 2021 o método da mediana ficou acima do Censo e errou mais do que a primeira maneira (Método)',
+  ],
+  [
+    inferredMedians.every(
+      (row) =>
+        row.place === 'Lisboa' || row.place === 'Porto' || row.margin < f.median.lisbon.margin,
+    ) && f.median.porto.margin >= f.median.lisbon.margin,
+    'as maiores margens da mediana são as do Porto e de Lisboa (Método)',
   ],
   [
     rentPlaces.every((place) => stockGap(place) > 0),
@@ -424,15 +501,29 @@ const csv = (name: string) => `/data/rendas-evolucao/${name}`
 
 export const rentsDownloads = [
   {
+    label: 'Todos os contratos: renda mediana nos Censos, calculada por nós com os escalões',
+    href: csv('stock-renda-mediana-censos.csv'),
+  },
+  {
+    label:
+      'Todos os contratos em 2025: a nossa inferência da renda mediana (não é um dado do INE), com intervalo',
+    href: csv('stock-2025-mediana-inferencia.csv'),
+  },
+  {
+    label: 'Teste da inferência da mediana: o mesmo método de um Censo para o seguinte',
+    href: csv('stock-2025-mediana-teste-da-inferencia.csv'),
+  },
+  {
     label: 'Todos os contratos: renda média nos Censos, estimativas entre Censos e peso no salário',
     href: csv('stock-renda-media-censos.csv'),
   },
   {
-    label: 'Todos os contratos em 2025: a nossa inferência (não é um dado do INE), com intervalo',
+    label:
+      'Todos os contratos em 2025: a nossa inferência da renda média (não é um dado do INE), com intervalo',
     href: csv('stock-2025-inferencia.csv'),
   },
   {
-    label: 'Teste da inferência: o mesmo método de um Censo para o seguinte',
+    label: 'Teste da inferência da média: o mesmo método de um Censo para o seguinte',
     href: csv('stock-2025-teste-da-inferencia.csv'),
   },
   {
