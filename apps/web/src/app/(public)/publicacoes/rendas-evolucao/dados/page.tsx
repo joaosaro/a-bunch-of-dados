@@ -22,8 +22,11 @@ import {
   flowLinkYear,
   flowRises,
   inferenceTests,
+  inferredMedians,
   inferredStock,
   localWages,
+  medianStock,
+  medianTests,
   newLeaseBurden,
   newLeaseRentsByYear,
   recentLeaseRises,
@@ -58,7 +61,7 @@ const stockKind = {
 const stockTable: DataTable = {
   key: 'todos',
   className: local.numbers,
-  label: 'Todos os contratos',
+  label: 'Todos os contratos: renda média',
   caption: `Renda média mensal de todos os contratos e salário médio bruto. Entre Censos, a renda é uma estimativa. Em 1991, os Censos só publicaram a renda dos inquilinos que trabalhavam, o que a faz parecer mais alta: não a compares com a dos outros anos. Em 1981, só há valor para o país.`,
   head: [
     'Local',
@@ -90,7 +93,7 @@ const about = (value: number) => `cerca de ${euros(value)}`
 const inferredTable: DataTable = {
   key: 'inferencia',
   className: local.numbers,
-  label: `Todos os contratos em ${flow.last} (inferência)`,
+  label: `Renda média em ${flow.last} (inferência)`,
   caption: `INFERÊNCIA NOSSA, não é um dado do INE: renda média de todos os contratos em ${flow.last}, arredondada às dezenas, com o intervalo. Em ${flow.last}, o valor real e o nominal são iguais. As subidas são calculadas antes de arredondar.`,
   head: [
     'Local',
@@ -119,10 +122,75 @@ const inferredTable: DataTable = {
   }),
 }
 
+const medianTable: DataTable = {
+  key: 'mediana',
+  className: local.numbers,
+  label: 'Todos os contratos: renda mediana',
+  caption: `Renda mediana mensal de todos os contratos, por casa. Nos Censos, calculada por nós dentro do escalão onde cai. Em ${flow.last}, INFERÊNCIA NOSSA, não é um dado do INE: o intervalo é o desvio possível. Tudo arredondado às dezenas, menos os escalões.`,
+  head: [
+    'Local',
+    'Ano',
+    'Tipo',
+    realHead('Renda'),
+    'Renda nominal',
+    'Escalão ou intervalo, nominal',
+  ],
+  rows: rentPlaces.flatMap((place) => [
+    ...medianStock
+      .filter((row) => row.place === place)
+      .map((row) => [
+        row.place,
+        String(row.year),
+        'Censos',
+        about(Math.round(row.realRent / 10) * 10),
+        about(Math.round(row.rent / 10) * 10),
+        `${formatInteger(row.low)} a ${euros(row.high)}`,
+      ]),
+    ...inferredMedians
+      .filter((row) => row.place === place)
+      .map((row) => [
+        row.place,
+        String(row.year),
+        'Inferência',
+        about(row.rent),
+        about(row.rent),
+        `${formatInteger(row.low)} a ${euros(row.high)}`,
+      ]),
+  ]),
+}
+
+const medianTestsTable: DataTable = {
+  key: 'teste-mediana',
+  className: local.numbers,
+  label: 'Teste da inferência da mediana',
+  caption:
+    'O método aplicado de um Censo para o seguinte, com a parte de contratos novos medida no Censo (é este erro que dá o desvio do gráfico) e com a da década anterior. Valores nominais.',
+  head: [
+    'Local',
+    'De um Censo para o outro',
+    'Mediana no Censo',
+    'Prevista',
+    'Erro',
+    'Prevista com a parte da década anterior',
+    'Erro com a parte da década anterior',
+    'Erro só com o índice',
+  ],
+  rows: medianTests.map((row) => [
+    row.place,
+    `${row.from}–${row.to}`,
+    euros(row.actual),
+    euros(row.predicted),
+    signedPct(row.error),
+    euros(row.blind),
+    signedPct(row.blindError),
+    signedPct(row.indexError),
+  ]),
+}
+
 const testsTable: DataTable = {
   key: 'teste-inferencia',
   className: local.numbers,
-  label: 'Teste da inferência',
+  label: 'Teste da inferência da média',
   caption:
     'O método da inferência aplicado de um Censo para o seguinte, contra a renda média que o Censo mediu e contra a conta só com o índice de rendas. Valores nominais, calculados com os escalões dos Censos.',
   head: [
@@ -356,6 +424,8 @@ export default function RendasEvolucaoDadosPage() {
       </div>
       <TablesTabs
         tables={[
+          medianTable,
+          medianTestsTable,
           stockTable,
           inferredTable,
           testsTable,

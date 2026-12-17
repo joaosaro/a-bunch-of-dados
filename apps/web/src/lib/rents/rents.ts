@@ -117,8 +117,23 @@ export type EuroPoint = { place: Place; year: number; euros: number; estimated: 
 
 type LeaseDatum = { place: Place; year: number; method: string; rent: number; realRent: number }
 
+const toTens = (value: number) => Math.round(value / 10) * 10
+
+/** A renda mediana dos Censos pronta para o gráfico: às dezenas, porque é calculada dentro de um escalão. */
+export function roundedMedians(
+  rows: readonly Omit<StockDatum, 'kind'>[],
+): Array<StockDatum & { kind: 'observado' }> {
+  return rows.map(({ place, year, rent, realRent }) => ({
+    place,
+    year,
+    rent: toTens(rent),
+    realRent: toTens(realRent),
+    kind: 'observado',
+  }))
+}
+
 /**
- * Stock contra fluxo, em euros por mês: a renda média de todos os contratos e a renda de um contrato novo, que muda de
+ * Stock contra fluxo, em euros por mês: a renda de todos os contratos e a de um contrato novo, que muda de
  * metodologia em `link` (as duas têm valor nesse ano: as linhas não se emendam).
  */
 export function stockAndFlow(
@@ -155,7 +170,7 @@ export function stockAndFlow(
   }
 }
 
-/** A renda média inferida depois do último Censo: o ponto de partida (Censo) e o valor inferido, com o intervalo. */
+/** A renda inferida depois do último Censo: o ponto de partida (Censo) e o valor inferido, com o intervalo. */
 export type InferredPoint = {
   place: Place
   from: { year: number; value: number }
@@ -173,7 +188,7 @@ type InferredDatum = { place: Place; year: number; rent: number; low: number; hi
  */
 export function inferredFrom(
   rows: readonly InferredDatum[],
-  rents: readonly StockDatum[],
+  rents: readonly Omit<StockDatum, 'kind'>[],
   { census, basis }: { census: number; basis: Basis },
 ): InferredPoint[] {
   return rows.map((row) => {

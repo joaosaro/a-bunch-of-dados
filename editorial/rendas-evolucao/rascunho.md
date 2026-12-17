@@ -1,5 +1,6 @@
-# Rascunho: rendas-evolucao — versão 7
+# Rascunho: rendas-evolucao — versão 8
 
+v8, 2026-12-17 (depois de publicado): a pedido do editor, o G1 compara mediana com mediana (N347–N382), com inferência até 2025 e desvio; muda o texto da secção 1, a introdução da secção 2, o Método e os Dados. Inclui as correções da revisão 3.
 v7, 2026-12-16 (depois de publicado): «bruto» na secção 2 e no resumo, a pedido do editor. Nenhum número muda.
 v6, 2026-12-16: correções da revisão 1 (B1, B2, R2, R3, R4, R7, L8 e língua). A R1 (resposta da secção 4) foi aceite pelo editor.
 v5, 2026-12-16: sai, a pedido do editor, a comparação com o índice de rendas do INE (gráfico, texto, conclusão, tabela e CSV). A secção 2 fica com um gráfico de três separadores.
@@ -30,15 +31,17 @@ Primeiro, uma distinção. **Todos os contratos** são as rendas que se pagam nu
 
 Os valores deste artigo estão em euros de 2025, descontada a inflação. Que distância vai de uma renda à outra?
 
-[G1: StockFlowChart — seis painéis, euros por mês, reais/nominais, com a renda média de 2022–2025 inferida (faixa, linha de pontos e marcador vazio); que distância vai da renda média à de um contrato novo?; título: «A renda de um contrato novo está acima da média de todos os contratos»]
+[G1: StockFlowChart — seis painéis, euros por mês, reais/nominais, renda mediana de todos os contratos nos Censos e inferência até 2025 (tracejado, marcador vazio e faixa de desvio); que distância vai da renda mediana de todos os contratos à de um contrato novo?; título: «Desde 2021, um contrato novo custa mais do que a renda mediana de todos os contratos»]
 
-Em 2021, o último ano com as duas medidas, a renda média do país era de 394 euros, e um contrato novo de 70 m² custava 521. Em Lisboa, 555 e 936. É uma ordem de grandeza: uma medida é a média por casa, a outra é a mediana por m² vezes 70.
+As duas rendas são medianas, o valor do meio: metade dos contratos paga menos, metade paga mais. Em 2021, o último ano com dados para as duas, a de todos os contratos andava pelos 350 euros no país, e um contrato novo de 70 m² custava 521. Em Lisboa, 480 e 936.
 
-Em 2025, o contrato novo já ia em 650 euros no país e 1 182 em Lisboa. Da renda média não há dados depois do Censo de 2021. Inferimos que ande pelos 490 euros no país (entre 400 e 560) e pelos 690 em Lisboa (entre 550 e 870). É uma conta nossa, não um dado do INE.
+Os dois valores só se comparam por aproximação. A mediana de todos os contratos é por casa, e fomos nós que a calculámos, porque os Censos só perguntam o escalão da renda. A dos novos é a mediana por m², multiplicada por 70.
+
+Em 2025, o contrato novo já ia em 650 euros no país e 1 182 em Lisboa. De todos os contratos não há dados depois do Censo de 2021. Inferimos que a mediana ande pelos 430 euros no país (entre 360 e 480) e pelos 650 em Lisboa (entre 490 e 810). Este desvio vem dos erros do método quando o testámos com os Censos. É uma conta nossa, não um dado do INE.
 
 ## 2. Quanto do salário leva a renda?
 
-Que parte do salário médio bruto leva a renda, e quanto mudou? O gráfico começa por todos os contratos; os separadores mostram só os novos e os valores em euros.
+Que parte do salário médio bruto leva a renda, e quanto mudou? Aqui, todos os contratos passam a ser a renda média, porque antes de 2021 não há salário mediano por concelho para a comparar. Os separadores mostram só os contratos novos e os valores em euros.
 
 [G2: RentWageChart — seis painéis, três separadores. «Todos os contratos» (abre aqui): renda média em % do salário médio, 2001–2021; título: «De 2001 a 2021, a renda média passou a pesar mais no salário nos seis locais». «Contratos novos»: 70 m² em % do salário médio, 2017–2025; título: «Desde 2017, uma renda nova passou a pesar mais no salário nos seis locais». «Valores (€)»: salário médio, contrato novo e renda média, euros de 2025; título: «Em euros: o salário, a renda de um contrato novo e a média de todos os contratos»]
 

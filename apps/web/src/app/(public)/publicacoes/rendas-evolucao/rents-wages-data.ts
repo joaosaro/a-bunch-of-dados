@@ -56,6 +56,55 @@ export type InferenceTestRow = {
 }
 export const inferenceTests: readonly InferenceTestRow[] = [{"place": "Portugal", "from": 2001, "to": 2011, "actual": 235.0, "predicted": 208.3, "error": -0.1137, "indexOnly": 156.5, "indexError": -0.3341}, {"place": "Portugal", "from": 2011, "to": 2021, "actual": 334.2, "predicted": 337.8, "error": 0.0107, "indexOnly": 288.9, "indexError": -0.1355}, {"place": "Lisboa", "from": 2001, "to": 2011, "actual": 268.2, "predicted": 214.7, "error": -0.1992, "indexOnly": 149.2, "indexError": -0.4438}, {"place": "Lisboa", "from": 2011, "to": 2021, "actual": 470.9, "predicted": 435.7, "error": -0.0747, "indexOnly": 329.7, "indexError": -0.2998}, {"place": "Porto", "from": 2001, "to": 2011, "actual": 191.5, "predicted": 161.3, "error": -0.1577, "indexOnly": 119.6, "indexError": -0.3752}, {"place": "Porto", "from": 2011, "to": 2021, "actual": 317.8, "predicted": 308.1, "error": -0.0304, "indexOnly": 235.4, "indexError": -0.2592}, {"place": "Coimbra", "from": 2001, "to": 2011, "actual": 255.2, "predicted": 229.5, "error": -0.1006, "indexOnly": 191.6, "indexError": -0.2493}, {"place": "Coimbra", "from": 2011, "to": 2021, "actual": 352.1, "predicted": 345.3, "error": -0.0194, "indexOnly": 313.8, "indexError": -0.109}, {"place": "Braga", "from": 2001, "to": 2011, "actual": 218.2, "predicted": 213.5, "error": -0.0215, "indexOnly": 178.6, "indexError": -0.1815}, {"place": "Braga", "from": 2011, "to": 2021, "actual": 341.6, "predicted": 344.4, "error": 0.0084, "indexOnly": 268.3, "indexError": -0.2145}, {"place": "Faro", "from": 2001, "to": 2011, "actual": 286.4, "predicted": 264.5, "error": -0.0765, "indexOnly": 206.0, "indexError": -0.2806}, {"place": "Faro", "from": 2011, "to": 2021, "actual": 372.7, "predicted": 380.5, "error": 0.0209, "indexOnly": 352.1, "indexError": -0.0554}]
 
+/**
+ * Renda mediana de todos os contratos nos Censos, €/mês por casa, interpolada dentro do escalão (cálculo nosso). `low` e
+ * `high`: limites do escalão; com `real`, em euros de 2025.
+ */
+export type MedianStockRow = {
+  place: RentPlace
+  year: number
+  rent: number
+  realRent: number
+  low: number
+  high: number
+  realLow: number
+  realHigh: number
+}
+export const medianStock: readonly MedianStockRow[] = [{"place": "Portugal", "year": 2001, "rent": 65.3, "realRent": 105.3, "low": 59.86, "high": 99.76, "realLow": 96.4, "realHigh": 160.7}, {"place": "Portugal", "year": 2011, "rent": 211.4, "realRent": 269.4, "low": 200.0, "high": 300.0, "realLow": 254.8, "realHigh": 382.2}, {"place": "Portugal", "year": 2021, "rent": 298.2, "realRent": 351.5, "low": 200.0, "high": 300.0, "realLow": 235.8, "realHigh": 353.7}, {"place": "Lisboa", "year": 2001, "rent": 53.5, "realRent": 86.2, "low": 34.92, "high": 59.86, "realLow": 56.3, "realHigh": 96.4}, {"place": "Lisboa", "year": 2011, "rent": 167.4, "realRent": 213.2, "low": 150.0, "high": 200.0, "realLow": 191.1, "realHigh": 254.8}, {"place": "Lisboa", "year": 2021, "rent": 408.8, "realRent": 481.9, "low": 400.0, "high": 500.0, "realLow": 471.6, "realHigh": 589.4}, {"place": "Porto", "year": 2001, "rent": 33.9, "realRent": 54.7, "low": 24.94, "high": 34.92, "realLow": 40.2, "realHigh": 56.3}, {"place": "Porto", "year": 2011, "rent": 107.2, "realRent": 136.5, "low": 100.0, "high": 150.0, "realLow": 127.4, "realHigh": 191.1}, {"place": "Porto", "year": 2021, "rent": 252.9, "realRent": 298.2, "low": 200.0, "high": 300.0, "realLow": 235.8, "realHigh": 353.7}, {"place": "Coimbra", "year": 2001, "rent": 80.2, "realRent": 129.1, "low": 59.86, "high": 99.76, "realLow": 96.4, "realHigh": 160.7}, {"place": "Coimbra", "year": 2011, "rent": 251.4, "realRent": 320.3, "low": 200.0, "high": 300.0, "realLow": 254.8, "realHigh": 382.2}, {"place": "Coimbra", "year": 2021, "rent": 346.0, "realRent": 407.9, "low": 300.0, "high": 400.0, "realLow": 353.7, "realHigh": 471.6}, {"place": "Braga", "year": 2001, "rent": 120.8, "realRent": 194.6, "low": 99.76, "high": 149.64, "realLow": 160.7, "realHigh": 241.1}, {"place": "Braga", "year": 2011, "rent": 229.1, "realRent": 291.9, "low": 200.0, "high": 300.0, "realLow": 254.8, "realHigh": 382.2}, {"place": "Braga", "year": 2021, "rent": 315.5, "realRent": 371.9, "low": 300.0, "high": 400.0, "realLow": 353.7, "realHigh": 471.6}, {"place": "Faro", "year": 2001, "rent": 111.1, "realRent": 179.1, "low": 99.76, "high": 149.64, "realLow": 160.7, "realHigh": 241.1}, {"place": "Faro", "year": 2011, "rent": 309.8, "realRent": 394.6, "low": 300.0, "high": 400.0, "realLow": 382.2, "realHigh": 509.6}, {"place": "Faro", "year": 2021, "rent": 352.2, "realRent": 415.2, "low": 300.0, "high": 400.0, "realLow": 353.7, "realHigh": 471.6}]
+
+/** INFERÊNCIA, não é um dado do INE: renda mediana de todos os contratos em 2025, arredondada às dezenas, com intervalo. */
+export type InferredMedianRow = {
+  place: RentPlace
+  year: number
+  rent: number
+  low: number
+  high: number
+  exact: number
+  indexOnly: number
+  margin: number
+  newShare: number
+  realRise: number
+}
+export const inferredMedians: readonly InferredMedianRow[] = [{"place": "Portugal", "year": 2025, "rent": 430, "low": 360, "high": 480, "exact": 434.6, "indexOnly": 360.6, "margin": 0.0879, "newShare": 0.4325, "realRise": 0.2364}, {"place": "Lisboa", "year": 2025, "rent": 650, "low": 490, "high": 810, "exact": 653.7, "indexOnly": 494.4, "margin": 0.1914, "newShare": 0.4127, "realRise": 0.3565}, {"place": "Porto", "year": 2025, "rent": 460, "low": 310, "high": 580, "exact": 455.3, "indexOnly": 305.9, "margin": 0.2148, "newShare": 0.4166, "realRise": 0.527}, {"place": "Coimbra", "year": 2025, "rent": 460, "low": 420, "high": 510, "exact": 463.6, "indexOnly": 418.5, "margin": 0.0879, "newShare": 0.4645, "realRise": 0.1366}, {"place": "Braga", "year": 2025, "rent": 460, "low": 380, "high": 510, "exact": 463.2, "indexOnly": 381.6, "margin": 0.0879, "newShare": 0.4446, "realRise": 0.2453}, {"place": "Faro", "year": 2025, "rent": 480, "low": 430, "high": 520, "exact": 477.4, "indexOnly": 425.9, "margin": 0.0879, "newShare": 0.4226, "realRise": 0.1497}]
+
+/**
+ * O teste da mediana de um Censo para o seguinte. `error`: com a parte de contratos novos medida no Censo (dá a margem).
+ * `blindError`: com a parte da década anterior.
+ */
+export type MedianTestRow = {
+  place: RentPlace
+  from: number
+  to: number
+  actual: number
+  predicted: number
+  error: number
+  blind: number
+  blindError: number
+  indexOnly: number
+  indexError: number
+}
+export const medianTests: readonly MedianTestRow[] = [{"place": "Portugal", "from": 2001, "to": 2011, "actual": 211.4, "predicted": 219.3, "error": 0.0372, "blind": 161.5, "blindError": -0.2361, "indexOnly": 83.3, "indexError": -0.6058}, {"place": "Portugal", "from": 2011, "to": 2021, "actual": 298.2, "predicted": 324.4, "error": 0.0879, "blind": 312.3, "blindError": 0.0473, "indexOnly": 259.9, "indexError": -0.1284}, {"place": "Lisboa", "from": 2001, "to": 2011, "actual": 167.4, "predicted": 135.4, "error": -0.1914, "blind": 92.5, "blindError": -0.4473, "indexOnly": 68.3, "indexError": -0.5922}, {"place": "Lisboa", "from": 2011, "to": 2021, "actual": 408.8, "predicted": 445.5, "error": 0.0897, "blind": 382.0, "blindError": -0.0655, "indexOnly": 205.8, "indexError": -0.4965}, {"place": "Porto", "from": 2001, "to": 2011, "actual": 107.2, "predicted": 100.5, "error": -0.0622, "blind": 64.4, "blindError": -0.3994, "indexOnly": 43.3, "indexError": -0.5965}, {"place": "Porto", "from": 2011, "to": 2021, "actual": 252.9, "predicted": 307.2, "error": 0.2148, "blind": 243.2, "blindError": -0.0383, "indexOnly": 131.8, "indexError": -0.4788}, {"place": "Coimbra", "from": 2001, "to": 2011, "actual": 251.4, "predicted": 269.5, "error": 0.0718, "blind": 204.2, "blindError": -0.1879, "indexOnly": 102.3, "indexError": -0.5929}, {"place": "Coimbra", "from": 2011, "to": 2021, "actual": 346.0, "predicted": 362.1, "error": 0.0464, "blind": 346.5, "blindError": 0.0013, "indexOnly": 309.1, "indexError": -0.1067}, {"place": "Braga", "from": 2001, "to": 2011, "actual": 229.1, "predicted": 241.9, "error": 0.0557, "blind": 226.7, "blindError": -0.0105, "indexOnly": 154.1, "indexError": -0.3272}, {"place": "Braga", "from": 2011, "to": 2021, "actual": 315.5, "predicted": 333.8, "error": 0.0579, "blind": 328.4, "blindError": 0.041, "indexOnly": 281.7, "indexError": -0.1072}, {"place": "Faro", "from": 2001, "to": 2011, "actual": 309.8, "predicted": 314.7, "error": 0.0159, "blind": 275.8, "blindError": -0.1099, "indexOnly": 141.8, "indexError": -0.5424}, {"place": "Faro", "from": 2011, "to": 2021, "actual": 352.2, "predicted": 380.8, "error": 0.0811, "blind": 375.3, "blindError": 0.0655, "indexOnly": 380.9, "indexError": 0.0815}]
+
 /** 2001 = 100. O IPC só existe para o país. */
 export type IndexRow = {
   place: RentPlace

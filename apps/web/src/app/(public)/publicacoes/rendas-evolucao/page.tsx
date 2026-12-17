@@ -15,6 +15,7 @@ import {
   figures,
   flow,
   leaseShareSeries,
+  medianFlowSeries,
   press,
   pressUrl,
   realYear,
@@ -66,7 +67,7 @@ const heading = (index: number) => {
 
 /** O artigo: stock contra fluxo, depois cada um ao lado do salário, sempre em valores reais. */
 export default function RendasEvolucaoPage() {
-  const { stock, inferred } = f
+  const { stock, median } = f
   const { portugal } = f.flow
 
   return (
@@ -108,33 +109,40 @@ export default function RendasEvolucaoPage() {
         area={f.burden.area}
         inferredYears={inferredYears}
         places={rentPlaces}
-        series={stockFlowSeries}
+        series={medianFlowSeries}
         text={stockFlowText}
         top={stockFlowTop}
         years={[census.first, flow.last]}
       />
       <div className={styles.articleBody}>
         <p>
-          Em {census.last}, o último ano com as duas medidas, a renda média do país era de{' '}
-          {euros(stock.portugal.last.realRent)}, e um contrato novo de {f.burden.area} m² custava{' '}
-          {formatInteger(stock.portugal.newLease)}. Em Lisboa,{' '}
-          {formatInteger(stock.lisbon.last.realRent)} e {formatInteger(stock.lisbon.newLease)}. É
-          uma ordem de grandeza: uma medida é a média por casa, a outra é a mediana por m² vezes{' '}
-          {f.burden.area}.
+          As duas rendas são medianas, o valor do meio: metade dos contratos paga menos, metade paga
+          mais. Em {census.last}, o último ano com dados para as duas, a de todos os contratos
+          andava pelos {euros(median.census.portugal)} no país, e um contrato novo de{' '}
+          {f.burden.area} m² custava {formatInteger(stock.portugal.newLease)}. Em Lisboa,{' '}
+          {formatInteger(median.census.lisbon)} e {formatInteger(stock.lisbon.newLease)}.
+        </p>
+        <p>
+          Os dois valores só se comparam por aproximação. A mediana de todos os contratos é por
+          casa, e fomos nós que a calculámos, porque os Censos só perguntam o escalão da renda. A
+          dos novos é a mediana por m², multiplicada por {f.burden.area}.
         </p>
         <p>
           Em {flow.last}, o contrato novo já ia em {euros(stock.portugal.latestLease)} no país e{' '}
-          {formatInteger(stock.lisbon.latestLease)} em Lisboa. Da renda média não há dados depois do
-          Censo de {census.last}. Inferimos que ande pelos {euros(inferred.portugal.rent)} no país
-          (entre {inferred.portugal.low} e {inferred.portugal.high}) e pelos {inferred.lisbon.rent}{' '}
-          em Lisboa (entre {inferred.lisbon.low} e {inferred.lisbon.high}). É uma conta nossa, não
-          um dado do INE.
+          {formatInteger(stock.lisbon.latestLease)} em Lisboa. De todos os contratos não há dados
+          depois do Censo de {census.last}. Inferimos que a mediana ande pelos{' '}
+          {euros(median.portugal.rent)} no país (entre {median.portugal.low} e{' '}
+          {median.portugal.high}) e pelos {median.lisbon.rent} em Lisboa (entre {median.lisbon.low}{' '}
+          e {median.lisbon.high}). Este desvio vem dos erros do método quando o testámos com os
+          Censos. É uma conta nossa, não um dado do INE.
         </p>
 
         {heading(1)}
         <p>
-          Que parte do salário médio bruto leva a renda, e quanto mudou? O gráfico começa por todos
-          os contratos; os separadores mostram só os novos e os valores em euros.
+          Que parte do salário médio bruto leva a renda, e quanto mudou? Aqui, todos os contratos
+          passam a ser a renda média, porque antes de {weight.first} não há salário mediano por
+          concelho para a comparar. Os separadores mostram só os contratos novos e os valores em
+          euros.
         </p>
       </div>
       <RentWageChart

@@ -1,6 +1,6 @@
-# Mapa de números: rendas-evolucao — versão 6
+# Mapa de números: rendas-evolucao — versão 8
 
-Cada número do `rascunho.md` (v6, 2026-12-16) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `rents-wages-data.ts` (gerado) e das contas em `article-data.ts` e `lib/rents/rents.ts`. Subidas e euros são reais (euros de 2025, IPC total), salvo indicação.
+Cada número do `rascunho.md` (v8, 2026-12-17) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `rents-wages-data.ts` (gerado) e das contas em `article-data.ts` e `lib/rents/rents.ts`. Subidas e euros são reais (euros de 2025, IPC total), salvo indicação.
 
 **Arred.** = arredondado do valor do dossier (mesma unidade, período e base). **Calc.** = conta simples com números do dossier. **Est.** = inclui o salário estimado de 2025.
 
@@ -10,9 +10,9 @@ Cada número do `rascunho.md` (v6, 2026-12-16) e dos gráficos, com o ID do `dos
 |---|---|---|---|---|
 | 1 | «As rendas sobem sempre muito mais do que os salários» | crença comum | E1 | sem a atribuir a ninguém |
 | 1 | julho de 2025, o ECO, desde 2020, «mediana das rendas escalou acima do crescimento dos salários» | citação | E1 | reconfirmada no ECO a 2026-12-15 |
-| 1 | 2021: país 394 e 521 euros; Lisboa 555 e 936 | 394; 521; 555; 936 | N245, N287, N246, N288 | |
+| 1 | 2021: país 350 e 521 euros; Lisboa 480 e 936 | 351,5; 521; 481,9; 936 | N349, N287, N352, N288 | medianas, às dezenas |
 | 1 | 2025: 650 euros no país, 1 182 em Lisboa | 650; 1 182 | N293, N294 | |
-| 1 | inferência: 490 euros no país (400 a 560); 690 em Lisboa (550 a 870) | 493,8; 692,7, arredondados às dezenas | N311, N312 | **inferência nossa**, dito na frase |
+| 1 | inferência da mediana: 430 euros no país (360 a 480); 650 em Lisboa (490 a 810) | 434,6; 653,7, às dezenas | N365, N366 | **inferência nossa**, dito na frase |
 | 2 | 198 → 394 euros (+99%), salário médio 22% | 198; 394; +98,8%; +22,2% | N239, N245, N192 | Arred. |
 | 2 | sem descontar a inflação: +172% e +67% | +171,7%; +67,1% | N27, N45 | nominal |
 | 2 | descontar a inflação encolhe as duas, não muda a ordem | — | ressalva «Nominal e real» | |
@@ -40,9 +40,9 @@ Cada número do `rascunho.md` (v6, 2026-12-16) e dos gráficos, com o ID do `dos
 
 | Gráfico | Valores | ID |
 |---|---|---|
-| G1, reais | renda média e contrato novo de 70 m² | N239–N250, N287–N298; restantes anos em `stock-renda-media-censos.csv` e `peso-contrato-novo-70m2.csv` |
-| G1, inferência 2022–2025 | valor e intervalo por local, iguais nas duas vistas | N311–N316, **inferência nossa** |
-| G1, nominais | renda média; contrato novo | N1–N18; `peso-contrato-novo-70m2.csv` (2025: igual ao real, N293–N298) |
+| G1, reais | renda mediana de todos os contratos (às dezenas) e contrato novo de 70 m² | N347–N364, N287–N298; restantes anos em `peso-contrato-novo-70m2.csv` |
+| G1, inferência 2022–2025 | mediana e desvio por local, iguais nas duas vistas | N365–N370, **inferência nossa** |
+| G1, nominais | renda mediana; contrato novo | `stock-renda-mediana-censos.csv`; `peso-contrato-novo-70m2.csv` |
 | G2, Todos os contratos | peso da renda média no salário médio, 2001 e 2021 (2011 no CSV) | N51–N62 |
 | G2, Contratos novos | % do salário médio, 2017 e 2025 | N341–N346; N305–N310; restantes anos em `peso-contrato-novo-70m2.csv` |
 | G2, Valores (€) | renda média e inferência; contrato novo; salário médio real × 14 ÷ 12 | N239–N250, N311–N316; N293–N298; Calc. de `salarios-por-local.csv` |
@@ -52,6 +52,7 @@ Cada número do `rascunho.md` (v6, 2026-12-16) e dos gráficos, com o ID do `dos
 
 | Como aparece | ID |
 |---|---|
+| mediana: escalão de 2021, erros dos dois testes e margens | N349, N365–N382 |
 | 39% em vez de 42% no país; 65% em vez de 75% em Lisboa (nominal) | N210, N211 |
 | 14% (titulares ativos, 1981) | N26 |
 | Metodologia 2026: 6% acima no país, 2% em Lisboa (2024) | N141, N142 |

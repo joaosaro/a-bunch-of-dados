@@ -18,9 +18,9 @@ import type { ChartSize } from './types'
 
 export type StockFlowOptions = {
   places: readonly Place[]
-  /** A renda média de todos os contratos: pontos nos Censos, estimativa entre eles. */
+  /** A renda de todos os contratos: pontos nos Censos e, se houver, estimativas entre eles (a tracejado). */
   stock: readonly EuroPoint[]
-  /** A renda média inferida depois do último Censo, com intervalo. */
+  /** A renda de todos os contratos inferida depois do último Censo, com intervalo. */
   inferred: readonly InferredPoint[]
   /** A renda de um contrato novo, na metodologia antiga e na atual. */
   old: readonly EuroPoint[]
@@ -79,7 +79,20 @@ export function createStockFlowPlotOptions(
       title: `${point.place}, ${point.year}\nTodos os contratos: cerca de ${euros(point.value)}\nInferência nossa, entre ${euros(point.low)} e ${euros(point.high)}`,
     })),
   ]
+  // Sem estimativas entre Censos, a linha só liga os pontos: cheia e fina, para o tracejado ficar para a inferência.
+  const joinsCensuses = census.length === stock.length
   const lastCensus = Math.max(...census.map((point) => point.year))
+  // O rótulo do último Censo fica por baixo da linha que sobe até ele: à altura que ela tem onde o rótulo começa.
+  const labelYears = 5
+  const belowLine = (point: EuroPoint) => {
+    const before = census.filter((item) => item.place === point.place && item.year < point.year)
+    const previous = before.at(-1)
+    if (!previous) {
+      return point.euros
+    }
+    const slope = (point.euros - previous.euros) / (point.year - previous.year)
+    return point.euros - Math.max(0, slope) * labelYears
+  }
 
   return {
     ...panelLayout(width, rows, 48, narrow ? 240 : 250),
@@ -117,8 +130,8 @@ export function createStockFlowPlotOptions(
         ...facet,
         ...at,
         stroke: rentColors.stock,
-        strokeWidth: 2.25,
-        strokeDasharray: estimateDash,
+        strokeWidth: joinsCensuses ? 1.5 : 2.25,
+        strokeDasharray: joinsCensuses ? undefined : estimateDash,
       }),
       Plot.dot(census, {
         ...facet,
@@ -133,12 +146,19 @@ export function createStockFlowPlotOptions(
       Plot.line(current, { ...facet, ...at, stroke: rentColors.flow, strokeWidth: 3.25 }),
       Plot.text(
         stock.filter((point) => point.year === years[0]),
-        { ...label, textAnchor: 'start', dy: -14 },
+        { ...label, textAnchor: 'start', dy: narrow ? -20 : -18 },
       ),
       // No telemóvel não cabe ao lado do rótulo de 2025: o valor do último Censo fica na tabela e ao tocar no ponto.
       Plot.text(
         stock.filter((point) => !narrow && point.year === lastCensus),
-        { ...label, textAnchor: 'end', dx: -18, dy: 18 },
+        {
+          ...label,
+          y: belowLine,
+          lineAnchor: 'top',
+          textAnchor: 'end',
+          dx: -18,
+          dy: 5,
+        },
       ),
       Plot.text(inferred, {
         ...label,
@@ -146,11 +166,11 @@ export function createStockFlowPlotOptions(
         y: (point: InferredPoint) => point.from.value,
         // Com o salário, a escala é maior e só cabe uma linha entre a renda e o eixo.
         text: (point: InferredPoint) =>
-          wage.length > 0 ? `≈ ${euros(point.value)}` : `cerca de\n${euros(point.value)}`,
+          wage.length > 0 ? `≈ ${euros(point.value)}` : `inferência\n≈ ${euros(point.value)}`,
         lineAnchor: 'top',
         textAnchor: 'end',
         dx: 6,
-        dy: 9,
+        dy: narrow ? 12 : 10,
       }),
       Plot.text(
         current.filter((point) => point.year === years[1]),

@@ -112,14 +112,21 @@ const stockMark = (
   </>
 )
 
-/** A renda média inferida: faixa, linha de pontos e marcador vazio. */
+/** Só os Censos, ligados por uma linha fina. */
+const censusMark = (
+  <>
+    <line stroke={rentColors.stock} strokeWidth="1.5" x1="1" x2="27" y1="7" y2="7" />
+    <circle cx="14" cy="7" fill={rentColors.stock} r="4" />
+  </>
+)
+
+/** A renda inferida: faixa (o desvio), linha a tracejado e marcador vazio. */
 const inferredMark = (
   <>
-    <path d="M1 8L27 1V13Z" fill={rentColors.stock} fillOpacity="0.22" />
+    <path d="M1 8L27 1V13Z" fill={rentColors.stock} fillOpacity="0.28" />
     <line
       stroke={rentColors.stock}
-      strokeDasharray="0.1,4.5"
-      strokeLinecap="round"
+      strokeDasharray="4,3"
       strokeWidth="2.25"
       x1="2"
       x2="18"
@@ -142,7 +149,7 @@ type StockFlowProps = {
   places: readonly Place[]
   series: ByBasis<Pick<StockFlowOptions, 'stock' | 'inferred' | 'old' | 'current'>>
   years: readonly [number, number]
-  /** O primeiro e o último ano da renda média inferida. */
+  /** O primeiro e o último ano da renda inferida. */
   inferredYears: readonly [number, number]
   top: number
   area: number
@@ -171,13 +178,13 @@ export function StockFlowChart({
       legend={
         <ChartKey
           items={[
-            { label: 'todos os contratos (renda média)', mark: stockMark },
+            { label: 'todos os contratos (renda mediana, Censos)', mark: censusMark },
             {
-              label: `inferência nossa, ${inferredYears[0]}–${inferredYears[1]}`,
+              label: `inferência nossa e desvio, ${inferredYears[0]}–${inferredYears[1]}`,
               mark: inferredMark,
             },
             {
-              label: `contrato novo de ${area} m²`,
+              label: `contrato novo de ${area} m² (renda mediana por m² × ${area})`,
               mark: flowMark,
             },
           ]}
@@ -232,7 +239,10 @@ export function RentWageChart({
       { label: 'salário médio', mark: lineMark(rentColors.wage) },
       { label: `contrato novo de ${area} m²`, mark: flowMark },
       { label: 'todos os contratos (renda média)', mark: stockMark },
-      { label: `inferência nossa, ${inferredYears[0]}–${inferredYears[1]}`, mark: inferredMark },
+      {
+        label: `inferência nossa e desvio, ${inferredYears[0]}–${inferredYears[1]}`,
+        mark: inferredMark,
+      },
     ],
   }
   const { title, description, caption, ariaDescription } = text[view]
