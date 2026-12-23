@@ -194,13 +194,19 @@ export default function RendasEvolucaoMetodoPage() {
             <strong>O peso de {formatInteger(f.burden.area)} m².</strong> É a mediana por m² vezes{' '}
             {formatInteger(f.burden.area)}, não a renda mediana das casas desse tamanho: as casas
             pequenas custam mais por m². Como a renda se paga 12 vezes e o salário 14, contámos 14
-            salários repartidos por 12 meses. Em salário líquido, o peso seria maior.
+            salários repartidos por 12 meses. Em salário líquido, o peso seria maior. O peso de{' '}
+            {flow.first} foi medido no método antigo do INE. No texto, acertámo-lo pela diferença
+            entre os dois métodos em {flowLinkYear}: passa de {wholeShare(f.burden.first.portugal)}{' '}
+            para {wholeShare(f.burden.firstAdjusted.portugal)} no país e fica em{' '}
+            {wholeShare(f.burden.firstAdjusted.lisbon)} em Lisboa. Com a diferença de{' '}
+            {flow.lastWage}, seria {wholeShare(f.burden.firstAdjustedLate.portugal)} no país e{' '}
+            {wholeShare(f.burden.firstAdjustedLate.lisbon)} em Lisboa.
           </li>
           <li>
             <strong>Inflação.</strong> Convertemos rendas e salários em euros de {realYear} com o
             Índice de Preços no Consumidor do INE, total, em médias anuais. O botão «Nominais» e as
-            tabelas mostram os euros de cada ano. Descontar a inflação encolhe as duas subidas na
-            mesma proporção e não muda qual sobe mais.
+            tabelas mostram os euros de cada ano. Descontar a inflação encolhe a subida das rendas e
+            a dos salários, mas não muda qual sobe mais.
           </li>
           <li>
             <strong>O que os dados não dizem.</strong> Não explicam porque subiram as rendas, nem

@@ -25,6 +25,7 @@ import {
   stockShareSeries,
   wageEuroSeries,
   weight,
+  methodChangedIn,
 } from './article-data'
 import { burdenText, rentWageText, stockFlowText } from './chart-text'
 import { RentBurdenChart, RentWageChart, StockFlowChart } from './RentCharts'
@@ -187,16 +188,16 @@ export default function RendasEvolucaoPage() {
 
       <div className={styles.articleBody}>
         <p>
-          <strong>Nos contratos novos,</strong> o peso é maior e também subiu nos seis locais. Uma
-          casa de {f.burden.area} m², arrendada à mediana por m² de cada local, levava em{' '}
-          {flow.first} {wholeShare(f.burden.first.portugal)} do salário médio bruto no país e{' '}
-          {wholeShare(f.burden.first.lisbon)} em Lisboa. Em {flow.last}, já ia em cerca de{' '}
+          <strong>Nos contratos novos,</strong> o peso também subiu nos seis locais. Uma casa de{' '}
+          {f.burden.area} m², arrendada à mediana por m² de cada local, levava em {flow.first} cerca
+          de {wholeShare(f.burden.firstAdjusted.portugal)} do salário médio bruto no país e{' '}
+          {wholeShare(f.burden.firstAdjusted.lisbon)} em Lisboa. Em {flow.last}, já ia em cerca de{' '}
           {wholeShare(f.burden.portugal.shareOfMean)} e {wholeShare(f.burden.lisbon.shareOfMean)},
-          com o salário de {flow.last} estimado. Uma parte pequena da diferença vem de o INE ter
-          mudado o método. Descontada a inflação, a renda por m² subiu entre{' '}
-          {wholeShare(portugal.realRiseLow)} e {wholeShare(portugal.realRiseHigh)} no país, conforme
-          o ano em que se passa de um método para o outro, e o salário médio{' '}
-          {wholeShare(portugal.realWageRise)}.
+          com o salário de {flow.last} estimado. Em {methodChangedIn}, o INE mudou a forma de
+          calcular estas rendas, e acertámos as de {flow.first} para o método novo. Descontada a
+          inflação, a renda por m² subiu entre {wholeShare(portugal.realRiseLow)} e{' '}
+          {wholeShare(portugal.realRiseHigh)} no país, conforme o ano em que se passa de um método
+          para o outro, e o salário médio {wholeShare(portugal.realWageRise)}.
         </p>
 
         {heading(2)}

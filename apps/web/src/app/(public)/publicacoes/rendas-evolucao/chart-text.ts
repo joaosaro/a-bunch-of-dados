@@ -82,13 +82,13 @@ const leaseShareAt = (line: 'old' | 'current', place: Place, year: number) =>
 const leaseShareText: ChartText = {
   title: `Desde ${flow.first}, uma renda nova passou a pesar mais no salário nos seis locais`,
   description: `Renda de um contrato novo de ${formatInteger(f.burden.area)} m², em percentagem do salário médio bruto de quem trabalha no concelho.`,
-  ariaDescription: `${rentPlaces
+  ariaDescription: `Os valores de ${flow.first} são do método antigo do INE. ${rentPlaces
     .map(
       (place) =>
         `${place}: ${leaseShareAt('old', place, flow.first)} em ${flow.first} e ${leaseShareAt('current', place, flow.last)} em ${flow.last}`,
     )
     .join('; ')}.`,
-  caption: `A mesma escala em todos os painéis, maior do que a do separador «Todos os contratos». Renda: mediana por m² dos contratos assinados e declarados às Finanças, vezes ${formatInteger(f.burden.area)} m². Linha fina: método antigo do INE, até ${flowLinkYear}. O atual dá valores um pouco mais altos. Salário: 14 salários repartidos por 12 meses. Tracejado: estimativa. ${wageNote} Uma percentagem é igual com ou sem inflação. Fontes: INE, Quadros de Pessoal. ${consulted}`,
+  caption: `A mesma escala em todos os painéis, maior do que a do separador «Todos os contratos». Renda: mediana por m² dos contratos assinados e declarados às Finanças, vezes ${formatInteger(f.burden.area)} m². Linha fina: método antigo do INE, até ${flowLinkYear}. O atual dá valores um pouco mais altos: nele, os ${wholeShare(f.burden.first.portugal)} do país em ${flow.first} seriam ${wholeShare(f.burden.firstAdjusted.portugal)}. Salário: 14 salários repartidos por 12 meses. Tracejado: estimativa. ${wageNote} Uma percentagem é igual com ou sem inflação. Fontes: INE, Quadros de Pessoal. ${consulted}`,
 }
 
 const wageIn = (place: Place, year: number) => euros(inPlace(wageEuroSeries, place, year).euros)
