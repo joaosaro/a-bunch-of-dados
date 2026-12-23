@@ -35,6 +35,7 @@
 - 2026-12-16 — Depois do merge do PR #37: dizer «bruto» na secção 2 e no resumo. PR próprio.
 - 2026-12-17 — O editor pede mediana com mediana no G1. A renda de todos os contratos passa a mediana (calculada com os escalões dos Censos), com inferência até 2025 a tracejado e faixa de desvio. O editor soube que o primeiro teste falhou em Lisboa e no Porto e escolheu seguir com o segundo, com os dois no Método. A secção 2 fica com a renda média. Revisão 3 feita: B1, B2 e R1–R7 aplicadas, menos a etiqueta de 2021 a 360 px (R4), que não cabe ao lado da inferência; B3 (título «Desde 2021, …») aplicada, mostrada ao editor, que mandou fazer o commit.
 - 2026-12-23 — O editor pede para corrigir três problemas encontrados num teste do revisor: a comparação «o peso é maior», 2017 e 2025 em métodos diferentes e a frase «na mesma proporção» no Método.
+- 2026-12-23 — Nota de atualização no fim do artigo, junto das fontes, porque mudou um número publicado (23% → 24%).
 
 ## Aprovado pelo editor
 - Paragem 2, 2026-12-16: título, achados, conclusão e gráficos G1, G2 (três separadores) e G5. Commit local `0fb01e6`.
@@ -42,7 +43,6 @@
 
 ## Pendente
 - Revisão 4, ponto 3: dizer na chave do gráfico «Contratos novos» que a linha fina é o método antigo do INE.
-- Revisão 4, ponto 5: nota de atualização na página, por ter mudado um número publicado (23% → 24%).
 - Ficam comentários de código «PARTE 2» em `casa-em-anos-de-salario/page.tsx`, invisíveis e em parte desatualizados.
 - Coimbra igual ao país em 2021 (6,31) e 2024 (8,47): confirmado no INE 0014698 a 2026-12-15 pela sessão principal; é coincidência.
 
@@ -61,7 +61,7 @@
 | 2026-12-17 | 2. Mudança no G1 (mediana) | Opus 5.5 / sessão principal | Dados, gráfico, texto, Método e Dados |
 | 2026-12-17 | 3. Revisão 3 (parcial) | Sonnet / alto (agente revisor) | Publicar com correções: 3 bloqueantes (B1–B3), de redação; contas confirmadas |
 | 2026-12-23 | 2. Correções na secção 2 e no Método | Opus 5.6 / sessão principal | Sai «o peso é maior»; peso de 2017 no método atual (N383, N384); frase da inflação corrigida |
-| 2026-12-23 | 3. Revisão 4 (parcial) | Sonnet / alto (sub-agente com a skill revisor-dados) | Pronto a publicar, 0 bloqueantes; aplicadas 1, 2, 4, 6 e a parte de N383–N384 da 7; 3 e 5 por decidir pelo editor |
+| 2026-12-23 | 3. Revisão 4 (parcial) | Sonnet / alto (sub-agente com a skill revisor-dados) | Pronto a publicar, 0 bloqueantes; aplicadas 1, 2, 4, 5, 6 e a parte de N383–N384 da 7; 3 por decidir pelo editor |
 
 ## Lições sobre gráficos
 - 2026-12-17 — Comparar a mesma medida dos dois lados (mediana com mediana), e dizer a medida na legenda.

@@ -12,6 +12,7 @@ import {
   burden,
   census,
   consultedText,
+  correctedText,
   figures,
   flow,
   leaseShareSeries,
@@ -266,6 +267,12 @@ export default function RendasEvolucaoPage() {
 
       <SourceList byline={rentsPost.byline} sources={rentsSources}>
         <p>Consultadas a {consultedText}.</p>
+        <p>
+          <strong>Atualizado a {correctedText}:</strong> em {flow.first}, o peso de um contrato novo
+          no salário médio do país passa de {wholeShare(f.burden.first.portugal)} para{' '}
+          {wholeShare(f.burden.firstAdjusted.portugal)}, para usar o mesmo método do INE que os
+          valores de {flow.last}. As conclusões não mudam.
+        </p>
       </SourceList>
     </>
   )

@@ -60,6 +60,8 @@ export const method = {
 export const press = { date: 'julho de 2025', since: 2020 } as const
 export const consulted = '2026-12-15'
 export const consultedText = formatDate(consulted, { dateStyle: 'long' })
+/** Quando mudou um número já publicado (nota no fim do artigo). */
+export const correctedText = formatDate('2026-12-23', { dateStyle: 'long' })
 
 const stockAt = (place: Place, year: number) =>
   requireValue(

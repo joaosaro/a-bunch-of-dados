@@ -82,6 +82,8 @@ Estes números dizem quanto subiram as rendas, não porquê. E se pensas em comp
 
 <!-- /artigo -->
 
+**Nota no fim do artigo, junto das fontes:** Atualizado a 23 de dezembro de 2026: em 2017, o peso de um contrato novo no salário médio do país passa de 23% para 24%, para usar o mesmo método do INE que os valores de 2025. As conclusões não mudam.
+
 ---
 
 ## Separador Dados
