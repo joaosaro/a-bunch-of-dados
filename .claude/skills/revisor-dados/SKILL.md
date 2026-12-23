@@ -57,13 +57,29 @@ Assinala, com uma explicação de uma linha:
 - efeitos de base (grande variação a partir de uma base pequena ou anormal)
 - datas de início e fim escolhidas a dedo
 - totais onde a comparação justa é uma taxa ou um valor per capita
-- comparações entre coisas com definições diferentes
 - previsões apresentadas como factos; falta de quem previu e quando
 - falta de escala num número grande
 - opinião apresentada como facto — mantém a opinião, mas marca-a como a visão do autor
 - gráficos enganadores: barras ou áreas que não começam em zero; linha com eixo cortado sem nota; eixos duplos; valores a comparar codificados em área, ângulo ou tom
 - gráfico que mostra os dados em bruto quando a pergunta pede uma transformação (faixa, grupos, distância à referência, anos sobrepostos num ciclo), ou um resumo sem acesso aos dados completos — recomendação, segundo a secção «Mostrar a resposta, não só os dados» da skill `visualizacao-dados`
 - tudo o que as skills de tema pedem
+
+**Comparar o que é comparável.** Em cada comparação do texto, dos títulos e dos gráficos, confirma que os dois lados têm a mesma:
+- **medida** (média com média, mediana com mediana, total com total);
+- **unidade e preços** (por casa ou por m², bruto ou líquido, nominais ou reais);
+- **população e âmbito** (quem ou o que é contado, e onde);
+- **período**, salvo quando a comparação é entre períodos.
+
+Se alguma for diferente:
+
+| Situação | O que é |
+|---|---|
+| Há dados, ou uma conta sólida, para pôr os dois lados na mesma base | **Bloqueante**: indica que dados ou que conta usar |
+| Não há, e o artigo não o diz junto da comparação, ou a conclusão depende da diferença | **Bloqueante**: propõe a frase ou o corte |
+| Não há, o artigo di-lo junto da comparação e a conclusão mantém-se | Aceitável: explica no relatório porque se mantém |
+| A diferença é o próprio assunto (por exemplo, salário médio e mediano lado a lado) | Aceitável, se os nomes das medidas estiverem à vista |
+
+Uma nota só na legenda ou no separador Método não chega para aceitar a comparação. Exemplo: a renda **média** de todos os contratos contra a renda **mediana** dos novos é bloqueante, porque a mediana de todos se consegue calcular a partir dos escalões dos Censos.
 
 ### 4. Verificar a página e os gráficos
 Só quando recebes a página construída:
@@ -99,7 +115,7 @@ O leitor é inteligente, mas não é especialista no tema.
 
 1. **Veredito** — *Pronto a publicar* / *Publicar com correções* / *Precisa de revisão profunda*, mais 2–3 frases sobre os principais problemas. Separa as correções **bloqueantes** das recomendações.
 2. **Verificação de factos** — tabela: Nº | ID do dossier | Afirmação | Estado | Valor correto ou nota | Fonte (ligação à tabela ou publicação, com data).
-3. **Rigor** — lista dos problemas de raciocínio, com a correção sugerida.
+3. **Rigor** — lista dos problemas de raciocínio, com a correção sugerida, e as comparações em que os dois lados não têm a mesma base, mesmo as aceitáveis.
 4. **Revisão linguística** — agrupada: Ortografia/AO90, Brasileirismos, Números e unidades, Gramática.
 5. **Legibilidade** — as 3–5 mudanças que mais valem, com antes → depois.
 6. **Texto revisto** — o artigo inteiro corrigido. Marca as mudanças de substância (factos, números, sentido) com notas **[REVISOR: …]**; aplica as de língua sem as marcar.

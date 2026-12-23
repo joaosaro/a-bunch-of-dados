@@ -61,7 +61,7 @@ Every article has a single version (at most 1800 words), plus the Dados and Mét
 
 ## Versions
 
-The workflow is versioned (currently 5.1). Articles show the version instead of the AI model. The public explanation is the site page `/como-fazemos`; the rules for changing the number are in [`versoes.md`](../../.claude/skills/artigo-e2e/references/versoes.md).
+The workflow is versioned (currently 5.2). Articles show the version instead of the AI model. The public explanation is the site page `/como-fazemos`; the rules for changing the number are in [`versoes.md`](../../.claude/skills/artigo-e2e/references/versoes.md).
 
 ## What to say
 
