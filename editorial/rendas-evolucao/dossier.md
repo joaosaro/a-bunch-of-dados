@@ -429,8 +429,10 @@ Valores por concelho e ano completos nos CSV. «Consulta» é a data em que a fo
 | N380 | +5,8 | % | Erro da inferência da mediana, Braga (previsto: 333,8 €; Censo: 315,5 €; com a parte nova da década anterior: +4,1%; só com o índice: −10,7%) | 2011→2021 | nominal; teste com os Censos | `stock-2025-mediana-teste-da-inferencia.csv` | 2026-12-15 | cálculo nosso |
 | N381 | +1,6 | % | Erro da inferência da mediana, Faro (previsto: 314,7 €; Censo: 309,8 €; com a parte nova da década anterior: −11,0%; só com o índice: −54,2%) | 2001→2011 | nominal; teste com os Censos | `stock-2025-mediana-teste-da-inferencia.csv` | 2026-12-15 | cálculo nosso |
 | N382 | +8,1 | % | Erro da inferência da mediana, Faro (previsto: 380,8 €; Censo: 352,2 €; com a parte nova da década anterior: +6,6%; só com o índice: +8,2%) | 2011→2021 | nominal; teste com os Censos | `stock-2025-mediana-teste-da-inferencia.csv` | 2026-12-15 | cálculo nosso |
+| N383 | 24,0 | % do salário médio | Contrato novo de 70 m², Portugal, acertado para a Metodologia 2026 (N341 × 5,79 ÷ 5,61, os dois métodos em 2020; com a diferença de 2024: 24,8%) | 2017 | bruto × 14/12 | `peso-contrato-novo-70m2.csv` e `quebra-de-metodologia-2020-2024.csv` | 2026-12-15 | cálculo nosso |
+| N384 | 36,8 | % do salário médio | Contrato novo de 70 m², Lisboa, acertado para a Metodologia 2026 (N342 × 11,54 ÷ 11,46, os dois métodos em 2020; com a diferença de 2024: 37,4%) | 2017 | bruto × 14/12 | `peso-contrato-novo-70m2.csv` e `quebra-de-metodologia-2020-2024.csv` | 2026-12-15 | cálculo nosso |
 
-N204–N223: acrescentados na construção (etapa 2, 2026-12-15). N224–N310: acrescentados a pedido do editor (paragem 2, 2026-12-15): valores reais, 2025 e fluxo encadeado. N341–N346: acrescentados a pedido do editor (2026-12-15): peso dos contratos novos em 2017. N311–N340: acrescentados por decisão do editor (2026-12-15): inferência da renda média em 2025 e o seu teste. N347–N382: acrescentados por decisão do editor (2026-12-17): renda mediana de todos os contratos. Todos calculados pelo script.
+N204–N223: acrescentados na construção (etapa 2, 2026-12-15). N224–N310: acrescentados a pedido do editor (paragem 2, 2026-12-15): valores reais, 2025 e fluxo encadeado. N341–N346: acrescentados a pedido do editor (2026-12-15): peso dos contratos novos em 2017. N311–N340: acrescentados por decisão do editor (2026-12-15): inferência da renda média em 2025 e o seu teste. N347–N382: acrescentados por decisão do editor (2026-12-17): renda mediana de todos os contratos. Todos calculados pelo script. N383–N384: acrescentados depois de publicado (2026-12-23): o peso de 2017 no método atual do INE.
 
 ## 5. Ressalvas
 
@@ -493,7 +495,7 @@ N204–N223: acrescentados na construção (etapa 2, 2026-12-15). N224–N310: a
 
 **Fluxo 2017→2025.** Encadeado em 2020: variação 2017→2020 na Metodologia 2021 e 2020→2025 na Metodologia 2026. Ligar noutro ano comum (2021 a 2024) dá sempre uma subida menor, porque a distância entre as séries cresceu. A escolha de 2020 é a que usa mais anos da série em vigor.
 
-**Nominal e real.** Rendas e salários comparados em euros correntes; descontada a inflação, as duas subidas encolhem na mesma proporção e a distância mantém-se (N192–N197, N198–N203).
+**Nominal e real.** Rendas e salários comparados em euros correntes; descontar a inflação divide as duas pelo mesmo aumento dos preços: as subidas encolhem, mas não muda qual sobe mais (N192–N197, N198–N203).
 
 **70 m².** É a mediana por m² vezes 70, não a renda mediana de uma casa de 70 m² (as casas pequenas custam mais por m²). O INE usa área bruta privativa; os Censos, área útil.
 

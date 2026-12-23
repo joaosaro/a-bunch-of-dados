@@ -304,6 +304,16 @@ test('os números do texto são os do dossier', () => {
     ].map(wholeShare),
     ['23%', '37%', '33%', '45%'],
   )
+  // N383, N384, e o mesmo acerto com a diferença de 2024
+  assert.deepEqual(
+    [
+      f.burden.firstAdjusted.portugal,
+      f.burden.firstAdjusted.lisbon,
+      f.burden.firstAdjustedLate.portugal,
+      f.burden.firstAdjustedLate.lisbon,
+    ].map(wholeShare),
+    ['24%', '37%', '25%', '37%'],
+  )
   // N299–N306
   assert.deepEqual(
     [

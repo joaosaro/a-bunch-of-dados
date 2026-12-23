@@ -1,5 +1,6 @@
-# Rascunho: rendas-evolucao — versão 8
+# Rascunho: rendas-evolucao — versão 9
 
+v9, 2026-12-23 (depois de publicado): na secção 2, sai «o peso é maior» (comparava medidas diferentes) e o peso de 2017 passa para o método atual do INE (N383, N384); no Método, corrige-se a frase sobre a inflação. Nenhum achado muda.
 v8, 2026-12-17 (depois de publicado): a pedido do editor, o G1 compara mediana com mediana (N347–N382), com inferência até 2025 e desvio; muda o texto da secção 1, a introdução da secção 2, o Método e os Dados. Inclui as correções da revisão 3.
 v7, 2026-12-16 (depois de publicado): «bruto» na secção 2 e no resumo, a pedido do editor. Nenhum número muda.
 v6, 2026-12-16: correções da revisão 1 (B1, B2, R2, R3, R4, R7, L8 e língua). A R1 (resposta da secção 4) foi aceite pelo editor.
@@ -53,7 +54,7 @@ Então a renda de cada inquilino duplicou? Não necessariamente: a média compar
 
 [HeroCounter: 65% — das casas arrendadas em 2021 tinham um contrato assinado desde 2012. Pagavam, em média, 487 euros por mês, em euros de 2025; as outras, 223.]
 
-**Nos contratos novos,** o peso é maior e também subiu nos seis locais. Uma casa de 70 m², arrendada à mediana por m² de cada local, levava em 2017 23% do salário médio bruto no país e 37% em Lisboa. Em 2025, já ia em cerca de 33% e 45%, com o salário de 2025 estimado. Uma parte pequena da diferença vem de o INE ter mudado o método. Descontada a inflação, a renda por m² subiu entre 65% e 70% no país, conforme o ano em que se passa de um método para o outro, e o salário médio 22%.
+**Nos contratos novos,** o peso também subiu nos seis locais. Uma casa de 70 m², arrendada à mediana por m² de cada local, levava em 2017 cerca de 24% do salário médio bruto no país e 37% em Lisboa. Em 2025, já ia em cerca de 33% e 45%, com o salário de 2025 estimado. Em 2026, o INE mudou a forma de calcular estas rendas, e acertámos as de 2017 para o método novo. Descontada a inflação, a renda por m² subiu entre 65% e 70% no país, conforme o ano em que se passa de um método para o outro, e o salário médio 22%.
 
 ## 3. E para quem ganha o salário mediano?
 
@@ -80,6 +81,8 @@ Estes números dizem quanto subiram as rendas, não porquê. E se pensas em comp
 - **Com o salário mediano bruto:** cerca de 44% no país e 61% em Lisboa.
 
 <!-- /artigo -->
+
+**Nota no fim do artigo, junto das fontes:** Atualizado a 23 de dezembro de 2026: em 2017, o peso de um contrato novo no salário médio do país passa de 23% para 24%, para usar o mesmo método do INE que os valores de 2025. As conclusões não mudam.
 
 ---
 

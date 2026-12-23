@@ -60,6 +60,8 @@ export const method = {
 export const press = { date: 'julho de 2025', since: 2020 } as const
 export const consulted = '2026-12-15'
 export const consultedText = formatDate(consulted, { dateStyle: 'long' })
+/** Quando mudou um número já publicado (nota no fim do artigo). */
+export const correctedText = formatDate('2026-12-23', { dateStyle: 'long' })
 
 const stockAt = (place: Place, year: number) =>
   requireValue(
@@ -85,6 +87,10 @@ const firstLeaseShare = (place: Place) =>
     ),
     `peso da renda, ${place}, ${flow.first}`,
   ).shareOfMean
+/** O peso do primeiro ano no método atual do INE: acerta a renda pela diferença entre os dois métodos em `year`. */
+const firstLeaseShareInCurrentMethod = (place: Place, year: number) =>
+  (firstLeaseShare(place) * rentAt(place, year, currentMethod).median) /
+  rentAt(place, year, oldMethod).median
 const burdenAt = (place: Place, year: number) =>
   requireValue(
     newLeaseBurden.find(
@@ -258,6 +264,16 @@ export const figures = {
     portugal: burdenAt('Portugal', weight.last),
     /** A parte do salário médio no primeiro ano da série (metodologia antiga). */
     first: { portugal: firstLeaseShare('Portugal'), lisbon: firstLeaseShare('Lisboa') },
+    /** O mesmo, acertado para o método atual: é o que se compara com o último ano. */
+    firstAdjusted: {
+      portugal: firstLeaseShareInCurrentMethod('Portugal', flowLinkYear),
+      lisbon: firstLeaseShareInCurrentMethod('Lisboa', flowLinkYear),
+    },
+    /** O acerto feito com a diferença do último ano comum aos dois métodos. */
+    firstAdjustedLate: {
+      portugal: firstLeaseShareInCurrentMethod('Portugal', flow.lastWage),
+      lisbon: firstLeaseShareInCurrentMethod('Lisboa', flow.lastWage),
+    },
     lisbon: burdenAt('Lisboa', weight.last),
     porto: burdenAt('Porto', weight.last),
     braga: burdenAt('Braga', weight.last),
@@ -285,6 +301,15 @@ const byFlowRise = [...flowRises].sort((a, b) => b.realRise - a.realRise).map((r
 
 // O texto afirma estas coisas por extenso: se os dados mudarem, o build falha em vez de publicar um erro.
 const claims: ReadonlyArray<[boolean, string]> = [
+  [
+    rentPlaces.every((place) =>
+      [flowLinkYear, flow.lastWage].every(
+        (year) =>
+          burdenAt(place, flow.last).shareOfMean > firstLeaseShareInCurrentMethod(place, year),
+      ),
+    ),
+    'no mesmo método, o peso de um contrato novo subiu nos seis locais',
+  ],
   [
     rentPlaces.every(
       (place) =>
