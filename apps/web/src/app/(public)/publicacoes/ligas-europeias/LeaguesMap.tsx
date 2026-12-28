@@ -309,10 +309,7 @@ function MapStage({
             />
             <span aria-hidden="true">
               {named ? <small>{card.country}</small> : null}
-              <b data-mark={card.mark ?? undefined}>
-                {clubs}
-                {card.unconfirmed && season === 'now' ? '*' : null}
-              </b>
+              <b data-mark={card.mark ?? undefined}>{clubs}</b>
             </span>
           </label>
         )

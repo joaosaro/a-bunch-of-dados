@@ -85,13 +85,13 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 
 **G1, vista «N.º de clubes», classes:** 8 a 11, 12 a 14, 16 e 18 a 20 clubes.
 
-**G1, legenda:** A época de 2026/27 está em curso: conta o que está previsto. Na Estónia, na Finlândia, na Irlanda, na Letónia, na Lituânia, na Noruega e na Suécia, a época é o ano civil: comparamos 2016 com 2026. O asterisco (Kosovo) marca um número de clubes e um formato por confirmar. A cinzento, países que não entram na comparação. Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk. Fronteiras: Natural Earth.
+**G1, legenda:** A época de 2026/27 está em curso: conta o que está previsto. Na Estónia, na Finlândia, na Irlanda, na Letónia, na Lituânia, na Noruega e na Suécia, a época é o ano civil: comparamos 2016 com 2026. A cinzento, países que não entram na comparação. Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk. Fronteiras: Natural Earth.
 
 **G1, marcas:** com traço: mudou de tamanho ou de formato entre as duas épocas (21); com pontos: igual nas duas, mas mudou pelo meio (4); fora da comparação.
 
 **Por baixo do G1:** Preferes uma tabela? Estão lá as 38 ligas, com a fonte de cada uma.
 
-**G1, quadro do país:** nas duas épocas, clubes, formato e jogos por clube; «Como se joga» (2026/27) e «Como se jogava» (2016/17), quando não foram sempre duas voltas, ou «Já era assim em 2016/17» se for igual; o que mudou e desde quando; mudanças pelo meio; mudança já aprovada; população e habitantes por clube; notas (ano civil, fonte por confirmar, estimativa da população).
+**G1, quadro do país:** nas duas épocas, clubes, formato e jogos por clube; «Como se joga» (2026/27) e «Como se jogava» (2016/17), quando não foram sempre duas voltas, ou «Já era assim em 2016/17» se for igual; o que mudou e desde quando; mudanças pelo meio; mudança já aprovada; população e habitantes por clube; notas (ano civil, sem regulamento desta época, estimativa da população).
 
 **G2, junto do nome de cada liga que mudou:** «desde» e a época em que começou o formato atual.
 
@@ -111,7 +111,7 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 
 **G3, eixo:** 1,5, 3, 6, 12, 24, 48 e 96. Milhões de habitantes: cada marca é o dobro da anterior
 
-**G3, legenda:** A escala da população é logarítmica: a mesma distância é sempre a mesma multiplicação. A linha é uma regressão linear sobre essa escala. Os grupos são aproximados: seis países mudavam de grupo com outra forma de fazer a conta. Os 10 clubes do Kosovo estão por confirmar. A população da Ucrânia é uma estimativa. Fontes: as do mapa, Eurostat, ONS, instituto de estatística do Kosovo e Ukrainska Pravda.
+**G3, legenda:** A escala da população é logarítmica: a mesma distância é sempre a mesma multiplicação. A linha é uma regressão linear sobre essa escala. Os grupos são aproximados: seis países mudavam de grupo com outra forma de fazer a conta. A população da Ucrânia é uma estimativa. Fontes: as do mapa, Eurostat, ONS, instituto de estatística do Kosovo e Ukrainska Pravda.
 
 ## Separador Dados
 
@@ -130,7 +130,7 @@ Caixa «Como fizemos isto»:
 - **O que não muda o formato.** Os play-offs só para lugares europeus, permanência ou descida. É o caso dos Países Baixos e da Grécia em 2016/17: o campeão já estava decidido. Mudanças dentro do mesmo formato também não contam: a Irlanda e o Kosovo passaram de três para quatro voltas, o País de Gales mudou os grupos e a Áustria deixou de cortar os pontos a metade.
 - **Desde quando.** Percorremos as 11 épocas, para apanhar mudanças que se anulam. «É assim desde» é a primeira época com o número de clubes e o formato atuais, juntos. Nas épocas encurtadas pela pandemia, usamos o formato previsto, quando se sabe; na Letónia, na Lituânia e na Estónia, em 2020, o que se jogou.
 - **Os jogos por clube.** São os previstos, sem os play-offs à parte.
-- **O que está por confirmar.** Kosovo, 2026/27: os 10 clubes vêm de um site de resultados e as quatro voltas são as de 2025/26. Na Bulgária, na Croácia, na Eslováquia, na Eslovénia, na Grécia, na Hungria, na Irlanda do Norte, na Macedónia do Norte e na Sérvia, não encontrámos o regulamento desta época: o formato vem da imprensa, de clubes, de sites da especialidade ou de épocas anteriores. As outras 28 ligas têm por trás regulamentos, ligas ou federações, calendários ou resultados; em alguns casos, como o de Portugal, o formato foi lido na imprensa.
+- **O que está por confirmar.** Na Grécia e na Irlanda do Norte, não encontrámos o regulamento de 2026/27: o formato vem da imprensa, de um clube ou da época anterior. As outras 36 ligas têm por trás regulamentos, ligas ou federações, calendários ou resultados; em alguns casos, como o de Portugal, o formato foi lido na imprensa.
 - **As fontes.** Até 2025/26, a RSSSF, um arquivo de estatísticas de futebol. Para 2026/27, regulamentos, calendários e comunicados e, quando não abriram, a imprensa. Conferimos os clubes de 20 ligas nos resultados do football-data.co.uk. O zerozero não nos deixou consultar os dados de forma automática e não foi usado.
 - **A população.** Eurostat, 1 de janeiro de 2026, para 31 países. Inglaterra, Escócia, País de Gales e Irlanda do Norte: ONS, meados de 2025. Turquia: Eurostat, 1 de janeiro de 2025. Kosovo: estimativa do instituto de estatística, 31 de dezembro de 2025. Ucrânia: 28,5 milhões, estimativa do Instituto Ptukha para meados de 2026, só no território controlado pelo governo; não há número oficial. O último do Eurostat, de janeiro de 2022, era de 41,0 milhões. Moldávia: sem a Transnístria, apesar de um clube de lá jogar na liga.
 - **Habitantes por clube.** População mais recente a dividir pelos clubes de 2026/27. Não o calculámos para 2016/17 e não o usamos para explicar o formato.

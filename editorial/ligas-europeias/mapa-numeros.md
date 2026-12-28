@@ -14,7 +14,7 @@ Cada número do `rascunho.md` (v5, 2026-12-28) e dos gráficos, com o ID do `dos
 | 1 | Inglaterra, Espanha, Itália, Alemanha e França a duas voltas, com 18 ou 20 clubes | 2V nas duas épocas; 20, 20, 20, 18 e 18 | N106, N102, N126, N118, N103, E1 | verificado em `article-data.ts` |
 | 1 | duas voltas: 13 de 38; fase final: 15; três ou quatro voltas: 10 | 13, 15, 10 | N5, N7, N6 | 2026/27 |
 | 1 | Escócia: 12 clubes, três voltas, dois grupos de seis | 12 · FF | N107 | grupos em `ligas-por-epoca.csv` |
-| 1 | Croácia: 10 clubes, quatro voltas | 10 · 3-4V · 36 | N128 | confiança média, dito no quadro do país e no Método |
+| 1 | Croácia: 10 clubes, quatro voltas | 10 · 3-4V · 36 | N128 | regulamento de 2026/27 (HNS) |
 | 1 | com 18 ou mais clubes, todas a duas voltas; com 14 ou menos, nenhuma | 10 em 10; 0 em 22 | N25, N26 | vale também em 2016/17 |
 | 1 | 12 clubes, 22 jogos; 18 clubes, 34 jogos | 22 e 34 | A1–A3 (secundário), N28 | Calc.: (clubes − 1) × 2 |
 | 1 | oito países entre 9 e 12 milhões usam os três formatos | 8 países, três categorias | N24 | |
@@ -67,4 +67,4 @@ Cada número do `rascunho.md` (v5, 2026-12-28) e dos gráficos, com o ID do `dos
 | Linha: bem mais fraca acima de 12,5 milhões | adenda, «Limites» (R² 0,27) |
 | Grupos: quatro; entre um e três países mudam em cada variante, seis ao todo | N32, N33 |
 | O número de clubes diz tanto sobre o formato como os grupos | adenda (33 de 38, contra 32: N34) |
-| Kosovo, confiança baixa; nove ligas, média; 28, alta | coluna «Confiança» de N101–N138 |
+| Grécia e Irlanda do Norte, confiança média; 36, alta | coluna «Confiança» de N101–N138 |

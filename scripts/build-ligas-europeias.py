@@ -194,8 +194,8 @@ LEAGUES = [
                  phase(2021, 16, SPLIT, "duas voltas e dois grupos de 6")]},
     {"code": "SVK", "name": "Eslováquia", "league": "Niké liga", "rsssf": "s/slow", "oldLeague": "Fortuna liga",
      "old": season(12, 3, 33, played="Um clube, o Spartak Myjava, desistiu na pausa de inverno e os resultados foram anulados: os outros onze acabaram com 30 jogos"),
-     "new": season(12, 2, 32, groups=((6, 2), (6, 2)), points=FULL, apart="Play-offs europeu e de permanência", source="Slovakfutball (calendário); RSSSF 2025/26 (grupos e pontos)",
-                   url="https://slovakfutball.com/news/nike-liga-2026-2027-majster-odstartuje-sezonu-u-novacika/", trust="média"),
+     "new": season(12, 2, 32, groups=((6, 2), (6, 2)), points=FULL, apart="Play-offs europeu e de permanência", source="Niké liga (modelo sem mudanças em 2026/27); RSSSF 2025/26 (grupos e pontos)",
+                   url="https://www.nikeliga.sk/clanok/4505-novy-rocnik-nike-ligy-2026-2027-odstartuje-na-konci-jula"),
      "history": [phase(2016, 12, MORE, "três voltas"), phase(2017, 12, SPLIT, "duas voltas e dois grupos de 6")]},
     {"code": "POL", "name": "Polónia", "league": "Ekstraklasa", "rsssf": "p/pol",
      "old": season(16, 2, 37, groups=((8, 1), (8, 1)), points=HALF),
@@ -204,13 +204,13 @@ LEAGUES = [
      "history": [phase(2016, 16, SPLIT, "duas voltas e dois grupos de 8"), phase(2020, 16, TWO, "duas voltas"), phase(2021, 18, TWO, "duas voltas")]},
     {"code": "HUN", "name": "Hungria", "league": "NB I", "rsssf": "h/hong",
      "old": season(12, 3, 33),
-     "new": season(12, 3, 33, apart="Play-off de permanência (novo em 2026/27)", source="Pénzcentrum, com informação da federação (33.ª e última jornada); Telex (12 clubes)",
-                   url="https://www.penzcentrum.hu/sport/20260622/sorsoltak-a-hazai-bajnoksagban-kiderult-hol-kezd-a-fradi-a-gyor-vagy-az-ujpest-1200851/amp", trust="média"),
+     "new": season(12, 3, 33, apart="Play-off de permanência (novo em 2026/27)", source="Federação da Hungria (MLSZ, regulamento de 2026/27)",
+                   url="https://dokumentumtar.mlsz.hu/file/dokumentumtar/4750/file/2026-2027--evi-nb-i--ferfi-felnott-nagypalyas-versenykiiras-2026-04-14.pdf"),
      "history": [phase(2016, 12, MORE, "três voltas")]},
     {"code": "SVN", "name": "Eslovénia", "league": "PrvaLiga", "rsssf": "s/slov",
      "old": season(10, 4, 36, apart="Play-off de permanência"),
-     "new": season(10, 4, 36, apart="Play-off de permanência (2025/26)", source="Global Sports Archive (10 clubes, 18 jornadas até dezembro); RSSSF 2025/26 (quatro voltas)",
-                   url="https://globalsportsarchive.com/en/soccer/competition/prvaliga-telemach-2026-2027/80337", trust="média"),
+     "new": season(10, 4, 36, apart="Play-off de permanência (2025/26)", source="RTV Slovenija (quatro voltas, 36 jogos); Global Sports Archive (10 clubes)",
+                   url="https://www.rtvslo.si/n/788364"),
      "history": [phase(2016, 10, MORE, "quatro voltas")]},
     {"code": "ITA", "name": "Itália", "league": "Serie A", "rsssf": "i/ital",
      "old": season(20, 2, 38),
@@ -225,8 +225,8 @@ LEAGUES = [
      "history": [phase(2016, 16, TWO, "duas voltas"), phase(2019, 14, SPLIT, "duas voltas e grupos de 6 e 8; desde 2024/25, de 4, 4 e 6")]},
     {"code": "HRV", "name": "Croácia", "league": "HNL", "rsssf": "k/kroa",
      "old": season(10, 4, 36, apart="Play-off de permanência"),
-     "new": season(10, 4, 36, source="Federação da Croácia (decisão de 2022 sobre o sistema de competições, «2024/25 e seguintes»); RSSSF 2025/26",
-                   url="https://hns-cff.hr/files/documents/24410/Odluka%20o%20sustavu%20stalnih%20natjecanja.pdf", trust="média"),
+     "new": season(10, 4, 36, source="Federação da Croácia (regulamento de 2026/27)",
+                   url="https://hns.family/files/documents/33080/Propozicije%20natjecanja%20SuperSport%20HNL%2026-27.pdf"),
      "history": [phase(2016, 10, MORE, "quatro voltas")]},
     {"code": "BIH", "name": "Bósnia e Herzegovina", "league": "Premijer liga", "rsssf": "b/bih",
      "old": season(12, 2, 32, groups=((6, 2), (6, 2)), points=FULL),
@@ -235,14 +235,14 @@ LEAGUES = [
      "history": [phase(2016, 12, SPLIT, "duas voltas e dois grupos de 6"), phase(2018, 12, MORE, "três voltas"), phase(2025, 10, MORE, "quatro voltas")]},
     {"code": "SRB", "name": "Sérvia", "league": "SuperLiga", "rsssf": "s/serv",
      "old": season(16, 2, 37, groups=((8, 1), (8, 1)), points=HALF),
-     "new": season(14, 2, (31, 33), groups=((6, 1), (8, 1)), points=FULL, final="Pontos por inteiro em 2025/26; não encontrámos indicação de mudança", source="Telegraf e Mozzart Sport (anúncio da liga)",
-                   url="https://www.telegraf.rs/sport/fudbal/4341816-prvi-veciti-derbi-igra-se-na-marakani-izasao-raspored-takmicenja-super-lige-za-sezonu-202627", trust="média"),
+     "new": season(14, 2, (31, 33), groups=((6, 1), (8, 1)), points=FULL, source="SuperLiga da Sérvia (regulamento de 2026/27)",
+                   url="https://www.superliga.rs/wp-content/uploads/2026/06/Propozicije-SLS-26-27.pdf"),
      "history": [phase(2016, 16, SPLIT, "duas voltas e dois grupos de 8"), phase(2020, 20, TWO, "duas voltas"), phase(2021, 16, SPLIT, "duas voltas e dois grupos de 8"),
                  phase(2026, 14, SPLIT, "duas voltas e grupos de 6 e 8")],
      "next": "12 clubes a partir de 2027/28", "nextUrl": "https://www.021.rs/info/sport/411110/fss-superliga-srbije-se-smanjuje-12-umesto-16-kluba"},
     {"code": "KOS", "name": "Kosovo", "league": "Superliga", "rsssf": "k/kosovo",
      "old": season(12, 3, 33, apart="Play-off de permanência"),
-     "new": season(10, 4, 36, apart="Play-off de permanência (2025/26)", source="Dailysports (10 clubes); RSSSF 2025/26 (quatro voltas)", url="https://dailysports.net/tournaments/kosovo-superliga/", trust="baixa"),
+     "new": season(10, 4, 36, apart="Play-off de permanência", source="Federação do Kosovo (regulamento de 2026/27)", url="https://minio.linkplus.dev:9000/ffk/PDFs/Rregullore%20e%20Garave%20te%CC%88%20Superlige%CC%88s%20dhe%20Kupe%CC%88s%20se%CC%88%20Kosove%CC%88s%20Edicioni%202026%202027.pdf"),
      "history": [phase(2016, 12, MORE, "três voltas"), phase(2020, 10, MORE, "quatro voltas")]},
     {"code": "ALB", "name": "Albânia", "league": "Kategoria Superiore", "rsssf": "a/alba",
      "old": season(10, 4, 36),
@@ -254,7 +254,7 @@ LEAGUES = [
      "nextUrl": "https://fshf.org/sq/komiteti-ekzekutiv-i-fshf-se-miraton-ndryshimin-e-formatit-te-kampionatit-abissnet-superiore-per-sezonet-2026-2027-2027-2028-dhe-2028-2029/"},
     {"code": "MKD", "name": "Macedónia do Norte", "league": "Prva Liga", "rsssf": "n/nmkd", "oldRsssf": ("f/fyrom", 2019),
      "old": season(10, 4, 36, apart="Play-off de permanência"),
-     "new": season(10, 4, 36, apart="Play-off de permanência", source="Macedonian Football (calendário da federação)", url="https://macedonianfootball.com/?p=83312", trust="média"),
+     "new": season(10, 4, 36, apart="Play-off de permanência", source="Macedonian Football (calendário da federação)", url="https://macedonianfootball.com/?p=83312"),
      "history": [phase(2016, 10, MORE, "quatro voltas"), phase(2020, 12, MORE, "três voltas"), phase(2026, 10, MORE, "quatro voltas")]},
     {"code": "ROU", "name": "Roménia", "league": "SuperLiga", "rsssf": "r/roem", "oldLeague": "Liga I",
      "old": season(14, 2, (36, 40), groups=((6, 2), (8, 2)), points=HALF, apart="Play-off de permanência"),
@@ -263,8 +263,8 @@ LEAGUES = [
      "history": [phase(2016, 14, SPLIT, "duas voltas e grupos de 6 e 8"), phase(2020, 16, SPLIT, "duas voltas e grupos de 6 e 10")]},
     {"code": "BGR", "name": "Bulgária", "league": "efbet Liga", "rsssf": "b/bulg", "oldLeague": "Parva Liga",
      "old": season(14, 2, (32, 36), groups=((6, 2), (4, 2), (4, 2)), points=FULL, apart="Play-offs europeu e de permanência, a eliminar"),
-     "new": season(14, 2, (31, 32), groups=((4, 2), (4, 2), (6, 1)), points=FULL, apart="Play-offs europeu e de permanência (2025/26)", source="Topsport (formato); RSSSF 2025/26 (pontos)",
-                   url="https://topsport.bg/parva-liga/noviyat-sezon-v-parva-liga-zapochva-sled-kraya-na-svetovnoto-parvenstvo.html", trust="média"),
+     "new": season(14, 2, (31, 32), groups=((4, 2), (4, 2), (6, 1)), points=FULL, apart="Play-offs europeu e de permanência", source="Federação da Bulgária (BFS, regulamento de 2026/27)",
+                   url="https://bfu-burgas.bg/wp-content/uploads/2024/08/naredba-za-parvenstva-i-turniri-2026-2027.pdf"),
      "history": [phase(2016, 14, SPLIT, "duas voltas e fase final a 6"), phase(2022, 16, SPLIT, "duas voltas e fase final a 6; desde 2024/25, a 4"), phase(2026, 14, SPLIT, "duas voltas e grupos de 4, 4 e 6")]},
     {"code": "MDA", "name": "Moldávia", "league": "Liga 7777", "rsssf": "m/mold", "oldLeague": "Divizia Națională",
      "old": season(11, 3, 30, apart="Um jogo de desempate decidiu o título entre dois clubes com os mesmos pontos"),
@@ -393,7 +393,7 @@ def validate():
             check((low, high) == (spec["min"], spec["max"]), f"{x['name']} {year}: a conta dá {low}–{high} jogos, a fonte {spec['min']}–{spec['max']}")
             check(sum(size for size, _ in spec["groups"]) <= spec["clubs"], f"{x['name']} {year}: grupos com clubes a mais")
             check(bool(spec["groups"]) == bool(spec["points"]), f"{x['name']} {year}: falta dizer o que acontece aos pontos")
-            check(spec["trust"] in ("alta", "média", "baixa"), f"{x['name']} {year}: confiança")
+            check(spec["trust"] in ("alta", "média"), f"{x['name']} {year}: confiança")
             check(key == "old" or (spec["source"] and spec["url"].startswith("https://")), f"{x['name']}: falta a fonte de {year}")
             current = x["history"][0 if key == "old" else -1]
             check((current["clubs"], current["category"]) == (spec["clubs"], category(spec)), f"{x['name']} {year}: a história não bate certo com a época")
@@ -672,7 +672,7 @@ export type League = {{
   populationNote: string | null
   peoplePerClub: number
   peoplePerClubRank: number
-  source: {{ before: string; now: string; nowName: string; confidence: 'alta' | 'média' | 'baixa' }}
+  source: {{ before: string; now: string; nowName: string; confidence: 'alta' | 'média' }}
 }}
 
 export const consulted = '{CONSULTED}'

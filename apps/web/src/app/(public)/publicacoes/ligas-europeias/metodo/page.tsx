@@ -24,11 +24,10 @@ export const metadata = articleTabMetadata(leaguesPost, 'metodo')
 
 const f = figures
 const leagueOf = (code: string) => leagues.find((league) => league.code === code)!
-const withConfidence = (level: 'média' | 'baixa') =>
-  countryCards
-    .filter((card) => leagueOf(card.code).source.confidence === level)
-    .map((card) => card.country)
-const kosovo = leagueOf('KOS')
+/** As ligas de confiança média. */
+const withoutRules = countryCards
+  .filter((card) => leagueOf(card.code).source.confidence === 'média')
+  .map((card) => inCountry(card.country))
 const ukraine = leagueOf('UKR')
 /** O último número oficial do Eurostat para a Ucrânia, a 1 de janeiro de 2022 (na nota dos dados). */
 const ukraine2022 = Number(
@@ -86,14 +85,11 @@ export default function LigasEuropeiasMetodoPage() {
             <strong>Os jogos por clube.</strong> São os previstos, sem os play-offs à parte.
           </li>
           <li>
-            <strong>O que está por confirmar.</strong> {formatList(withConfidence('baixa'))},{' '}
-            {seasons.now}: os {kosovo.now.clubs} clubes vêm de um site de resultados e as quatro
-            voltas são as de {previousSeason}.{' '}
-            {capitalize(formatList(withConfidence('média').map(inCountry)))}, não encontrámos o
-            regulamento desta época: o formato vem da imprensa, de clubes, de sites da especialidade
-            ou de épocas anteriores. As outras {firm} ligas têm por trás regulamentos, ligas ou
-            federações, calendários ou resultados; em alguns casos, como o de Portugal, o formato
-            foi lido na imprensa.
+            <strong>O que está por confirmar.</strong> {capitalize(formatList(withoutRules))}, não
+            encontrámos o regulamento de {seasons.now}: o formato vem da imprensa, de um clube ou da
+            época anterior. As outras {firm} ligas têm por trás regulamentos, ligas ou federações,
+            calendários ou resultados; em alguns casos, como o de Portugal, o formato foi lido na
+            imprensa.
           </li>
           <li>
             <strong>As fontes.</strong> Até {previousSeason}, a RSSSF, um arquivo de estatísticas de

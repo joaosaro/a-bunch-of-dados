@@ -31,6 +31,8 @@
 - 2026-12-28 — (paragem 3) Reenquadrar a capa; publicar depois de o editor a ver, com autorização para push do ramo e abertura do PR para `main`.
 - 2026-12-28 — (paragem 3) O editor pediu uma capa mais estética, um híbrido de mapa e bola. Substitui o mapa com números. Escolha do coordenador, reversível: relvado ao fundo e só Portugal a coral, para a capa não responder ao título.
 
+- 2026-12-28 — (depois do PR) «Fecha pontas soltas»: confirmar os formatos de 2026/27 e criar os cartões no Storybook, no PR #45. Escolha do coordenador, reversível: o asterisco do Kosovo sai do mapa e das legendas, porque o regulamento o confirma.
+
 ## Aprovado pelo editor
 - 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.
 - 2026-12-28 — Depois da revisão 1: G3 e as mudanças ao mapa e às faixas. Commit `0e20556`.
@@ -47,8 +49,8 @@
   - mapa: legenda das marcas sem número de exemplo; no telemóvel, linha com o país escolhido por baixo dos Balcãs;
   - cortada a frase sobre a Estónia e a Sérvia, que o gráfico já mostra; retirada a população turca citada da imprensa.
 - Mostrado na paragem 2, sem objeção nem confirmação expressa do editor; voltar a mostrar na paragem 3: Crimeia na Ucrânia, ilhas do Atlântico num quadro à parte, capa feita do mapa, artigo fora do destaque da primeira página.
-- Depois dos gráficos aprovados: cartões no Storybook.
-- Confirmar 2026/27 antes de publicar: Kosovo (confiança baixa); Sérvia, Bulgária, Grécia, Croácia, Irlanda do Norte, Eslováquia, Hungria, Eslovénia e Macedónia do Norte (média). População da Ucrânia: estimativa, sem número oficial.
+- Sem regulamento oficial de 2026/27: Grécia e Irlanda do Norte (confiança média, dito no Método). População da Ucrânia: estimativa, sem número oficial.
+- Depois da revisão 3 mudaram as fontes e a confiança de oito ligas, as legendas do G1 e do G3, a nota de cada país e o ponto «O que está por confirmar» do Método. Nenhum número mudou. Revisão parcial por decidir pelo editor.
 - O zerozero bloqueia o acesso automático: não foi usado.
 
 ## Histórico
@@ -68,6 +70,7 @@
 | 2026-12-28 | 3. Correções da volta 3 | Opus / o da sessão, sessão principal | As 3 correções, o erro do dossier (Chéquia) e as 4 recomendações aplicadas: só texto, ligação da fonte no CSV e nomes da Bélgica e da Noruega no G3 em ecrã estreito. Nenhum número, facto da página ou dado de gráfico mudou, por isso não houve volta 4 |
 | 2026-12-28 | 4. Verificação final | Opus / o da sessão, sessão principal (a tabela recomenda Sonnet) | Ver «Verificação final» |
 | 2026-12-28 | 4. Publicação e arquivo | Opus / o da sessão, sessão principal (a tabela recomenda Haiku ou Sonnet) | Push do ramo e [PR #45](https://github.com/joaosaro/a-bunch-of-dados/pull/45); índice de `editorial/README.md` atualizado |
+| 2026-12-28 | 4. Pontas soltas | Opus / baixo, sessão principal, com `analista-dados` e `visualizacao-dados` | Oito das dez ligas por confirmar passam a confiança alta, cinco com o regulamento de 2026/27; nenhum número mudou. Três cartões no Storybook |
 
 ## Lições sobre gráficos
 - Um número por liga tirado do máximo (jogos por clube) não é o do campeão: quando a segunda fase tem grupos de tamanhos diferentes, conta-se o grupo do título.
@@ -86,4 +89,4 @@
 - Requisitos de publicação: título, resumo, conclusão («Em resumo»), período (2016/17–2026/27), uma categoria (Desporto), visualização principal e fontes.
 - Gráficos com título, tabelas no separador Dados e padrões ou símbolos além da cor.
 - Capa nova, `bola-europa.svg`: a bola cabe inteira em todos os recortes, de 0,9:1 a 2,7:1 (o script confirma-o). Testes, lint e typecheck repetidos, sem erros; build repetido antes do push, sem erros.
-- Por fazer: cartões no Storybook.
+- Repetida a 2026-12-28, depois de fechar as pontas soltas: 325 testes, lint, typecheck e build (numa cópia) sem erros; 794 palavras; mapa e Método vistos no ecrã. Cartões dos três gráficos no Storybook, em «Chart types».

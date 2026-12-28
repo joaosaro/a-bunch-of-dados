@@ -263,11 +263,8 @@ const shortLabels = Object.fromEntries(
   formats.map((format) => [format.key, format.label]),
 ) as Record<LeagueFormat, string>
 
-const lowConfidence: Readonly<Record<'média' | 'baixa', string>> = {
-  média:
-    'Não encontrámos o regulamento desta época: o formato vem da imprensa, de clubes, de sites da especialidade ou de épocas anteriores.',
-  baixa: `Por confirmar: o número de clubes desta época vem de um site de resultados e o formato é o de ${previousSeason}.`,
-}
+const withoutRules =
+  'Não encontrámos o regulamento desta época: o formato vem da imprensa, de um clube ou da época anterior.'
 
 type CardSeason = {
   label: string
@@ -284,8 +281,6 @@ export type CountryCard = {
   before: CardSeason
   now: CardSeason
   mark: ChangeMark
-  /** Uma fonte fraca: o número leva um asterisco no mapa. */
-  unconfirmed: boolean
   change: string
   middle: readonly string[]
   next: string | null
@@ -315,7 +310,6 @@ export const countryCards: readonly CountryCard[] = byName.map((league) => {
     before: cardSeason(before),
     now: cardSeason(now),
     mark: changeMark(league),
-    unconfirmed: source.confidence === 'baixa',
     change: changeText(league, shortLabels),
     middle: middleTexts(league),
     next: league.next,
@@ -330,7 +324,7 @@ export const countryCards: readonly CountryCard[] = byName.map((league) => {
       seasonNote(before, before.playedNote),
       seasonNote(now, now.note),
       seasonNote(now, now.playedNote),
-      source.confidence === 'alta' ? null : lowConfidence[source.confidence],
+      source.confidence === 'alta' ? null : withoutRules,
     ].filter((note) => note !== null),
   }
 })

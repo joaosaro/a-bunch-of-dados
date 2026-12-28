@@ -314,10 +314,6 @@ test('an estimated population is always said to be one', () => {
   for (const card of countryCards) {
     assert.equal(card.population.includes('estimativa'), isEstimate(leagueOf(card.code)))
   }
-  assert.deepEqual(
-    countryCards.filter((card) => card.unconfirmed).map((card) => card.country),
-    ['Kosovo'],
-  )
   assert.equal(formats.length, leagueFormats.length)
 })
 

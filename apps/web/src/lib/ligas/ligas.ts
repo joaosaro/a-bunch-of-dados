@@ -38,7 +38,7 @@ export type League = {
   populationStatus: string
   populationNote: string | null
   peoplePerClub: number
-  source: { confidence: 'alta' | 'média' | 'baixa' }
+  source: { confidence: 'alta' | 'média' }
 }
 
 export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)

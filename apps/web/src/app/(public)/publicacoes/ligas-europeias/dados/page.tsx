@@ -66,7 +66,7 @@ const leaguesTable: DataTable = {
       league.country,
       league.league,
       String(before.clubs),
-      `${now.clubs}${league.source.confidence === 'baixa' ? '*' : ''}`,
+      String(now.clubs),
       now.clubs === before.clubs ? dash : signed(now.clubs - before.clubs),
       formatCell(before),
       formatCell(now),
@@ -76,7 +76,7 @@ const leaguesTable: DataTable = {
     ]
   }),
   note: note(
-    '«Assim desde» é a primeira época com o número de clubes e o formato atuais, juntos. Jogos previstos por clube, sem os play-offs à parte. O asterisco marca um número de clubes e um formato por confirmar.',
+    '«Assim desde» é a primeira época com o número de clubes e o formato atuais, juntos. Jogos previstos por clube, sem os play-offs à parte.',
   ),
 }
 
@@ -176,7 +176,7 @@ const sourcesTable: DataTable = {
     source.confidence,
   ]),
   note: note(
-    `Confiança média ou baixa em ${lowConfidence.length} ligas: não encontrámos o regulamento desta época. O porquê de cada caso está no separador Método.`,
+    `Confiança média em ${lowConfidence.length} ligas: não encontrámos o regulamento desta época. O porquê de cada caso está no separador Método.`,
   ),
 }
 

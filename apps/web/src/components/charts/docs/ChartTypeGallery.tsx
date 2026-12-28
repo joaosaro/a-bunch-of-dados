@@ -291,6 +291,31 @@ const groups: Array<{ title: string; types: ChartType[] }> = [
         ),
       },
       {
+        name: 'Bands by value with a trend line',
+        use: 'Two measures when one takes few values: a band per value, every item named inside it, and the regression line across. Groups differ by symbol as well as colour.',
+        code: 'population-clubs, PopulationClubs',
+        articles: 'ligas-europeias',
+        drawing: (
+          <Thumb>
+            {() => (
+              <>
+                {[8, 27, 46].map((y) => (
+                  <rect fill={G} height={17} key={y} opacity={0.5} width={108} x={6} y={y} />
+                ))}
+                <line stroke={T} strokeDasharray="3,2" x1={12} x2={108} y1={62} y2={9} />
+                <circle cx={20} cy={54} fill={M} r={3.5} />
+                <circle cx={38} cy={54} fill={M} r={3.5} />
+                <rect fill={P} height={7} width={7} x={46} y={32} />
+                <rect fill={P} height={7} width={7} x={70} y={32} />
+                <path d="M46,12l4.5,4.5-4.5,4.5-4.5-4.5z" fill={C} />
+                <path d="M88,12l4.5,8h-9z" fill={P} />
+                <path d="M104,12l4.5,8h-9z" fill={P} />
+              </>
+            )}
+          </Thumb>
+        ),
+      },
+      {
         name: 'Horizontal bar',
         use: 'Ranking items with long names.',
         code: 'create-everyday-prices-chart',
@@ -644,6 +669,42 @@ const groups: Array<{ title: string; types: ChartType[] }> = [
         ),
       },
       {
+        name: 'Category bands by season',
+        use: 'Which category each item was in, season by season. One row per item, grouped by what happened (entered, left, came back, unchanged).',
+        code: 'FormatTimeline',
+        articles: 'ligas-europeias',
+        drawing: (
+          <Thumb
+            patterns={[
+              { kind: 'hatch', color: C },
+              { kind: 'dots', color: H },
+            ]}
+          >
+            {(fill) => (
+              <>
+                {[
+                  [54, 0],
+                  [74, 0],
+                  [38, 1],
+                  [106, 1],
+                ].map(([split, pattern], i) => (
+                  <g key={i}>
+                    <rect fill={P} height={10} width={split! - 8} x={8} y={6 + i * 16} />
+                    <rect
+                      fill={fill(pattern!)}
+                      height={10}
+                      width={112 - split!}
+                      x={split}
+                      y={6 + i * 16}
+                    />
+                  </g>
+                ))}
+              </>
+            )}
+          </Thumb>
+        ),
+      },
+      {
         name: 'Timeline',
         use: 'Deadlines and periods, such as those of laws.',
         code: 'create-transition-deadline-chart',
@@ -687,6 +748,34 @@ const groups: Array<{ title: string; types: ChartType[] }> = [
                   y2={62}
                 />
                 <circle cx={70} cy={62} fill={M} r={3} />
+              </>
+            )}
+          </Thumb>
+        ),
+      },
+    ],
+  },
+  {
+    title: 'Places',
+    types: [
+      {
+        name: 'Map with a country panel',
+        use: 'A category or a size per country, with the number written on it. The reader picks a country and the panel compares its two seasons; small countries get a zoomed inset.',
+        code: 'leagues-map, LeaguesMap',
+        articles: 'ligas-europeias',
+        drawing: (
+          <Thumb patterns={[{ kind: 'hatch', color: C }]}>
+            {(fill) => (
+              <>
+                <path d="M8,40L24,34L30,46L24,64L10,62Z" fill={P} stroke="white" />
+                <path d="M24,34L40,18L58,24L54,42L30,46Z" fill={fill(0)} stroke="white" />
+                <path d="M30,46L54,42L64,58L44,64L24,64Z" fill={M} stroke="white" />
+                <path d="M58,24L70,12L76,34L64,58L54,42Z" fill={P} stroke="white" />
+                <rect fill="white" height={48} stroke={M} width={30} x={84} y={12} />
+                <rect fill={T} height={9} width={30} x={84} y={12} />
+                <line stroke={M} strokeWidth={2} x1={89} x2={109} y1={30} y2={30} />
+                <line stroke={M} strokeWidth={2} x1={89} x2={104} y1={38} y2={38} />
+                <line stroke={M} strokeWidth={2} x1={89} x2={107} y1={46} y2={46} />
               </>
             )}
           </Thumb>
