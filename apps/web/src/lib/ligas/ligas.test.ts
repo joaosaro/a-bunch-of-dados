@@ -23,11 +23,13 @@ import {
   formatSpans,
   inCountry,
   isEstimate,
+  isInPopulationRange,
   leagueFormats,
   middleTexts,
   ofCountry,
   perClubText,
   playText,
+  populationStops,
   populationText,
   seasonLabel,
   sizeClasses,
@@ -183,6 +185,14 @@ test('the size classes cover every league, in both seasons', () => {
     { label: '18 a 20 clubes', before: 8, now: 10 },
   ])
   assert.deepEqual([figures.smallest, figures.largest], [8, 20])
+})
+
+test('the population filter opens with every league and finds the ones the article names', () => {
+  const inRange = (from: number, to: number) =>
+    countryCards.filter((card) => isInPopulationRange(card.people, from, to))
+  assert.equal(inRange(populationStops[0], populationStops.at(-1)!).length, leagues.length)
+  assert.deepEqual(names(inRange(9, 12)), figures.similar)
+  assert.ok([9, 12].every((stop) => (populationStops as readonly number[]).includes(stop)))
 })
 
 test('the champion plays the title group, not the longest one', () => {

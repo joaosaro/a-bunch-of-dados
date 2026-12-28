@@ -1,0 +1,100 @@
+.root {
+  font-size: 0.875rem;
+  width: 100%;
+}
+
+.head {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  justify-content: space-between;
+}
+
+.head p {
+  margin: 0;
+}
+
+.reset {
+  background: none;
+  border: 0;
+  color: var(--link-color);
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 0;
+  text-decoration: underline;
+}
+
+.reset[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* Dois controlos nativos sobrepostos: só os puxadores recebem o rato e o toque. */
+.track {
+  height: 32px;
+  margin-top: 4px;
+  position: relative;
+}
+
+.track::before,
+.fill {
+  border-radius: 3px;
+  content: '';
+  height: 6px;
+  position: absolute;
+  top: 13px;
+}
+
+.track::before {
+  background: var(--color-neutral-300);
+  inset-inline: 12px;
+}
+
+.fill {
+  background: var(--color-blue-800);
+}
+
+.track input {
+  appearance: none;
+  background: none;
+  height: 32px;
+  inset: 0;
+  margin: 0;
+  outline: none;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+}
+
+.track input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--color-neutral-0);
+  border: 3px solid var(--color-blue-800);
+  border-radius: 50%;
+  cursor: grab;
+  height: 24px;
+  pointer-events: auto;
+  width: 24px;
+}
+
+.track input::-moz-range-thumb {
+  background: var(--color-neutral-0);
+  border: 3px solid var(--color-blue-800);
+  border-radius: 50%;
+  box-sizing: border-box;
+  cursor: grab;
+  height: 24px;
+  pointer-events: auto;
+  width: 24px;
+}
+
+.track input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.track input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}

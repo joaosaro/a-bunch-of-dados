@@ -7,7 +7,7 @@ import {
   europeView,
 } from '@/lib/charts/leagues-map'
 import { formatCountWord, formatList } from '@/lib/format'
-import { capitalize, ofCountry, theCountry } from '@/lib/ligas/ligas'
+import { ofCountry, theCountry } from '@/lib/ligas/ligas'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import styles from '../../page.module.css'
@@ -77,7 +77,6 @@ export default function LigasEuropeiasPage() {
       <LeaguesMap
         balkans={{ view: balkansView, labels: balkansLabelPlaces, drawing: <BalkansDrawing /> }}
         cards={countryCards}
-        counts={{ before: f.before, now: f.now }}
         definitions={<MapDefinitions />}
         europe={{
           view: europeView,
@@ -87,7 +86,6 @@ export default function LigasEuropeiasPage() {
         }}
         formats={formats}
         initial="PRT"
-        marks={{ changed: f.changed, returned: f.returned.length }}
         seasons={seasons}
         sizes={sizes}
         text={mapText}
@@ -116,10 +114,9 @@ export default function LigasEuropeiasPage() {
           jogos a cada um. Com {f.clubs}, dão {f.games}.
         </p>
         <p>
-          Já o tamanho do país não chega para adivinhar o formato.{' '}
-          {capitalize(formatList(f.similar.map(theCountry)))} têm entre{' '}
+          Já o tamanho do país não chega para adivinhar o formato. Filtra o mapa entre{' '}
           {millions(similarPopulation.from)} e {millions(similarPopulation.to)} milhões de
-          habitantes e, juntos, usam os três.
+          habitantes: ficam {formatList(f.similar.map(theCountry))}. Juntos, usam os três.
         </p>
 
         {heading(1)}

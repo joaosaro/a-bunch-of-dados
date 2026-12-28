@@ -177,6 +177,14 @@ export function sizeClasses(leagues: readonly League[]) {
   })
 }
 
+/** Os degraus do filtro da população, em milhões: mais juntos onde há mais países. */
+export const populationStops = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 30, 40, 50, 60, 70, 90,
+] as const
+/** Se uma população está entre dois valores em milhões, incluindo as pontas. */
+export const isInPopulationRange = (people: number, from: number, to: number) =>
+  people >= from * 1e6 && people <= to * 1e6
+
 /** Como o mapa assinala um país: mudou, mudou e voltou ao mesmo, ou nada. */
 export type ChangeMark = 'changed' | 'returned' | null
 export function changeMark(league: Pick<League, 'change' | 'sameEndsButChanged'>): ChangeMark {

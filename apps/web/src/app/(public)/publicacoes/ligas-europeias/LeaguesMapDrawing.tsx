@@ -130,7 +130,7 @@ export function EuropeDrawing() {
         const from = inEurope(anchor)
         const to = inEurope(place)
         return (
-          <g className={styles.leader} key={code}>
+          <g className={styles.leader} data-code={code} key={code}>
             <line vectorEffect="non-scaling-stroke" x1={from.x} x2={to.x} y1={from.y} y2={to.y} />
             <circle cx={from.x} cy={from.y} r={18} />
           </g>

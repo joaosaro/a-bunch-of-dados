@@ -230,6 +230,8 @@ export type CountryCard = {
   change: string
   middle: readonly string[]
   next: string | null
+  /** A população em número, para o filtro do mapa. */
+  people: number
   population: string
   populationNote: string | null
   notes: readonly string[]
@@ -258,6 +260,7 @@ export const countryCards: readonly CountryCard[] = byName.map((league) => {
     change: changeText(league, shortLabels),
     middle: middleTexts(league),
     next: league.next,
+    people: league.population,
     population: `${populationText(league)}, ${perClubText(league)}.`,
     populationNote: league.populationNote && tidy(league.populationNote),
     notes: [

@@ -3,10 +3,18 @@
 import { useId, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 
 import { ModeToggle } from '@/components/article/ModeToggle'
+import { RangeSlider, type SliderRange } from '@/components/article/RangeSlider'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { nearestLabel, viewBox, type MapLabel, type MapView } from '@/lib/charts/map-labels'
 import { sizePaints } from '@/lib/charts/map-paints'
-import type { LeagueFormat, MapSeason } from '@/lib/ligas/ligas'
+import { pluralWord } from '@/lib/format'
+import {
+  isInPopulationRange,
+  populationStops,
+  sizeClass,
+  type LeagueFormat,
+  type MapSeason,
+} from '@/lib/ligas/ligas'
 
 import type { CountryCard } from './article-data'
 import styles from './Ligas.module.css'
@@ -24,11 +32,9 @@ type LeaguesMapProps = {
   text: Readonly<Record<MapColouring, { title: string; description: string }>> & { caption: string }
   cards: readonly CountryCard[]
   formats: readonly FormatInfo[]
-  counts: Readonly<Record<MapSeason, Readonly<Record<LeagueFormat, number>>>>
-  /** As classes de tamanho, da menor para a maior, com o número de ligas em cada época. */
-  sizes: ReadonlyArray<{ label: string } & Record<MapSeason, number>>
+  /** As classes de tamanho, da menor para a maior. */
+  sizes: ReadonlyArray<{ label: string }>
   seasons: Readonly<Record<MapSeason, string>>
-  marks: { changed: number; returned: number }
   definitions: ReactNode
   europe: MapPanel & { islandNames: ReactNode }
   balkans: MapPanel
@@ -41,10 +47,8 @@ export function LeaguesMap({
   text,
   cards,
   formats,
-  counts,
   sizes,
   seasons,
-  marks,
   definitions,
   europe,
   balkans,
@@ -53,10 +57,16 @@ export function LeaguesMap({
   const [season, setSeason] = useState<MapSeason>('now')
   const [colouring, setColouring] = useState<MapColouring>('format')
   const [selected, setSelected] = useState(initial)
+  const [range, setRange] = useState<SliderRange>(allPopulations)
   const id = useId()
+  const [from, to] = range.map((index) => populationStops[index]!) as [number, number]
+  const shown = cards.filter((item) => isInPopulationRange(item.people, from, to))
+  const hidden = cards.filter((item) => !shown.includes(item)).map((item) => item.code)
+  const count = (test: (item: CountryCard) => boolean) => shown.filter(test).length
   const card = cards.find((item) => item.code === selected)!
   const panel = {
     cards,
+    hidden,
     colouring,
     formats,
     season,
@@ -88,6 +98,20 @@ export function LeaguesMap({
             }))}
             value={season}
           />
+          <RangeSlider
+            formatValue={(value) => `${value} milhões de habitantes`}
+            label="População do país"
+            onChange={setRange}
+            resetLabel="Mostrar todos"
+            stops={populationStops}
+            summary={
+              <>
+                População: <strong>{`${from} a ${to} milhões`}</strong> ({leaguesText(shown.length)}
+                )
+              </>
+            }
+            value={range}
+          />
         </>
       }
       description={text[colouring].description}
@@ -109,7 +133,9 @@ export function LeaguesMap({
                 />
                 <span>
                   <strong>{size.label}</strong>{' '}
-                  <span className={styles.hint}>{size[season]} ligas</span>
+                  <span className={styles.hint}>
+                    {leaguesText(count((item) => sizeClass(item[season].clubs) === index))}
+                  </span>
                 </span>
               </li>
             ))}
@@ -121,7 +147,8 @@ export function LeaguesMap({
                 <Swatch format={format.key} />
                 <span>
                   <strong>
-                    {format.label}: {counts[season][format.key]} ligas
+                    {format.label}:{' '}
+                    {leaguesText(count((item) => item[season].format === format.key))}
                   </strong>{' '}
                   <span className={styles.hint}>{format.hint}</span>
                 </span>
@@ -137,11 +164,11 @@ export function LeaguesMap({
             <p className={styles.marks}>
               <span>
                 <i aria-hidden="true" data-mark="changed" /> com traço: mudou de tamanho ou de
-                formato entre as duas épocas ({marks.changed})
+                formato entre as duas épocas ({count((item) => item.mark === 'changed')})
               </span>
               <span>
                 <i aria-hidden="true" data-mark="returned" /> com pontos: igual nas duas, mas mudou
-                pelo meio ({marks.returned})
+                pelo meio ({count((item) => item.mark === 'returned')})
               </span>
               <span>
                 <i aria-hidden="true" className={styles.outside} /> fora da comparação
@@ -181,6 +208,9 @@ export function LeaguesMap({
   )
 }
 
+const allPopulations: SliderRange = [0, populationStops.length - 1]
+const leaguesText = (leagues: number) => `${leagues} ${pluralWord(leagues, 'liga', 'ligas')}`
+
 export function Swatch({ format }: { format: LeagueFormat }) {
   return <i aria-hidden="true" className={styles.swatch} data-format={format} />
 }
@@ -188,6 +218,8 @@ export function Swatch({ format }: { format: LeagueFormat }) {
 type MapStageProps = MapPanel & {
   label: string
   cards: readonly CountryCard[]
+  /** Os países fora do filtro da população: esbatidos e sem número. */
+  hidden: readonly string[]
   formats: readonly FormatInfo[]
   season: MapSeason
   colouring: MapColouring
@@ -206,6 +238,7 @@ function MapStage({
   drawing,
   label,
   cards,
+  hidden,
   formats,
   season,
   colouring,
@@ -215,6 +248,8 @@ function MapStage({
   named = false,
   children,
 }: MapStageProps) {
+  const stageId = useId()
+  const visible = labels.filter(({ code }) => !hidden.includes(code))
   // O rato e o toque escolhem também pela forma do país; o teclado e os leitores de ecrã usam os botões dos números.
   const pick = (event: MouseEvent<HTMLDivElement>) => {
     const target = event.target as Element
@@ -224,7 +259,7 @@ function MapStage({
     const box = event.currentTarget.getBoundingClientRect()
     const code =
       target.closest('[data-code]')?.getAttribute('data-code') ??
-      nearestLabel(labels, { x: event.clientX - box.left, y: event.clientY - box.top }, box)
+      nearestLabel(visible, { x: event.clientX - box.left, y: event.clientY - box.top }, box)
     if (code) {
       onSelect(code)
     }
@@ -235,18 +270,25 @@ function MapStage({
       aria-label={label}
       className={styles.stage}
       data-colouring={colouring}
+      data-stage={stageId}
       data-named={named || undefined}
       data-season={season}
       onClick={pick}
       role="group"
       style={{ aspectRatio: `${view.width} / ${view.height}` }}
     >
+      {/* O desenho vem do servidor, já feito: só uma regra de CSS lhe pode esbater países. */}
+      {hidden.length > 0 ? (
+        <style>
+          {`${hidden.map((code) => `[data-stage="${stageId}"] [data-code="${code}"]`).join()}{opacity:.18}`}
+        </style>
+      ) : null}
       <svg aria-hidden="true" focusable="false" viewBox={viewBox(view)}>
         {drawing}
         <use className={styles.outline} href={`#liga-${selected}`} />
       </svg>
       {children}
-      {labels.map(({ code, left, top, anchor }) => {
+      {visible.map(({ code, left, top, anchor }) => {
         const card = cards.find((item) => item.code === code)!
         const { clubs, format } = card[season]
         const formatName = formats.find((item) => item.key === format)!.label.toLowerCase()

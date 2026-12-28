@@ -39,6 +39,7 @@ Cada número do `rascunho.md` (v2, 2026-12-28) e dos gráficos, com o ID do `dos
 | G1 (V1), mapa | clubes e formato de cada país nas duas épocas | N101–N138 |
 | G1, legenda | ligas por formato: 12, 14, 12 e 13, 10, 15; mudaram 21; mudaram pelo meio 4 | N2–N7, N9, N30 |
 | G1, vista «N.º de clubes» | entre 8 e 20 clubes; ligas por classe: 10, 13, 7, 8 (2016/17) e 11, 11, 6, 10 (2026/27) | N101–N138, `ligas-por-epoca.csv`; Calc. |
+| G1, filtro da população | população de cada país; os degraus são escolha de desenho | N101–N138, `populacao.csv`; de 9 a 12 milhões ficam os oito de N24 |
 | G1, quadro do país | clubes, formato, jogos, desde quando, população e habitantes por clube | N101–N138, `historico.csv`, `populacao.csv`; população Arred. |
 | G1, título | «na maioria das 38 ligas» | N8 (25 de 38); em 2016/17, N3 + N4 = 26 |
 | G2 e secção 2, «não mudaram de formato» | 23 ligas, dez com outro número de clubes em alguma época | `historico.csv`; Calc.: 38 − 15; 23 − 13 sem qualquer mudança |

@@ -24,7 +24,7 @@ Nas outras 10, os clubes encontram-se **três ou quatro vezes**, sem divisão. N
 
 Muda o mapa para «N.º de clubes»: o formato anda a par do tamanho da liga. Todas as que têm 18 ou mais clubes jogam a duas voltas; nenhuma com 14 ou menos o faz. A conta ajuda a perceber: com 12 clubes, duas voltas dão só 22 jogos a cada um. Com 18, dão 34.
 
-Já o tamanho do país não chega para adivinhar o formato. A Áustria, a Bélgica, a Chéquia, a Grécia, a Hungria, Portugal, a Suécia e a Suíça têm entre 9 e 12 milhões de habitantes e, juntos, usam os três.
+Já o tamanho do país não chega para adivinhar o formato. Filtra o mapa entre 9 e 12 milhões de habitantes: ficam a Áustria, a Bélgica, a Chéquia, a Grécia, a Hungria, Portugal, a Suécia e a Suíça. Juntos, usam os três.
 
 ## 2. E era assim há dez anos?
 
@@ -61,6 +61,8 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 **G1, descrição:** O número é o de clubes da liga principal masculina; a cor e o padrão dizem como se decide o campeão. Escolhe um país no mapa ou na lista.
 
 **G1, botões:** «Formato | N.º de clubes» (abre em Formato) e «2016/17 | 2026/27» (abre em 2026/27).
+
+**G1, filtro da população:** dois botões deslizantes, mínimo e máximo, em degraus de 1 a 90 milhões; «População: 1 a 90 milhões (38 ligas)» e «Mostrar todos». Os países de fora ficam esbatidos e sem número, e a legenda conta só os que ficam.
 
 **G1, vista «N.º de clubes», título:** As 38 ligas têm entre 8 e 20 clubes
 
