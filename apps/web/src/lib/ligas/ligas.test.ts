@@ -30,6 +30,7 @@ import {
   playText,
   populationText,
   seasonLabel,
+  sizeClasses,
   theCountry,
 } from './ligas'
 
@@ -169,6 +170,16 @@ test('who took up the final phase, who dropped it and who went back', () => {
   assert.deepEqual(names(moves.returned), ['Sérvia', 'Estónia'])
   const switched = leagues.filter((league) => league.before.format !== league.now.format)
   assert.equal(moves.entered.length + moves.left.length, switched.length)
+})
+
+test('the size classes cover every league, in both seasons', () => {
+  assert.deepEqual(sizeClasses(leagues), [
+    { label: '8 a 11 clubes', before: 10, now: 11 },
+    { label: '12 a 14 clubes', before: 13, now: 11 },
+    { label: '16 clubes', before: 7, now: 6 },
+    { label: '18 a 20 clubes', before: 8, now: 10 },
+  ])
+  assert.deepEqual([figures.smallest, figures.largest], [8, 20])
 })
 
 test('the champion plays the title group, not the longest one', () => {

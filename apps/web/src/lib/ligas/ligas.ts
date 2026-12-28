@@ -157,6 +157,26 @@ export function countFormats(leagues: readonly League[], season: MapSeason) {
   >
 }
 
+/** Onde começa cada classe de tamanho do mapa, em número de clubes. */
+const sizeStarts = [0, 12, 16, 18] as const
+/** A classe de tamanho de uma liga: 0 é a das mais pequenas. */
+export const sizeClass = (clubs: number) => sizeStarts.filter((start) => clubs >= start).length - 1
+
+/** As classes de tamanho, com os extremos que existem nas duas épocas e quantas ligas há em cada uma. */
+export function sizeClasses(leagues: readonly League[]) {
+  return sizeStarts.map((_, index) => {
+    const inClass = (season: MapSeason) =>
+      leagues.map((league) => league[season].clubs).filter((clubs) => sizeClass(clubs) === index)
+    const [before, now] = [inClass('before'), inClass('now')]
+    const [low, high] = [Math.min(...before, ...now), Math.max(...before, ...now)]
+    return {
+      label: low === high ? clubsText(low) : `${low} a ${clubsText(high)}`,
+      before: before.length,
+      now: now.length,
+    }
+  })
+}
+
 /** Como o mapa assinala um país: mudou, mudou e voltou ao mesmo, ou nada. */
 export type ChangeMark = 'changed' | 'returned' | null
 export function changeMark(league: Pick<League, 'change' | 'sameEndsButChanged'>): ChangeMark {

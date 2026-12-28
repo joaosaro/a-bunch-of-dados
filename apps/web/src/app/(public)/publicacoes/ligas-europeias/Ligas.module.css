@@ -53,6 +53,10 @@
   padding: 0;
 }
 
+.legend.sizeLegend {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .legend li {
   display: flex;
   gap: 8px;
@@ -141,6 +145,14 @@
 
 .stage[data-season='before'] .country {
   fill: var(--before);
+}
+
+.stage[data-colouring='clubs'] .country {
+  fill: var(--now-size);
+}
+
+.stage[data-colouring='clubs'][data-season='before'] .country {
+  fill: var(--before-size);
 }
 
 @media (hover: hover) {
@@ -494,6 +506,10 @@
 @container (min-width: 560px) {
   .legend {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .legend.sizeLegend {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .timeline section li {

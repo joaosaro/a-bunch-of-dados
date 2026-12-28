@@ -139,11 +139,4 @@ export function islandScene(shapes: Readonly<Record<IslandGroup, readonly MapRin
   })
 }
 
-/** As cores dos três formatos (azul e coral da marca, mais um âmbar): três tons afastados. O padrão distingue-os sem a cor. */
-export const formatPaints = {
-  'duas-voltas': { kind: 'solid', base: '#85a2d4', mark: '#85a2d4' },
-  'mais-voltas': { kind: 'hatch', base: '#fdeebf', mark: '#dba520' },
-  'fase-final': { kind: 'dots', base: '#fdb4a6', mark: '#b23b21' },
-} as const
-/** Os países que não entram: cinzento liso, sem número. */
-export const contextPaint = '#e3e7ee'
+export { contextPaint, formatPaints, sizePaints } from './map-paints'

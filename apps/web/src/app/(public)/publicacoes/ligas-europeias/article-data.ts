@@ -14,6 +14,7 @@ import {
   playText,
   populationText,
   seasonLabel,
+  sizeClasses,
   startYear,
   type ChangeMark,
   type LeagueFormat,
@@ -54,6 +55,8 @@ const similar = byName.filter(
 /** O maior número de clubes com que nenhuma liga joga a duas voltas. */
 const smallSize = 14
 const moves = finalPhaseMoves(leagues)
+const allSizes = leagues.flatMap((league) => [league.before.clubs, league.now.clubs])
+const clubsRange = { smallest: Math.min(...allSizes), largest: Math.max(...allSizes) } as const
 const finalByYear = formatByYear(leagues, 'fase-final')
 const mostClubs = (code: string) =>
   leagueOf(code).history.reduce((best, row) => (row.clubs > best.clubs ? row : best))
@@ -86,7 +89,8 @@ export const figures = {
     joined: names(likePortugal.now.filter((league) => !likePortugal.before.includes(league))),
   },
   large: large.length,
-  largest: Math.max(...large.map((league) => league.now.clubs)),
+  /** Os extremos nas duas épocas: a liga com menos clubes e a que tem mais. */
+  ...clubsRange,
   similar: names(similar),
   smallSize,
   examples: {
@@ -129,6 +133,13 @@ const claims: ReadonlyArray<readonly [holds: boolean, claim: string]> = [
       ),
     ),
     'com 18 ou mais clubes joga-se a duas voltas; com 14 ou menos, nunca',
+  ],
+  [
+    (['before', 'now'] as const).every((season) => {
+      const clubs = leagues.map((league) => league[season].clubs)
+      return Math.min(...clubs) === f.smallest && Math.max(...clubs) === f.largest
+    }),
+    'nas duas épocas, a liga mais pequena e a maior têm o mesmo número de clubes',
   ],
   [
     new Set(similar.map((league) => league.now.format)).size === 3,
@@ -182,6 +193,8 @@ export const formats = [
     hint: 'depois da fase regular, os primeiros decidem o título entre si',
   },
 ] as const satisfies ReadonlyArray<{ key: LeagueFormat; label: string; hint: string }>
+/** As classes da vista por número de clubes. */
+export const sizes = sizeClasses(leagues)
 const shortLabels = Object.fromEntries(
   formats.map((format) => [format.key, format.label]),
 ) as Record<LeagueFormat, string>

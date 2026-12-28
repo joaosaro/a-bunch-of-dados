@@ -22,7 +22,7 @@ Duas voltas não são a regra. Em 2026/27, só 13 das 38 ligas decidem o campeã
 
 Nas outras 10, os clubes encontram-se **três ou quatro vezes**, sem divisão. Na Croácia, são 10 clubes e quatro voltas.
 
-O formato anda a par do tamanho da liga. Todas as que têm 18 ou mais clubes jogam a duas voltas; nenhuma com 14 ou menos o faz. A conta ajuda a perceber: com 12 clubes, duas voltas dão só 22 jogos a cada um. Com 18, dão 34.
+Muda o mapa para «N.º de clubes»: o formato anda a par do tamanho da liga. Todas as que têm 18 ou mais clubes jogam a duas voltas; nenhuma com 14 ou menos o faz. A conta ajuda a perceber: com 12 clubes, duas voltas dão só 22 jogos a cada um. Com 18, dão 34.
 
 Já o tamanho do país não chega para adivinhar o formato. A Áustria, a Bélgica, a Chéquia, a Grécia, a Hungria, Portugal, a Suécia e a Suíça têm entre 9 e 12 milhões de habitantes e, juntos, usam os três.
 
@@ -57,6 +57,14 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 ## Textos dos gráficos
 
 **G1, descrição:** O número é o de clubes da liga principal masculina; a cor e o padrão dizem como se decide o campeão. Escolhe um país no mapa ou na lista.
+
+**G1, botões:** «Formato | N.º de clubes» (abre em Formato) e «2016/17 | 2026/27» (abre em 2026/27).
+
+**G1, vista «N.º de clubes», título:** As 38 ligas têm entre 8 e 20 clubes
+
+**G1, vista «N.º de clubes», descrição:** Quanto mais escuro, mais clubes tem a liga principal masculina. Escolhe um país no mapa ou na lista.
+
+**G1, vista «N.º de clubes», classes:** 8 a 11, 12 a 14, 16 e 18 a 20 clubes.
 
 **G1, legenda:** A época de 2026/27 está em curso: conta o que está previsto. Na Estónia, na Finlândia, na Irlanda, na Letónia, na Lituânia, na Noruega e na Suécia, a época é o ano civil: comparamos 2016 com 2026. O asterisco (Kosovo) marca um número de clubes e um formato por confirmar. A cinzento, países que não entram na comparação. Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk. Fronteiras: Natural Earth.
 

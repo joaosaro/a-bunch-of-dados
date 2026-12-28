@@ -5,12 +5,15 @@ import { useId, useState, type CSSProperties, type MouseEvent, type ReactNode } 
 import { ModeToggle } from '@/components/article/ModeToggle'
 import { ChartContainer } from '@/components/charts/ChartContainer'
 import { nearestLabel, viewBox, type MapLabel, type MapView } from '@/lib/charts/map-labels'
+import { sizePaints } from '@/lib/charts/map-paints'
 import type { LeagueFormat, MapSeason } from '@/lib/ligas/ligas'
 
 import type { CountryCard } from './article-data'
 import styles from './Ligas.module.css'
 
 type FormatInfo = { key: LeagueFormat; label: string; hint: string }
+/** O que a cor do mapa mostra. */
+type MapColouring = 'format' | 'clubs'
 type MapPanel = {
   view: MapView
   labels: readonly MapLabel[]
@@ -18,10 +21,12 @@ type MapPanel = {
   drawing: ReactNode
 }
 type LeaguesMapProps = {
-  text: { title: string; description: string; caption: string }
+  text: Readonly<Record<MapColouring, { title: string; description: string }>> & { caption: string }
   cards: readonly CountryCard[]
   formats: readonly FormatInfo[]
   counts: Readonly<Record<MapSeason, Readonly<Record<LeagueFormat, number>>>>
+  /** As classes de tamanho, da menor para a maior, com o número de ligas em cada época. */
+  sizes: ReadonlyArray<{ label: string } & Record<MapSeason, number>>
   seasons: Readonly<Record<MapSeason, string>>
   marks: { changed: number; returned: number }
   definitions: ReactNode
@@ -37,6 +42,7 @@ export function LeaguesMap({
   cards,
   formats,
   counts,
+  sizes,
   seasons,
   marks,
   definitions,
@@ -45,40 +51,84 @@ export function LeaguesMap({
   initial,
 }: LeaguesMapProps) {
   const [season, setSeason] = useState<MapSeason>('now')
+  const [colouring, setColouring] = useState<MapColouring>('format')
   const [selected, setSelected] = useState(initial)
   const id = useId()
   const card = cards.find((item) => item.code === selected)!
-  const panel = { cards, formats, season, selected, onSelect: setSelected, name: `${id}-country` }
+  const panel = {
+    cards,
+    colouring,
+    formats,
+    season,
+    selected,
+    onSelect: setSelected,
+    name: `${id}-country`,
+  }
 
   return (
     <ChartContainer
       caption={text.caption}
       controls={
-        <ModeToggle
-          label="Época do mapa"
-          onChange={setSeason}
-          options={(['before', 'now'] as const).map((value) => ({ label: seasons[value], value }))}
-          value={season}
-        />
+        <>
+          <ModeToggle
+            label="O que a cor mostra"
+            onChange={setColouring}
+            options={[
+              { label: 'Formato', value: 'format' },
+              { label: 'N.º de clubes', value: 'clubs' },
+            ]}
+            value={colouring}
+          />
+          <ModeToggle
+            label="Época do mapa"
+            onChange={setSeason}
+            options={(['before', 'now'] as const).map((value) => ({
+              label: seasons[value],
+              value,
+            }))}
+            value={season}
+          />
+        </>
       }
-      description={text.description}
-      title={text.title}
+      description={text[colouring].description}
+      title={text[colouring].title}
     >
       {definitions}
       <div className={styles.root}>
-        <ul aria-label={`Ligas por formato em ${seasons[season]}`} className={styles.legend}>
-          {formats.map((format) => (
-            <li key={format.key}>
-              <Swatch format={format.key} />
-              <span>
-                <strong>
-                  {format.label}: {counts[season][format.key]} ligas
-                </strong>{' '}
-                <span className={styles.hint}>{format.hint}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
+        {colouring === 'clubs' ? (
+          <ul
+            aria-label={`Ligas por número de clubes em ${seasons[season]}`}
+            className={`${styles.legend} ${styles.sizeLegend}`}
+          >
+            {sizes.map((size, index) => (
+              <li key={size.label}>
+                <i
+                  aria-hidden="true"
+                  className={styles.swatch}
+                  style={{ background: sizePaints[index] }}
+                />
+                <span>
+                  <strong>{size.label}</strong>{' '}
+                  <span className={styles.hint}>{size[season]} ligas</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul aria-label={`Ligas por formato em ${seasons[season]}`} className={styles.legend}>
+            {formats.map((format) => (
+              <li key={format.key}>
+                <Swatch format={format.key} />
+                <span>
+                  <strong>
+                    {format.label}: {counts[season][format.key]} ligas
+                  </strong>{' '}
+                  <span className={styles.hint}>{format.hint}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className={styles.layout}>
           <div className={styles.europe}>
             <MapStage {...europe} {...panel} label="Mapa: escolhe um país">
@@ -140,6 +190,7 @@ type MapStageProps = MapPanel & {
   cards: readonly CountryCard[]
   formats: readonly FormatInfo[]
   season: MapSeason
+  colouring: MapColouring
   selected: string
   onSelect: (code: string) => void
   /** O nome do grupo de botões: os dois mapas partilham-no, por isso só um país está escolhido. */
@@ -157,6 +208,7 @@ function MapStage({
   cards,
   formats,
   season,
+  colouring,
   selected,
   onSelect,
   name,
@@ -182,6 +234,7 @@ function MapStage({
     <div
       aria-label={label}
       className={styles.stage}
+      data-colouring={colouring}
       data-named={named || undefined}
       data-season={season}
       onClick={pick}

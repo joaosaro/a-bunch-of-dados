@@ -1,16 +1,22 @@
 import type { CSSProperties } from 'react'
 
-import { formatPaints, islandScene, islandsBox, shapePath } from '@/lib/charts/leagues-map'
+import {
+  formatPaints,
+  islandScene,
+  islandsBox,
+  shapePath,
+  sizePaints,
+} from '@/lib/charts/leagues-map'
 import { balkansView, europeLabelPlaces, europeView } from '@/lib/charts/leagues-map'
 import type { MapPlace } from '@/lib/charts/map-labels'
-import { leagueFormats, type LeagueFormat } from '@/lib/ligas/ligas'
+import { leagueFormats, sizeClass, type LeagueFormat } from '@/lib/ligas/ligas'
 
 import { leagues } from './leagues-data'
 import styles from './Ligas.module.css'
 import { contextShapes, islandShapes, leagueShapes } from './map-data'
 
 // O desenho do mapa, feito no servidor: o leitor recebe os contornos uma só vez e o mapa e a aproximação reutilizam-nos
-// com `<use>`. A cor de cada país vem de duas variáveis, uma por época; o CSS escolhe qual usar.
+// com `<use>`. A cor de cada país vem de quatro variáveis, uma por época e por vista; o CSS escolhe qual usar.
 
 const shapeId = (code: string) => `liga-${code}`
 const patternId = (format: LeagueFormat, scale: Scale) => `liga-${format}-${scale}`
@@ -67,6 +73,8 @@ const paints = (code: string, scale: Scale) => {
   return {
     '--now': `url(#${patternId(league.now.format, scale)})`,
     '--before': `url(#${patternId(league.before.format, scale)})`,
+    '--now-size': sizePaints[sizeClass(league.now.clubs)],
+    '--before-size': sizePaints[sizeClass(league.before.clubs)],
   } as CSSProperties
 }
 

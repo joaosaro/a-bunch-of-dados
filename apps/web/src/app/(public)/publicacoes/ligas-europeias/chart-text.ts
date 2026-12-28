@@ -9,9 +9,16 @@ const source = 'Fontes: RSSSF, regulamentos e sites das ligas e football-data.co
 const unconfirmed = countryCards.filter((card) => card.unconfirmed).map((card) => card.country)
 
 export const mapText = {
-  title: `Na maioria das ${f.leagues} ligas, o campeão não se decide em duas voltas`,
-  description:
-    'O número é o de clubes da liga principal masculina; a cor e o padrão dizem como se decide o campeão. Escolhe um país no mapa ou na lista.',
+  format: {
+    title: `Na maioria das ${f.leagues} ligas, o campeão não se decide em duas voltas`,
+    description:
+      'O número é o de clubes da liga principal masculina; a cor e o padrão dizem como se decide o campeão. Escolhe um país no mapa ou na lista.',
+  },
+  clubs: {
+    title: `As ${f.leagues} ligas têm entre ${f.smallest} e ${f.largest} clubes`,
+    description:
+      'Quanto mais escuro, mais clubes tem a liga principal masculina. Escolhe um país no mapa ou na lista.',
+  },
   caption: `A época de ${seasons.now} está em curso: conta o que está previsto. ${capitalize(formatList(f.calendarYear.map(inCountry)))}, a época é o ano civil: comparamos ${calendarYears.before} com ${calendarYears.now}. O asterisco (${formatList(unconfirmed)}) marca um número de clubes e um formato por confirmar. A cinzento, países que não entram na comparação. ${source} Fronteiras: Natural Earth.`,
 } as const
 

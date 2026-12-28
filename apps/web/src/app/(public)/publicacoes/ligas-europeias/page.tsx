@@ -21,6 +21,7 @@ import {
   leaguesSources,
   seasons,
   similarPopulation,
+  sizes,
 } from './article-data'
 import { mapText, timelineText } from './chart-text'
 import { FormatTimeline } from './FormatTimeline'
@@ -88,6 +89,7 @@ export default function LigasEuropeiasPage() {
         initial="PRT"
         marks={{ changed: f.changed, returned: f.returned.length }}
         seasons={seasons}
+        sizes={sizes}
         text={mapText}
       />
       <TabNote slug={leaguesPost.slug} tab="dados">
@@ -108,10 +110,10 @@ export default function LigasEuropeiasPage() {
           e {word(croatia.rounds, true)} voltas.
         </p>
         <p>
-          O formato anda a par do tamanho da liga. Todas as que têm {f.clubs} ou mais clubes jogam a
-          duas voltas; nenhuma com {f.smallSize} ou menos o faz. A conta ajuda a perceber: com{' '}
-          {small.clubs} clubes, duas voltas dão só {small.games} jogos a cada um. Com {f.clubs}, dão{' '}
-          {f.games}.
+          Muda o mapa para «N.º de clubes»: o formato anda a par do tamanho da liga. Todas as que
+          têm {f.clubs} ou mais clubes jogam a duas voltas; nenhuma com {f.smallSize} ou menos o
+          faz. A conta ajuda a perceber: com {small.clubs} clubes, duas voltas dão só {small.games}{' '}
+          jogos a cada um. Com {f.clubs}, dão {f.games}.
         </p>
         <p>
           Já o tamanho do país não chega para adivinhar o formato.{' '}
