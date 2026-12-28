@@ -132,9 +132,7 @@ export const figures = {
     (league) => championGames(league.now) > championGames(portugal.now),
   ).length,
   groups: {
-    first: groupFacts[0]!,
     portugal: groupFacts[portugal.group]!,
-    last: groupFacts.at(-1)!,
     /** Os outros países do grupo de Portugal. */
     neighbours: names(byName.filter((l) => l.group === portugal.group && l !== portugal)),
     edge: leagues.filter((league) => league.groupEdge).length,
@@ -407,6 +405,10 @@ export const leaguesSources = [
   {
     label: 'Ukrainska Pravda, estimativa do Instituto Ptukha para a Ucrânia, 22 de outubro de 2026',
     url: 'https://www.pravda.com.ua/eng/news/2026/10/22/8059280/',
+  },
+  {
+    label: 'Big Kyiv, território a que se refere a estimativa para a Ucrânia',
+    url: 'https://bigkyiv.com.ua/naselennya-ukrayiny-skorotylosya-do-285-miljona-lyudej-libanova/',
   },
   {
     label: 'Natural Earth, fronteiras (domínio público)',

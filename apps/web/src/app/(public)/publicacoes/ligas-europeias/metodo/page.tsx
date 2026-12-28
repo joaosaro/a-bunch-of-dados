@@ -1,4 +1,4 @@
-import { formatDecimal, formatList } from '@/lib/format'
+import { formatCountWord, formatDecimal, formatList } from '@/lib/format'
 import { capitalize, inCountry, theCountry } from '@/lib/ligas/ligas'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
@@ -12,7 +12,13 @@ import {
   previousSeason,
   seasons,
 } from '../article-data'
-import { clubsTrend, groupNames, leagues, leaguesCheckedInResults } from '../leagues-data'
+import {
+  clubsTrend,
+  groupMoves,
+  groupNames,
+  leagues,
+  leaguesCheckedInResults,
+} from '../leagues-data'
 
 export const metadata = articleTabMetadata(leaguesPost, 'metodo')
 
@@ -113,23 +119,25 @@ export default function LigasEuropeiasMetodoPage() {
           </li>
           <li>
             <strong>A linha de tendência.</strong> É uma regressão linear do número de clubes sobre
-            o logaritmo da população (R² de {formatDecimal(clubsTrend.r2, 2)}). Cada duplicação da
-            população vale mais {formatDecimal(clubsTrend.perDoubling)} clubes, com um intervalo de
-            confiança de 95% entre {formatDecimal(clubsTrend.low)} e{' '}
-            {formatDecimal(clubsTrend.high)}. Baralhámos os números de clubes 10 mil vezes e nunca
-            saiu uma relação tão forte por acaso. O resultado mantém-se tirando um país de cada vez,
-            sem as quatro ligas do Reino Unido e com a população da Ucrânia de 2022. Mas nem sempre
-            acerta: em {f.trend.missed} dos {f.leagues} países, falha por mais de dois clubes. Acima
-            de 12,5 milhões de habitantes a relação é bem mais fraca, porque nenhuma liga passa dos{' '}
-            {f.largest} clubes. E estes países são os que o editor escolheu, não uma amostra ao
-            acaso.
+            o logaritmo da população (R² de {formatDecimal(clubsTrend.r2, 2)}). A liga de um país
+            com o dobro da população tem, em média, mais {formatDecimal(clubsTrend.perDoubling)}{' '}
+            clubes, com um intervalo de confiança de {clubsTrend.confidence}% entre{' '}
+            {formatDecimal(clubsTrend.low)} e {formatDecimal(clubsTrend.high)}. Baralhámos os
+            números de clubes {clubsTrend.shuffles / 1000} mil vezes e nunca saiu uma relação tão
+            forte por acaso. O resultado mantém-se tirando um país de cada vez, sem as{' '}
+            {formatCountWord(clubsTrend.ukLeagues, { feminine: true })} ligas do Reino Unido e com a
+            população da Ucrânia de 2022. Mas nem sempre acerta: em {f.trend.missed} dos {f.leagues}{' '}
+            países, falha por mais de dois clubes. Acima de{' '}
+            {formatDecimal(clubsTrend.populous / 1e6)} milhões de habitantes a relação é bem mais
+            fraca. E estes países são os que o editor escolheu, não uma amostra ao acaso.
           </li>
           <li>
             <strong>Os grupos de países.</strong> Usámos um método que junta os pontos mais próximos
             (k-means), com {groupNames.length} grupos, sobre a população, em escala logarítmica, e o
             número de clubes de {seasons.now}, com o mesmo peso. Repetimos a conta com outras duas
             escalas, com mais e menos peso para os clubes e com a população da Ucrânia de 2022: em
-            cada uma, mudaram de grupo entre um e três países, {f.groups.edge} ao todo. São{' '}
+            cada uma, mudaram de grupo entre {formatCountWord(groupMoves.fewest)} e{' '}
+            {formatCountWord(groupMoves.most)} países, {f.groups.edge} ao todo. São{' '}
             {formatList(
               leagues
                 .filter((league) => league.groupEdge)

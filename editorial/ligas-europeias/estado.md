@@ -3,7 +3,7 @@
 - **Slug:** ligas-europeias
 - **Versão do fluxo:** 5.2
 - **Temas:** desporto
-- **Etapa atual:** 3. Revisão independente — volta 2 (parcial) em curso
+- **Etapa atual:** 3. Revisão independente — volta 2 aplicada; falta uma revisão parcial curta ao que mudou, depois das recomendações em aberto
 - **Ramo:** joaosaro/ligas-europeias
 - **Atualizado em:** 2026-12-28
 
@@ -32,8 +32,9 @@
 - 2026-12-28 — Depois da revisão 1: G3 e as mudanças ao mapa e às faixas. Commit `0e20556`.
 
 ## Pendente
-- Lançar a revisão 2 (parcial): mudaram um número (20 → 19 ligas), uma época no mapa (Albânia) e os dois gráficos.
-  - A revisão 2 tem de cobrir também o que nunca foi revisto: o G3 e a secção 3 («País grande, liga grande?»), com os grupos e a regressão (N35 a N37), e, no mapa, a vista por número de clubes e o filtro da população. O texto passou de 542 para 782 palavras.
+- Lançar a revisão 3 (parcial, só ao que mudou depois da revisão 2): textos e legendas do G2 e do G3, secção 3, Método (linha, grupos), fonte da Ucrânia, contas novas do script.
+- Recomendações da revisão 2 por decidir pelo editor: (2) dizer que a Bélgica e a Noruega ficam quase tão acima da linha como Portugal; (5) juntar ao «Em resumo» um ponto sobre população e tamanho da liga; (7) escurecer o verde mais claro da vista por número de clubes, próximo do cinzento «fora da comparação».
+- Revisão 2, recomendação 10: a página diz «11 min» de leitura para menos de 800 palavras; o contador é do site e vale para todos os artigos.
 - Capa (revisão 1, recomendação 6): no telemóvel corta números no topo e os padrões não têm chave. Por decidir na paragem 3.
 - Mostrar na paragem 3 o que mudou desde `2c641a9`:
   - «em 20 das 38 ligas o campeão faz mais jogos» → **19** (na Grécia, os 36 jogos são do grupo da permanência; o campeão faz 32);
@@ -57,6 +58,10 @@
 | 2026-12-28 | 2. Construção | Opus / alto, sub-agente | Primeira versão em 21 min: 2 gráficos, 514 palavras. O coordenador repetiu testes (314), lint e typecheck, sem erros. Build por correr |
 | 2026-12-28 | 3. Revisão, volta 1 | Sonnet / alto, agente revisor | Publicar com correções: 3 bloqueantes, em `revisao-1.md` |
 | 2026-12-28 | 3. Correções | Opus / o da sessão, sessão principal | Bloqueantes e recomendações aplicadas, salvo a capa. 318 testes, lint e typecheck sem erros; 542 palavras |
+| 2026-12-28 | 2–3. Mudanças pedidas pelo editor depois da revisão 1 | Opus / não registado | Linha reconstituída do `git log` (`c2df238` a `0e20556`): cores, quadro do país, vista por clubes, quarto grupo das faixas, filtro, G3 e regressão. Não ficou registado se o G3 (factos novos) passou por um sub-agente com `analista-dados`, como pede o fluxo |
+| 2026-12-28 | 3. Revisão, volta 2 (parcial) | Sonnet / alto, agente revisor | Lançada depois da aprovação do G3 |
+| 2026-12-28 | 3. Revisão, volta 2: resultado | Sonnet / alto, agente revisor | Publicar com correções, em `revisao-2.md`: 1 bloqueante (uma causa sem prova no Método). 7 min |
+| 2026-12-28 | 3. Correções da volta 2 | Opus / o da sessão, sessão principal, com `analista-dados` | Bloqueante, as 7 correções e as recomendações 1, 3, 4, 6, 8 e 9 aplicadas. Pontas soltas dos passos anteriores fechadas: território da Ucrânia com fonte (Big Kyiv), pandemia na Sérvia e na Chéquia confirmada, contas do Método no script, mapa de números completo. Kosovo procurado de novo, sem fonte melhor. 325 testes, lint e typecheck sem erros; 754 palavras |
 
 ## Lições sobre gráficos
 - Um número por liga tirado do máximo (jogos por clube) não é o do campeão: quando a segunda fase tem grupos de tamanhos diferentes, conta-se o grupo do título.

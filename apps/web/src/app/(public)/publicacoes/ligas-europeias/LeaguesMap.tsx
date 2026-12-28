@@ -99,7 +99,7 @@ export function LeaguesMap({
             value={season}
           />
           <RangeSlider
-            formatValue={(value) => `${value} milhões de habitantes`}
+            formatValue={(value) => `${value} ${value === 1 ? 'milhão' : 'milhões'} de habitantes`}
             label="População do país"
             onChange={setRange}
             resetLabel="Mostrar todos"

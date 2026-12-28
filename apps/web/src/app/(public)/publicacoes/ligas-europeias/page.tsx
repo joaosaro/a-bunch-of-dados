@@ -112,10 +112,10 @@ export default function LigasEuropeiasPage() {
           e {word(croatia.rounds, true)} voltas.
         </p>
         <p>
-          Muda o mapa para «N.º de clubes»: o formato anda a par do tamanho da liga. Todas as que
-          têm {f.clubs} ou mais clubes jogam a duas voltas; nenhuma com {f.smallSize} ou menos o
-          faz. A conta ajuda a perceber: com {small.clubs} clubes, duas voltas dão só {small.games}{' '}
-          jogos a cada um. Com {f.clubs}, dão {f.games}.
+          O formato anda a par do tamanho da liga: alterna o mapa entre «Formato» e «N.º de clubes».
+          Todas as que têm {f.clubs} ou mais clubes jogam a duas voltas; nenhuma com {f.smallSize}{' '}
+          ou menos o faz. A conta ajuda a perceber: com {small.clubs} clubes, duas voltas dão só{' '}
+          {small.games} jogos a cada um. Com {f.clubs}, dão {f.games}.
         </p>
         <p>
           Já o tamanho do país não chega para adivinhar o formato. Filtra o mapa entre{' '}
@@ -125,10 +125,10 @@ export default function LigasEuropeiasPage() {
 
         {heading(1)}
         <p>
-          Volta ao mapa e escolhe {seasons.before}. Um traço por baixo do número marca as ligas que
-          mudaram de tamanho ou de formato: são {f.changed} das {f.leagues}.{' '}
-          {capitalized(f.moreClubs, true)} têm hoje mais clubes e {word(f.fewerClubs, true)} têm
-          menos.
+          Volta ao mapa, carrega em «Mostrar todos» e escolhe {seasons.before}. Um traço por baixo
+          do número marca as ligas que mudaram de tamanho ou de formato: são {f.changed} das{' '}
+          {f.leagues}. {capitalized(f.moreClubs, true)} têm hoje mais clubes e{' '}
+          {word(f.fewerClubs, true)} têm menos.
         </p>
         <p>
           Há ainda {word(f.returned.length, true)} que parecem não ter mexido, mas mudaram pelo
@@ -179,15 +179,13 @@ export default function LigasEuropeiasPage() {
         trendText={populationText.trend}
         text={populationText}
       />
+      <TabNote slug={leaguesPost.slug} tab="dados">
+        Queres os números de cada país? Estão na tabela «Grupos de países».
+      </TabNote>
       <div className={styles.articleBody}>
         <p>
-          Em regra, sim. Os {f.groups.first.members.length} países do primeiro grupo têm até{' '}
-          {millions(f.groups.first.people.to)} milhões de habitantes e ligas de{' '}
-          {f.groups.first.clubs.from} a {f.groups.first.clubs.to} clubes. Os{' '}
-          {word(f.groups.last.members.length)} do último têm mais de{' '}
-          {Math.floor(f.groups.last.people.from / 1e6)} milhões e {f.groups.last.clubs.from} ou{' '}
-          {f.groups.last.clubs.to} clubes. A linha de tendência resume-o: quando a população
-          duplica, a liga tem, em média, mais {formatDecimal(f.trend.perDoubling)} clubes.
+          Em regra, sim: a liga de um país com o dobro da população tem, em média, mais{' '}
+          {formatDecimal(f.trend.perDoubling)} clubes.
         </p>
         <p>
           Portugal está bem acima da linha. Com a nossa população, ela daria cerca de{' '}
@@ -235,8 +233,8 @@ export default function LigasEuropeiasPage() {
             clubes, outro formato ou as duas coisas, e não foram todas no mesmo sentido.
           </li>
           <li>
-            <strong>Portugal ficou igual:</strong> {f.clubs} clubes e duas voltas, agora com mais{' '}
-            {word(f.likePortugal.now - 1)} ligas iguais.
+            <strong>Portugal ficou igual:</strong> {f.clubs} clubes e duas voltas, como hoje em mais{' '}
+            {word(f.likePortugal.now - 1)} ligas.
           </li>
         </ul>
       </section>

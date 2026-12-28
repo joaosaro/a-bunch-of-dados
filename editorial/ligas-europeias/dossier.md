@@ -135,7 +135,7 @@ Cada linha: clubes · categoria · jogos por clube (mínimo–máximo, sem play-
 
 ## 5. Ressalvas
 **O que é mais frágil**
-- **Kosovo, 2026/27 (confiança baixa).** O site da federação não mostra o regulamento a um leitor automático. Os 10 clubes vêm de um agregador; as quatro voltas são as de 2025/26 (RSSSF). A Wikipédia em alemão também diz 36 jogos. Um regulamento da FFK resolvia.
+- **Kosovo, 2026/27 (confiança baixa).** O site da federação não mostra o regulamento a um leitor automático. Os 10 clubes vêm de um agregador; as quatro voltas são as de 2025/26 (RSSSF). A Wikipédia em alemão também diz 36 jogos. Nova procura a 2026-12-28, sem regulamento nem fonte melhor. Um regulamento da FFK resolvia.
 - **Sérvia, 2026/27 (média).** Formato de duas notícias (Telegraf e Mozzart Sport), com declarações da liga. O site da liga recusou o acesso. Não encontrámos se os pontos passam por inteiro: assumimos o de 2025/26.
 - **Bulgária, 2026/27 (média).** Formato da imprensa (Topsport). Que os pontos passam por inteiro é de 2025/26.
 - **Grécia, 2026/27 (média).** Conferimos os 14 clubes e as datas: a fase final acaba a 15–16 de maio para uns e a 23 para outros. Os grupos de 4, 4 e 6 e o corte de pontos do 5.º ao 8.º são de 2025/26.
@@ -150,7 +150,7 @@ Cada linha: clubes · categoria · jogos por clube (mínimo–máximo, sem play-
 - **Mudanças dentro da mesma categoria** não contam como «mudou o formato»: na Irlanda e no Kosovo as voltas passaram de três para quatro; no País de Gales os grupos passaram de 6 e 6 para 6, 4 e 6; na Áustria os pontos deixaram de ser cortados a metade em 2026/27. Dizê-lo no texto quando se falar desses países.
 - **Mudanças que se anulam.** Turquia, Bulgária, Macedónia do Norte e Estónia estão iguais nas duas pontas, mas mudaram pelo meio (N30). O mapa não pode dizer «não mudou» sem o explicar.
 - **Turquia, os 21 clubes de 2020/21.** A federação anulou as descidas de 2019/20 em todas as ligas, a pedido dos clubes e por causa da pandemia, e anunciou logo a época seguinte com 21 clubes ([TFF, TamSaha n.º 189, agosto de 2020](https://www.tff.org/Resources/Tamsaha/189/38-39/), consulta: 2026-12-28).
-- **Sérvia e Chéquia, duas voltas só em 2020/21.** Não confirmámos se foi por causa da pandemia; o artigo não o diz.
+- **Sérvia e Chéquia, duas voltas só em 2020/21.** Consequência da pandemia, confirmada a 2026-12-28; o artigo não o diz. Na Sérvia, a interrupção de 2019/20 levou a cancelar a fase final e as descidas, e a liga passou a 20 clubes ([RSSSF](https://rsssf.org/tabless/serv2020.html)); com tantos clubes, jogou-se só a duas voltas ([Danas](https://www.danas.rs/sport/superliga-jaca-od-korona-virusa/)). Na Chéquia, o grupo da permanência não acabou por casos de covid-19, ninguém desceu e a liga passou a 18 ([RSSSF](https://rsssf.org/tablest/tsje2020.html)); decidiu-se então suprimir a fase final ([CNN Prima](https://cnn.iprima.cz/revoluce-v-prvni-ceske-fotbalove-lze-poprve-ji-bude-hrat-18-klubu)).
 - **Bélgica.** Em 2016/17 a fase final do título tinha 6 clubes; do 7.º ao 15.º jogava-se um play-off europeu, com três clubes da segunda divisão, que fica à parte.
 - **Moldávia.** Passou para o ano civil (época curta de transição em 2017, com duas voltas) e voltou ao calendário do verão à primavera em 2020/21. As duas épocas comparadas são do mesmo tipo. Não encontrámos outra mudança de calendário nos 38 países, nem uma aprovada para 2027; a pesquisa sobre 2027 foi curta.
 - **Hungria.** Alguns resumos de pesquisa dizem que há uma fase final desde 2026/27. É a liga **feminina** ([Telex](https://telex.hu/sport/2026/04/15/magyar-foci-osztalyozok-mlsz)). Na masculina só entrou um play-off de permanência.
@@ -166,7 +166,7 @@ Cada linha: clubes · categoria · jogos por clube (mínimo–máximo, sem play-
 - **Inglaterra, Escócia, País de Gales e Irlanda do Norte:** ONS, meados de 2025, arredondado às centenas.
 - **Turquia:** Eurostat, 1 de janeiro de 2025; 2026 ainda não existe. A imprensa cita 86 092 168 do instituto turco a 31 de dezembro de 2025, mais 0,5% ([Daily Sabah](https://www.dailysabah.com/turkiye/turkiyes-population-reaches-86m-as-growth-rate-increases/news/amp)); a página não usa este número.
 - **Kosovo:** estimativa da ASK para 31 de dezembro de 2025, feita a partir dos Censos de 2024. O Eurostat parou em 2022 (1 773 971), antes dos Censos.
-- **Ucrânia:** 28,5 milhões, estimativa do Instituto de Demografia Ptukha para meados de 2026, no território controlado pelo governo, lida na imprensa. O instituto de estatística ainda não publicou um número oficial. O último do Eurostat é 40 997 698, a 1 de janeiro de 2022, sem a Crimeia. Com esse valor seriam 2 562 356 habitantes por clube em vez de 1 781 250, e a Ucrânia passaria da 31.ª para a 33.ª posição. Mostrar sempre «estimativa».
+- **Ucrânia:** 28,5 milhões, estimativa do Instituto de Demografia Ptukha para meados de 2026, no território controlado pelo governo, lida na imprensa: o valor no [Ukrainska Pravda](https://www.pravda.com.ua/eng/news/2026/10/22/8059280/), que não diz o território; o território no [Big Kyiv](https://bigkyiv.com.ua/naselennya-ukrayiny-skorotylosya-do-285-miljona-lyudej-libanova/) («a nova estimativa, como a anterior, refere-se ao território controlado»; consulta: 2026-12-28). O instituto de estatística ainda não publicou um número oficial. O último do Eurostat é 40 997 698, a 1 de janeiro de 2022, sem a Crimeia. Com esse valor seriam 2 562 356 habitantes por clube em vez de 1 781 250, e a Ucrânia passaria da 31.ª para a 33.ª posição. Mostrar sempre «estimativa».
 - **Moldávia:** só o território controlado pelo governo, sem a Transnístria. O Sheriff, de Tiraspol, joga na liga: a população por clube está, por isso, subestimada.
 - Habitantes por clube junta a população mais recente aos clubes de 2026/27. Não comparar com 2016/17: não recolhemos a população dessa altura.
 
@@ -181,7 +181,7 @@ Cada linha: clubes · categoria · jogos por clube (mínimo–máximo, sem play-
 - **Atenção à Crimeia.** O Natural Earth põe-na na Rússia. No recorte de trabalho está unida à Ucrânia, como a reconhecem a ONU e a UE, com o ficheiro `ne_50m_admin_0_map_subunits` (RUC). Fica um polígono residual de 10 pontos junto à costa, que se pode apagar. O editor deve confirmar.
 - **Não usar o ficheiro de subunidades para tudo:** divide a Bélgica, a Bósnia e a Sérvia (Voivodina).
 - **Tamanho:** os 38 países, com duas casas decimais, têm 183 KB (51 KB comprimidos); sem as ilhas mais pequenas, 167 KB (46 KB). Os vizinhos a cinzento, cortados à moldura, somam 82 KB (23 KB). Dá para reduzir mais com TopoJSON e simplificação que respeite as fronteiras comuns.
-- **Como obter:** descarregar os três ficheiros, escolher pelos códigos de `leagues-data.ts` (`code`), cortar à moldura e arredondar. O código da extração está em `/private/tmp/claude-501/s/690239364061/scratchpad/investigacao/geo.py` e o resultado em `/private/tmp/claude-501/s/690239364061/scratchpad/investigacao/geo/ligas-europa-38.geojson` e `/private/tmp/claude-501/s/690239364061/scratchpad/investigacao/geo/contexto.geojson`. É uma pasta temporária: na construção, a extração tem de passar para um script do repositório.
+- **Como obter:** `python3 -I scripts/build-ligas-europeias-mapa.py`, que descarrega os três ficheiros, escolhe os países pelos códigos de `leagues-data.ts`, simplifica e corta à moldura.
 - **Açores, Madeira e Canárias** estão no recorte. Obrigam a alargar muito a moldura: ou ficam de fora, com nota, ou vão num quadro à parte.
 
 ## 6. Material para o fio B
@@ -241,10 +241,10 @@ Pedida pelo editor depois da revisão 1. Contas de `scripts/build-ligas-europeia
 | ID | Valor | O quê | Base |
 |---|---|---|---|
 | N35 | 1,77 | Clubes a mais por cada duplicação da população; intervalo de 95% (HC3) de 1,46 a 2,08. Reta: clubes = 8,48 + 1,77 × log2(milhões); R² 0,743 | 38 países, 2026/27; `scripts/build-ligas-europeias.py`, função `trend`; `clubes_pela_regressao` em `grupos.csv` |
-| N36 | 14,7 | Clubes que a reta dá a Portugal, que tem 18 (+3,3). Só o País de Gales está mais acima (+4,6) | idem |
+| N36 | 14,7 | Clubes que a reta dá a Portugal, que tem 18 (+3,3). Só o País de Gales está mais acima (+4,6); a Bélgica (+3,2) e a Noruega (+3,1) ficam quase iguais | idem |
 | N37 | 10 de 38 | Países em que a reta falha por mais de dois clubes; erro absoluto médio de 1,5 | conta à parte |
 
-Diagnóstico, em contas à parte:
+Diagnóstico. A estabilidade (salvo a conta sem as ligas de confiança média ou baixa), o limite dos 12,5 milhões e os baralhamentos são contas do script (`trend` e `trend_checks`), que para se deixarem de valer; o resto foi feito à parte:
 - **Acaso:** 0 em 10 mil baralhamentos com um declive tão grande. Reamostragem (bootstrap): 1,50 a 2,08.
 - **Forma:** o logaritmo ajusta melhor (R² 0,74) do que a raiz (0,66) e a população simples (0,52). Um termo quadrático não acrescenta nada (F = 0,31).
 - **Resíduos:** sem assimetria preocupante (Jarque-Bera 2,2; limiar 6,0) e sem variância crescente (0,07). Só o País de Gales sai do intervalo de previsão de 95% e tem influência acima do habitual (Cook 0,15).

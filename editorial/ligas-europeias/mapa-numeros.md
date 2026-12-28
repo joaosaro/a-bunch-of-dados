@@ -1,6 +1,6 @@
-# Mapa de números: ligas-europeias — versão 2
+# Mapa de números: ligas-europeias — versão 3
 
-Cada número do `rascunho.md` (v2, 2026-12-28) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `leagues-data.ts` (gerado) e das contas em `article-data.ts` e `lib/ligas/ligas.ts`; `ligas.test.ts` compara-os com os CSV.
+Cada número do `rascunho.md` (v3, 2026-12-28) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `leagues-data.ts` (gerado) e das contas em `article-data.ts` e `lib/ligas/ligas.ts`; `ligas.test.ts` compara-os com os CSV.
 
 **Arred.** = arredondado do valor do dossier (mesma unidade, período e base). **Calc.** = conta simples com números do dossier.
 
@@ -26,9 +26,9 @@ Cada número do `rascunho.md` (v2, 2026-12-28) e dos gráficos, com o ID do `dos
 | 2 | Bélgica: largou a fase final esta época; 18 clubes, duas voltas | desde 2026/27 | N104 | |
 | G2 | a Estónia e a Sérvia mudaram e voltaram atrás | Estónia: FF só em 2020 e 2021; Sérvia: 2V só em 2020/21 | N30, N18, `historico.csv` | |
 | 2 | fase final: 15 contra 12; já foram 16 | 12, 15; máximo 16 | N4, N7, N17 | |
-| 3 (novo) | quatro grupos; 12 países até 5,5 milhões, 8 a 12 clubes; sete com mais de 36 milhões, 18 ou 20 clubes | 12 · 11 · 8 · 7 | N32 | Arred. |
+| 3 (novo) | 38 países em quatro grupos | 12 · 11 · 8 · 7 | N32 | os intervalos de cada grupo estão só nas fichas do G3 |
 | 3 (novo) | Hungria, 9,5 milhões e 12 clubes; Portugal, 11,4 milhões e 18 | 9 488 428; 11 424 031 | N124, N101 | Arred. |
-| 3 (novo) | mais 1,8 clubes por cada duplicação da população | 1,77 | N35 | Arred. |
+| 3 (novo) | mais 1,8 clubes na liga de um país com o dobro da população | 1,77 | N35 | Arred. |
 | 3 (novo) | a linha daria cerca de 15 clubes a Portugal; só o País de Gales se afasta mais | 14,7; +3,3 e +4,6 | N36 | Arred. |
 | 3 (novo) | os sete vizinhos de grupo de Portugal | 8 − 1 | N32 | |
 | 3 (novo) | seis países mudavam de grupo | 6 | N33 | |
@@ -59,4 +59,11 @@ Cada número do `rascunho.md` (v2, 2026-12-28) e dos gráficos, com o ID do `dos
 | 31 países do Eurostat; exceções do Reino Unido, Turquia, Kosovo e Ucrânia | secção 5, «População» |
 | Ucrânia: 28,5 milhões (estimativa); 41,0 milhões em janeiro de 2022 | N137; secção 5 (40 997 698, Arred.) |
 | 20 ligas conferidas no football-data.co.uk | secção 8 |
+| Linha: R² 0,74; mais 1,8 clubes, entre 1,5 e 2,1 (95%) | N35 (0,743; 1,77; 1,46 a 2,08, Arred.) |
+| Linha: 10 mil baralhamentos, nenhum tão forte | adenda, «Acaso» |
+| Linha: mantém-se sem cada país, sem as quatro ligas do Reino Unido e com a Ucrânia de 2022 | adenda, «Estabilidade» |
+| Linha: falha por mais de dois clubes em 10 dos 38 | N37 |
+| Linha: bem mais fraca acima de 12,5 milhões | adenda, «Limites» (R² 0,27) |
+| Grupos: quatro; entre um e três países mudam em cada variante, seis ao todo | N32, N33 |
+| O número de clubes diz tanto sobre o formato como os grupos | adenda (33 de 38, contra 32: N34) |
 | Kosovo, confiança baixa; nove ligas, média; 28, alta | coluna «Confiança» de N101–N138 |

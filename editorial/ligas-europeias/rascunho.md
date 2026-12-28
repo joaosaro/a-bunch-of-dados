@@ -1,4 +1,4 @@
-# Rascunho: ligas-europeias — versão 2
+# Rascunho: ligas-europeias — versão 3
 
 Texto da página. Uma mudança faz-se primeiro aqui. Os números têm o ID do dossier em `mapa-numeros.md`.
 
@@ -22,13 +22,13 @@ Duas voltas não são a regra. Em 2026/27, só 13 das 38 ligas decidem o campeã
 
 Nas outras 10, os clubes encontram-se **três ou quatro vezes**, sem divisão. Na Croácia, são 10 clubes e quatro voltas.
 
-Muda o mapa para «N.º de clubes»: o formato anda a par do tamanho da liga. Todas as que têm 18 ou mais clubes jogam a duas voltas; nenhuma com 14 ou menos o faz. A conta ajuda a perceber: com 12 clubes, duas voltas dão só 22 jogos a cada um. Com 18, dão 34.
+O formato anda a par do tamanho da liga: alterna o mapa entre «Formato» e «N.º de clubes». Todas as que têm 18 ou mais clubes jogam a duas voltas; nenhuma com 14 ou menos o faz. A conta ajuda a perceber: com 12 clubes, duas voltas dão só 22 jogos a cada um. Com 18, dão 34.
 
 Já o tamanho do país não chega para adivinhar o formato. Filtra o mapa entre 9 e 12 milhões de habitantes: ficam a Áustria, a Bélgica, a Chéquia, a Grécia, a Hungria, Portugal, a Suécia e a Suíça. Juntos, usam os três.
 
 ## 2. E era assim há dez anos?
 
-Volta ao mapa e escolhe 2016/17. Um traço por baixo do número marca as ligas que mudaram de tamanho ou de formato: são 21 das 38. Nove têm hoje mais clubes e oito têm menos.
+Volta ao mapa, carrega em «Mostrar todos» e escolhe 2016/17. Um traço por baixo do número marca as ligas que mudaram de tamanho ou de formato: são 21 das 38. Nove têm hoje mais clubes e oito têm menos.
 
 Há ainda quatro que parecem não ter mexido, mas mudaram pelo meio: Bulgária, Estónia, Macedónia do Norte e Turquia. A liga turca chegou a ter 21 clubes em 2020/21, porque a pandemia levou a federação a suspender as descidas na época anterior. Entretanto, voltou aos 18.
 
@@ -48,7 +48,7 @@ Os países com mais gente têm ligas maiores? E com quem se parece Portugal? Jun
 
 [G3 (V3 nova): PopulationClubs — uma faixa por número de clubes, os países na posição da população (escala logarítmica), quatro grupos por cor e símbolo, linha de regressão, Portugal assinalado, e uma ficha por grupo; os países com mais gente têm ligas maiores, e com quem se parece Portugal?; título: «Em países maiores, as ligas tendem a ser maiores»]
 
-Em regra, sim. Os 12 países do primeiro grupo têm até 5,5 milhões de habitantes e ligas de 8 a 12 clubes. Os sete do último têm mais de 36 milhões e 18 ou 20 clubes. A linha de tendência resume-o: quando a população duplica, a liga tem, em média, mais 1,8 clubes.
+Em regra, sim: a liga de um país com o dobro da população tem, em média, mais 1,8 clubes.
 
 Portugal está bem acima da linha. Com a nossa população, ela daria cerca de 15 clubes, e temos 18. Só o País de Gales se afasta mais para cima.
 
@@ -66,7 +66,7 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 
 - **Duas voltas são a minoria:** 13 das 38 ligas decidem assim o campeão; 15 têm fase final e 10 jogam três ou quatro voltas.
 - **Mais de metade mudou:** 21 ligas têm hoje outro número de clubes, outro formato ou as duas coisas, e não foram todas no mesmo sentido.
-- **Portugal ficou igual:** 18 clubes e duas voltas, agora com mais seis ligas iguais.
+- **Portugal ficou igual:** 18 clubes e duas voltas, como hoje em mais seis ligas.
 
 <!-- /artigo -->
 
@@ -98,17 +98,19 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 
 **G2, descrição:** O formato das 38 ligas em cada uma das 11 épocas, de 2016/17 a 2026/27.
 
-**G2, legenda:** Só muda de cor quem muda a forma de decidir o campeão; as mudanças no número de clubes não aparecem aqui (houve-as em 10 das 23 ligas que não mudaram de formato). Uma época de ano civil está na coluna da que começa nesse ano. Conta o formato previsto, com uma exceção: a fase final da Estónia em 2020 nasceu da pandemia e repetiu-se em 2021. Na Moldávia, 2017 foi uma época curta de transição. Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk.
+**G2, legenda:** Só muda de cor quem muda a forma de decidir o campeão; as mudanças no número de clubes não aparecem aqui (houve-as em 10 das 23 ligas que não mudaram de formato). Uma época de ano civil está na coluna da que começa nesse ano. Conta o formato previsto, com uma exceção: a fase final da Estónia em 2020 nasceu da pandemia e repetiu-se em 2021. «Desde» é a época em que começou o formato atual, mesmo que o número de clubes tenha mudado depois. Na Moldávia, 2017 foi uma época curta de transição. Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk.
 
 **G3, descrição:** Cada país na faixa do seu número de clubes em 2026/27 e na posição da sua população. As cores e os símbolos são quatro grupos de países parecidos nas duas coisas. Dentro de uma faixa, a altura não conta.
 
-**G3, linha:** Linha de tendência: quando a população duplica, a liga tem, em média, mais 1,8 clubes.
+**G3, linha:** Linha de tendência: a liga de um país com o dobro da população tem, em média, mais 1,8 clubes.
+
+**Por baixo do G3:** Queres os números de cada país? Estão na tabela «Grupos de países».
 
 **G3, fichas:** nome do grupo, número de países, população e clubes do menor ao maior, lista dos países e formato mais comum: três ou quatro voltas em 9 das 12; fase final em 10 das 11; duas voltas em 6 das 8 e em todas as 7.
 
 **G3, eixo:** 1,5, 3, 6, 12, 24, 48 e 96. Milhões de habitantes: cada marca é o dobro da anterior
 
-**G3, legenda:** A escala da população é logarítmica: a mesma distância é sempre a mesma multiplicação. A linha é uma regressão linear sobre essa escala (R² = 0,74). Os grupos são aproximados: 6 países mudavam de grupo com outra forma de fazer a conta. A população da Ucrânia é uma estimativa. Fontes: as do mapa, Eurostat, ONS, instituto de estatística do Kosovo e Ukrainska Pravda.
+**G3, legenda:** A escala da população é logarítmica: a mesma distância é sempre a mesma multiplicação. A linha é uma regressão linear sobre essa escala. Os grupos são aproximados: 6 países mudavam de grupo com outra forma de fazer a conta. Os 10 clubes do Kosovo estão por confirmar. A população da Ucrânia é uma estimativa. Fontes: as do mapa, Eurostat, ONS, instituto de estatística do Kosovo e Ukrainska Pravda.
 
 ## Separador Dados
 
@@ -131,7 +133,7 @@ Caixa «Como fizemos isto»:
 - **As fontes.** Até 2025/26, a RSSSF, um arquivo de estatísticas de futebol. Para 2026/27, regulamentos, calendários e comunicados e, quando não abriram, a imprensa. Conferimos os clubes de 20 ligas nos resultados do football-data.co.uk. O zerozero não nos deixou consultar os dados de forma automática e não foi usado.
 - **A população.** Eurostat, 1 de janeiro de 2026, para 31 países. Inglaterra, Escócia, País de Gales e Irlanda do Norte: ONS, meados de 2025. Turquia: Eurostat, 1 de janeiro de 2025. Kosovo: estimativa do instituto de estatística, 31 de dezembro de 2025. Ucrânia: 28,5 milhões, estimativa do Instituto Ptukha para meados de 2026, só no território controlado pelo governo; não há número oficial. O último do Eurostat, de janeiro de 2022, era de 41,0 milhões. Moldávia: sem a Transnístria, apesar de um clube de lá jogar na liga.
 - **Habitantes por clube.** População mais recente a dividir pelos clubes de 2026/27. Não o calculámos para 2016/17 e não o usamos para explicar o formato.
-- **A linha de tendência.** É uma regressão linear do número de clubes sobre o logaritmo da população (R² de 0,74). Cada duplicação da população vale mais 1,8 clubes, com um intervalo de confiança de 95% entre 1,5 e 2,1. Baralhámos os números de clubes 10 mil vezes e nunca saiu uma relação tão forte por acaso. O resultado mantém-se tirando um país de cada vez, sem as quatro ligas do Reino Unido e com a população da Ucrânia de 2022. Mas nem sempre acerta: em 10 dos 38 países, falha por mais de dois clubes. Acima de 12,5 milhões de habitantes a relação é bem mais fraca, porque nenhuma liga passa dos 20 clubes. E estes países são os que o editor escolheu, não uma amostra ao acaso.
+- **A linha de tendência.** É uma regressão linear do número de clubes sobre o logaritmo da população (R² de 0,74). A liga de um país com o dobro da população tem, em média, mais 1,8 clubes, com um intervalo de confiança de 95% entre 1,5 e 2,1. Baralhámos os números de clubes 10 mil vezes e nunca saiu uma relação tão forte por acaso. O resultado mantém-se tirando um país de cada vez, sem as quatro ligas do Reino Unido e com a população da Ucrânia de 2022. Mas nem sempre acerta: em 10 dos 38 países, falha por mais de dois clubes. Acima de 12,5 milhões de habitantes a relação é bem mais fraca. E estes países são os que o editor escolheu, não uma amostra ao acaso.
 - **Os grupos de países.** Usámos um método que junta os pontos mais próximos (k-means), com 4 grupos, sobre a população, em escala logarítmica, e o número de clubes de 2026/27, com o mesmo peso. Repetimos a conta com outras duas escalas, com mais e menos peso para os clubes e com a população da Ucrânia de 2022: em cada uma, mudaram de grupo entre um e três países, 6 ao todo. São o País de Gales, a Irlanda do Norte, a Irlanda, a Noruega, a Polónia e a Ucrânia. O formato não entrou na conta, e o número de clubes, sozinho, diz tanto sobre ele como os grupos. O número de grupos e os nomes são escolha nossa.
 - **O mapa.** Fronteiras do Natural Earth (1:50 milhões, domínio público), simplificadas, numa projeção que mantém as áreas. A Crimeia aparece na Ucrânia, como a reconhecem a ONU e a União Europeia; o Natural Earth desenha-a na Rússia. Os Açores, a Madeira e as Canárias estão num quadro à parte, à mesma escala. O extremo leste da Turquia fica fora da moldura.
 - **O que não dizemos.** Que um formato é melhor ou mais justo, que o tamanho do país explica o formato, nem porque é que cada liga mudou de formato.
@@ -139,4 +141,4 @@ Caixa «Como fizemos isto»:
 
 ## Fontes
 
-RSSSF; Federação turca (TFF); football-data.co.uk; Eurostat; ONS; Agência de Estatísticas do Kosovo; Ukrainska Pravda (Instituto Ptukha); Natural Earth. A fonte de cada liga está no separador Dados.
+RSSSF; Federação turca (TFF); football-data.co.uk; Eurostat; ONS; Agência de Estatísticas do Kosovo; Ukrainska Pravda e Big Kyiv (Instituto Ptukha); Natural Earth. A fonte de cada liga está no separador Dados.

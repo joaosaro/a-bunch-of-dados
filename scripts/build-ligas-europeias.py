@@ -308,7 +308,7 @@ OTHER_POPULATION = {
     "NIR": (1928400, "2025-06-30", "", "ONS (NISRA)", ONS, ""),
     "TUR": (85664944, "2025-01-01", "", "Eurostat (tps00001)", EUROSTAT, "O Eurostat ainda não tem 2026."),
     "KOS": (1582322, "2025-12-31", "estimado", "Agência de Estatísticas do Kosovo (ASK)", ASK, "Estimativa a partir dos Censos de 2024. O Eurostat só tem dados até 2022, de antes dos Censos."),
-    "UKR": (28500000, "2026-06-30", "estimado", "Instituto de Demografia Ptukha, citado pelo Ukrainska Pravda", "https://www.pravda.com.ua/eng/news/2026/10/22/8059280/",
+    "UKR": (28500000, "2026-06-30", "estimado", "Instituto de Demografia Ptukha, citado pelo Ukrainska Pravda e, sobre o território, pelo Big Kyiv", "https://www.pravda.com.ua/eng/news/2026/10/22/8059280/",
             "Só o território controlado pelo governo; não há número oficial publicado. O último do Eurostat é 40 997 698, a 1 de janeiro de 2022, sem a Crimeia."),
 }
 UKRAINE_2022 = 40997698
@@ -434,6 +434,11 @@ def build():
 
 
 TREND = {}
+GROUP_MOVES = {}
+SHUFFLES = 10000
+# Acima desta população, a relação com o número de clubes é bem mais fraca.
+POPULOUS = 12_500_000
+UK = ("ENG", "SCT", "WLS", "NIR")
 GROUPS = ["Países pequenos, ligas pequenas", "Países médios, ligas médias", "Países médios, ligas grandes", "Países grandes, ligas grandes"]
 
 
@@ -470,7 +475,7 @@ def add_groups(rows):
     people = [r["population"]["value"] for r in rows]
     clubs = [r["league"]["new"]["clubs"] for r in rows]
     base = cluster(people, clubs)
-    ukraine = [40997698 if r["league"]["code"] == "UKR" else p for r, p in zip(rows, people)]
+    ukraine = [UKRAINE_2022 if r["league"]["code"] == "UKR" else p for r, p in zip(rows, people)]
     others = [cluster(people, clubs, scale=lambda p: p), cluster(people, clubs, scale=math.sqrt), cluster(people, clubs, weight=0.7),
               cluster(people, clubs, weight=1.4), cluster(ukraine, clubs)]
     for i, r in enumerate(rows):
@@ -481,7 +486,38 @@ def add_groups(rows):
         members = [r for r in rows if r["group"] == g]
         formats = Counter(category(r["league"]["new"]) for r in members)
         print(f"   {name} ({len(members)}): " + ", ".join(r["league"]["name"] for r in sorted(members, key=lambda r: r["population"]["value"])), dict(formats))
-    print("   de fronteira:", ", ".join(r["league"]["name"] for r in rows if r["edge"]), "| mudam em cada variante:", [sum(a != b for a, b in zip(base, o)) for o in others])
+    moved = [sum(a != b for a, b in zip(base, o)) for o in others]
+    GROUP_MOVES.update({"fewest": min(moved), "most": max(moved)})
+    print("   de fronteira:", ", ".join(r["league"]["name"] for r in rows if r["edge"]), "| mudam em cada variante:", moved)
+
+
+def slope_and_r2(points):
+    """Declive e R² da regressão dos clubes sobre log2(milhões de habitantes), para uma lista de (população, clubes)."""
+    x = [math.log2(p / 1e6) for p, _ in points]
+    y = [c for _, c in points]
+    mx, my = sum(x) / len(x), sum(y) / len(y)
+    sxx, sxy = sum((a - mx) ** 2 for a in x), sum((a - mx) * (b - my) for a, b in zip(x, y))
+    return sxy / sxx, sxy ** 2 / sxx / sum((b - my) ** 2 for b in y)
+
+
+def trend_checks(rows):
+    """As contas que o Método cita sobre a regressão e os grupos. Se deixarem de valer, o script para."""
+    data = {r["league"]["code"]: (r["population"]["value"], r["league"]["new"]["clubs"]) for r in rows}
+    without = lambda codes: slope_and_r2([v for code, v in data.items() if code not in codes])
+    slope = slope_and_r2(list(data.values()))[0]
+    one_out = [without({code})[0] for code in data]
+    no_uk = without(UK)[0]
+    ukraine = slope_and_r2([(UKRAINE_2022, v[1]) if code == "UKR" else v for code, v in data.items()])[0]
+    populous = [v for v in data.values() if v[0] > POPULOUS]
+    weak_slope, weak_r2 = slope_and_r2(populous)
+    hits = lambda key: sum(max(Counter(category(r["league"]["new"]) for r in rows if key(r) == k).values()) for k in {key(r) for r in rows})
+    by_clubs, by_group = hits(lambda r: r["league"]["new"]["clubs"]), hits(lambda r: r["group"])
+    print(f"   declive sem um país: {min(one_out):.2f} a {max(one_out):.2f}; sem o Reino Unido: {no_uk:.2f}; Ucrânia de 2022: {ukraine:.2f}")
+    print(f"   acima de {POPULOUS / 1e6} milhões ({len(populous)} países): declive {weak_slope:.2f}, R2 {weak_r2:.2f}")
+    print(f"   formato certo só com o número de clubes: {by_clubs} de {len(rows)}; com os grupos: {by_group}")
+    check(all(abs(s - slope) < 0.1 for s in [*one_out, no_uk, ukraine]), "a regressão já não é estável")
+    check(weak_r2 < 0.4, "acima do limite a relação já não é bem mais fraca")
+    check(by_clubs >= by_group, "os grupos já dizem mais sobre o formato do que o número de clubes")
 
 
 def trend(rows):
@@ -499,11 +535,14 @@ def trend(rows):
     for r, a in zip(rows, x):
         r["expected"] = intercept + slope * a
     shuffled, generator, as_good = y[:], random.Random(1), 0
-    for _ in range(10000):
+    for _ in range(SHUFFLES):
         generator.shuffle(shuffled)
         as_good += abs(sum((a - mx) * (b - my) for a, b in zip(x, shuffled)) / sxx) >= abs(slope)
-    print(f"== Regressão: clubes = {intercept:.2f} + {slope:.2f} * log2(milhões); R2 {r2:.3f}; IC95 {slope - 2.028 * error:.2f} a {slope + 2.028 * error:.2f}; baralhamentos tão fortes: {as_good} em 10000")
-    return {"intercept": round(intercept, 4), "perDoubling": round(slope, 4), "r2": round(r2, 4), "low": round(slope - 2.028 * error, 4), "high": round(slope + 2.028 * error, 4)}
+    print(f"== Regressão: clubes = {intercept:.2f} + {slope:.2f} * log2(milhões); R2 {r2:.3f}; IC95 {slope - 2.028 * error:.2f} a {slope + 2.028 * error:.2f}; baralhamentos tão fortes: {as_good} em {SHUFFLES}")
+    check(as_good == 0, "um baralhamento deu uma relação tão forte")
+    trend_checks(rows)
+    return {"intercept": round(intercept, 4), "perDoubling": round(slope, 4), "r2": round(r2, 4), "low": round(slope - 2.028 * error, 4), "high": round(slope + 2.028 * error, 4),
+            "confidence": 95, "shuffles": SHUFFLES, "populous": POPULOUS, "ukLeagues": len(UK)}
 
 
 def write_csv(name, header, rows):
@@ -646,7 +685,10 @@ export const formatLabels: Readonly<Record<LeagueFormat, string>> = {ts(CATEGORI
 /** Grupos de países pela população e pelo número de clubes de 2026/27, do menos ao mais populoso. */
 export const groupNames: readonly string[] = {ts(GROUPS)}
 
-/** Regressão linear: clubes = intercept + perDoubling × log2(milhões de habitantes). `low` e `high`: intervalo de 95% do declive. */
+/** Países que mudam de grupo em cada outra forma de fazer a conta: o mínimo e o máximo. */
+export const groupMoves = {ts(GROUP_MOVES)} as const
+
+/** Regressão linear: clubes = intercept + perDoubling × log2(milhões de habitantes). `low` e `high`: intervalo de confiança do declive. */
 export const clubsTrend = {ts(TREND)} as const
 
 export const formatCounts: Readonly<Record<'before' | 'now', Readonly<Record<LeagueFormat, number>>>> = {ts({"before": {c: counts["old"][c] for c in CATEGORIES}, "now": {c: counts["new"][c] for c in CATEGORIES}})}
