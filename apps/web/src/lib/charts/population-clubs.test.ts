@@ -2,7 +2,13 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import { clubsTrend, leagues } from '../../app/(public)/publicacoes/ligas-europeias/leagues-data'
-import { clubsOnTrend, layoutPopulationClubs, populationAt, trendLine } from './population-clubs'
+import {
+  clubsOnTrend,
+  layoutPopulationClubs,
+  populationAt,
+  populationTicks,
+  trendLine,
+} from './population-clubs'
 
 const items = leagues.map((league) => ({
   code: league.code,
@@ -36,6 +42,7 @@ test('every country is placed once, in the band of its clubs, inside the drawing
 test('a doubling of the population is always the same distance', () => {
   const step = populationAt(4e6) - populationAt(2e6)
   assert.ok(Math.abs(populationAt(6e7) - populationAt(3e7) - step) < 1e-9)
+  populationTicks.slice(1).forEach((tick, index) => assert.equal(tick, populationTicks[index]! * 2))
 })
 
 test('the published trend is the least-squares line of the page data', () => {

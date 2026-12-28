@@ -107,11 +107,13 @@ export function PopulationClubs({
               <div className={styles.ticks}>
                 {populationTicks.map((tick) => (
                   <span key={tick} style={{ left: `${populationAt(tick) * 100}%` }}>
-                    {tick / 1e6}
+                    {String(tick / 1e6).replace('.', ',')}
                   </span>
                 ))}
               </div>
-              <p className={styles.axisName}>Milhões de habitantes</p>
+              <p className={styles.axisName}>
+                Milhões de habitantes: cada marca é o dobro da anterior
+              </p>
             </div>
           )
         })}

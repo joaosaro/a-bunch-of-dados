@@ -106,7 +106,9 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 
 **G3, fichas:** nome do grupo, número de países, população e clubes do menor ao maior, lista dos países e formato mais comum: três ou quatro voltas em 9 das 12; fase final em 10 das 11; duas voltas em 6 das 8 e em todas as 7.
 
-**G3, legenda:** A escala da população multiplica: de 5 para 10 milhões vai a mesma distância que de 10 para 20. A linha é uma regressão linear sobre essa escala (R² = 0,74). Os grupos são aproximados: 6 países mudavam de grupo com outra forma de fazer a conta. A população da Ucrânia é uma estimativa. Fontes: as do mapa, Eurostat, ONS, instituto de estatística do Kosovo e Ukrainska Pravda.
+**G3, eixo:** 1,5, 3, 6, 12, 24, 48 e 96. Milhões de habitantes: cada marca é o dobro da anterior
+
+**G3, legenda:** A escala da população é logarítmica: a mesma distância é sempre a mesma multiplicação. A linha é uma regressão linear sobre essa escala (R² = 0,74). Os grupos são aproximados: 6 países mudavam de grupo com outra forma de fazer a conta. A população da Ucrânia é uma estimativa. Fontes: as do mapa, Eurostat, ONS, instituto de estatística do Kosovo e Ukrainska Pravda.
 
 ## Separador Dados
 

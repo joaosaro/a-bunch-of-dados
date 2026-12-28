@@ -3,7 +3,8 @@ export type PopulationClubsItem = { code: string; country: string; clubs: number
 
 /** As pontas do eixo, em habitantes. A escala é logarítmica: a mesma distância é a mesma multiplicação. */
 const domain = [1.2e6, 1e8] as const
-export const populationTicks = [2e6, 5e6, 1e7, 2e7, 5e7] as const
+/** Cada marca é o dobro da anterior: passos iguais no desenho, como diz a linha de tendência. */
+export const populationTicks = [1.5e6, 3e6, 6e6, 12e6, 24e6, 48e6, 96e6] as const
 /** A posição de uma população no eixo, de 0 a 1. */
 export const populationAt = (people: number) =>
   Math.log(people / domain[0]) / Math.log(domain[1] / domain[0])
