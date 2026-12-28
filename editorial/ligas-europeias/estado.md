@@ -3,7 +3,7 @@
 - **Slug:** ligas-europeias
 - **Versão do fluxo:** 5.2
 - **Temas:** desporto
-- **Etapa atual:** 3. Revisão independente — volta 1 aplicada; falta a volta 2 (parcial), à espera do sim do editor
+- **Etapa atual:** 3. Revisão independente — volta 2 (parcial) em curso
 - **Ramo:** joaosaro/ligas-europeias
 - **Atualizado em:** 2026-12-28
 
@@ -25,12 +25,15 @@
 - 2026-12-28 — Terceiro gráfico, G3: relação entre população e número de clubes, com países parecidos agrupados. Escolhas do coordenador, reversíveis: quatro grupos; faixas por número de clubes com todos os nomes, em vez de pontos soltos; secção própria antes da resposta.
 - 2026-12-28 — O G3 ganha uma linha de regressão, depois de validada (N35 a N37 do dossier). Consequência no desenho: faixas todas com a mesma altura, para a linha ser uma reta; no telemóvel, só alguns países levam nome no gráfico e as fichas têm todos.
 - 2026-12-28 — O eixo da população do G3 fica logarítmico, com marcas que duplicam e a nota «cada marca é o dobro da anterior».
+- 2026-12-28 — G3 aprovado como está (grupos, linha de regressão e eixo que duplica). Autorizado o lançamento da revisão 2.
 
 ## Aprovado pelo editor
 - 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.
+- 2026-12-28 — Depois da revisão 1: G3 e as mudanças ao mapa e às faixas. Commit `0e20556`.
 
 ## Pendente
 - Lançar a revisão 2 (parcial): mudaram um número (20 → 19 ligas), uma época no mapa (Albânia) e os dois gráficos.
+  - A revisão 2 tem de cobrir também o que nunca foi revisto: o G3 e a secção 3 («País grande, liga grande?»), com os grupos e a regressão (N35 a N37), e, no mapa, a vista por número de clubes e o filtro da população. O texto passou de 542 para 782 palavras.
 - Capa (revisão 1, recomendação 6): no telemóvel corta números no topo e os padrões não têm chave. Por decidir na paragem 3.
 - Mostrar na paragem 3 o que mudou desde `2c641a9`:
   - «em 20 das 38 ligas o campeão faz mais jogos» → **19** (na Grécia, os 36 jogos são do grupo da permanência; o campeão faz 32);
