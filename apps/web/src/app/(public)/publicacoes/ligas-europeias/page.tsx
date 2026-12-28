@@ -125,9 +125,9 @@ export default function LigasEuropeiasPage() {
 
         {heading(1)}
         <p>
-          Volta ao mapa, carrega em «Mostrar todos» e escolhe {seasons.before}. Um traço por baixo
-          do número marca as ligas que mudaram de tamanho ou de formato: são {f.changed} das{' '}
-          {f.leagues}. {capitalized(f.moreClubs, true)} têm hoje mais clubes e{' '}
+          Volta ao mapa e escolhe {seasons.before}. Se o filtraste, carrega antes em «Mostrar
+          todos». Um traço por baixo do número marca as ligas que mudaram de tamanho ou de formato:
+          são {f.changed} das {f.leagues}. {capitalized(f.moreClubs, true)} têm hoje mais clubes e{' '}
           {word(f.fewerClubs, true)} têm menos.
         </p>
         <p>
@@ -174,7 +174,7 @@ export default function LigasEuropeiasPage() {
         groups={countryGroups}
         highlight="PRT"
         items={populationItems}
-        named={['PRT', 'WLS', 'HUN', 'MDA', 'TUR', 'ENG']}
+        named={['PRT', 'BEL', 'NOR', 'WLS', 'HUN', 'MDA', 'TUR', 'ENG']}
         trend={f.trend}
         trendText={populationText.trend}
         text={populationText}
@@ -184,7 +184,7 @@ export default function LigasEuropeiasPage() {
       </TabNote>
       <div className={styles.articleBody}>
         <p>
-          Em regra, sim: a liga de um país com o dobro da população tem, em média, mais{' '}
+          Em regra, sim: a liga de um país com o dobro da população de outro tem, em média, mais{' '}
           {formatDecimal(f.trend.perDoubling)} clubes.
         </p>
         <p>
@@ -194,8 +194,8 @@ export default function LigasEuropeiasPage() {
           nós.
         </p>
         <p>
-          No meio, a população já não chega para adivinhar. A Hungria tem{' '}
-          {millions(f.groups.hungary.population)} milhões de habitantes e{' '}
+          Nos países de tamanho médio, como o nosso, a população já não chega para adivinhar. A
+          Hungria tem {millions(f.groups.hungary.population)} milhões de habitantes e{' '}
           {f.groups.hungary.now.clubs} clubes; Portugal tem {millions(f.groups.portugalPeople)}{' '}
           milhões e {f.clubs}. O nosso grupo é o dos países médios com ligas grandes, com{' '}
           {formatList(f.groups.neighbours.map(theCountry))}.

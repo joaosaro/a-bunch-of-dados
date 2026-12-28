@@ -3,7 +3,7 @@
 - **Slug:** ligas-europeias
 - **Versão do fluxo:** 5.2
 - **Temas:** desporto
-- **Etapa atual:** 3. Revisão independente — volta 2 aplicada; revisão 3 (parcial, só ao que mudou) em curso
+- **Etapa atual:** 4. Fecho — paragem 3: à espera do editor (capa e «publica»)
 - **Ramo:** joaosaro/ligas-europeias
 - **Atualizado em:** 2026-12-28
 
@@ -34,7 +34,6 @@
 - 2026-12-28 — Depois da revisão 1: G3 e as mudanças ao mapa e às faixas. Commit `0e20556`.
 
 ## Pendente
-- Lançar a revisão 3 (parcial, só ao que mudou depois da revisão 2): textos e legendas do G2 e do G3, secção 3, Método (linha, grupos), fonte da Ucrânia, contas novas do script.
 - Revisão 2, recomendação 10: a página diz «11 min» de leitura para menos de 800 palavras; o contador é do site e vale para todos os artigos.
 - Capa (revisão 1, recomendação 6): no telemóvel corta números no topo e os padrões não têm chave. Por decidir na paragem 3.
 - Mostrar na paragem 3 o que mudou desde `2c641a9`:
@@ -63,6 +62,9 @@
 | 2026-12-28 | 3. Revisão, volta 2 (parcial) | Sonnet / alto, agente revisor | Lançada depois da aprovação do G3 |
 | 2026-12-28 | 3. Revisão, volta 2: resultado | Sonnet / alto, agente revisor | Publicar com correções, em `revisao-2.md`: 1 bloqueante (uma causa sem prova no Método). 7 min |
 | 2026-12-28 | 3. Correções da volta 2 | Opus / o da sessão, sessão principal, com `analista-dados` | Bloqueante, as 7 correções e as recomendações 1, 3, 4, 6, 8 e 9 aplicadas. Pontas soltas dos passos anteriores fechadas: território da Ucrânia com fonte (Big Kyiv), pandemia na Sérvia e na Chéquia confirmada, contas do Método no script, mapa de números completo. Kosovo procurado de novo, sem fonte melhor. 325 testes, lint e typecheck sem erros; 754 palavras |
+| 2026-12-28 | 3. Revisão, volta 3 (parcial) | Sonnet / alto, agente revisor | Publicar com correções, 0 bloqueantes, em `revisao-3.md`. 6 min |
+| 2026-12-28 | 3. Correções da volta 3 | Opus / o da sessão, sessão principal | As 3 correções, o erro do dossier (Chéquia) e as 4 recomendações aplicadas: só texto, ligação da fonte no CSV e nomes da Bélgica e da Noruega no G3 em ecrã estreito. Nenhum número, facto da página ou dado de gráfico mudou, por isso não houve volta 4 |
+| 2026-12-28 | 4. Verificação final | Opus / o da sessão, sessão principal (a tabela recomenda Sonnet) | Ver «Verificação final» |
 
 ## Lições sobre gráficos
 - Um número por liga tirado do máximo (jogos por clube) não é o do campeão: quando a segunda fase tem grupos de tamanhos diferentes, conta-se o grupo do título.
@@ -73,3 +75,10 @@
 - Numa cronologia com poucos anos no eixo, escreve-se o ano da mudança junto do nome.
 
 ## Verificação final
+2026-12-28, depois das correções da volta 3:
+- Testes (325), lint, typecheck e build sem erros. O build correu numa cópia fora do repositório, por haver um `next dev` ativo.
+- Página, Dados e Método abrem a 360 px, sem transbordo nem erros de consola; os três gráficos aparecem.
+- Texto do artigo e do Método igual ao `rascunho.md`; 794 palavras (limite 1800). Números verificados contra o dossier nas revisões 1 a 3.
+- Requisitos de publicação: título, resumo, conclusão («Em resumo»), período (2016/17–2026/27), uma categoria (Desporto), visualização principal e fontes.
+- Gráficos com título, tabelas no separador Dados e padrões ou símbolos além da cor.
+- Por fazer: cartões no Storybook; decisão sobre a capa.

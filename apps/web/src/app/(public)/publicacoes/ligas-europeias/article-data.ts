@@ -417,7 +417,8 @@ export const leaguesSources = [
     url: 'https://www.pravda.com.ua/eng/news/2026/10/22/8059280/',
   },
   {
-    label: 'Big Kyiv, território a que se refere a estimativa para a Ucrânia',
+    label:
+      'Big Kyiv, território a que se refere a estimativa para a Ucrânia, 22 de outubro de 2026',
     url: 'https://bigkyiv.com.ua/naselennya-ukrayiny-skorotylosya-do-285-miljona-lyudej-libanova/',
   },
   {

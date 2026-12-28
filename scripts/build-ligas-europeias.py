@@ -308,7 +308,7 @@ OTHER_POPULATION = {
     "NIR": (1928400, "2025-06-30", "", "ONS (NISRA)", ONS, ""),
     "TUR": (85664944, "2025-01-01", "", "Eurostat (tps00001)", EUROSTAT, "O Eurostat ainda não tem 2026."),
     "KOS": (1582322, "2025-12-31", "estimado", "Agência de Estatísticas do Kosovo (ASK)", ASK, "Estimativa a partir dos Censos de 2024. O Eurostat só tem dados até 2022, de antes dos Censos."),
-    "UKR": (28500000, "2026-06-30", "estimado", "Instituto de Demografia Ptukha, citado pelo Ukrainska Pravda e, sobre o território, pelo Big Kyiv", "https://www.pravda.com.ua/eng/news/2026/10/22/8059280/",
+    "UKR": (28500000, "2026-06-30", "estimado", "Instituto de Demografia Ptukha, citado pelo Big Kyiv (território), https://bigkyiv.com.ua/naselennya-ukrayiny-skorotylosya-do-285-miljona-lyudej-libanova/, e pelo Ukrainska Pravda", "https://www.pravda.com.ua/eng/news/2026/10/22/8059280/",
             "Só o território controlado pelo governo; não há número oficial publicado. O último do Eurostat é 40 997 698, a 1 de janeiro de 2022, sem a Crimeia."),
 }
 UKRAINE_2022 = 40997698
