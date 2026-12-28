@@ -134,9 +134,27 @@
   color: var(--color-neutral-900);
 }
 
+/* O Instagram fica no cabeçalho quando há espaço; nos ecrãs estreitos passa para o rodapé (`.footerInstagram`). */
+.instagramButton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -16px;
+  border-radius: 50%;
+  background: var(--color-neutral-50);
+  color: var(--color-neutral-900);
+}
+
+.instagramButton:hover {
+  color: var(--color-blue-800);
+}
+
 .logo:focus-visible,
 .nav a:focus-visible,
 .searchButton:focus-visible,
+.instagramButton:focus-visible,
 .chips a:focus-visible,
 .tabs a:focus-visible,
 .footer a:focus-visible {
@@ -256,6 +274,16 @@
   color: var(--color-blue-300);
   font-size: 0.875rem;
   line-height: 1.5;
+}
+
+.footerInstagram {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .footer h2 {
@@ -432,6 +460,16 @@
   .searchButton {
     display: grid;
     flex: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .instagramButton {
+    display: none;
+  }
+
+  .footerInstagram {
+    display: inline-flex;
   }
 }
 
