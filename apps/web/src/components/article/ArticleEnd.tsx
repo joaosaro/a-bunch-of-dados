@@ -3,9 +3,11 @@ import Link from 'next/link'
 import { PostCard, PostMeta } from '@/components/home/Cards'
 import { DieShapes } from '@/components/home/Die'
 import { PostCover } from '@/components/home/PostCover'
+import { InstagramIcon } from '@/components/social/InstagramIcon'
 import type { Post } from '@/lib/article/post'
 import type { SeriesNav } from '@/lib/catalog/article-nav'
 import { categoryByName } from '@/lib/catalog/categories'
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/lib/social/instagram'
 
 import styles from './ArticleEnd.module.css'
 
@@ -35,12 +37,9 @@ function NeighbourCard({ post, label }: { post: Post; label: string }) {
   )
 }
 
-/** O fim de um artigo: continuar a série e mais da categoria. Sem série, só o segundo bloco; sem nada, não desenha nada. */
+/** O fim de um artigo: continuar a série e mais da categoria. A ligação ao Instagram fecha sempre, mesmo sem os outros blocos. */
 export function ArticleEnd({ post, series, neighbours, more, seriesTitleOf }: Props) {
   const category = categoryByName(post.category)
-  if (!series && more.length === 0) {
-    return null
-  }
 
   return (
     <div className={styles.end}>
@@ -104,6 +103,19 @@ export function ArticleEnd({ post, series, neighbours, more, seriesTitleOf }: Pr
           </ul>
         </section>
       ) : null}
+
+      <a className={styles.instagram} href={INSTAGRAM_URL} rel="noreferrer" target="_blank">
+        <span className={styles.instagramIcon}>
+          <InstagramIcon size={22} />
+        </span>
+        <span>
+          Mais gráficos e curiosidades no Instagram{' '}
+          <span className={styles.instagramHandle}>
+            {INSTAGRAM_HANDLE} <span aria-hidden="true">→</span>
+          </span>
+          <span className={styles.srOnly}> (abre num novo separador)</span>
+        </span>
+      </a>
     </div>
   )
 }

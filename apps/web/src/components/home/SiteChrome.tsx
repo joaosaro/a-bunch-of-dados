@@ -2,8 +2,10 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import { Logo } from '@/components/brand/Logo'
+import { InstagramIcon } from '@/components/social/InstagramIcon'
 import type { Playlist } from '@/lib/catalog/catalog'
 import { categories, type Category } from '@/lib/catalog/categories'
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '@/lib/social/instagram'
 
 import { categoryVars, DieFace } from './Die'
 import { DuotoneFilters } from './PostCover'
@@ -132,6 +134,15 @@ export function SiteShell({
           <Link aria-label="Pesquisar" className={styles.searchButton} href="/pesquisar">
             <SearchIcon />
           </Link>
+          <a
+            aria-label={`Instagram: ${INSTAGRAM_HANDLE} (abre num novo separador)`}
+            className={styles.instagramButton}
+            href={INSTAGRAM_URL}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <InstagramIcon />
+          </a>
         </div>
         {chips ? (
           <nav aria-label="Categorias" className={styles.chips}>
@@ -184,6 +195,17 @@ export function SiteShell({
           <div className={styles.footerBrand}>
             <Logo decorative height={38} tone="reversed" variant="horizontal" />
             <p>Histórias curtas com dados oficiais, gráficos claros e fontes à vista.</p>
+            <a
+              className={styles.footerInstagram}
+              href={INSTAGRAM_URL}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <InstagramIcon />
+              <span className={styles.srOnly}>Instagram: </span>
+              {INSTAGRAM_HANDLE}
+              <span className={styles.srOnly}> (abre num novo separador)</span>
+            </a>
           </div>
           <nav aria-label="Rodapé: categorias">
             <h2>Categorias</h2>

@@ -182,6 +182,57 @@
   list-style: none;
 }
 
+.instagram {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-neutral-200);
+  color: var(--color-neutral-900);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.block + .instagram {
+  margin-top: 56px;
+}
+
+.instagramIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-neutral-50);
+}
+
+.instagramHandle {
+  display: block;
+  color: var(--color-blue-800);
+  font-weight: 600;
+}
+
+.instagram:hover .instagramHandle {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.instagram:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (max-width: 719px) {
   .end {
     margin-top: 48px;
