@@ -1,5 +1,6 @@
 import { requireValue } from '@/lib/article/data'
 import type { Post } from '@/lib/article/post'
+import { clubsOnTrend } from '@/lib/charts/population-clubs'
 import { formatDate, formatDecimal, formatList } from '@/lib/format'
 import {
   championGames,
@@ -20,7 +21,7 @@ import {
   type LeagueFormat,
 } from '@/lib/ligas/ligas'
 
-import { consulted, formatLabels, groupNames, leagues } from './leagues-data'
+import { clubsTrend, consulted, formatLabels, groupNames, leagues } from './leagues-data'
 
 export const consultedText = formatDate(consulted, { dateStyle: 'long' })
 
@@ -80,6 +81,9 @@ const groupFacts = groupNames.map((name, group) => {
   }
 })
 
+const aboveTrend = (league: (typeof leagues)[number]) =>
+  league.now.clubs - clubsOnTrend(clubsTrend, league.population)
+
 /** Todos os números que a página cita, calculados a partir dos dados gerados. */
 export const figures = {
   leagues: leagues.length,
@@ -136,6 +140,14 @@ export const figures = {
     edge: leagues.filter((league) => league.groupEdge).length,
     hungary: leagueOf('HUN'),
     portugalPeople: portugal.population,
+  },
+  /** O que a regressão dá a Portugal, e os países que se afastam ainda mais dela para cima. */
+  trend: {
+    ...clubsTrend,
+    portugal: clubsOnTrend(clubsTrend, portugal.population),
+    /** Países em que a linha falha por mais de dois clubes. */
+    missed: leagues.filter((l) => Math.abs(aboveTrend(l)) > 2).length,
+    further: names(leagues.filter((l) => aboveTrend(l) > aboveTrend(portugal))),
   },
   calendarYear: names(byName.filter((league) => league.calendarYear)),
 } as const
@@ -202,6 +214,10 @@ const claims: ReadonlyArray<readonly [holds: boolean, claim: string]> = [
       !portugal.groupEdge &&
       f.groups.hungary.group !== portugal.group,
     'Portugal não está na fronteira do seu grupo; o País de Gales e a Irlanda estão; a Hungria está noutro',
+  ],
+  [
+    f.trend.further.join() === 'País de Gales' && f.trend.low > 0,
+    'só o País de Gales está mais acima da linha de tendência do que Portugal',
   ],
   [
     moves.returned.map((row) => row.code).join() === 'SRB,EST',

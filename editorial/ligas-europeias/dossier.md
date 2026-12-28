@@ -236,3 +236,18 @@ Pedida pelo editor depois da revisão 1. Contas de `scripts/build-ligas-europeia
 - **Porquê quatro grupos:** silhueta de 0,53, a melhor entre 3 e 6 grupos (0,48 a 0,53; com dois é 0,58, mas só separa grandes de pequenos). É uma separação moderada: há um contínuo, não fronteiras nítidas.
 - **O que não se pode dizer:** que os grupos «explicam» o formato. O número de clubes, sozinho, acerta em 33 de 38; a população, em quatro classes, em 24. A população não acrescenta nada ao que o tamanho da liga já diz.
 - Também não se pode dizer que a população causa o tamanho da liga: é uma associação entre 38 países escolhidos pelo editor.
+
+### Regressão (N35 a N37)
+| ID | Valor | O quê | Base |
+|---|---|---|---|
+| N35 | 1,77 | Clubes a mais por cada duplicação da população; intervalo de 95% (HC3) de 1,46 a 2,08. Reta: clubes = 8,48 + 1,77 × log2(milhões); R² 0,743 | 38 países, 2026/27; `scripts/build-ligas-europeias.py`, função `trend`; `clubes_pela_regressao` em `grupos.csv` |
+| N36 | 14,7 | Clubes que a reta dá a Portugal, que tem 18 (+3,3). Só o País de Gales está mais acima (+4,6) | idem |
+| N37 | 10 de 38 | Países em que a reta falha por mais de dois clubes; erro absoluto médio de 1,5 | conta à parte |
+
+Diagnóstico, em contas à parte:
+- **Acaso:** 0 em 10 mil baralhamentos com um declive tão grande. Reamostragem (bootstrap): 1,50 a 2,08.
+- **Forma:** o logaritmo ajusta melhor (R² 0,74) do que a raiz (0,66) e a população simples (0,52). Um termo quadrático não acrescenta nada (F = 0,31).
+- **Resíduos:** sem assimetria preocupante (Jarque-Bera 2,2; limiar 6,0) e sem variância crescente (0,07). Só o País de Gales sai do intervalo de previsão de 95% e tem influência acima do habitual (Cook 0,15).
+- **Estabilidade:** declive de 1,72 a 1,83 sem cada um dos países; 1,84 sem o Reino Unido; 1,79 sem as ligas de confiança média ou baixa; 1,75 com a Ucrânia de 2022. R² deixando um de fora: 0,72.
+- **Limites:** acima de 12,5 milhões (10 países) o R² cai para 0,27, com declive de 0,92. Portugal está dentro do intervalo de previsão (10,9 a 18,5): é alto, mas não anómalo. Os 38 países não são uma amostra ao acaso, por isso o intervalo descreve a incerteza da reta e não se generaliza a outros países.
+

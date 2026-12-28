@@ -174,6 +174,9 @@ export default function LigasEuropeiasPage() {
         groups={countryGroups}
         highlight="PRT"
         items={populationItems}
+        named={['PRT', 'WLS', 'HUN', 'MDA', 'TUR', 'ENG']}
+        trend={f.trend}
+        trendText={populationText.trend}
         text={populationText}
       />
       <div className={styles.articleBody}>
@@ -183,13 +186,20 @@ export default function LigasEuropeiasPage() {
           {f.groups.first.clubs.from} a {f.groups.first.clubs.to} clubes. Os{' '}
           {word(f.groups.last.members.length)} do último têm mais de{' '}
           {Math.floor(f.groups.last.people.from / 1e6)} milhões e {f.groups.last.clubs.from} ou{' '}
-          {f.groups.last.clubs.to} clubes.
+          {f.groups.last.clubs.to} clubes. A linha de tendência resume-o: quando a população
+          duplica, a liga tem, em média, mais {formatDecimal(f.trend.perDoubling)} clubes.
         </p>
         <p>
-          No meio, a população já não chega. A Hungria tem {millions(f.groups.hungary.population)}{' '}
-          milhões de habitantes e {f.groups.hungary.now.clubs} clubes; Portugal tem{' '}
-          {millions(f.groups.portugalPeople)} milhões e {f.clubs}. O nosso grupo é o dos países
-          médios com ligas grandes, com {formatList(f.groups.neighbours.map(theCountry))}.
+          Portugal está bem acima da linha. Com a nossa população, ela daria cerca de{' '}
+          {Math.round(f.trend.portugal)} clubes, e temos {f.clubs}. Só o País de Gales se afasta
+          mais para cima.
+        </p>
+        <p>
+          No meio, a população já não chega para adivinhar. A Hungria tem{' '}
+          {millions(f.groups.hungary.population)} milhões de habitantes e{' '}
+          {f.groups.hungary.now.clubs} clubes; Portugal tem {millions(f.groups.portugalPeople)}{' '}
+          milhões e {f.clubs}. O nosso grupo é o dos países médios com ligas grandes, com{' '}
+          {formatList(f.groups.neighbours.map(theCountry))}.
         </p>
         <p>
           Os grupos são aproximados: {word(f.groups.edge)} países, como o País de Gales e a Irlanda,

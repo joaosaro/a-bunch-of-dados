@@ -433,6 +433,7 @@ def build():
     return rows
 
 
+TREND = {}
 GROUPS = ["Países pequenos, ligas pequenas", "Países médios, ligas médias", "Países médios, ligas grandes", "Países grandes, ligas grandes"]
 
 
@@ -483,6 +484,28 @@ def add_groups(rows):
     print("   de fronteira:", ", ".join(r["league"]["name"] for r in rows if r["edge"]), "| mudam em cada variante:", [sum(a != b for a, b in zip(base, o)) for o in others])
 
 
+def trend(rows):
+    """Regressão linear do número de clubes sobre o logaritmo de base 2 da população: `slope` é o que muda quando a população duplica.
+    O intervalo de 95% usa erros-padrão HC3 e t(36) = 2,028."""
+    x = [math.log2(r["population"]["value"] / 1e6) for r in rows]
+    y = [r["league"]["new"]["clubs"] for r in rows]
+    n, mx, my = len(x), sum(x) / len(x), sum(y) / len(y)
+    sxx = sum((v - mx) ** 2 for v in x)
+    slope = sum((a - mx) * (b - my) for a, b in zip(x, y)) / sxx
+    intercept = my - slope * mx
+    residuals = [b - intercept - slope * a for a, b in zip(x, y)]
+    r2 = 1 - sum(e * e for e in residuals) / sum((b - my) ** 2 for b in y)
+    error = math.sqrt(sum(((a - mx) * e / (1 - 1 / n - (a - mx) ** 2 / sxx)) ** 2 for a, e in zip(x, residuals))) / sxx
+    for r, a in zip(rows, x):
+        r["expected"] = intercept + slope * a
+    shuffled, generator, as_good = y[:], random.Random(1), 0
+    for _ in range(10000):
+        generator.shuffle(shuffled)
+        as_good += abs(sum((a - mx) * (b - my) for a, b in zip(x, shuffled)) / sxx) >= abs(slope)
+    print(f"== Regressão: clubes = {intercept:.2f} + {slope:.2f} * log2(milhões); R2 {r2:.3f}; IC95 {slope - 2.028 * error:.2f} a {slope + 2.028 * error:.2f}; baralhamentos tão fortes: {as_good} em 10000")
+    return {"intercept": round(intercept, 4), "perDoubling": round(slope, 4), "r2": round(r2, 4), "low": round(slope - 2.028 * error, 4), "high": round(slope + 2.028 * error, 4)}
+
+
 def write_csv(name, header, rows):
     CSV_DIR.mkdir(parents=True, exist_ok=True)
     with open(CSV_DIR / name, "w", newline="", encoding="utf-8") as f:
@@ -529,9 +552,9 @@ def write_outputs(rows, counts):
     write_csv("populacao.csv", ["codigo", "pais", "populacao", "data_de_referencia", "estado", "clubes_2026_27", "habitantes_por_clube", "posicao_do_menor_para_o_maior", "nota", "fonte"],
               [[r["league"]["code"], r["league"]["name"], r["population"]["value"], r["population"]["date"], r["population"]["status"], r["league"]["new"]["clubs"], round(r["perClub"]), r["rank"],
                 r["population"]["note"], cite(r["population"]["source"], r["population"]["url"])] for r in sorted(rows, key=lambda r: r["rank"])])
-    write_csv("grupos.csv", ["codigo", "pais", "populacao", "clubes_2026_27", "formato_2026_27", "grupo", "de_fronteira", "fonte"],
+    write_csv("grupos.csv", ["codigo", "pais", "populacao", "clubes_2026_27", "formato_2026_27", "grupo", "de_fronteira", "clubes_pela_regressao", "fonte"],
               [[r["league"]["code"], r["league"]["name"], r["population"]["value"], r["league"]["new"]["clubs"], CATEGORIES[category(r["league"]["new"])], GROUPS[r["group"]],
-                "sim" if r["edge"] else "não", f"Agrupamento de scripts/build-{SLUG}.py sobre populacao.csv. Consulta: {CONSULTED}"]
+                "sim" if r["edge"] else "não", f"{r['expected']:.1f}", f"Agrupamento e regressão de scripts/build-{SLUG}.py sobre populacao.csv. Consulta: {CONSULTED}"]
                for r in sorted(rows, key=lambda r: (r["group"], r["population"]["value"]))])
     own = f"Contagem de scripts/build-{SLUG}.py sobre ligas-por-epoca.csv. Consulta: {CONSULTED}"
     write_csv("contagens.csv", ["formato", "ligas_2016_17", "ligas_2026_27", "diferenca", "fonte"],
@@ -622,6 +645,9 @@ export const formatLabels: Readonly<Record<LeagueFormat, string>> = {ts(CATEGORI
 
 /** Grupos de países pela população e pelo número de clubes de 2026/27, do menos ao mais populoso. */
 export const groupNames: readonly string[] = {ts(GROUPS)}
+
+/** Regressão linear: clubes = intercept + perDoubling × log2(milhões de habitantes). `low` e `high`: intervalo de 95% do declive. */
+export const clubsTrend = {ts(TREND)} as const
 
 export const formatCounts: Readonly<Record<'before' | 'now', Readonly<Record<LeagueFormat, number>>>> = {ts({"before": {c: counts["old"][c] for c in CATEGORIES}, "now": {c: counts["new"][c] for c in CATEGORIES}})}
 
@@ -775,6 +801,7 @@ def main():
     validate()
     rows = build()
     add_groups(rows)
+    TREND.update(trend(rows))
     counts = {"old": Counter(category(r["league"]["old"]) for r in rows), "new": Counter(category(r["league"]["new"]) for r in rows), "change": Counter(r["change"] for r in rows)}
     if "--verificar" in sys.argv:
         verify(rows, cache)

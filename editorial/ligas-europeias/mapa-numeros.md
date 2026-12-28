@@ -28,6 +28,8 @@ Cada número do `rascunho.md` (v2, 2026-12-28) e dos gráficos, com o ID do `dos
 | 2 | fase final: 15 contra 12; já foram 16 | 12, 15; máximo 16 | N4, N7, N17 | |
 | 3 (novo) | quatro grupos; 12 países até 5,5 milhões, 8 a 12 clubes; sete com mais de 36 milhões, 18 ou 20 clubes | 12 · 11 · 8 · 7 | N32 | Arred. |
 | 3 (novo) | Hungria, 9,5 milhões e 12 clubes; Portugal, 11,4 milhões e 18 | 9 488 428; 11 424 031 | N124, N101 | Arred. |
+| 3 (novo) | mais 1,8 clubes por cada duplicação da população | 1,77 | N35 | Arred. |
+| 3 (novo) | a linha daria cerca de 15 clubes a Portugal; só o País de Gales se afasta mais | 14,7; +3,3 e +4,6 | N36 | Arred. |
 | 3 (novo) | os sete vizinhos de grupo de Portugal | 8 − 1 | N32 | |
 | 3 (novo) | seis países mudavam de grupo | 6 | N33 | |
 | G3 | fichas: população, clubes e formato mais comum | | N32, N34 | |

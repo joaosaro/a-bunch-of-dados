@@ -23,6 +23,7 @@
 - 2026-12-28 — (depois da revisão 1) O mapa ganha um filtro da população com mínimo e máximo. Substitui, em parte, a escolha (3) do coordenador: a população continua fora da cor e do tamanho, mas passa a filtrar. Escolha do coordenador, reversível: degraus redondos em vez de escala linear.
 - 2026-12-28 — (depois da revisão 1) «Aprovado até aqui»: cores, quadro do país, vista por número de clubes, quarto grupo das faixas e filtro da população (commit `aaa2a45`).
 - 2026-12-28 — Terceiro gráfico, G3: relação entre população e número de clubes, com países parecidos agrupados. Escolhas do coordenador, reversíveis: quatro grupos; faixas por número de clubes com todos os nomes, em vez de pontos soltos; secção própria antes da resposta.
+- 2026-12-28 — O G3 ganha uma linha de regressão, depois de validada (N35 a N37 do dossier). Consequência no desenho: faixas todas com a mesma altura, para a linha ser uma reta; no telemóvel, só alguns países levam nome no gráfico e as fichas têm todos.
 
 ## Aprovado pelo editor
 - 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.

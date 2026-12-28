@@ -12,7 +12,7 @@ import {
   previousSeason,
   seasons,
 } from '../article-data'
-import { groupNames, leagues, leaguesCheckedInResults } from '../leagues-data'
+import { clubsTrend, groupNames, leagues, leaguesCheckedInResults } from '../leagues-data'
 
 export const metadata = articleTabMetadata(leaguesPost, 'metodo')
 
@@ -110,6 +110,19 @@ export default function LigasEuropeiasMetodoPage() {
             <strong>Habitantes por clube.</strong> População mais recente a dividir pelos clubes de{' '}
             {seasons.now}. Não o calculámos para {seasons.before} e não o usamos para explicar o
             formato.
+          </li>
+          <li>
+            <strong>A linha de tendência.</strong> É uma regressão linear do número de clubes sobre
+            o logaritmo da população (R² de {formatDecimal(clubsTrend.r2, 2)}). Cada duplicação da
+            população vale mais {formatDecimal(clubsTrend.perDoubling)} clubes, com um intervalo de
+            confiança de 95% entre {formatDecimal(clubsTrend.low)} e{' '}
+            {formatDecimal(clubsTrend.high)}. Baralhámos os números de clubes 10 mil vezes e nunca
+            saiu uma relação tão forte por acaso. O resultado mantém-se tirando um país de cada vez,
+            sem as quatro ligas do Reino Unido e com a população da Ucrânia de 2022. Mas nem sempre
+            acerta: em {f.trend.missed} dos {f.leagues} países, falha por mais de dois clubes. Acima
+            de 12,5 milhões de habitantes a relação é bem mais fraca, porque nenhuma liga passa dos{' '}
+            {f.largest} clubes. E estes países são os que o editor escolheu, não uma amostra ao
+            acaso.
           </li>
           <li>
             <strong>Os grupos de países.</strong> Usámos um método que junta os pontos mais próximos

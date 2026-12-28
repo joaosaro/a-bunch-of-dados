@@ -64,6 +64,9 @@ export const formatLabels: Readonly<Record<LeagueFormat, string>> = {"duas-volta
 /** Grupos de países pela população e pelo número de clubes de 2026/27, do menos ao mais populoso. */
 export const groupNames: readonly string[] = ["Países pequenos, ligas pequenas", "Países médios, ligas médias", "Países médios, ligas grandes", "Países grandes, ligas grandes"]
 
+/** Regressão linear: clubes = intercept + perDoubling × log2(milhões de habitantes). `low` e `high`: intervalo de 95% do declive. */
+export const clubsTrend = {"intercept": 8.4772, "perDoubling": 1.7696, "r2": 0.7435, "low": 1.46, "high": 2.0792} as const
+
 export const formatCounts: Readonly<Record<'before' | 'now', Readonly<Record<LeagueFormat, number>>>> = {"before": {"duas-voltas": 12, "mais-voltas": 14, "fase-final": 12}, "now": {"duas-voltas": 13, "mais-voltas": 10, "fase-final": 15}}
 
 export const changeCounts: Readonly<Record<LeagueChange, number>> = {"nada": 17, "clubes": 8, "formato": 4, "ambos": 9}

@@ -15,36 +15,77 @@ export type PlacedCountry = {
   code: string
   /** O centro do símbolo, em percentagem da largura. */
   left: number
-  /** A linha dentro da faixa, a contar de cima. */
+  /** A linha dentro da faixa, a contar de cima; as linhas ficam centradas na faixa. */
   row: number
+  /** Com o nome ao lado do símbolo. */
+  named: boolean
   /** O nome fica à esquerda do símbolo, quando à direita não cabe. */
   flipped: boolean
 }
-export type ClubsBand = { clubs: number; rows: number; places: readonly PlacedCountry[] }
+export type ClubsBand = { clubs: number; places: readonly PlacedCountry[] }
 
-/** Faixas da liga maior para a mais pequena. `width` é a menor largura, em píxeis, em que o desenho se usa. */
+/** Entre duas faixas seguidas. Têm todas a mesma altura, para uma reta em clubes ser uma reta no desenho. */
+const clubsStep = 2
+
+/**
+ * Faixas da liga maior para a mais pequena, e quantas linhas cada uma tem de ter. `width` é a menor largura, em píxeis, em que o
+ * desenho se usa; `isNamed` diz que países levam o nome.
+ */
 export function layoutPopulationClubs(
   items: readonly PopulationClubsItem[],
-  width: number,
-): ClubsBand[] {
-  const sizes = [...new Set(items.map((item) => item.clubs))].sort((a, b) => b - a)
-  return sizes.map((clubs) => {
+  { width, isNamed = () => true }: { width: number; isNamed?: (code: string) => boolean },
+): { rows: number; bands: ClubsBand[] } {
+  const sizes = items.map((item) => item.clubs)
+  const [least, most] = [Math.min(...sizes), Math.max(...sizes)]
+  const drawn = Array.from({ length: (most - least) / clubsStep + 1 }, (_, index) => {
+    const clubs = most - index * clubsStep
     const rowEnds: number[] = []
     const places = items
       .filter((item) => item.clubs === clubs)
       .map((item) => {
         const x = populationAt(item.people) * width
-        const size = labelWidth(item.country)
-        const flipped = x - 9 + size > width
-        return { ...item, x, flipped, start: flipped ? x + 9 - size : x - 9, size }
+        const named = isNamed(item.code)
+        const size = named ? labelWidth(item.country) : 14
+        const flipped = named && x - 9 + size > width
+        const nameStart = flipped ? x + 9 - size : x - 9
+        const start = named ? nameStart : x - 7
+        return { code: item.code, x, named, flipped, start, size }
       })
       .sort((a, b) => a.start - b.start)
-      .map(({ code, x, flipped, start, size }) => {
+      .map(({ code, x, named, flipped, start, size }) => {
         const free = rowEnds.findIndex((end) => end <= start)
         const row = free === -1 ? rowEnds.length : free
         rowEnds[row] = start + size
-        return { code, left: (x / width) * 100, row, flipped }
+        return { code, left: (x / width) * 100, row, named, flipped }
       })
-    return { clubs, rows: rowEnds.length, places }
+    return { clubs, places, used: rowEnds.length }
   })
+  const rows = Math.max(...drawn.map((band) => band.used))
+  return {
+    rows,
+    bands: drawn.map(({ clubs, places, used }) => ({
+      clubs,
+      places: places.map((place) => ({ ...place, row: place.row + (rows - used) / 2 })),
+    })),
+  }
+}
+
+export type ClubsTrend = { intercept: number; perDoubling: number }
+/** O número de clubes que a regressão dá a uma população. */
+export const clubsOnTrend = ({ intercept, perDoubling }: ClubsTrend, people: number) =>
+  intercept + perDoubling * Math.log2(people / 1e6)
+
+/** A linha de tendência, do país menos para o mais populoso, em percentagem do desenho. */
+export function trendLine(items: readonly PopulationClubsItem[], trend: ClubsTrend) {
+  const sizes = items.map((item) => item.clubs)
+  const [least, most] = [Math.min(...sizes), Math.max(...sizes)]
+  const point = (people: number) => ({
+    x: populationAt(people) * 100,
+    y:
+      (((most - clubsOnTrend(trend, people)) / clubsStep + 0.5) /
+        ((most - least) / clubsStep + 1)) *
+      100,
+  })
+  const people = items.map((item) => item.people)
+  return { from: point(Math.min(...people)), to: point(Math.max(...people)) }
 }
