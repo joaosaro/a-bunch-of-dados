@@ -294,8 +294,9 @@ function Card({
     ...card[key],
   }))
   const labelOf = (format: LeagueFormat) => formats.find((item) => item.key === format)!.label
-  // «Duas voltas» já está na tabela; os outros formatos precisam de uma frase.
-  const detailed = columns.filter((column) => column.play !== labelOf(column.format))
+  // «Duas voltas» já está na tabela: se foi sempre assim, não é preciso repeti-lo.
+  const explained = columns.some((column) => column.play !== labelOf(column.format))
+  const samePlay = card.before.play === card.now.play
 
   return (
     <section aria-label={`Quadro: ${card.country}`} aria-live="polite" className={styles.card}>
@@ -342,14 +343,18 @@ function Card({
         </tbody>
       </table>
       <dl>
-        {detailed.length > 0 ? (
+        {explained ? (
           <>
-            <dt>Como se joga</dt>
-            {detailed.map((column) => (
-              <dd key={column.key}>
-                {column.label}: {column.play.charAt(0).toLowerCase() + column.play.slice(1)}.
-              </dd>
-            ))}
+            <dt>Como se joga ({card.now.label})</dt>
+            <dd>
+              {card.now.play}.{samePlay ? ` Já era assim em ${card.before.label}.` : null}
+            </dd>
+          </>
+        ) : null}
+        {explained && !samePlay ? (
+          <>
+            <dt>Como se jogava ({card.before.label})</dt>
+            <dd>{card.before.play}.</dd>
           </>
         ) : null}
         <dt>O que mudou</dt>

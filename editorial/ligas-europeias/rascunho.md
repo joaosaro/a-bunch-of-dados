@@ -72,7 +72,7 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 
 **Por baixo do G1:** Preferes uma tabela? Estão lá as 38 ligas, com a fonte de cada uma.
 
-**G1, quadro do país:** nas duas épocas, clubes, formato e jogos por clube; como se joga, quando não são só duas voltas; o que mudou e desde quando; mudanças pelo meio; mudança já aprovada; população e habitantes por clube; notas (ano civil, fonte por confirmar, estimativa da população).
+**G1, quadro do país:** nas duas épocas, clubes, formato e jogos por clube; «Como se joga» (2026/27) e «Como se jogava» (2016/17), quando não foram sempre duas voltas, ou «Já era assim em 2016/17» se for igual; o que mudou e desde quando; mudanças pelo meio; mudança já aprovada; população e habitantes por clube; notas (ano civil, fonte por confirmar, estimativa da população).
 
 **G2, junto do nome de cada liga:** «desde» e a época em que começou o formato atual.
 

@@ -18,6 +18,7 @@
 - 2026-12-28 — (paragem 2) Ficam os dois gráficos: G1 (mapa) e G2 (faixas por época). Achados aprovados. Autorizado o lançamento da revisão independente.
 - 2026-12-28 — (depois da revisão 1) Cores mais distintas entre os formatos e mais contraste no quadro do país. Escolha do coordenador, reversível: azul, âmbar e coral, também nas faixas, na capa e na imagem de partilha; traço das mudanças a escuro; quadro branco com cabeçalho azul-escuro.
 - 2026-12-28 — (depois da revisão 1) O mapa ganha uma segunda vista, pintada pelo número de clubes em quatro tons (opção 1 de quatro). Escolha do coordenador, reversível: verde, para não se confundir com os formatos; continua a abrir por formato.
+- 2026-12-28 — (depois da revisão 1) No quadro do país, separar «Como se joga» (agora) de «Como se jogava» (há dez anos).
 
 ## Aprovado pelo editor
 - 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.
