@@ -226,9 +226,11 @@ export type FinalPhaseMoves = {
   left: readonly TimelineRow[]
   /** O mesmo formato nas duas pontas, com outro pelo meio. */
   returned: readonly TimelineRow[]
+  /** O mesmo formato em todas as épocas, por formato; o número de clubes pode ter mudado. */
+  unchanged: readonly TimelineRow[]
 }
 
-/** As ligas que mudaram de formato em alguma das épocas, por sentido e pela época da última mudança. */
+/** O formato das ligas ao longo das épocas: as que mudaram, por sentido e pela época da última mudança, e as que não. */
 export function finalPhaseMoves(leagues: readonly League[]): FinalPhaseMoves {
   const lastYear = Math.max(...leagues.map((league) => startYear(league.now.season)))
   const rows = leagues
@@ -240,19 +242,22 @@ export function finalPhaseMoves(leagues: readonly League[]): FinalPhaseMoves {
         spans: formatSpans(league.history, lastYear),
       },
     }))
-    .filter(({ row }) => row.spans.length > 1)
     .sort(
       (a, b) =>
         a.row.spans.at(-1)!.from - b.row.spans.at(-1)!.from ||
         a.row.country.localeCompare(b.row.country, 'pt'),
     )
   const pick = (test: (league: League) => boolean) =>
-    rows.filter(({ league }) => test(league)).map(({ row }) => row)
+    rows.filter(({ league, row }) => row.spans.length > 1 && test(league)).map(({ row }) => row)
+  const steady = rows.map(({ row }) => row).filter((row) => row.spans.length === 1)
   const has = (season: Season) => season.format === 'fase-final'
   return {
     entered: pick((league) => !has(league.before) && has(league.now)),
     left: pick((league) => has(league.before) && !has(league.now)),
     returned: pick((league) => has(league.before) === has(league.now)),
+    unchanged: leagueFormats.flatMap((format) =>
+      steady.filter((row) => row.spans[0]!.format === format),
+    ),
   }
 }
 

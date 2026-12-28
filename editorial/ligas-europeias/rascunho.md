@@ -34,9 +34,11 @@ Há ainda quatro que parecem não ter mexido, mas mudaram pelo meio: Bulgária, 
 
 E o formato, mudou em que sentido?
 
-[G2 (V2, transformada): FormatTimeline — uma linha por liga que mudou de formato, uma coluna por época, em três grupos; quem mudou de formato, quando e em que sentido?; título: «Umas ligas adotaram a fase final, outras largaram-na»]
+[G2 (V2, transformada): FormatTimeline — uma linha por liga, uma coluna por época, em quatro grupos: três das que mudaram de formato e um das que não; quem mudou de formato, quando e em que sentido?; título: «Umas ligas adotaram a fase final, outras largaram-na»]
 
-Nos dois. Oito ligas passaram a ter fase final e cinco largaram-na. A Suíça adotou-a em 2023/24, quando passou de 10 para 12 clubes. A Bélgica largou-a esta época e joga agora como nós: 18 clubes, duas voltas.
+Nos dois. Oito ligas passaram a ter fase final e cinco largaram-na. A Suíça adotou-a em 2023/24, quando passou de 10 para 12 clubes. A Bélgica largou-a esta época e joga agora como nós: 18 clubes, duas voltas. Outras duas mudaram e voltaram atrás.
+
+As outras 23 mantiveram sempre o mesmo formato, embora dez delas tenham mexido no número de clubes.
 
 Feitas as contas, há hoje mais ligas com fase final do que em 2016/17: 15, contra 12. Mas já foram 16. Porque é que cada uma mudou, não investigámos.
 
@@ -74,11 +76,13 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 
 **G1, quadro do país:** nas duas épocas, clubes, formato e jogos por clube; «Como se joga» (2026/27) e «Como se jogava» (2016/17), quando não foram sempre duas voltas, ou «Já era assim em 2016/17» se for igual; o que mudou e desde quando; mudanças pelo meio; mudança já aprovada; população e habitantes por clube; notas (ano civil, fonte por confirmar, estimativa da população).
 
-**G2, junto do nome de cada liga:** «desde» e a época em que começou o formato atual.
+**G2, junto do nome de cada liga que mudou:** «desde» e a época em que começou o formato atual.
 
-**G2, descrição:** As ligas que mudaram de formato em alguma das 11 épocas, de 2016/17 a 2026/27.
+**G2, grupos:** Passaram a ter fase final (oito); Largaram a fase final (cinco); Mudaram e voltaram atrás (duas); Não mudaram de formato (23).
 
-**G2, legenda:** Só muda de cor quem muda a forma de decidir o campeão; as mudanças no número de clubes não aparecem aqui. Uma época de ano civil está na coluna da que começa nesse ano. Conta o formato previsto, com uma exceção: a fase final da Estónia em 2020 nasceu da pandemia e repetiu-se em 2021. Na Moldávia, 2017 foi uma época curta de transição. Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk.
+**G2, descrição:** O formato das 38 ligas em cada uma das 11 épocas, de 2016/17 a 2026/27.
+
+**G2, legenda:** Só muda de cor quem muda a forma de decidir o campeão; as mudanças no número de clubes não aparecem aqui (houve-as em 10 das 23 ligas que não mudaram de formato). Uma época de ano civil está na coluna da que começa nesse ano. Conta o formato previsto, com uma exceção: a fase final da Estónia em 2020 nasceu da pandemia e repetiu-se em 2021. Na Moldávia, 2017 foi uma época curta de transição. Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk.
 
 ## Separador Dados
 

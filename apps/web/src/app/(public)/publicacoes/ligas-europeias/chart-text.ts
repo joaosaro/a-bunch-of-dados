@@ -24,6 +24,6 @@ export const mapText = {
 
 export const timelineText = {
   title: 'Umas ligas adotaram a fase final, outras largaram-na',
-  description: `As ligas que mudaram de formato em alguma das ${f.seasons} épocas, de ${seasons.before} a ${seasons.now}.`,
-  caption: `Só muda de cor quem muda a forma de decidir o campeão; as mudanças no número de clubes não aparecem aqui. Uma época de ano civil está na coluna da que começa nesse ano. Conta o formato previsto, com uma exceção: a fase final da Estónia em 2020 nasceu da pandemia e repetiu-se em 2021. Na Moldávia, 2017 foi uma época curta de transição. ${source}`,
+  description: `O formato das ${f.leagues} ligas em cada uma das ${f.seasons} épocas, de ${seasons.before} a ${seasons.now}.`,
+  caption: `Só muda de cor quem muda a forma de decidir o campeão; as mudanças no número de clubes não aparecem aqui (houve-as em ${f.resized} das ${f.moves.unchanged.length} ligas que não mudaram de formato). Uma época de ano civil está na coluna da que começa nesse ano. Conta o formato previsto, com uma exceção: a fase final da Estónia em 2020 nasceu da pandemia e repetiu-se em 2021. Na Moldávia, 2017 foi uma época curta de transição. ${source}`,
 } as const

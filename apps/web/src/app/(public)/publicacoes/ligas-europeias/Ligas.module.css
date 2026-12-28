@@ -449,6 +449,10 @@
   min-height: 32px;
 }
 
+.timeline section li[data-steady] {
+  min-height: 22px;
+}
+
 .timelineName {
   font-size: 0.8125rem;
   line-height: 1.15;

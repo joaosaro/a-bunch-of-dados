@@ -41,7 +41,8 @@ Cada número do `rascunho.md` (v2, 2026-12-28) e dos gráficos, com o ID do `dos
 | G1, vista «N.º de clubes» | entre 8 e 20 clubes; ligas por classe: 10, 13, 7, 8 (2016/17) e 11, 11, 6, 10 (2026/27) | N101–N138, `ligas-por-epoca.csv`; Calc. |
 | G1, quadro do país | clubes, formato, jogos, desde quando, população e habitantes por clube | N101–N138, `historico.csv`, `populacao.csv`; população Arred. |
 | G1, título | «na maioria das 38 ligas» | N8 (25 de 38); em 2016/17, N3 + N4 = 26 |
-| G2 (V2, transformada) | formato por época das 15 ligas que mudaram de categoria em alguma época | N16, N17, N18, N30, `historico.csv`; exceções da pandemia e transição da Moldávia: secção 5 |
+| G2 e secção 2, «não mudaram de formato» | 23 ligas, dez com outro número de clubes em alguma época | `historico.csv`; Calc.: 38 − 15; 23 − 13 sem qualquer mudança |
+| G2 (V2, transformada) | formato por época das 38 ligas; 15 mudaram de categoria em alguma época | N16, N17, N18, N30, `historico.csv`; exceções da pandemia e transição da Moldávia: secção 5 |
 
 ## Separador Método
 

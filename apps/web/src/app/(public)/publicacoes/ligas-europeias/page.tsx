@@ -149,7 +149,12 @@ export default function LigasEuropeiasPage() {
           Nos dois. {capitalized(f.moves.entered.length, true)} ligas passaram a ter fase final e{' '}
           {word(f.moves.left.length, true)} largaram-na. A Suíça adotou-a em {switzerland.since},
           quando passou de {switzerland.before.clubs} para {switzerland.now.clubs} clubes. A Bélgica
-          largou-a esta época e joga agora como nós: {belgium.now.clubs} clubes, duas voltas.
+          largou-a esta época e joga agora como nós: {belgium.now.clubs} clubes, duas voltas. Outras{' '}
+          {word(f.moves.returned.length, true)} mudaram e voltaram atrás.
+        </p>
+        <p>
+          As outras {f.moves.unchanged.length} mantiveram sempre o mesmo formato, embora{' '}
+          {word(f.resized, true)} delas tenham mexido no número de clubes.
         </p>
         <p>
           Feitas as contas, há hoje mais ligas com fase final do que em {seasons.before}:{' '}

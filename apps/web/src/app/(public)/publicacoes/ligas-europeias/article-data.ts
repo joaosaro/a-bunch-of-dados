@@ -75,6 +75,11 @@ export const figures = {
   returned: names(byName.filter((league) => league.sameEndsButChanged)),
   turkey: { most: mostClubs('TUR'), now: leagueOf('TUR').now.clubs },
   moves,
+  /** As que mantiveram o formato, mas não o número de clubes. */
+  resized: moves.unchanged.filter(({ code }) => {
+    const { history } = leagueOf(code)
+    return history.some((row) => row.clubs !== history[0]!.clubs)
+  }).length,
   mostFinals: Math.max(...finalByYear.map((row) => row.leagues)),
   seasons: finalByYear.length,
   likePortugal: {

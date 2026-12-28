@@ -168,6 +168,9 @@ test('who took up the final phase, who dropped it and who went back', () => {
     'Bélgica',
   ])
   assert.deepEqual(names(moves.returned), ['Sérvia', 'Estónia'])
+  assert.equal(moves.unchanged.length, 23)
+  assert.equal(Object.values(moves).flat().length, leagues.length)
+  assert.equal(figures.resized, 10)
   const switched = leagues.filter((league) => league.before.format !== league.now.format)
   assert.equal(moves.entered.length + moves.left.length, switched.length)
 })

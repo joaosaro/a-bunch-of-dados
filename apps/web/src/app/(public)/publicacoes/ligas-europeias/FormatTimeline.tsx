@@ -20,13 +20,14 @@ type FormatTimelineProps = {
   lastYear: number
 }
 
-/** G2: as ligas que mudaram de formato, época a época. Sem JavaScript: é HTML com uma grelha de uma coluna por época. */
+/** G2: o formato de cada liga, época a época, com as que mudaram primeiro. Sem JavaScript: é HTML com uma grelha de uma coluna por época. */
 export function FormatTimeline({ text, moves, formats, firstYear, lastYear }: FormatTimelineProps) {
   const count = (rows: readonly TimelineRow[]) => formatCountWord(rows.length, { feminine: true })
   const groups = [
     { title: `Passaram a ter fase final (${count(moves.entered)})`, rows: moves.entered },
     { title: `Largaram a fase final (${count(moves.left)})`, rows: moves.left },
     { title: `Mudaram e voltaram atrás (${count(moves.returned)})`, rows: moves.returned },
+    { title: `Não mudaram de formato (${moves.unchanged.length})`, rows: moves.unchanged },
   ]
   const labelOf = (format: LeagueFormat) => formats.find((item) => item.key === format)!.label
   const range = ({ fromLabel, toLabel }: TimelineSpan) =>
@@ -55,9 +56,12 @@ export function FormatTimeline({ text, moves, formats, firstYear, lastYear }: Fo
             <h3>{group.title}</h3>
             <ul>
               {group.rows.map((row) => (
-                <li key={row.code}>
+                <li data-steady={row.spans.length === 1 || undefined} key={row.code}>
                   <span className={styles.timelineName}>
-                    {row.country} <small>desde {row.spans.at(-1)!.fromLabel}</small>
+                    {row.country}{' '}
+                    {row.spans.length > 1 ? (
+                      <small>desde {row.spans.at(-1)!.fromLabel}</small>
+                    ) : null}
                   </span>
                   <span className={styles.track}>
                     {row.spans.map((span) => (
