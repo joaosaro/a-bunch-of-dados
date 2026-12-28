@@ -6,7 +6,7 @@ import {
   europeLabelPlaces,
   europeView,
 } from '@/lib/charts/leagues-map'
-import { formatCountWord, formatList } from '@/lib/format'
+import { formatCountWord, formatDecimal, formatList } from '@/lib/format'
 import { ofCountry, theCountry } from '@/lib/ligas/ligas'
 import { articleMetadata } from '@/lib/social/metadata'
 
@@ -15,17 +15,20 @@ import {
   calendarYears,
   consultedText,
   countryCards,
+  countryGroups,
   figures,
   formats,
   leaguesPost,
   leaguesSources,
+  populationItems,
   seasons,
   similarPopulation,
   sizes,
 } from './article-data'
-import { mapText, timelineText } from './chart-text'
+import { mapText, populationText, timelineText } from './chart-text'
 import { FormatTimeline } from './FormatTimeline'
 import { LeaguesMap } from './LeaguesMap'
+import { PopulationClubs } from './PopulationClubs'
 import { BalkansDrawing, EuropeDrawing, IslandNames, MapDefinitions } from './LeaguesMapDrawing'
 
 export const metadata = articleMetadata(leaguesPost)
@@ -35,11 +38,12 @@ const { small, scotland, croatia, switzerland, belgium } = f.examples
 const word = (value: number, feminine = false) => formatCountWord(value, { feminine })
 const capitalized = (value: number, feminine = false) =>
   formatCountWord(value, { feminine, capitalize: true })
-const millions = (value: number) => String(value / 1e6)
+const millions = (value: number) => formatDecimal(value / 1e6).replace(',0', '')
 
 const sections = [
   { id: 'como-se-joga', title: 'Joga-se como cá?' },
   { id: 'dez-anos', title: 'E era assim há dez anos?' },
+  { id: 'populacao', title: 'País grande, liga grande?' },
   { id: 'resposta', title: 'Então, somos a exceção?' },
 ] as const
 const heading = (index: number) => {
@@ -160,6 +164,40 @@ export default function LigasEuropeiasPage() {
         </p>
 
         {heading(2)}
+        <p>
+          Os países com mais gente têm ligas maiores? E com quem se parece Portugal? Juntámos os{' '}
+          {f.leagues} países em {word(countryGroups.length)} grupos, só pela população e pelo número
+          de clubes.
+        </p>
+      </div>
+      <PopulationClubs
+        groups={countryGroups}
+        highlight="PRT"
+        items={populationItems}
+        text={populationText}
+      />
+      <div className={styles.articleBody}>
+        <p>
+          Em regra, sim. Os {f.groups.first.members.length} países do primeiro grupo têm até{' '}
+          {millions(f.groups.first.people.to)} milhões de habitantes e ligas de{' '}
+          {f.groups.first.clubs.from} a {f.groups.first.clubs.to} clubes. Os{' '}
+          {word(f.groups.last.members.length)} do último têm mais de{' '}
+          {Math.floor(f.groups.last.people.from / 1e6)} milhões e {f.groups.last.clubs.from} ou{' '}
+          {f.groups.last.clubs.to} clubes.
+        </p>
+        <p>
+          No meio, a população já não chega. A Hungria tem {millions(f.groups.hungary.population)}{' '}
+          milhões de habitantes e {f.groups.hungary.now.clubs} clubes; Portugal tem{' '}
+          {millions(f.groups.portugalPeople)} milhões e {f.clubs}. O nosso grupo é o dos países
+          médios com ligas grandes, com {formatList(f.groups.neighbours.map(theCountry))}.
+        </p>
+        <p>
+          Os grupos são aproximados: {word(f.groups.edge)} países, como o País de Gales e a Irlanda,
+          mudavam de grupo com outra forma de fazer a conta. E uma coisa andar a par da outra não
+          prova que seja a população a decidir o tamanho da liga.
+        </p>
+
+        {heading(3)}
         <p>
           Não somos os únicos, mas também não somos a regra. Portugal não mudou em nenhuma das{' '}
           {f.seasons} épocas e ganhou companhia: as ligas com {f.clubs} clubes e duas voltas eram{' '}

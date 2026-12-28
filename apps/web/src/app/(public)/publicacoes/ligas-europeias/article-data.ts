@@ -1,6 +1,6 @@
 import { requireValue } from '@/lib/article/data'
 import type { Post } from '@/lib/article/post'
-import { formatDate } from '@/lib/format'
+import { formatDate, formatDecimal, formatList } from '@/lib/format'
 import {
   championGames,
   changeMark,
@@ -20,7 +20,7 @@ import {
   type LeagueFormat,
 } from '@/lib/ligas/ligas'
 
-import { consulted, formatLabels, leagues } from './leagues-data'
+import { consulted, formatLabels, groupNames, leagues } from './leagues-data'
 
 export const consultedText = formatDate(consulted, { dateStyle: 'long' })
 
@@ -61,6 +61,24 @@ const finalByYear = formatByYear(leagues, 'fase-final')
 const mostClubs = (code: string) =>
   leagueOf(code).history.reduce((best, row) => (row.clubs > best.clubs ? row : best))
 const roundRobinGames = (clubs: number) => (clubs - 1) * 2
+
+/** Os grupos pela população e pelo número de clubes, do menos ao mais populoso. */
+const groupFacts = groupNames.map((name, group) => {
+  const members = leagues
+    .filter((league) => league.group === group)
+    .sort((a, b) => a.population - b.population)
+  const clubs = members.map((league) => league.now.clubs)
+  const formatCounts = countFormats(members, 'now')
+  const [format, sameFormat] = Object.entries(formatCounts).sort((a, b) => b[1] - a[1])[0]!
+  return {
+    name,
+    members,
+    people: { from: members[0]!.population, to: members.at(-1)!.population },
+    clubs: { from: Math.min(...clubs), to: Math.max(...clubs) },
+    format: format as LeagueFormat,
+    sameFormat,
+  }
+})
 
 /** Todos os números que a página cita, calculados a partir dos dados gerados. */
 export const figures = {
@@ -109,6 +127,16 @@ export const figures = {
   longerThanPortugal: leagues.filter(
     (league) => championGames(league.now) > championGames(portugal.now),
   ).length,
+  groups: {
+    first: groupFacts[0]!,
+    portugal: groupFacts[portugal.group]!,
+    last: groupFacts.at(-1)!,
+    /** Os outros países do grupo de Portugal. */
+    neighbours: names(byName.filter((l) => l.group === portugal.group && l !== portugal)),
+    edge: leagues.filter((league) => league.groupEdge).length,
+    hungary: leagueOf('HUN'),
+    portugalPeople: portugal.population,
+  },
   calendarYear: names(byName.filter((league) => league.calendarYear)),
 } as const
 const f = figures
@@ -167,6 +195,13 @@ const claims: ReadonlyArray<readonly [holds: boolean, claim: string]> = [
     startYear(f.examples.belgium.since!) === calendarYears.now &&
       isLikePortugal(f.examples.belgium.now),
     'a Bélgica largou a fase final esta época e tem o formato português',
+  ],
+  [
+    leagueOf('WLS').groupEdge &&
+      leagueOf('IRL').groupEdge &&
+      !portugal.groupEdge &&
+      f.groups.hungary.group !== portugal.group,
+    'Portugal não está na fronteira do seu grupo; o País de Gales e a Irlanda estão; a Hungria está noutro',
   ],
   [
     moves.returned.map((row) => row.code).join() === 'SRB,EST',
@@ -281,6 +316,35 @@ function tidy(text: string) {
   return text.replaceAll(/(\d) (?=\d{3})/g, '$1\u00A0')
 }
 
+// --- grupos --------------------------------------------------------------------------------------
+
+/** Uma ficha do terceiro gráfico, já em texto. */
+export type CountryGroup = {
+  name: string
+  codes: readonly string[]
+  range: string
+  countries: string
+  format: string
+}
+const millionsText = (people: number) => formatDecimal(people / 1e6)
+
+export const countryGroups: readonly CountryGroup[] = groupFacts.map((group) => ({
+  name: group.name,
+  codes: group.members.map((league) => league.code),
+  range: `${group.members.length} países, de ${millionsText(group.people.from)} a ${millionsText(group.people.to)} milhões de habitantes; ${group.clubs.from} a ${group.clubs.to} clubes.`,
+  countries: `${formatList(names(group.members))}.`,
+  format:
+    group.sameFormat === group.members.length
+      ? `Todas as ligas: ${shortLabels[group.format].toLowerCase()}.`
+      : `${group.sameFormat} das ${group.members.length} ligas: ${shortLabels[group.format].toLowerCase()}.`,
+}))
+export const populationItems = leagues.map((league) => ({
+  code: league.code,
+  country: league.country,
+  clubs: league.now.clubs,
+  people: league.population,
+}))
+
 // --- metadados ----------------------------------------------------------------------------------
 
 export const leaguesPost = {
@@ -344,6 +408,7 @@ export const leaguesDownloads = [
   { label: 'O que mudou em cada liga, e desde quando', href: csv('mudancas.csv') },
   { label: 'Clubes e formato em todas as épocas', href: csv('historico.csv') },
   { label: 'População e habitantes por clube', href: csv('populacao.csv') },
+  { label: 'Grupos por população e número de clubes', href: csv('grupos.csv') },
   { label: 'Ligas por formato', href: csv('contagens.csv') },
 ] as const
 

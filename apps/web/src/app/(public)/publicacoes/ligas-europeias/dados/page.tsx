@@ -15,7 +15,7 @@ import {
   leaguesPost,
   seasons,
 } from '../article-data'
-import { formatLabels, leagues } from '../leagues-data'
+import { formatLabels, groupNames, leagues } from '../leagues-data'
 import local from '../Ligas.module.css'
 
 export const metadata = articleTabMetadata(leaguesPost, 'dados')
@@ -124,6 +124,27 @@ const populationTable: DataTable = {
   ),
 }
 
+const groupsTable: DataTable = {
+  key: 'grupos',
+  className: local.text,
+  label: 'Grupos de países',
+  caption: `Os grupos pela população mais recente e pelo número de clubes de ${seasons.now}, do país menos para o mais populoso em cada um.`,
+  head: ['Grupo', 'País', 'População', 'Clubes', 'Formato', 'De fronteira'],
+  rows: [...rows]
+    .sort((a, b) => a.group - b.group || a.population - b.population)
+    .map((league) => [
+      groupNames[league.group]!,
+      league.country,
+      formatInteger(league.population),
+      String(league.now.clubs),
+      formatLabels[league.now.format],
+      league.groupEdge ? 'sim' : dash,
+    ]),
+  note: note(
+    '«De fronteira»: muda de grupo com outra forma de fazer a conta, explicada no separador Método. O formato não entrou no agrupamento.',
+  ),
+}
+
 const formatsTable: DataTable = {
   key: 'formatos',
   className: local.text,
@@ -169,7 +190,14 @@ export default function LigasEuropeiasDadosPage() {
         </p>
       </div>
       <TablesTabs
-        tables={[leaguesTable, historyTable, populationTable, formatsTable, sourcesTable]}
+        tables={[
+          leaguesTable,
+          historyTable,
+          populationTable,
+          groupsTable,
+          formatsTable,
+          sourcesTable,
+        ]}
       />
       <DownloadList downloads={leaguesDownloads} />
     </>

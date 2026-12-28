@@ -4,6 +4,7 @@ import test from 'node:test'
 
 import {
   countryCards,
+  countryGroups,
   figures,
   formats,
 } from '../../app/(public)/publicacoes/ligas-europeias/article-data'
@@ -11,6 +12,7 @@ import {
   changeCounts,
   formatCounts,
   formatLabels,
+  groupNames,
   leagues,
 } from '../../app/(public)/publicacoes/ligas-europeias/leagues-data'
 import {
@@ -193,6 +195,24 @@ test('the population filter opens with every league and finds the ones the artic
   assert.equal(inRange(populationStops[0], populationStops.at(-1)!).length, leagues.length)
   assert.deepEqual(names(inRange(9, 12)), figures.similar)
   assert.ok([9, 12].every((stop) => (populationStops as readonly number[]).includes(stop)))
+})
+
+test('the groups match the published CSV and cover every country', () => {
+  const rows = csv('grupos.csv')
+  assert.equal(rows.length, leagues.length)
+  for (const row of rows) {
+    const league = leagueOf(row.codigo!)
+    assert.deepEqual(
+      [groupNames[league.group], league.groupEdge ? 'sim' : 'não'],
+      [row.grupo, row.de_fronteira],
+    )
+  }
+  assert.deepEqual(
+    countryGroups.map((group) => group.codes.length),
+    [12, 11, 8, 7],
+  )
+  assert.ok(countryGroups[2]!.codes.includes('PRT'))
+  assert.equal(figures.groups.edge, 6)
 })
 
 test('the champion plays the title group, not the longest one', () => {

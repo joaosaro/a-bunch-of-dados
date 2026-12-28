@@ -26,10 +26,15 @@ Cada número do `rascunho.md` (v2, 2026-12-28) e dos gráficos, com o ID do `dos
 | 2 | Bélgica: largou a fase final esta época; 18 clubes, duas voltas | desde 2026/27 | N104 | |
 | G2 | a Estónia e a Sérvia mudaram e voltaram atrás | Estónia: FF só em 2020 e 2021; Sérvia: 2V só em 2020/21 | N30, N18, `historico.csv` | |
 | 2 | fase final: 15 contra 12; já foram 16 | 12, 15; máximo 16 | N4, N7, N17 | |
-| 3 | Portugal sem mudança em 11 épocas | sem mudança | N19, N101 | |
-| 3 | 18 clubes e duas voltas: eram quatro (com Alemanha, Países Baixos e Turquia), são sete (mais Bélgica, França e Polónia) | 4 e 7 | N20, N21 | |
-| 3 | dos 10 países com 18 ou mais clubes, Portugal tem menos habitantes | 10; 11 424 031 | N22 | |
-| 3 | em 19 das 38, o campeão faz mais do que 34 jogos | 19; 34 | N28 | corrigido na revisão 1 (era 20) |
+| 3 (novo) | quatro grupos; 12 países até 5,5 milhões, 8 a 12 clubes; sete com mais de 36 milhões, 18 ou 20 clubes | 12 · 11 · 8 · 7 | N32 | Arred. |
+| 3 (novo) | Hungria, 9,5 milhões e 12 clubes; Portugal, 11,4 milhões e 18 | 9 488 428; 11 424 031 | N124, N101 | Arred. |
+| 3 (novo) | os sete vizinhos de grupo de Portugal | 8 − 1 | N32 | |
+| 3 (novo) | seis países mudavam de grupo | 6 | N33 | |
+| G3 | fichas: população, clubes e formato mais comum | | N32, N34 | |
+| 4 | Portugal sem mudança em 11 épocas | sem mudança | N19, N101 | |
+| 4 | 18 clubes e duas voltas: eram quatro (com Alemanha, Países Baixos e Turquia), são sete (mais Bélgica, França e Polónia) | 4 e 7 | N20, N21 | |
+| 4 | dos 10 países com 18 ou mais clubes, Portugal tem menos habitantes | 10; 11 424 031 | N22 | |
+| 4 | em 19 das 38, o campeão faz mais do que 34 jogos | 19; 34 | N28 | corrigido na revisão 1 (era 20) |
 | Resumo | 13, 15 e 10; 21; mais seis ligas iguais | idem; 7 − 1 | N5–N7, N9, N21 | Calc. |
 
 ## Gráficos

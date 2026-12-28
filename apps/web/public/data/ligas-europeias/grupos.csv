@@ -1,0 +1,39 @@
+codigo,pais,populacao,clubes_2026_27,formato_2026_27,grupo,de_fronteira,fonte
+EST,Estónia,1360745,10,Três ou quatro voltas,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+KOS,Kosovo,1582322,10,Três ou quatro voltas,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+MKD,Macedónia do Norte,1819074,10,Três ou quatro voltas,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+LVA,Letónia,1845096,10,Três ou quatro voltas,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+NIR,Irlanda do Norte,1928400,12,Fase regular e fase final,"Países pequenos, ligas pequenas",sim,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+SVN,Eslovénia,2135107,10,Três ou quatro voltas,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+ALB,Albânia,2335930,10,Fase regular e fase final,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+MDA,Moldávia,2365645,8,Fase regular e fase final,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+LTU,Lituânia,2887592,10,Três ou quatro voltas,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+BIH,Bósnia e Herzegovina,3396134,10,Três ou quatro voltas,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+HRV,Croácia,3876002,10,Três ou quatro voltas,"Países pequenos, ligas pequenas",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+IRL,Irlanda,5510565,10,Três ou quatro voltas,"Países pequenos, ligas pequenas",sim,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+WLS,País de Gales,3175200,16,Fase regular e fase final,"Países médios, ligas médias",sim,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+SVK,Eslováquia,5409407,12,Fase regular e fase final,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+SCT,Escócia,5545500,12,Fase regular e fase final,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+FIN,Finlândia,5652881,12,Fase regular e fase final,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+DNK,Dinamarca,6025603,12,Fase regular e fase final,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+BGR,Bulgária,6423207,14,Fase regular e fase final,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+SRB,Sérvia,6532019,14,Fase regular e fase final,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+CHE,Suíça,9124288,12,Fase regular e fase final,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+AUT,Áustria,9215956,12,Fase regular e fase final,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+HUN,Hungria,9488428,12,Três ou quatro voltas,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+GRC,Grécia,10366586,14,Fase regular e fase final,"Países médios, ligas médias",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+NOR,Noruega,5627400,16,Duas voltas,"Países médios, ligas grandes",sim,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+SWE,Suécia,10605529,16,Duas voltas,"Países médios, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+CZE,Chéquia,10915839,16,Fase regular e fase final,"Países médios, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+PRT,Portugal,11424031,18,Duas voltas,"Países médios, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+BEL,Bélgica,11955308,18,Duas voltas,"Países médios, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+NLD,Países Baixos,18130208,18,Duas voltas,"Países médios, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+ROU,Roménia,19041322,16,Fase regular e fase final,"Países médios, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+UKR,Ucrânia,28500000,16,Duas voltas,"Países médios, ligas grandes",sim,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+POL,Polónia,36332765,18,Duas voltas,"Países grandes, ligas grandes",sim,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+ESP,Espanha,49590099,20,Duas voltas,"Países grandes, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+ENG,Inglaterra,58834800,20,Duas voltas,"Países grandes, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+ITA,Itália,58942828,20,Duas voltas,"Países grandes, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+FRA,França,69112309,18,Duas voltas,"Países grandes, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+DEU,Alemanha,83467117,18,Duas voltas,"Países grandes, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28
+TUR,Turquia,85664944,18,Duas voltas,"Países grandes, ligas grandes",não,Agrupamento de scripts/build-ligas-europeias.py sobre populacao.csv. Consulta: 2026-12-28

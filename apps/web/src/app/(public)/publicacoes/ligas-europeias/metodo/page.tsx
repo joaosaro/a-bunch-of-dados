@@ -1,5 +1,5 @@
 import { formatDecimal, formatList } from '@/lib/format'
-import { capitalize, inCountry } from '@/lib/ligas/ligas'
+import { capitalize, inCountry, theCountry } from '@/lib/ligas/ligas'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
 import styles from '../../../page.module.css'
@@ -12,7 +12,7 @@ import {
   previousSeason,
   seasons,
 } from '../article-data'
-import { leagues, leaguesCheckedInResults } from '../leagues-data'
+import { groupNames, leagues, leaguesCheckedInResults } from '../leagues-data'
 
 export const metadata = articleTabMetadata(leaguesPost, 'metodo')
 
@@ -110,6 +110,20 @@ export default function LigasEuropeiasMetodoPage() {
             <strong>Habitantes por clube.</strong> População mais recente a dividir pelos clubes de{' '}
             {seasons.now}. Não o calculámos para {seasons.before} e não o usamos para explicar o
             formato.
+          </li>
+          <li>
+            <strong>Os grupos de países.</strong> Usámos um método que junta os pontos mais próximos
+            (k-means), com {groupNames.length} grupos, sobre a população, em escala logarítmica, e o
+            número de clubes de {seasons.now}, com o mesmo peso. Repetimos a conta com outras duas
+            escalas, com mais e menos peso para os clubes e com a população da Ucrânia de 2022: em
+            cada uma, mudaram de grupo entre um e três países, {f.groups.edge} ao todo. São{' '}
+            {formatList(
+              leagues
+                .filter((league) => league.groupEdge)
+                .map((league) => theCountry(league.country)),
+            )}
+            . O formato não entrou na conta, e o número de clubes, sozinho, diz tanto sobre ele como
+            os grupos. O número de grupos e os nomes são escolha nossa.
           </li>
           <li>
             <strong>O mapa.</strong> Fronteiras do Natural Earth (1:50 milhões, domínio público),

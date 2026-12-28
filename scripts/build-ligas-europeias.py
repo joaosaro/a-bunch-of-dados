@@ -35,6 +35,8 @@ import csv
 import html
 import io
 import json
+import math
+import random
 import re
 import ssl
 import sys
@@ -431,6 +433,56 @@ def build():
     return rows
 
 
+GROUPS = ["Países pequenos, ligas pequenas", "Países médios, ligas médias", "Países médios, ligas grandes", "Países grandes, ligas grandes"]
+
+
+def standardize(values):
+    mean = sum(values) / len(values)
+    deviation = math.sqrt(sum((v - mean) ** 2 for v in values) / len(values))
+    return [(v - mean) / deviation for v in values]
+
+
+def cluster(people, clubs, scale=math.log10, weight=1.0):
+    """k-means com quatro grupos sobre a população (em logaritmo) e o número de clubes, ambos padronizados; a melhor de 200 partidas.
+    Devolve o grupo de cada país, de 0 (menos população) a 3."""
+    points = list(zip(standardize([scale(p) for p in people]), (weight * c for c in standardize(clubs))))
+    best = None
+    for seed in range(200):
+        centres = random.Random(seed).sample(points, len(GROUPS))
+        while True:
+            groups = [min(range(len(centres)), key=lambda i: math.dist(p, centres[i])) for p in points]
+            members = [[p for p, g in zip(points, groups) if g == i] for i in range(len(centres))]
+            moved = [tuple(sum(axis) / len(m) for axis in zip(*m)) if m else centres[i] for i, m in enumerate(members)]
+            if moved == centres:
+                break
+            centres = moved
+        spread = sum(math.dist(p, centres[g]) ** 2 for p, g in zip(points, groups))
+        if best is None or spread < best[0] - 1e-9:
+            best = (spread, groups)
+    groups = best[1]
+    order = sorted(set(groups), key=lambda g: sum(math.log(p) for p, h in zip(people, groups) if h == g) / groups.count(g))
+    return [order.index(g) for g in groups]
+
+
+def add_groups(rows):
+    """Põe em cada linha o grupo e se é de fronteira: se muda de grupo com outra escala, outro peso ou a população da Ucrânia de 2022."""
+    people = [r["population"]["value"] for r in rows]
+    clubs = [r["league"]["new"]["clubs"] for r in rows]
+    base = cluster(people, clubs)
+    ukraine = [40997698 if r["league"]["code"] == "UKR" else p for r, p in zip(rows, people)]
+    others = [cluster(people, clubs, scale=lambda p: p), cluster(people, clubs, scale=math.sqrt), cluster(people, clubs, weight=0.7),
+              cluster(people, clubs, weight=1.4), cluster(ukraine, clubs)]
+    for i, r in enumerate(rows):
+        r["group"] = base[i]
+        r["edge"] = any(other[i] != base[i] for other in others)
+    print("== Grupos por população e número de clubes")
+    for g, name in enumerate(GROUPS):
+        members = [r for r in rows if r["group"] == g]
+        formats = Counter(category(r["league"]["new"]) for r in members)
+        print(f"   {name} ({len(members)}): " + ", ".join(r["league"]["name"] for r in sorted(members, key=lambda r: r["population"]["value"])), dict(formats))
+    print("   de fronteira:", ", ".join(r["league"]["name"] for r in rows if r["edge"]), "| mudam em cada variante:", [sum(a != b for a, b in zip(base, o)) for o in others])
+
+
 def write_csv(name, header, rows):
     CSV_DIR.mkdir(parents=True, exist_ok=True)
     with open(CSV_DIR / name, "w", newline="", encoding="utf-8") as f:
@@ -477,6 +529,10 @@ def write_outputs(rows, counts):
     write_csv("populacao.csv", ["codigo", "pais", "populacao", "data_de_referencia", "estado", "clubes_2026_27", "habitantes_por_clube", "posicao_do_menor_para_o_maior", "nota", "fonte"],
               [[r["league"]["code"], r["league"]["name"], r["population"]["value"], r["population"]["date"], r["population"]["status"], r["league"]["new"]["clubs"], round(r["perClub"]), r["rank"],
                 r["population"]["note"], cite(r["population"]["source"], r["population"]["url"])] for r in sorted(rows, key=lambda r: r["rank"])])
+    write_csv("grupos.csv", ["codigo", "pais", "populacao", "clubes_2026_27", "formato_2026_27", "grupo", "de_fronteira", "fonte"],
+              [[r["league"]["code"], r["league"]["name"], r["population"]["value"], r["league"]["new"]["clubs"], CATEGORIES[category(r["league"]["new"])], GROUPS[r["group"]],
+                "sim" if r["edge"] else "não", f"Agrupamento de scripts/build-{SLUG}.py sobre populacao.csv. Consulta: {CONSULTED}"]
+               for r in sorted(rows, key=lambda r: (r["group"], r["population"]["value"]))])
     own = f"Contagem de scripts/build-{SLUG}.py sobre ligas-por-epoca.csv. Consulta: {CONSULTED}"
     write_csv("contagens.csv", ["formato", "ligas_2016_17", "ligas_2026_27", "diferenca", "fonte"],
               [[CATEGORIES[c], counts["old"][c], counts["new"][c], counts["new"][c] - counts["old"][c], own] for c in CATEGORIES])
@@ -495,7 +551,7 @@ def write_outputs(rows, counts):
         x = r["league"]
         lines.append("  " + ts({
             "code": x["code"], "country": x["name"], "league": x["league"], "calendarYear": r["civil"], "before": ts_season(x["old"], FIRST, x), "now": ts_season(x["new"], LAST, x),
-            "change": r["change"], "since": label(r["since"], r["league"]) if r["since"] > FIRST else None, "sameEndsButChanged": r["sameEnds"],
+            "change": r["change"], "since": label(r["since"], r["league"]) if r["since"] > FIRST else None, "sameEndsButChanged": r["sameEnds"], "group": r["group"], "groupEdge": r["edge"],
             "history": [{"from": label(p["from"], r["league"]), "clubs": p["clubs"], "format": p["category"], "description": p["note"]} for p in x["history"]],
             "next": x.get("next"), "population": r["population"]["value"], "populationDate": r["population"]["date"], "populationStatus": r["population"]["status"], "populationNote": r["population"]["note"] or None,
             "peoplePerClub": round(r["perClub"]), "peoplePerClubRank": r["rank"],
@@ -531,7 +587,8 @@ export type LeagueSeason = {{
 /**
  * `code`: ISO 3166-1 alfa-3; nos países do Reino Unido, o código do Natural Earth (ENG, SCT, WLS, NIR); no Kosovo, KOS.
  * `since`: primeira época do modelo atual, se mudou desde 2016/17. `sameEndsButChanged`: igual em 2016/17 e 2026/27, mas com
- * mudanças pelo meio (ver `history`). `peoplePerClubRank`: 1 é o país com menos habitantes por clube.
+ * mudanças pelo meio (ver `history`). `group`: posição em `groupNames`. `groupEdge`: muda de grupo com outra forma de fazer a
+ * conta. `peoplePerClubRank`: 1 é o país com menos habitantes por clube.
  */
 export type League = {{
   code: string
@@ -543,6 +600,8 @@ export type League = {{
   change: LeagueChange
   since: string | null
   sameEndsButChanged: boolean
+  group: number
+  groupEdge: boolean
   history: ReadonlyArray<{{ from: string; clubs: number; format: LeagueFormat; description: string }}>
   next: string | null
   population: number
@@ -560,6 +619,9 @@ export const consulted = '{CONSULTED}'
 export const leaguesCheckedInResults = {len(FD_LEAGUES)}
 
 export const formatLabels: Readonly<Record<LeagueFormat, string>> = {ts(CATEGORIES)}
+
+/** Grupos de países pela população e pelo número de clubes de 2026/27, do menos ao mais populoso. */
+export const groupNames: readonly string[] = {ts(GROUPS)}
 
 export const formatCounts: Readonly<Record<'before' | 'now', Readonly<Record<LeagueFormat, number>>>> = {ts({"before": {c: counts["old"][c] for c in CATEGORIES}, "now": {c: counts["new"][c] for c in CATEGORIES}})}
 
@@ -712,6 +774,7 @@ def main():
     cache = sys.argv[sys.argv.index("--cache") + 1] if "--cache" in sys.argv else None
     validate()
     rows = build()
+    add_groups(rows)
     counts = {"old": Counter(category(r["league"]["old"]) for r in rows), "new": Counter(category(r["league"]["new"]) for r in rows), "change": Counter(r["change"] for r in rows)}
     if "--verificar" in sys.argv:
         verify(rows, cache)

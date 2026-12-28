@@ -27,3 +27,9 @@ export const timelineText = {
   description: `O formato das ${f.leagues} ligas em cada uma das ${f.seasons} épocas, de ${seasons.before} a ${seasons.now}.`,
   caption: `Só muda de cor quem muda a forma de decidir o campeão; as mudanças no número de clubes não aparecem aqui (houve-as em ${f.resized} das ${f.moves.unchanged.length} ligas que não mudaram de formato). Uma época de ano civil está na coluna da que começa nesse ano. Conta o formato previsto, com uma exceção: a fase final da Estónia em 2020 nasceu da pandemia e repetiu-se em 2021. Na Moldávia, 2017 foi uma época curta de transição. ${source}`,
 } as const
+
+export const populationText = {
+  title: 'Em países maiores, as ligas tendem a ser maiores',
+  description: `Cada país na faixa do seu número de clubes em ${seasons.now} e na posição da sua população. As cores e os símbolos são quatro grupos de países parecidos nas duas coisas.`,
+  caption: `A escala da população multiplica: de 5 para 10 milhões vai a mesma distância que de 10 para 20. Os grupos são aproximados: ${f.groups.edge} países mudavam de grupo com outra forma de fazer a conta. A população da Ucrânia é uma estimativa. Fontes: as do mapa, Eurostat, ONS, instituto de estatística do Kosovo e Ukrainska Pravda.`,
+} as const

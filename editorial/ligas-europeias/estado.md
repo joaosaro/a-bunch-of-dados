@@ -21,6 +21,8 @@
 - 2026-12-28 — (depois da revisão 1) No quadro do país, separar «Como se joga» (agora) de «Como se jogava» (há dez anos).
 - 2026-12-28 — (depois da revisão 1) As faixas (G2, secção 2) ganham um quarto grupo com as 23 ligas que não mudaram de formato.
 - 2026-12-28 — (depois da revisão 1) O mapa ganha um filtro da população com mínimo e máximo. Substitui, em parte, a escolha (3) do coordenador: a população continua fora da cor e do tamanho, mas passa a filtrar. Escolha do coordenador, reversível: degraus redondos em vez de escala linear.
+- 2026-12-28 — (depois da revisão 1) «Aprovado até aqui»: cores, quadro do país, vista por número de clubes, quarto grupo das faixas e filtro da população (commit `aaa2a45`).
+- 2026-12-28 — Terceiro gráfico, G3: relação entre população e número de clubes, com países parecidos agrupados. Escolhas do coordenador, reversíveis: quatro grupos; faixas por número de clubes com todos os nomes, em vez de pontos soltos; secção própria antes da resposta.
 
 ## Aprovado pelo editor
 - 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.
@@ -54,6 +56,8 @@
 ## Lições sobre gráficos
 - Um número por liga tirado do máximo (jogos por clube) não é o do campeão: quando a segunda fase tem grupos de tamanhos diferentes, conta-se o grupo do título.
 - Três categorias pedem três tons afastados: dois azuis, mesmo com padrões diferentes, confundem-se num mapa.
+- Num gráfico com eixo feito em HTML, mede-se a posição dos pontos e dos números contra os dados: um desvio de 28 px não se nota à vista.
+- Quando muitos países partilham o mesmo valor, uma faixa por valor, com os nomes empilhados, lê-se melhor do que pontos soltos com etiquetas.
 - Na legenda, uma marca de exemplo não leva um número verdadeiro: «18 mudou» lê-se como dado.
 - Numa cronologia com poucos anos no eixo, escreve-se o ano da mudança junto do nome.
 

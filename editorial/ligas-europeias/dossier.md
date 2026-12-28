@@ -222,3 +222,17 @@ Consulta de todas: 2026-12-28. A fonte de cada liga está em N101–N138.
 - População: [Eurostat, tps00001](https://ec.europa.eu/eurostat/databrowser/view/tps00001/default/table?lang=en) (atualização de 26 nov. 2026; [notas sobre a Moldávia e a Ucrânia](https://ec.europa.eu/eurostat/cache/metadata/en/demo_pop_esms.htm)); [ONS, meados de 2025](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025); [ASK, Kosovo](https://askdata.rks-gov.net/api/v1/en/ASKdata/Population/Estimate%2C%20projection%20and%20structure%20of%20population/Population%20estimate/estimationCensus1921_2024.px); [Ukrainska Pravda, 22 out. 2026](https://www.pravda.com.ua/eng/news/2026/10/22/8059280/), sobre a estimativa do Instituto Ptukha.
 - Fronteiras: [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/), domínio público.
 - Crenças: [Bundesliga](https://www.bundesliga.com/en/faq/what-are-the-rules-and-regulations-of-soccer/how-is-european-soccer-structured-with-leagues-and-cup-competitions-10568), [ECO](https://eco.sapo.pt/2021/04/07/clubes-estudam-reducao-da-i-liga-para-16-equipas-na-epoca-2022-23/), [Observador](https://observador.pt/2021/02/25/fernando-gomes-admite-reduzir-numero-de-clubes-da-1a-liga-e-reformular-tacas-os-cenarios-estao-todos-em-aberto/).
+
+## Adenda (2026-12-28): população, número de clubes e grupos
+Pedida pelo editor depois da revisão 1. Contas de `scripts/build-ligas-europeias.py` (função `cluster`), sobre a população e os clubes de N101–N138; resultado em `grupos.csv`.
+
+| ID | Valor | O quê | Base |
+|---|---|---|---|
+| N31 | 0,88 | Correlação de ordem (Spearman) entre população e número de clubes; 0,86 (Pearson) com a população em logaritmo | 38 países, 2026/27. Conta à parte, não está no script nem na página |
+| N32 | 12 · 11 · 8 · 7 | Países por grupo: pequenos com ligas pequenas (1,4–5,5 milhões; 8–12 clubes); médios com ligas médias (3,2–10,4; 12–16); médios com ligas grandes (5,6–28,5; 16–18), onde está Portugal; grandes com ligas grandes (36,3–85,7; 18–20) | `grupos.csv` |
+| N33 | 6 | Países de fronteira: País de Gales, Irlanda do Norte, Irlanda, Noruega, Polónia e Ucrânia. Mudam de grupo em pelo menos uma de cinco variantes (população sem logaritmo; raiz quadrada; peso dos clubes ×0,7 e ×1,4; Ucrânia com 41,0 milhões); entre 1 e 3 por variante | `grupos.csv` |
+| N34 | 9/12 · 10/11 · 6/8 · 7/7 | Ligas com o formato mais comum do seu grupo: três ou quatro voltas; fase final; duas voltas; duas voltas. Total, 32 de 38 | `grupos.csv` |
+
+- **Porquê quatro grupos:** silhueta de 0,53, a melhor entre 3 e 6 grupos (0,48 a 0,53; com dois é 0,58, mas só separa grandes de pequenos). É uma separação moderada: há um contínuo, não fronteiras nítidas.
+- **O que não se pode dizer:** que os grupos «explicam» o formato. O número de clubes, sozinho, acerta em 33 de 38; a população, em quatro classes, em 24. A população não acrescenta nada ao que o tamanho da liga já diz.
+- Também não se pode dizer que a população causa o tamanho da liga: é uma associação entre 38 países escolhidos pelo editor.
