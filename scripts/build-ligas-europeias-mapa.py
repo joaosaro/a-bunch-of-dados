@@ -315,9 +315,9 @@ def write_cover(league, context):
     COVER_OUT.write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Mapa da Europa ocidental e central com o número de clubes da liga principal de cada país e três padrões, um por formato de campeonato">
 <!-- Do not edit by hand. Gerado por scripts/build-ligas-europeias-mapa.py; fronteiras do Natural Earth, domínio público. -->
 <defs>
-<pattern id="two" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#abc2e9"/></pattern>
-<pattern id="more" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#f2f7ff"/><rect width="4" height="16" fill="#85a2d4"/></pattern>
-<pattern id="final" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#ffe7e2"/><circle cx="9" cy="9" r="3.4" fill="#e97f6a"/></pattern>
+<pattern id="two" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#85a2d4"/></pattern>
+<pattern id="more" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#fdeebf"/><rect width="4" height="16" fill="#dba520"/></pattern>
+<pattern id="final" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#fdb4a6"/><circle cx="9" cy="9" r="3.4" fill="#b23b21"/></pattern>
 </defs>
 <rect width="{width}" height="{height}" fill="{SEA}"/>
 <path d="{path(context)}" fill="{LAND}" fill-rule="evenodd"/>

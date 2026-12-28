@@ -16,6 +16,7 @@
 - 2026-12-28 — Escolhas do coordenador depois da investigação, por confirmar na paragem 2 e reversíveis: (1) a Crimeia aparece como parte da Ucrânia (o Natural Earth põe-na na Rússia), com nota no Método; (2) Açores, Madeira e Canárias vão num quadro pequeno à parte; (3) a população só aparece no detalhe do país e na tabela, não na cor nem no tamanho.
 - 2026-12-28 — (paragem 2) Título: «Em que países da Europa se joga um campeonato como o nosso?».
 - 2026-12-28 — (paragem 2) Ficam os dois gráficos: G1 (mapa) e G2 (faixas por época). Achados aprovados. Autorizado o lançamento da revisão independente.
+- 2026-12-28 — (depois da revisão 1) Cores mais distintas entre os formatos e mais contraste no quadro do país. Escolha do coordenador, reversível: azul, âmbar e coral, também nas faixas, na capa e na imagem de partilha; traço das mudanças a escuro; quadro branco com cabeçalho azul-escuro.
 
 ## Aprovado pelo editor
 - 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.
@@ -48,6 +49,7 @@
 
 ## Lições sobre gráficos
 - Um número por liga tirado do máximo (jogos por clube) não é o do campeão: quando a segunda fase tem grupos de tamanhos diferentes, conta-se o grupo do título.
+- Três categorias pedem três tons afastados: dois azuis, mesmo com padrões diferentes, confundem-se num mapa.
 - Na legenda, uma marca de exemplo não leva um número verdadeiro: «18 mudou» lê-se como dado.
 - Numa cronologia com poucos anos no eixo, escreve-se o ano da mudança junto do nome.
 

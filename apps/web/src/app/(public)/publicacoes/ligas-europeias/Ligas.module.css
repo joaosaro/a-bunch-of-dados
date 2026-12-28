@@ -1,11 +1,11 @@
 /* O mapa das ligas. As cores são as de `formatPaints` (lib/charts/leagues-map.ts). */
 .root,
 .timeline {
-  --two: #abc2e9;
-  --more: #85a2d4;
-  --more-base: #f2f7ff;
-  --final: #e97f6a;
-  --final-base: #ffe7e2;
+  --two: #85a2d4;
+  --more: #dba520;
+  --more-base: #fdeebf;
+  --final: #b23b21;
+  --final-base: #fdb4a6;
   container-type: inline-size;
   padding: 16px 18px 18px;
 }
@@ -97,7 +97,7 @@
 
 /* Assinala as ligas que mudaram: um traço por baixo do número. */
 :is(.marks, .label) [data-mark] {
-  border-bottom: 2px solid var(--color-coral-600);
+  border-bottom: 2px solid var(--ink);
 }
 
 :is(.marks, .label) [data-mark='returned'] {
@@ -249,7 +249,7 @@
 }
 
 .label input:checked + span [data-mark] {
-  border-bottom-color: var(--color-coral-300);
+  border-bottom-color: var(--color-neutral-0);
 }
 
 .label input:focus-visible + span {
@@ -308,23 +308,35 @@
   outline-offset: 1px;
 }
 
+/* O quadro do país: cabeçalho escuro e texto a tinta cheia sobre branco. */
 .card {
-  background: var(--surface);
+  background: var(--color-neutral-0);
+  border: 1.5px solid var(--color-blue-900);
   border-radius: 12px;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  padding: 14px;
+  color: var(--color-neutral-950);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow: hidden;
+  padding: 0 14px 14px;
 }
 
-.card h3 {
-  font-size: 1.25rem;
+.card header {
+  background: var(--color-blue-900);
+  color: var(--color-neutral-0);
+  margin: 0 -14px 6px;
+  padding: 12px 14px;
+}
+
+.card header h3 {
+  color: var(--color-neutral-0);
+  font-size: 1.375rem;
   line-height: 1.2;
   margin: 0;
 }
 
 .league {
-  color: var(--muted);
-  margin: 2px 0 10px;
+  color: var(--color-blue-100);
+  margin: 2px 0 0;
 }
 
 .card table {
@@ -334,7 +346,7 @@
 }
 
 .card :is(th, td) {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--color-neutral-300);
   padding: 7px 6px;
   text-align: left;
   vertical-align: top;
@@ -346,14 +358,14 @@
 
 .card th[scope='row'],
 .card thead td {
-  color: var(--muted);
-  font-weight: 500;
+  color: var(--color-neutral-800);
+  font-weight: 600;
   padding-left: 0;
   width: 27%;
 }
 
 .card [data-current] {
-  background: var(--color-neutral-0);
+  background: var(--color-blue-100);
 }
 
 .card strong {
@@ -366,7 +378,8 @@
 }
 
 .card dt {
-  color: var(--muted);
+  color: var(--color-blue-800);
+  font-weight: 700;
 }
 
 .card dd {
@@ -385,7 +398,7 @@
 
 .cardNotes,
 .populationNote {
-  color: var(--muted);
+  color: var(--color-neutral-700);
   font-size: 0.8125rem;
 }
 

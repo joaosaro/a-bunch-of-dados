@@ -246,8 +246,10 @@ function Card({
 
   return (
     <section aria-label={`Quadro: ${card.country}`} aria-live="polite" className={styles.card}>
-      <h3>{card.country}</h3>
-      <p className={styles.league}>{card.league}</p>
+      <header>
+        <h3>{card.country}</h3>
+        <p className={styles.league}>{card.league}</p>
+      </header>
       <table>
         <thead>
           <tr>
