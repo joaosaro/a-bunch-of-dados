@@ -3,7 +3,7 @@
 - **Slug:** ligas-europeias
 - **Versão do fluxo:** 5.2
 - **Temas:** desporto
-- **Etapa atual:** 3. Revisão independente — volta 2 aplicada; falta uma revisão parcial curta ao que mudou, depois das recomendações em aberto
+- **Etapa atual:** 3. Revisão independente — volta 2 aplicada; revisão 3 (parcial, só ao que mudou) em curso
 - **Ramo:** joaosaro/ligas-europeias
 - **Atualizado em:** 2026-12-28
 
@@ -27,13 +27,14 @@
 - 2026-12-28 — O eixo da população do G3 fica logarítmico, com marcas que duplicam e a nota «cada marca é o dobro da anterior».
 - 2026-12-28 — G3 aprovado como está (grupos, linha de regressão e eixo que duplica). Autorizado o lançamento da revisão 2.
 
+- 2026-12-28 — Aceites as três recomendações da revisão 2: Bélgica e Noruega quase tão acima da linha como Portugal, ponto sobre população no «Em resumo» e verdes mais escuros na vista por número de clubes. Autorizada a revisão 3 (parcial).
+
 ## Aprovado pelo editor
 - 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.
 - 2026-12-28 — Depois da revisão 1: G3 e as mudanças ao mapa e às faixas. Commit `0e20556`.
 
 ## Pendente
 - Lançar a revisão 3 (parcial, só ao que mudou depois da revisão 2): textos e legendas do G2 e do G3, secção 3, Método (linha, grupos), fonte da Ucrânia, contas novas do script.
-- Recomendações da revisão 2 por decidir pelo editor: (2) dizer que a Bélgica e a Noruega ficam quase tão acima da linha como Portugal; (5) juntar ao «Em resumo» um ponto sobre população e tamanho da liga; (7) escurecer o verde mais claro da vista por número de clubes, próximo do cinzento «fora da comparação».
 - Revisão 2, recomendação 10: a página diz «11 min» de leitura para menos de 800 palavras; o contador é do site e vale para todos os artigos.
 - Capa (revisão 1, recomendação 6): no telemóvel corta números no topo e os padrões não têm chave. Por decidir na paragem 3.
 - Mostrar na paragem 3 o que mudou desde `2c641a9`:

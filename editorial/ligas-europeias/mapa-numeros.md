@@ -1,6 +1,6 @@
-# Mapa de números: ligas-europeias — versão 3
+# Mapa de números: ligas-europeias — versão 4
 
-Cada número do `rascunho.md` (v3, 2026-12-28) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `leagues-data.ts` (gerado) e das contas em `article-data.ts` e `lib/ligas/ligas.ts`; `ligas.test.ts` compara-os com os CSV.
+Cada número do `rascunho.md` (v4, 2026-12-28) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `leagues-data.ts` (gerado) e das contas em `article-data.ts` e `lib/ligas/ligas.ts`; `ligas.test.ts` compara-os com os CSV.
 
 **Arred.** = arredondado do valor do dossier (mesma unidade, período e base). **Calc.** = conta simples com números do dossier.
 
@@ -29,7 +29,7 @@ Cada número do `rascunho.md` (v3, 2026-12-28) e dos gráficos, com o ID do `dos
 | 3 (novo) | 38 países em quatro grupos | 12 · 11 · 8 · 7 | N32 | os intervalos de cada grupo estão só nas fichas do G3 |
 | 3 (novo) | Hungria, 9,5 milhões e 12 clubes; Portugal, 11,4 milhões e 18 | 9 488 428; 11 424 031 | N124, N101 | Arred. |
 | 3 (novo) | mais 1,8 clubes na liga de um país com o dobro da população | 1,77 | N35 | Arred. |
-| 3 (novo) | a linha daria cerca de 15 clubes a Portugal; só o País de Gales se afasta mais | 14,7; +3,3 e +4,6 | N36 | Arred. |
+| 3 (novo) | a linha daria cerca de 15 clubes a Portugal; só o País de Gales se afasta mais; a Bélgica e a Noruega, quase tanto | 14,7; +3,3 e +4,6; +3,2 e +3,1 | N36 | Arred. |
 | 3 (novo) | os sete vizinhos de grupo de Portugal | 8 − 1 | N32 | |
 | 3 (novo) | seis países mudavam de grupo | 6 | N33 | |
 | G3 | fichas: população, clubes e formato mais comum | | N32, N34 | |
@@ -37,6 +37,7 @@ Cada número do `rascunho.md` (v3, 2026-12-28) e dos gráficos, com o ID do `dos
 | 4 | 18 clubes e duas voltas: eram quatro (com Alemanha, Países Baixos e Turquia), são sete (mais Bélgica, França e Polónia) | 4 e 7 | N20, N21 | |
 | 4 | dos 10 países com 18 ou mais clubes, Portugal tem menos habitantes | 10; 11 424 031 | N22 | |
 | 4 | em 19 das 38, o campeão faz mais do que 34 jogos | 19; 34 | N28 | corrigido na revisão 1 (era 20) |
+| Resumo | em regra, mais gente, ligas maiores; Portugal acima do esperado | 1,77; +3,3 | N35, N36 | |
 | Resumo | 13, 15 e 10; 21; mais seis ligas iguais | idem; 7 − 1 | N5–N7, N9, N21 | Calc. |
 
 ## Gráficos

@@ -7,6 +7,6 @@ export const formatPaints = {
   'fase-final': { kind: 'dots', base: '#fdb4a6', mark: '#b23b21' },
 } as const
 /** Os tons da vista por número de clubes, do menor para o maior: um verde, para não lembrar nenhum formato. */
-export const sizePaints = ['#dfeed8', '#b9d9ad', '#8cbf7d', '#589a4c'] as const
+export const sizePaints = ['#cbe5c0', '#a3cf94', '#78b567', '#4f9443'] as const
 /** Os países que não entram: cinzento liso, sem número. */
 export const contextPaint = '#e3e7ee'

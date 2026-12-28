@@ -190,7 +190,8 @@ export default function LigasEuropeiasPage() {
         <p>
           Portugal está bem acima da linha. Com a nossa população, ela daria cerca de{' '}
           {Math.round(f.trend.portugal)} clubes, e temos {f.clubs}. Só o País de Gales se afasta
-          mais para cima.
+          mais para cima; {formatList(f.trend.close.map(theCountry))} ficam quase tão acima como
+          nós.
         </p>
         <p>
           No meio, a população já não chega para adivinhar. A Hungria tem{' '}
@@ -231,6 +232,10 @@ export default function LigasEuropeiasPage() {
           <li>
             <strong>Mais de metade mudou:</strong> {f.changed} ligas têm hoje outro número de
             clubes, outro formato ou as duas coisas, e não foram todas no mesmo sentido.
+          </li>
+          <li>
+            <strong>Mais gente, ligas maiores, em regra:</strong> Portugal tem mais clubes do que a
+            sua população faria esperar.
           </li>
           <li>
             <strong>Portugal ficou igual:</strong> {f.clubs} clubes e duas voltas, como hoje em mais{' '}

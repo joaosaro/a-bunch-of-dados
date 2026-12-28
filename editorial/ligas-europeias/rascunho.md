@@ -1,4 +1,4 @@
-# Rascunho: ligas-europeias — versão 3
+# Rascunho: ligas-europeias — versão 4
 
 Texto da página. Uma mudança faz-se primeiro aqui. Os números têm o ID do dossier em `mapa-numeros.md`.
 
@@ -50,7 +50,7 @@ Os países com mais gente têm ligas maiores? E com quem se parece Portugal? Jun
 
 Em regra, sim: a liga de um país com o dobro da população tem, em média, mais 1,8 clubes.
 
-Portugal está bem acima da linha. Com a nossa população, ela daria cerca de 15 clubes, e temos 18. Só o País de Gales se afasta mais para cima.
+Portugal está bem acima da linha. Com a nossa população, ela daria cerca de 15 clubes, e temos 18. Só o País de Gales se afasta mais para cima; a Bélgica e a Noruega ficam quase tão acima como nós.
 
 No meio, a população já não chega para adivinhar. A Hungria tem 9,5 milhões de habitantes e 12 clubes; Portugal tem 11,4 milhões e 18. O nosso grupo é o dos países médios com ligas grandes, com a Bélgica, a Chéquia, a Noruega, os Países Baixos, a Roménia, a Suécia e a Ucrânia.
 
@@ -66,6 +66,7 @@ Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Ta
 
 - **Duas voltas são a minoria:** 13 das 38 ligas decidem assim o campeão; 15 têm fase final e 10 jogam três ou quatro voltas.
 - **Mais de metade mudou:** 21 ligas têm hoje outro número de clubes, outro formato ou as duas coisas, e não foram todas no mesmo sentido.
+- **Mais gente, ligas maiores, em regra:** Portugal tem mais clubes do que a sua população faria esperar.
 - **Portugal ficou igual:** 18 clubes e duas voltas, como hoje em mais seis ligas.
 
 <!-- /artigo -->

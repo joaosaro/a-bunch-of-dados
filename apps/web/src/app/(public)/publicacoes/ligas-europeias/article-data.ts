@@ -146,6 +146,13 @@ export const figures = {
     /** Países em que a linha falha por mais de dois clubes. */
     missed: leagues.filter((l) => Math.abs(aboveTrend(l)) > 2).length,
     further: names(leagues.filter((l) => aboveTrend(l) > aboveTrend(portugal))),
+    /** Os que ficam menos de meio clube abaixo de Portugal nessa distância à linha. */
+    close: names(
+      byName.filter((l) => {
+        const gap = aboveTrend(portugal) - aboveTrend(l)
+        return gap > 0 && gap < 0.5
+      }),
+    ),
   },
   calendarYear: names(byName.filter((league) => league.calendarYear)),
 } as const
@@ -214,8 +221,11 @@ const claims: ReadonlyArray<readonly [holds: boolean, claim: string]> = [
     'Portugal não está na fronteira do seu grupo; o País de Gales e a Irlanda estão; a Hungria está noutro',
   ],
   [
-    f.trend.further.join() === 'País de Gales' && f.trend.low > 0,
-    'só o País de Gales está mais acima da linha de tendência do que Portugal',
+    f.trend.further.join() === 'País de Gales' &&
+      f.trend.close.length > 1 &&
+      f.trend.low > 0 &&
+      aboveTrend(portugal) > 0,
+    'só o País de Gales está mais acima da linha de tendência do que Portugal, e há países quase tão acima',
   ],
   [
     moves.returned.map((row) => row.code).join() === 'SRB,EST',
