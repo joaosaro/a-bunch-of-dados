@@ -1,0 +1,217 @@
+.root {
+  container-type: inline-size;
+  padding: 14px 18px 18px;
+}
+
+.root [data-group='1'] {
+  --group: #1f7476;
+  --group-tint: #dff1f0;
+}
+
+.root [data-group='2'] {
+  --group: #7a4fa3;
+  --group-tint: #efe6f7;
+}
+
+.root [data-group='3'] {
+  --group: #1f3c6e;
+  --group-tint: #dbe6fa;
+}
+
+.root [data-group='4'] {
+  --group: #a33a62;
+  --group-tint: #fae3eb;
+}
+
+.mark {
+  fill: var(--group);
+  flex: none;
+  height: 12px;
+  width: 12px;
+}
+
+.plot {
+  --row-height: 19px;
+}
+
+.plot[data-layout='wide'] {
+  display: none;
+}
+
+.axisTitle,
+.axisName {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.axisName {
+  text-align: right;
+}
+
+.bands {
+  position: relative;
+}
+
+.band {
+  box-shadow: inset 0 1px var(--color-neutral-300);
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  padding: 5px 0;
+}
+
+/* As faixas têm todas a mesma altura: a linha de tendência é uma reta. */
+.trend {
+  height: 100%;
+  left: 28px;
+  overflow: visible;
+  position: absolute;
+  top: 0;
+  width: calc(100% - 28px);
+}
+
+.trend line {
+  stroke: var(--color-neutral-800);
+  stroke-dasharray: 7 4;
+  stroke-width: 2px;
+}
+
+.trendKey {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+.trendKey i {
+  border-top: 2px dashed var(--color-neutral-800);
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: 4px;
+  width: 28px;
+}
+
+.band > b {
+  align-self: center;
+  font-size: 0.9375rem;
+}
+
+.band > div {
+  height: calc(var(--rows) * var(--row-height));
+  position: relative;
+}
+
+.grid {
+  inset-inline: 28px 0;
+  bottom: 0;
+  position: absolute;
+  top: 0;
+}
+
+.grid i {
+  border-left: 1px dotted var(--color-neutral-300);
+  bottom: 0;
+  position: absolute;
+  top: 0;
+}
+
+.ticks {
+  border-top: 1px solid var(--color-neutral-500);
+  color: var(--muted);
+  font-size: 0.75rem;
+  height: 20px;
+  margin-left: 28px;
+  position: relative;
+}
+
+.ticks span {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+}
+
+/* O centro do símbolo fica na população do país; o nome vai para o lado que couber. */
+.place {
+  align-items: center;
+  border-radius: 9px;
+  color: var(--ink);
+  display: flex;
+  font-size: 0.75rem;
+  gap: 4px;
+  height: 17px;
+  line-height: 1;
+  margin-left: -6px;
+  position: absolute;
+  top: calc(var(--row) * var(--row-height) + 1px);
+  white-space: nowrap;
+}
+
+.place[data-named] {
+  background: var(--group-tint);
+  margin-left: -9px;
+  padding: 0 6px 0 3px;
+}
+
+.place[data-flipped] {
+  flex-direction: row-reverse;
+  margin-left: 9px;
+  padding: 0 3px 0 6px;
+  transform: translateX(-100%);
+}
+
+.place[data-highlight] {
+  background: var(--group);
+  color: var(--color-neutral-0);
+  font-weight: 700;
+}
+
+.place[data-highlight] .mark {
+  fill: var(--color-neutral-0);
+}
+
+.groups {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.groups li {
+  background: var(--group-tint);
+  border-left: 4px solid var(--group);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding: 10px 12px;
+}
+
+.groups h3 {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  margin: 0 0 4px;
+}
+
+.groups p {
+  margin: 0 0 4px;
+}
+
+.groups .format {
+  color: var(--color-neutral-700);
+  margin: 0;
+}
+
+@container (min-width: 600px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 800px) {
+  .plot[data-layout='narrow'] {
+    display: none;
+  }
+
+  .plot[data-layout='wide'] {
+    display: block;
+  }
+}

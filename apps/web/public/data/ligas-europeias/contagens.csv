@@ -1,0 +1,4 @@
+formato,ligas_2016_17,ligas_2026_27,diferenca,fonte
+Duas voltas,12,13,1,Contagem de scripts/build-ligas-europeias.py sobre ligas-por-epoca.csv. Consulta: 2026-12-28
+Três ou quatro voltas,14,10,-4,Contagem de scripts/build-ligas-europeias.py sobre ligas-por-epoca.csv. Consulta: 2026-12-28
+Fase regular e fase final,12,15,3,Contagem de scripts/build-ligas-europeias.py sobre ligas-por-epoca.csv. Consulta: 2026-12-28

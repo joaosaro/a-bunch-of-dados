@@ -1,7 +1,7 @@
 import { lockup, symbolRegular, wordmark } from '@/lib/brand/logo-geometry'
 import { palette } from '@/lib/brand/tokens'
 import { categoryByName, type CategoryName } from '@/lib/catalog/categories'
-import type { ShareChartLayout } from '@/lib/social/share-chart'
+import type { ShareChartLayout, ShareMapLayout, SharePaint } from '@/lib/social/share-chart'
 
 // Rendered by Satori (next/og), not the browser: every element with more than one
 // child needs display: flex, and only inline styles are supported.
@@ -57,6 +57,9 @@ function BrandLockup({ height }: { height: number }) {
 
 // Called as a function: Satori cannot render components that return arrays or fragments.
 function chartLabels(layout: ShareChartLayout) {
+  if (layout.kind === 'map') {
+    return null
+  }
   if (layout.kind === 'bars') {
     return (
       <div
@@ -97,7 +100,46 @@ function chartLabels(layout: ShareChartLayout) {
   ))
 }
 
-function ChartMarks({ layout }: { layout: ShareChartLayout }) {
+const paintKey = ({ kind, base }: SharePaint) => `${kind}-${base.slice(1)}`
+
+function MapMarks({ layout }: { layout: ShareMapLayout }) {
+  const patterns = new Map(layout.shapes.map(({ paint }) => [paintKey(paint), paint] as const))
+  const step = layout.unit * 7
+  return (
+    <svg width={layout.width} height={layout.height} viewBox={layout.viewBox}>
+      <defs>
+        {[...patterns].map(([key, { kind, base, mark }]) => (
+          <pattern
+            key={key}
+            id={key}
+            width={step}
+            height={step}
+            patternUnits="userSpaceOnUse"
+            patternTransform={kind === 'hatch' ? 'rotate(45)' : 'rotate(0)'}
+          >
+            <rect width={step} height={step} fill={base} />
+            {kind === 'hatch' ? <rect width={step * 0.25} height={step} fill={mark} /> : null}
+            {kind === 'dots' ? (
+              <circle cx={step / 2} cy={step / 2} r={step * 0.19} fill={mark} />
+            ) : null}
+          </pattern>
+        ))}
+      </defs>
+      {layout.shapes.map(({ path, paint }, index) => (
+        <path
+          key={index}
+          d={path}
+          fill={`url(#${paintKey(paint)})`}
+          fillRule="evenodd"
+          stroke={shareColors.panel}
+          strokeWidth={layout.unit}
+        />
+      ))}
+    </svg>
+  )
+}
+
+function ChartMarks({ layout }: { layout: Exclude<ShareChartLayout, ShareMapLayout> }) {
   return (
     <svg
       width={layout.width}
@@ -183,7 +225,7 @@ function ChartPanel({ caption, layout }: { caption: string; layout: ShareChartLa
           height: layout.height,
         }}
       >
-        <ChartMarks layout={layout} />
+        {layout.kind === 'map' ? <MapMarks layout={layout} /> : <ChartMarks layout={layout} />}
         {chartLabels(layout)}
       </div>
       <div
