@@ -3,7 +3,6 @@
 Usage: python3 -I scripts/build-ligas-europeias-mapa.py [--cache DIR]
 
 Standard library only. Downloads three files from Natural Earth (about 9 MB) or reads them from DIR, where it also writes them.
-Run scripts/build-ligas-europeias.py first: the cover uses its ligas-por-epoca.csv.
 
 Inputs: Natural Earth, 1:50 million, public domain (https://www.naturalearthdata.com/about/terms-of-use/).
 - ne_50m_admin_0_countries: most countries, with Kosovo apart from Serbia.
@@ -18,10 +17,9 @@ Rules:
 
 Outputs:
 - apps/web/src/app/(public)/publicacoes/ligas-europeias/map-data.ts: rings in longitude and latitude; the page projects them.
-- apps/web/public/images/publicacoes/ligas-europeias/mapa-formatos.svg: the cover, drawn from the same shapes.
+- apps/web/public/images/publicacoes/ligas-europeias/bola-europa.svg: the cover, the same shapes on a football.
 """
 
-import csv
 import hashlib
 import json
 import math
@@ -33,8 +31,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SLUG = "ligas-europeias"
 TS_OUT = ROOT / "apps" / "web" / "src" / "app" / "(public)" / "publicacoes" / SLUG / "map-data.ts"
-COVER_OUT = ROOT / "apps" / "web" / "public" / "images" / "publicacoes" / SLUG / "mapa-formatos.svg"
-LEAGUES_CSV = ROOT / "apps" / "web" / "public" / "data" / SLUG / "ligas-por-epoca.csv"
+COVER_OUT = ROOT / "apps" / "web" / "public" / "images" / "publicacoes" / SLUG / "bola-europa.svg"
 
 CONSULTED = "2026-12-28"
 SOURCE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
@@ -245,12 +242,13 @@ def build(cache):
         if rings:
             shapes[code] = sorted(rings, key=area, reverse=True)
     league = {code: shapes[code] for code in list(COUNTRIES) + list(UNITS)}
-    context = [ring for code, rings in shapes.items() if code.startswith("-") for ring in rings if in_frame(ring)]
+    around = [ring for code, rings in shapes.items() if code.startswith("-") for ring in rings]
+    context = [ring for ring in around if in_frame(ring)]
     count = lambda rings: sum(len(r) for r in rings)
     print(f"pontos: {before} -> {sum(count(r) for r in league.values()) + count(context) + count(apart)}; países: {len(league)}; ilhas à parte: {({k: len(v) for k, v in islands.items()})}")
     if len(league) != 38 or not all(islands.values()):
         raise SystemExit("faltam países ou ilhas")
-    return league, islands, context
+    return league, islands, context, around
 
 
 def flat(ring):
@@ -281,60 +279,102 @@ export const contextShapes: readonly MapRing[] = {rings(context)}
 
 # --- capa -----------------------------------------------------------------------------------------------------------------
 
-COVER = (1600, 900)
-COVER_CENTRE = (6.0, 46.1)  # longitude e latitude no meio da imagem
-COVER_KM = 2.8  # km por ponto da imagem
-# A imagem aparece cortada entre 1,39:1 (cartões) e 2,7:1 (topo do artigo no telemóvel): os números ficam na zona comum a todos os recortes.
-COVER_CROPS = (1 / 0.72, 2.7)
-COVER_FONT = 52
-SEA, LAND, INK = "#f2f7ff", "#e3e7ee", "#262c35"
-FILLS = {"Duas voltas": "url(#two)", "Três ou quatro voltas": "url(#more)", "Fase regular e fase final": "url(#final)"}
-# Só os países que aparecem inteiros, ou quase, em todos os recortes da imagem.
-COVER_LABELS = {
-    "PRT": (-8.1, 39.7), "ESP": (-3.9, 40.1), "FRA": (2.5, 46.9), "ENG": (-1.3, 52.2), "BEL": (4.7, 50.65), "NLD": (5.7, 52.3), "DEU": (10.2, 51.0),
-    "CHE": (8.1, 46.8), "AUT": (14.4, 47.5), "ITA": (12.3, 42.9), "CZE": (15.4, 49.8), "POL": (19.2, 52.0), "HUN": (19.3, 47.1),
-}
+COVER = (1600, 727)
+# A imagem aparece cortada entre 0,9:1 (destaque da primeira página) e 2,7:1 (topo do artigo no telemóvel).
+COVER_CROPS = (0.9, 2.7)
+BALL = 262  # raio da bola, em pontos da imagem
+BALL_CENTRE = (5.5, 47.8)  # longitude e latitude no meio da bola
+BALL_REACH = 2750  # km do meio à borda da bola
+BALL_TURN = (32, 10, 35)  # graus: a Grã-Bretanha num gomo escuro e nenhuma costura por cima de Portugal
+INK, NAVY, BLUE, DEEP, CORAL = "#262c35", "#1f3a6e", "#85a2d4", "#5577b5", "#e0654c"
 
 
-def write_cover(league, context):
-    with LEAGUES_CSV.open(encoding="utf-8", newline="") as file:
-        now = {row["codigo"]: row for row in csv.DictReader(file) if row["epoca"] in ("2026/27", "2026")}
+def on_ball(point):
+    """Um ponto do mapa na bola: a distância ao centro passa a ângulo, como se a Europa a cobrisse de um lado ao outro.
+    Devolve também se fica do lado de cá."""
+    lon, lat, lat0 = math.radians(point[0] - BALL_CENTRE[0]), math.radians(point[1]), math.radians(BALL_CENTRE[1])
+    x, y = math.cos(lat) * math.sin(lon), math.cos(lat0) * math.sin(lat) - math.sin(lat0) * math.cos(lat) * math.cos(lon)
+    far = math.atan2(math.hypot(x, y), math.sin(lat0) * math.sin(lat) + math.cos(lat0) * math.cos(lat) * math.cos(lon)) * RADIUS / BALL_REACH
+    out = BALL * (math.sin(far * math.pi / 2) if far < 1 else 1 + (far - 1) / 5) / (math.hypot(x, y) or 1)
+    return COVER[0] / 2 + out * x, COVER[1] / 2 - out * y, far < 1
+
+
+def ball_path(rings):
+    parts = []
+    for ring in rings:
+        points = [on_ball(p) for p in ring[:-1]]
+        if any(near for _, _, near in points):
+            parts.append("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y, _ in points) + "Z")
+    return "".join(parts)
+
+
+def ball_panels():
+    """Os pentágonos e as costuras do lado de cá da bola: um icosaedro com os vértices cortados a um terço de cada aresta."""
+    unit = lambda v: tuple(c / math.hypot(*v) for c in v)
+    between = lambda a, b, t: unit(tuple(p * (1 - t) + q * t for p, q in zip(a, b)))
+    arc = lambda a, b: [between(a, b, i / 10) for i in range(11)]
+    seen = lambda v: f"{COVER[0] / 2 + BALL * v[0]:.1f} {COVER[1] / 2 - BALL * v[1]:.1f}"
+
+    def turn(v, i, j, angle):
+        v = list(v)
+        v[i], v[j] = v[i] * math.cos(angle) - v[j] * math.sin(angle), v[i] * math.sin(angle) + v[j] * math.cos(angle)
+        return tuple(v)
+
+    golden = (1 + math.sqrt(5)) / 2
+    corners = [unit(v) for a in (1, -1) for b in (golden, -golden) for v in ((0, a, b), (a, b, 0), (b, 0, a))]
+    spin, tilt, yaw = map(math.radians, BALL_TURN)
+    start = math.atan2(1, golden)  # um pentágono de frente, antes de rodar
+    corners = [turn(turn(turn(turn(v, 1, 2, start), 0, 1, spin), 1, 2, tilt), 2, 0, yaw) for v in corners]
+    edge = min(math.dist(corners[0], v) for v in corners[1:])
+    near = lambda a, b: abs(math.dist(a, b) - edge) < 1e-6
+    pentagons, seams = [], []
+    for v in corners:
+        cuts = [between(v, u, 1 / 3) for u in corners if near(v, u)]
+        ring = [cuts.pop()]
+        while cuts:
+            cuts.sort(key=lambda p: -math.dist(ring[-1], p))
+            ring.append(cuts.pop())
+        points = [p for a, b in zip(ring, ring[1:] + ring[:1]) for p in arc(a, b)[:-1]]
+        if max(p[2] for p in points) > 0:
+            pentagons.append("M" + "L".join(seen(p if p[2] >= 0 else unit((p[0], p[1], 0))) for p in points) + "Z")
+    for i, a in enumerate(corners):
+        for b in corners[i + 1:]:
+            points = [p for p in arc(between(a, b, 1 / 3), between(a, b, 2 / 3)) if p[2] >= 0] if near(a, b) else []
+            if len(points) > 1:
+                seams.append("M" + "L".join(map(seen, points)))
+    return "".join(pentagons), "".join(seams)
+
+
+def write_cover(league, around):
+    """A Europa nos gomos de uma bola, no meio do campo. Só Portugal tem outra cor: a capa não responde à pergunta do título."""
     width, height = COVER
-    cx, cy = project(COVER_CENTRE)
-    place = lambda p: ((project(p)[0] - cx) / COVER_KM + width / 2, (project(p)[1] - cy) / COVER_KM + height / 2)
-
-    def path(rings):
-        parts = []
-        for ring in rings:
-            points = [place(p) for p in ring[:-1]]
-            if any(-50 < x < width + 50 and -50 < y < height + 50 for x, y in points):
-                parts.append("M" + "L".join(f"{x:.0f} {y:.0f}" for x, y in points) + "Z")
-        return "".join(parts)
-
-    countries = [(code, path(rings)) for code, rings in league.items()]
-    drawn = "\n".join(f'<path d="{d}" fill="{FILLS[now[code]["formato"]]}"/>' for code, d in countries if d)
-    safe_x, safe_y = height * COVER_CROPS[0] / 2 - COVER_FONT * 0.7, width / COVER_CROPS[1] / 2 - COVER_FONT * 0.5
-    for code, p in COVER_LABELS.items():
-        x, y = place(p)
-        if abs(x - width / 2) > safe_x or abs(y - height / 2) > safe_y:
-            sys.exit(f"capa: o número de {code} fica cortado ({x:.0f}, {y:.0f})")
-    labels = "\n".join(f'<text x="{place(p)[0]:.0f}" y="{place(p)[1] + COVER_FONT * 0.35:.0f}">{now[code]["clubes"]}</text>' for code, p in COVER_LABELS.items())
+    x, y = width / 2, height / 2
+    if BALL > min(height * COVER_CROPS[0], width / COVER_CROPS[1]) / 2 - 20:
+        sys.exit("capa: a bola fica cortada")
+    land = ball_path(ring for code, rings in league.items() if code != "PRT" for ring in rings) + ball_path(around)
+    portugal = ball_path(league["PRT"])
+    pentagons, seams = ball_panels()
+    stripes = "".join(f'<rect x="{i}" width="160" height="{height}" fill="#cfe5cb"/>' for i in range(0, width, 320))
     COVER_OUT.parent.mkdir(parents=True, exist_ok=True)
-    COVER_OUT.write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Mapa da Europa ocidental e central com o número de clubes da liga principal de cada país e três padrões, um por formato de campeonato">
+    COVER_OUT.write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Uma bola de futebol no meio do campo, com o mapa da Europa desenhado nos gomos e Portugal a coral">
 <!-- Do not edit by hand. Gerado por scripts/build-ligas-europeias-mapa.py; fronteiras do Natural Earth, domínio público. -->
 <defs>
-<pattern id="two" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#85a2d4"/></pattern>
-<pattern id="more" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#fdeebf"/><rect width="4" height="16" fill="#dba520"/></pattern>
-<pattern id="final" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#fdb4a6"/><circle cx="9" cy="9" r="3.4" fill="#b23b21"/></pattern>
+<clipPath id="ball"><circle cx="{x}" cy="{y}" r="{BALL}"/></clipPath>
+<clipPath id="dark"><path d="{pentagons}"/></clipPath>
+<radialGradient id="shade" cx=".36" cy=".3" r=".78"><stop offset=".55" stop-color="{NAVY}" stop-opacity="0"/><stop offset="1" stop-color="{NAVY}" stop-opacity=".26"/></radialGradient>
+<path id="land" d="{land}" stroke-width="1.6" stroke-linejoin="round" fill-rule="evenodd"/>
 </defs>
-<rect width="{width}" height="{height}" fill="{SEA}"/>
-<path d="{path(context)}" fill="{LAND}" fill-rule="evenodd"/>
-<g stroke="#ffffff" stroke-width="3" stroke-linejoin="round" fill-rule="evenodd">
-{drawn}
+<rect width="{width}" height="{height}" fill="#d9ebd5"/>{stripes}
+<g fill="none" stroke="#ffffff" stroke-width="7"><path d="M{x} 0V{height}M60 0V{height}M1540 0V{height}M60 150H260V577H60M1540 150H1340V577H1540"/><circle cx="{x}" cy="{y}" r="330"/></g>
+<g clip-path="url(#ball)">
+<circle cx="{x}" cy="{y}" r="{BALL}" fill="#ffffff"/>
+<use href="#land" fill="{BLUE}" stroke="#ffffff"/>
+<g clip-path="url(#dark)"><rect width="{width}" height="{height}" fill="{NAVY}"/><use href="#land" fill="{DEEP}" stroke="{NAVY}"/></g>
+<path d="{portugal}" fill="{CORAL}" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/>
+<path d="{seams}{pentagons}" fill="none" stroke="{NAVY}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="{x}" cy="{y}" r="{BALL}" fill="url(#shade)"/>
 </g>
-<g font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="{COVER_FONT}" fill="{INK}" text-anchor="middle" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" paint-order="stroke">
-{labels}
-</g>
+<circle cx="{x}" cy="{y}" r="{BALL}" fill="none" stroke="{INK}" stroke-width="5"/>
 </svg>
 """, encoding="utf-8")
     print(f"{COVER_OUT.relative_to(ROOT)}: {COVER_OUT.stat().st_size / 1024:.0f} KB")
@@ -342,9 +382,9 @@ def write_cover(league, context):
 
 def main():
     cache = sys.argv[sys.argv.index("--cache") + 1] if "--cache" in sys.argv else None
-    league, islands, context = build(cache)
+    league, islands, context, around = build(cache)
     write_module(league, islands, context)
-    write_cover(league, context)
+    write_cover(league, around)
 
 
 if __name__ == "__main__":

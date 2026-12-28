@@ -379,9 +379,9 @@ export const leaguesPost = {
   dataPeriod: `${seasons.before}–${seasons.now}`,
   byline: { workflow: '5.2', editor: 'João Saro' },
   image: {
-    alt: 'Mapa da Europa ocidental e central com o número de clubes da liga principal de cada país e três padrões, um por formato.',
-    caption: `O número de clubes de cada liga em ${seasons.now}. Azul: duas voltas. Riscas amarelas: três ou quatro voltas. Pontos vermelhos: fase final.`,
-    src: '/images/publicacoes/ligas-europeias/mapa-formatos.svg',
+    alt: 'Uma bola de futebol no meio do campo, com o mapa da Europa desenhado nos gomos e Portugal a coral.',
+    caption: 'A Europa do futebol, com Portugal a coral.',
+    src: '/images/publicacoes/ligas-europeias/bola-europa.svg',
   },
   slug: '/publicacoes/ligas-europeias',
   tabs: ['dados', 'metodo'] as const,
