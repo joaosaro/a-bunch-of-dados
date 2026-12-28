@@ -3,7 +3,7 @@
 - **Slug:** ligas-europeias
 - **Versão do fluxo:** 5.2
 - **Temas:** desporto
-- **Etapa atual:** 4. Fecho — paragem 3: capa nova (bola com o mapa da Europa), à espera de o editor a ver e dizer «publica»
+- **Etapa atual:** publicado — PR aberto a 2026-12-28 ([#45](https://github.com/joaosaro/a-bunch-of-dados/pull/45)), à espera do merge do editor
 - **Ramo:** joaosaro/ligas-europeias
 - **Atualizado em:** 2026-12-28
 
@@ -34,6 +34,7 @@
 ## Aprovado pelo editor
 - 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.
 - 2026-12-28 — Depois da revisão 1: G3 e as mudanças ao mapa e às faixas. Commit `0e20556`.
+- 2026-12-28 — Paragem 3: capa aceite e «publica», com push e PR.
 
 ## Pendente
 - Revisão 2, recomendação 10: a página diz «11 min» de leitura para menos de 800 palavras; o contador é do site e vale para todos os artigos.
@@ -66,6 +67,7 @@
 | 2026-12-28 | 3. Revisão, volta 3 (parcial) | Sonnet / alto, agente revisor | Publicar com correções, 0 bloqueantes, em `revisao-3.md`. 6 min |
 | 2026-12-28 | 3. Correções da volta 3 | Opus / o da sessão, sessão principal | As 3 correções, o erro do dossier (Chéquia) e as 4 recomendações aplicadas: só texto, ligação da fonte no CSV e nomes da Bélgica e da Noruega no G3 em ecrã estreito. Nenhum número, facto da página ou dado de gráfico mudou, por isso não houve volta 4 |
 | 2026-12-28 | 4. Verificação final | Opus / o da sessão, sessão principal (a tabela recomenda Sonnet) | Ver «Verificação final» |
+| 2026-12-28 | 4. Publicação e arquivo | Opus / o da sessão, sessão principal (a tabela recomenda Haiku ou Sonnet) | Push do ramo e [PR #45](https://github.com/joaosaro/a-bunch-of-dados/pull/45); índice de `editorial/README.md` atualizado |
 
 ## Lições sobre gráficos
 - Um número por liga tirado do máximo (jogos por clube) não é o do campeão: quando a segunda fase tem grupos de tamanhos diferentes, conta-se o grupo do título.
@@ -83,5 +85,5 @@
 - Texto do artigo e do Método igual ao `rascunho.md`; 794 palavras (limite 1800). Números verificados contra o dossier nas revisões 1 a 3.
 - Requisitos de publicação: título, resumo, conclusão («Em resumo»), período (2016/17–2026/27), uma categoria (Desporto), visualização principal e fontes.
 - Gráficos com título, tabelas no separador Dados e padrões ou símbolos além da cor.
-- Capa nova, `bola-europa.svg`: a bola cabe inteira em todos os recortes, de 0,9:1 a 2,7:1 (o script confirma-o). Testes, lint e typecheck repetidos, sem erros; build por repetir antes do push.
+- Capa nova, `bola-europa.svg`: a bola cabe inteira em todos os recortes, de 0,9:1 a 2,7:1 (o script confirma-o). Testes, lint e typecheck repetidos, sem erros; build repetido antes do push, sem erros.
 - Por fazer: cartões no Storybook.
