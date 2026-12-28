@@ -11,6 +11,7 @@ import {
 import { rentLawPost } from './publicacoes/lei-das-rendas/article-data'
 import { oldRentsPost } from './publicacoes/lei-das-rendas-antigas/article-data'
 import { evictionsPost } from './publicacoes/lei-das-rendas-despejos/article-data'
+import { leaguesPost } from './publicacoes/ligas-europeias/article-data'
 import { natalidadePost } from './publicacoes/natalidade/article-data'
 import { rentsPost } from './publicacoes/rendas-evolucao/article-data'
 import { wagesPost } from './publicacoes/salario-minimo-mediana-media/article-data'
@@ -34,6 +35,7 @@ export {
   evictionsPost,
   featuredPost,
   housingPost,
+  leaguesPost,
   natalidadePost,
   oldRentsPost,
   percentilesPost,
@@ -46,6 +48,7 @@ export {
 
 /** Todos os artigos, do mais recente para o mais antigo. A ordem vem das datas, não desta lista. */
 export const allPosts: readonly Post[] = sortNewestFirst([
+  leaguesPost,
   championshipsPost,
   rentsPost,
   chuvaPost,
@@ -64,7 +67,7 @@ export const allPosts: readonly Post[] = sortNewestFirst([
 ])
 
 /** Artigos que o editor ainda não pôs em destaque: entram nas listas, mas não no destaque da primeira página. */
-const notHighlighted: readonly Post[] = [chuvaPost]
+const notHighlighted: readonly Post[] = [leaguesPost, chuvaPost]
 
 /** O artigo em destaque na primeira página: o mais recente, salvo os que o editor deixou fora do destaque. */
 export const highlightPost: Post = allPosts.find((post) => !notHighlighted.includes(post))!

@@ -1,0 +1,96 @@
+# Rascunho: ligas-europeias — versão 1
+
+Texto da página. Uma mudança faz-se primeiro aqui. Os números têm o ID do dossier em `mapa-numeros.md`.
+
+**Título:** Em que países da Europa se joga um campeonato como o nosso?
+
+**Alternativas não escolhidas:** «Como se decide o campeão em 38 ligas europeias de futebol»; «Dezoito clubes, duas voltas: o campeonato português no mapa da Europa».
+
+**Subtítulo:** Quantos clubes tem cada liga, como se joga e o que mudou em dez anos: um mapa de 2016/17 a 2026/27.
+
+<!-- artigo -->
+
+## 1. Joga-se como cá?
+
+Dezoito clubes, todos contra todos, em casa e fora. Quem soma mais pontos é campeão. É assim em Portugal e, com mais ou menos clubes, em Inglaterra, Espanha, Itália, Alemanha e França. É fácil pensar que é assim em toda a Europa.
+
+Será? Vê quantos clubes tem a liga principal de cada país e como se decide o campeão.
+
+[G1 (V1): LeaguesMap — mapa de 38 países com o número de clubes escrito, três formatos por cor e padrão, botão 2016/17 e 2026/27, aproximação aos Balcãs, lista e quadro do país; quantos clubes tem cada liga e como se decide o campeão?; título: «Na maioria das 38 ligas, o campeão não se decide em duas voltas»]
+
+Duas voltas não são a regra. Em 2026/27, só 13 das 38 ligas decidem o campeão assim. Em 15 há uma **fase final**: depois da fase regular, os primeiros jogam entre si e é aí que se decide o título. Na Escócia, por exemplo, os 12 clubes jogam três voltas e depois dividem-se em dois grupos de seis.
+
+Nas outras 10, os clubes encontram-se **três ou quatro vezes**, sem divisão. Na Croácia, são 10 clubes e quatro voltas.
+
+O formato anda a par do tamanho da liga. Todas as que têm 18 ou mais clubes jogam a duas voltas; nenhuma com 14 ou menos o faz. A conta ajuda a perceber: com 12 clubes, duas voltas dão só 22 jogos a cada um. Com 18, dão 34.
+
+Já o tamanho do país não chega para adivinhar o formato. Áustria, Bélgica, Chéquia, Grécia, Hungria, Portugal, Suécia e Suíça têm entre 9 e 12 milhões de habitantes e, juntos, usam os três.
+
+## 2. E era assim há dez anos?
+
+Volta ao mapa e escolhe 2016/17. Um traço por baixo do número marca as ligas que mudaram de tamanho ou de formato: são 21 das 38. Nove têm hoje mais clubes e oito têm menos.
+
+Há ainda quatro que parecem não ter mexido, mas mudaram pelo meio: Bulgária, Estónia, Macedónia do Norte e Turquia. A liga turca chegou a ter 21 clubes, em 2020/21, e voltou aos 18.
+
+E o formato, mudou em que sentido?
+
+[G2 (V2, transformada): FormatTimeline — uma linha por liga que mudou de formato, uma coluna por época, em três grupos; quem mudou de formato, quando e em que sentido?; título: «Umas ligas adotaram a fase final, outras largaram-na»]
+
+Nos dois. Oito ligas passaram a ter fase final e cinco largaram-na. A Suíça adotou-a em 2023/24, quando passou de 10 para 12 clubes. A Bélgica largou-a esta época e joga agora como nós: 18 clubes, duas voltas. A Estónia e a Sérvia mudaram e voltaram atrás.
+
+Somadas, há hoje mais ligas com fase final do que em 2016/17: 15, contra 12. Mas já foram 16. Porque é que cada uma mudou, não investigámos.
+
+## 3. Então, somos a exceção?
+
+Não somos os únicos, mas também não somos a regra. Portugal não mudou em nenhuma das 11 épocas e ganhou companhia: as ligas com 18 clubes e duas voltas eram quatro e são sete, com a entrada de Bélgica, França e Polónia.
+
+Dos 10 países com 18 ou mais clubes, Portugal é o que tem menos habitantes. Mas não é cá que se joga mais: em 20 das 38 ligas, o campeão faz mais do que os 34 jogos do português.
+
+**Em resumo**
+
+- **Duas voltas são a minoria:** 13 das 38 ligas decidem assim o campeão; 15 têm fase final e 10 jogam três ou quatro voltas.
+- **Mais de metade mudou:** 21 ligas têm hoje outro número de clubes, outro formato ou as duas coisas, e não foram todas no mesmo sentido.
+- **Portugal ficou igual:** 18 clubes e duas voltas, agora com mais seis ligas iguais.
+
+<!-- /artigo -->
+
+## Textos dos gráficos
+
+**G1, descrição:** O número é o de clubes da liga principal masculina; a cor e o padrão dizem como se decide o campeão. Escolhe um país no mapa ou na lista.
+
+**G1, legenda:** A época de 2026/27 está em curso: conta o que está previsto. Em Estónia, Finlândia, Irlanda, Letónia, Lituânia, Noruega e Suécia, a época é o ano civil: comparamos 2016 com 2026. O asterisco (Kosovo) marca um formato por confirmar. A cinzento, países que não entram na comparação. Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk. Fronteiras: Natural Earth.
+
+**G1, quadro do país:** nas duas épocas, clubes, formato e jogos por clube; como se joga, quando não são só duas voltas; o que mudou e desde quando; mudanças pelo meio; mudança já aprovada; população e habitantes por clube; notas (ano civil, fonte por confirmar, estimativa da população).
+
+**G2, descrição:** As ligas que mudaram de formato em alguma das 11 épocas, de 2016/17 a 2026/27.
+
+**G2, legenda:** Só muda de cor quem muda a forma de decidir o campeão; as mudanças no número de clubes não aparecem aqui. Uma época de ano civil está na coluna da que começa nesse ano. Conta o formato previsto, com uma exceção: a fase final da Estónia em 2020 nasceu da pandemia e repetiu-se em 2021. Na Moldávia, 2017 foi uma época curta de transição. Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk.
+
+## Separador Dados
+
+Introdução: Os números do artigo, liga a liga. Contam as ligas principais masculinas de 38 países, com o número de clubes que começaram cada época.
+
+Tabelas: As 38 ligas · Época a época · Habitantes por clube · Ligas por formato · Fontes por liga. Descarga dos cinco CSV.
+
+## Separador Método
+
+Caixa «Como fizemos isto»:
+
+- **O que conta.** A liga principal masculina de 38 países europeus com mais de um milhão de habitantes, escolhidos pelo editor. Ficam de fora, entre outros, Rússia, Bielorrússia, Chipre e Israel. Por isso falamos sempre das 38 ligas, e não de toda a Europa.
+- **As épocas.** Comparamos 2016/17 com 2026/27. Em Estónia, Finlândia, Irlanda, Letónia, Lituânia, Noruega e Suécia, a época é o ano civil: comparamos 2016 com 2026. A época de 2026/27 está em curso; conta o que está previsto.
+- **Os clubes.** Contamos os que começaram a época, mesmo que um tenha desistido ou sido excluído depois, como na Eslováquia em 2016/17 e na Lituânia em 2026.
+- **Os três formatos.** A regra é uma só: como se decide o campeão. *Duas voltas*: todos contra todos, em casa e fora. *Três ou quatro voltas*: o mesmo, mais vezes, sem divisão. *Fase final*: depois da fase regular, os primeiros jogam uma segunda fase e é ela que decide o título, seja qual for o número de voltas antes. Por isso a Escócia, com três voltas e uma divisão, está na fase final.
+- **O que não muda o formato.** Os play-offs só para lugares europeus, permanência ou descida. É o caso dos Países Baixos e da Grécia em 2016/17: o campeão já estava decidido. Mudanças dentro do mesmo formato também não contam: a Irlanda e o Kosovo passaram de três para quatro voltas, o País de Gales mudou os grupos e a Áustria deixou de cortar os pontos a metade.
+- **Desde quando.** Percorremos as 11 épocas, para apanhar mudanças que se anulam. «É assim desde» é a primeira época com o número de clubes e o formato atuais, juntos. Nas épocas encurtadas pela pandemia, usamos o formato previsto, quando se sabe; na Letónia, na Lituânia e na Estónia, em 2020, o que se jogou.
+- **Os jogos por clube.** São os previstos, sem os play-offs à parte.
+- **O que está por confirmar.** Kosovo, 2026/27: os 10 clubes vêm de um site de resultados e as quatro voltas são as de 2025/26. Em Bulgária, Croácia, Eslováquia, Eslovénia, Grécia, Hungria, Irlanda do Norte, Macedónia do Norte e Sérvia, não encontrámos o regulamento desta época: o formato vem da imprensa, de clubes, de sites da especialidade ou de épocas anteriores. As outras 28 ligas têm por trás regulamentos, ligas ou federações, calendários ou resultados.
+- **As fontes.** Até 2025/26, a RSSSF, um arquivo de estatísticas de futebol. Para 2026/27, regulamentos, calendários e comunicados e, quando não abriram, a imprensa. Conferimos os clubes de 20 ligas nos resultados do football-data.co.uk. O zerozero não nos deixou consultar os dados de forma automática e não foi usado.
+- **A população.** Eurostat, 1 de janeiro de 2026, para 31 países. Inglaterra, Escócia, País de Gales e Irlanda do Norte: ONS, meados de 2025. Turquia: Eurostat, 1 de janeiro de 2025. Kosovo: estimativa do instituto de estatística, 31 de dezembro de 2025. Ucrânia: 28,5 milhões, estimativa do Instituto Ptukha para meados de 2026, só no território controlado pelo governo; não há número oficial. O último do Eurostat, de janeiro de 2022, era de 41,0 milhões. Moldávia: sem a Transnístria, apesar de um clube de lá jogar na liga.
+- **Habitantes por clube.** População mais recente a dividir pelos clubes de 2026/27. Não o calculámos para 2016/17 e não o usamos para explicar o formato.
+- **O mapa.** Fronteiras do Natural Earth (1:50 milhões, domínio público), simplificadas, numa projeção que mantém as áreas. A Crimeia aparece na Ucrânia, como a reconhecem a ONU e a União Europeia; o Natural Earth desenha-a na Rússia. Açores, Madeira e Canárias estão num quadro à parte, à mesma escala. O extremo leste da Turquia fica fora da moldura.
+- **O que não dizemos.** Que um formato é melhor ou mais justo, que o tamanho do país explica o formato, nem porque é que cada liga mudou.
+- **Código:** `scripts/build-ligas-europeias.py` (dados) e `scripts/build-ligas-europeias-mapa.py` (mapa).
+
+## Fontes
+
+RSSSF; football-data.co.uk; Eurostat; ONS; Agência de Estatísticas do Kosovo; Ukrainska Pravda (Instituto Ptukha); Natural Earth. A fonte de cada liga está no separador Dados.

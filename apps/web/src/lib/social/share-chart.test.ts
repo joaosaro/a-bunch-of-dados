@@ -82,3 +82,20 @@ test('highlights the tallest bar and labels it', () => {
   assert.equal(layout.peak.label, '13 golos em 1958')
   assert.equal(layout.bars[2].height < layout.bars[1].height, true)
 })
+
+test('lays out a map in its own units, with no axis', () => {
+  const layout = layoutShareChart(
+    {
+      kind: 'map',
+      caption: 'Teste',
+      view: { x: -100, y: 0, width: 1600, height: 500 },
+      shapes: [{ path: 'M0 0l1 1z', paint: { kind: 'solid', base: '#ffffff' } }],
+    },
+    size,
+  )
+
+  assert.equal(layout.kind, 'map')
+  assert.equal(layout.kind === 'map' && layout.viewBox, '-100 0 1600 500')
+  assert.equal(layout.kind === 'map' && layout.unit, 4)
+  assert.deepEqual(layout.ticks, [])
+})

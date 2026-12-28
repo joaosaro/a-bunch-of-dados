@@ -1,0 +1,21 @@
+// Os textos dos gráficos, calculados a partir dos dados.
+import { formatList } from '@/lib/format'
+
+import { countryCards, figures, seasons } from './article-data'
+
+const f = figures
+const source = 'Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk.'
+const unconfirmed = countryCards.filter((card) => card.unconfirmed).map((card) => card.country)
+
+export const mapText = {
+  title: `Na maioria das ${f.leagues} ligas, o campeão não se decide em duas voltas`,
+  description:
+    'O número é o de clubes da liga principal masculina; a cor e o padrão dizem como se decide o campeão. Escolhe um país no mapa ou na lista.',
+  caption: `A época de ${seasons.now} está em curso: conta o que está previsto. Em ${formatList(f.calendarYear)}, a época é o ano civil: comparamos 2016 com 2026. O asterisco (${formatList(unconfirmed)}) marca um formato por confirmar. A cinzento, países que não entram na comparação. ${source} Fronteiras: Natural Earth.`,
+} as const
+
+export const timelineText = {
+  title: 'Umas ligas adotaram a fase final, outras largaram-na',
+  description: `As ligas que mudaram de formato em alguma das ${f.seasons} épocas, de ${seasons.before} a ${seasons.now}.`,
+  caption: `Só muda de cor quem muda a forma de decidir o campeão; as mudanças no número de clubes não aparecem aqui. Uma época de ano civil está na coluna da que começa nesse ano. Conta o formato previsto, com uma exceção: a fase final da Estónia em 2020 nasceu da pandemia e repetiu-se em 2021. Na Moldávia, 2017 foi uma época curta de transição. ${source}`,
+} as const

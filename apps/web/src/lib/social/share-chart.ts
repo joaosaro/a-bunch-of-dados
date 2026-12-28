@@ -23,7 +23,18 @@ export type ShareBarSpec = {
   formatValue: (value: number) => string
 }
 
-export type ShareChartSpec = ShareLineSpec | ShareBarSpec
+/** O preenchimento de uma forma: liso, riscado ou com pontos. */
+export type SharePaint = { kind: 'solid' | 'hatch' | 'dots'; base: string; mark?: string }
+
+/** Um mapa: contornos já projetados, nas unidades de `view`. */
+export type ShareMapSpec = {
+  kind: 'map'
+  caption: string
+  view: { x: number; y: number; width: number; height: number }
+  shapes: ReadonlyArray<{ path: string; paint: SharePaint }>
+}
+
+export type ShareChartSpec = ShareLineSpec | ShareBarSpec | ShareMapSpec
 
 export type ShareTick = { x: number; label: string }
 
@@ -54,7 +65,18 @@ export type ShareBarLayout = {
   ticks: ShareTick[]
 }
 
-export type ShareChartLayout = ShareLineLayout | ShareBarLayout
+export type ShareMapLayout = {
+  kind: 'map'
+  width: number
+  height: number
+  viewBox: string
+  /** Unidades do mapa por píxel, para os traços e os padrões terem o tamanho certo. */
+  unit: number
+  shapes: ShareMapSpec['shapes']
+  ticks: ShareTick[]
+}
+
+export type ShareChartLayout = ShareLineLayout | ShareBarLayout | ShareMapLayout
 
 type Size = { width: number; height: number }
 
@@ -195,10 +217,25 @@ function layoutBars(spec: ShareBarSpec, { width, height }: Size): ShareBarLayout
   }
 }
 
+function layoutMap({ view, shapes }: ShareMapSpec, { width, height }: Size): ShareMapLayout {
+  return {
+    kind: 'map',
+    width,
+    height,
+    viewBox: `${view.x} ${view.y} ${view.width} ${view.height}`,
+    unit: Math.max(view.width / width, view.height / height),
+    shapes,
+    ticks: [],
+  }
+}
+
 export function layoutShareChart(
   spec: ShareChartSpec,
   size: Size,
   labelWidth = 150,
 ): ShareChartLayout {
+  if (spec.kind === 'map') {
+    return layoutMap(spec, size)
+  }
   return spec.kind === 'lines' ? layoutLines(spec, size, labelWidth) : layoutBars(spec, size)
 }

@@ -1,0 +1,521 @@
+/* O mapa das ligas. As cores são as de `formatPaints` (lib/charts/leagues-map.ts). */
+.root,
+.timeline {
+  --two: #abc2e9;
+  --more: #85a2d4;
+  --more-base: #f2f7ff;
+  --final: #e97f6a;
+  --final-base: #ffe7e2;
+  container-type: inline-size;
+  padding: 16px 18px 18px;
+}
+
+.definitions {
+  height: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 0;
+}
+
+/* Um formato: liso, riscado ou com pontos. Serve a legenda, o quadro do país e as faixas do segundo gráfico. */
+.swatch {
+  border-radius: 3px;
+  display: inline-block;
+  flex: none;
+  height: 14px;
+  vertical-align: -2px;
+  width: 22px;
+}
+
+:is(.swatch, .band)[data-format] {
+  print-color-adjust: exact;
+}
+
+:is(.swatch, .band)[data-format='duas-voltas'] {
+  background: var(--two);
+}
+
+:is(.swatch, .band)[data-format='mais-voltas'] {
+  background: repeating-linear-gradient(-45deg, var(--more) 0 1.5px, var(--more-base) 1.5px 6px);
+}
+
+:is(.swatch, .band)[data-format='fase-final'] {
+  background: radial-gradient(circle, var(--final) 1.4px, var(--final-base) 1.9px) 0 0 / 7px 7px;
+}
+
+.legend {
+  display: grid;
+  font-size: 0.875rem;
+  gap: 6px 20px;
+  line-height: 1.4;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legend li {
+  display: flex;
+  gap: 8px;
+}
+
+.legend .swatch {
+  margin-top: 3px;
+}
+
+.outside {
+  background: var(--color-neutral-200);
+  border-radius: 3px;
+  display: inline-block;
+  height: 12px;
+  vertical-align: -1px;
+  width: 18px;
+}
+
+.hint,
+.marks {
+  color: var(--muted);
+}
+
+.hint {
+  display: block;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  gap: 4px 20px;
+  line-height: 1.4;
+  margin: 10px 0 0;
+}
+
+.marks b {
+  color: var(--ink);
+}
+
+/* Assinala as ligas que mudaram: um traço por baixo do número. */
+:is(.marks, .label) [data-mark] {
+  border-bottom: 2px solid var(--color-coral-600);
+}
+
+:is(.marks, .label) [data-mark='returned'] {
+  border-bottom-style: dotted;
+}
+
+.layout {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 14px;
+}
+
+.europe > .stage {
+  margin-inline: -18px;
+}
+
+.stage {
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  touch-action: manipulation;
+}
+
+.stage svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.context {
+  fill: #e6e9ee;
+}
+
+.country {
+  fill: var(--now);
+  stroke: var(--color-neutral-0);
+  stroke-linejoin: round;
+  stroke-width: 1px;
+}
+
+.stage[data-season='before'] .country {
+  fill: var(--before);
+}
+
+@media (hover: hover) {
+  .country:hover {
+    stroke: var(--color-blue-600);
+  }
+}
+
+.island {
+  stroke: none;
+}
+
+.outline {
+  fill: none;
+  pointer-events: none;
+  stroke: var(--color-blue-900);
+  stroke-linejoin: round;
+  stroke-width: 1.75px;
+}
+
+.zoomFrame {
+  fill: none;
+  pointer-events: none;
+  stroke: var(--color-neutral-600);
+  stroke-dasharray: 3 3;
+  stroke-width: 1px;
+}
+
+.islandsBox {
+  fill: var(--color-neutral-0);
+  stroke: var(--color-neutral-300);
+  stroke-width: 1px;
+}
+
+.leader {
+  fill: var(--color-neutral-700);
+  pointer-events: none;
+  stroke: var(--color-neutral-700);
+  stroke-width: 1px;
+}
+
+.islandName {
+  color: var(--color-neutral-700);
+  font-size: 0.625rem;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+/* Os números: um botão de opção por país, com o círculo nativo escondido. */
+.label {
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.6875rem;
+  line-height: 1.05;
+  padding: 2px;
+  position: absolute;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.label input {
+  appearance: none;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.label > span {
+  border-radius: 4px;
+  display: block;
+  padding: 1px 2px;
+  text-shadow:
+    0 0 2px #ffffff,
+    0 0 2px #ffffff,
+    0 0 3px #ffffff,
+    0 0 4px #ffffff;
+}
+
+.label small {
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 600;
+  margin: 0 auto 1px;
+  max-width: 6.2em;
+}
+
+.label b {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.label[data-tag] > span {
+  background: var(--color-neutral-0);
+}
+
+.label input:checked + span {
+  background: var(--color-blue-900);
+  color: var(--color-neutral-0);
+  text-shadow: none;
+}
+
+.label input:checked + span [data-mark] {
+  border-bottom-color: var(--color-coral-300);
+}
+
+.label input:focus-visible + span {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.panelTitle {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.balkans .stage {
+  border: 1px dashed var(--color-neutral-600);
+}
+
+.picker {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.picker label {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.picker select {
+  background: var(--color-neutral-0);
+  border: 1px solid var(--color-neutral-500);
+  border-radius: 8px;
+  color: var(--ink);
+  flex: 1;
+  font: inherit;
+  font-size: 1rem;
+  min-height: 44px;
+  min-width: 0;
+  padding: 0 10px;
+}
+
+.picker select:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 1px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 12px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding: 14px;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.league {
+  color: var(--muted);
+  margin: 2px 0 10px;
+}
+
+.card table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.card :is(th, td) {
+  border-top: 1px solid var(--line);
+  padding: 7px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.card thead :is(th, td) {
+  border-top: 0;
+}
+
+.card th[scope='row'],
+.card thead td {
+  color: var(--muted);
+  font-weight: 500;
+  padding-left: 0;
+  width: 27%;
+}
+
+.card [data-current] {
+  background: var(--color-neutral-0);
+}
+
+.card strong {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.card dl {
+  margin: 12px 0 0;
+}
+
+.card dt {
+  color: var(--muted);
+}
+
+.card dd {
+  margin: 0 0 8px;
+}
+
+.card dd:has(+ dd) {
+  margin-bottom: 2px;
+}
+
+.card dd ul,
+.cardNotes {
+  margin: 4px 0 0;
+  padding-left: 16px;
+}
+
+.cardNotes,
+.populationNote {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.populationNote {
+  display: block;
+}
+
+/* G2: uma linha por país, uma coluna por época. */
+.timeline section h3 {
+  font-size: 0.9375rem;
+  margin: 16px 0 6px;
+}
+
+.timeline ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline .timelineLegend {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.8125rem;
+  gap: 4px 16px;
+}
+
+.timeline section li,
+.axis {
+  align-items: center;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 104px minmax(0, 1fr);
+}
+
+.timeline section li {
+  min-height: 24px;
+}
+
+.timelineName {
+  font-size: 0.8125rem;
+  line-height: 1.15;
+}
+
+.axis {
+  color: var(--muted);
+  display: flex;
+  font-size: 0.75rem;
+  justify-content: space-between;
+  margin: 14px 0 -10px;
+  padding-left: 114px;
+}
+
+.track {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(var(--seasons), minmax(0, 1fr));
+  height: 16px;
+}
+
+.band {
+  border-radius: 2px;
+}
+
+.srOnly {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Tabelas do separador Dados: texto à esquerda. */
+.text :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+}
+
+.wide {
+  min-width: 1240px;
+}
+
+.text a {
+  color: var(--link-color);
+}
+
+@container (min-width: 560px) {
+  .legend {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .timeline section li {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+
+  .axis {
+    padding-left: 180px;
+  }
+
+  .timelineName {
+    font-size: 0.875rem;
+  }
+
+  .layout {
+    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .europe {
+    grid-column: 1 / -1;
+  }
+
+  .europe .label {
+    font-size: 0.9375rem;
+  }
+
+  .europe .islandName {
+    font-size: 0.75rem;
+  }
+
+  .label small {
+    font-size: 0.6875rem;
+  }
+
+  .balkans .label {
+    font-size: 0.8125rem;
+  }
+}
+
+@container (min-width: 820px) {
+  .layout {
+    gap: 20px 24px;
+    grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .europe {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .europe > .stage {
+    margin-inline: -18px 0;
+  }
+}
