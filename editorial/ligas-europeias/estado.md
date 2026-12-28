@@ -3,7 +3,7 @@
 - **Slug:** ligas-europeias
 - **Versão do fluxo:** 5.2
 - **Temas:** desporto
-- **Etapa atual:** 4. Fecho — paragem 3: à espera do editor (capa e «publica»)
+- **Etapa atual:** 4. Fecho — paragem 3: capa reenquadrada, à espera de o editor a ver e dizer «publica»
 - **Ramo:** joaosaro/ligas-europeias
 - **Atualizado em:** 2026-12-28
 
@@ -28,6 +28,7 @@
 - 2026-12-28 — G3 aprovado como está (grupos, linha de regressão e eixo que duplica). Autorizado o lançamento da revisão 2.
 
 - 2026-12-28 — Aceites as três recomendações da revisão 2: Bélgica e Noruega quase tão acima da linha como Portugal, ponto sobre população no «Em resumo» e verdes mais escuros na vista por número de clubes. Autorizada a revisão 3 (parcial).
+- 2026-12-28 — (paragem 3) Reenquadrar a capa; publicar depois de o editor a ver, com autorização para push do ramo e abertura do PR para `main`.
 
 ## Aprovado pelo editor
 - 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.
@@ -35,7 +36,6 @@
 
 ## Pendente
 - Revisão 2, recomendação 10: a página diz «11 min» de leitura para menos de 800 palavras; o contador é do site e vale para todos os artigos.
-- Capa (revisão 1, recomendação 6): no telemóvel corta números no topo e os padrões não têm chave. Por decidir na paragem 3.
 - Mostrar na paragem 3 o que mudou desde `2c641a9`:
   - «em 20 das 38 ligas o campeão faz mais jogos» → **19** (na Grécia, os 36 jogos são do grupo da permanência; o campeão faz 32);
   - Albânia, «é assim desde» 2026/27 → **2023/24**;
@@ -73,6 +73,7 @@
 - Quando muitos países partilham o mesmo valor, uma faixa por valor, com os nomes empilhados, lê-se melhor do que pontos soltos com etiquetas.
 - Na legenda, uma marca de exemplo não leva um número verdadeiro: «18 mudou» lê-se como dado.
 - Numa cronologia com poucos anos no eixo, escreve-se o ano da mudança junto do nome.
+- A capa é cortada entre 1,39:1 e 2,7:1: os números têm de caber na zona comum a todos os recortes, e o script confirma-o.
 
 ## Verificação final
 2026-12-28, depois das correções da volta 3:
@@ -81,4 +82,5 @@
 - Texto do artigo e do Método igual ao `rascunho.md`; 794 palavras (limite 1800). Números verificados contra o dossier nas revisões 1 a 3.
 - Requisitos de publicação: título, resumo, conclusão («Em resumo»), período (2016/17–2026/27), uma categoria (Desporto), visualização principal e fontes.
 - Gráficos com título, tabelas no separador Dados e padrões ou símbolos além da cor.
-- Por fazer: cartões no Storybook; decisão sobre a capa.
+- Capa reenquadrada: números inteiros em sete recortes, de 1,39:1 a 2,7:1 (o script para se algum ficar cortado), e legenda com os três formatos. Testes, lint e typecheck repetidos, sem erros; build por repetir antes do push.
+- Por fazer: cartões no Storybook.

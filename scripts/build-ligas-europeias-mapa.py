@@ -282,8 +282,11 @@ export const contextShapes: readonly MapRing[] = {rings(context)}
 # --- capa -----------------------------------------------------------------------------------------------------------------
 
 COVER = (1600, 900)
-COVER_CENTRE = (5.6, 46.6)  # longitude e latitude no meio da imagem
-COVER_KM = 2.4  # km por ponto da imagem
+COVER_CENTRE = (6.0, 46.1)  # longitude e latitude no meio da imagem
+COVER_KM = 2.8  # km por ponto da imagem
+# A imagem aparece cortada entre 1,39:1 (cartões) e 2,7:1 (topo do artigo no telemóvel): os números ficam na zona comum a todos os recortes.
+COVER_CROPS = (1 / 0.72, 2.7)
+COVER_FONT = 52
 SEA, LAND, INK = "#f2f7ff", "#e3e7ee", "#262c35"
 FILLS = {"Duas voltas": "url(#two)", "Três ou quatro voltas": "url(#more)", "Fase regular e fase final": "url(#final)"}
 # Só os países que aparecem inteiros, ou quase, em todos os recortes da imagem.
@@ -310,7 +313,12 @@ def write_cover(league, context):
 
     countries = [(code, path(rings)) for code, rings in league.items()]
     drawn = "\n".join(f'<path d="{d}" fill="{FILLS[now[code]["formato"]]}"/>' for code, d in countries if d)
-    labels = "\n".join(f'<text x="{place(p)[0]:.0f}" y="{place(p)[1] + 15:.0f}">{now[code]["clubes"]}</text>' for code, p in COVER_LABELS.items())
+    safe_x, safe_y = height * COVER_CROPS[0] / 2 - COVER_FONT * 0.7, width / COVER_CROPS[1] / 2 - COVER_FONT * 0.5
+    for code, p in COVER_LABELS.items():
+        x, y = place(p)
+        if abs(x - width / 2) > safe_x or abs(y - height / 2) > safe_y:
+            sys.exit(f"capa: o número de {code} fica cortado ({x:.0f}, {y:.0f})")
+    labels = "\n".join(f'<text x="{place(p)[0]:.0f}" y="{place(p)[1] + COVER_FONT * 0.35:.0f}">{now[code]["clubes"]}</text>' for code, p in COVER_LABELS.items())
     COVER_OUT.parent.mkdir(parents=True, exist_ok=True)
     COVER_OUT.write_text(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="Mapa da Europa ocidental e central com o número de clubes da liga principal de cada país e três padrões, um por formato de campeonato">
 <!-- Do not edit by hand. Gerado por scripts/build-ligas-europeias-mapa.py; fronteiras do Natural Earth, domínio público. -->
@@ -324,7 +332,7 @@ def write_cover(league, context):
 <g stroke="#ffffff" stroke-width="3" stroke-linejoin="round" fill-rule="evenodd">
 {drawn}
 </g>
-<g font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="44" fill="{INK}" text-anchor="middle" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" paint-order="stroke">
+<g font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="{COVER_FONT}" fill="{INK}" text-anchor="middle" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" paint-order="stroke">
 {labels}
 </g>
 </svg>
