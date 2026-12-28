@@ -1,4 +1,5 @@
 import { formatDecimal, formatList } from '@/lib/format'
+import { capitalize, inCountry } from '@/lib/ligas/ligas'
 import { articleTabMetadata } from '@/lib/social/metadata'
 
 import styles from '../../../page.module.css'
@@ -8,9 +9,10 @@ import {
   countryCards,
   figures,
   leaguesPost,
+  previousSeason,
   seasons,
 } from '../article-data'
-import { leagues } from '../leagues-data'
+import { leagues, leaguesCheckedInResults } from '../leagues-data'
 
 export const metadata = articleTabMetadata(leaguesPost, 'metodo')
 
@@ -40,14 +42,14 @@ export default function LigasEuropeiasMetodoPage() {
           <li>
             <strong>O que conta.</strong> A liga principal masculina de {f.leagues} países europeus
             com mais de um milhão de habitantes, escolhidos pelo editor. Ficam de fora, entre
-            outros, Rússia, Bielorrússia, Chipre e Israel. Por isso falamos sempre das {f.leagues}{' '}
-            ligas, e não de toda a Europa.
+            outros, a Rússia, a Bielorrússia, Chipre e Israel. Por isso falamos sempre das{' '}
+            {f.leagues} ligas, e não de toda a Europa.
           </li>
           <li>
-            <strong>As épocas.</strong> Comparamos {seasons.before} com {seasons.now}. Em{' '}
-            {formatList(f.calendarYear)}, a época é o ano civil: comparamos {calendarYears.before}{' '}
-            com {calendarYears.now}. A época de {seasons.now} está em curso; conta o que está
-            previsto.
+            <strong>As épocas.</strong> Comparamos {seasons.before} com {seasons.now}.{' '}
+            {capitalize(formatList(f.calendarYear.map(inCountry)))}, a época é o ano civil:
+            comparamos {calendarYears.before} com {calendarYears.now}. A época de {seasons.now} está
+            em curso; conta o que está previsto.
           </li>
           <li>
             <strong>Os clubes.</strong> Contamos os que começaram a época, mesmo que um tenha
@@ -80,16 +82,19 @@ export default function LigasEuropeiasMetodoPage() {
           <li>
             <strong>O que está por confirmar.</strong> {formatList(withConfidence('baixa'))},{' '}
             {seasons.now}: os {kosovo.now.clubs} clubes vêm de um site de resultados e as quatro
-            voltas são as de 2025/26. Em {formatList(withConfidence('média'))}, não encontrámos o
+            voltas são as de {previousSeason}.{' '}
+            {capitalize(formatList(withConfidence('média').map(inCountry)))}, não encontrámos o
             regulamento desta época: o formato vem da imprensa, de clubes, de sites da especialidade
             ou de épocas anteriores. As outras {firm} ligas têm por trás regulamentos, ligas ou
-            federações, calendários ou resultados.
+            federações, calendários ou resultados; em alguns casos, como o de Portugal, o formato
+            foi lido na imprensa.
           </li>
           <li>
-            <strong>As fontes.</strong> Até 2025/26, a RSSSF, um arquivo de estatísticas de futebol.
-            Para {seasons.now}, regulamentos, calendários e comunicados e, quando não abriram, a
-            imprensa. Conferimos os clubes de 20 ligas nos resultados do football-data.co.uk. O
-            zerozero não nos deixou consultar os dados de forma automática e não foi usado.
+            <strong>As fontes.</strong> Até {previousSeason}, a RSSSF, um arquivo de estatísticas de
+            futebol. Para {seasons.now}, regulamentos, calendários e comunicados e, quando não
+            abriram, a imprensa. Conferimos os clubes de {leaguesCheckedInResults} ligas nos
+            resultados do football-data.co.uk. O zerozero não nos deixou consultar os dados de forma
+            automática e não foi usado.
           </li>
           <li>
             <strong>A população.</strong> Eurostat, 1 de janeiro de {calendarYears.now}, para{' '}
@@ -109,13 +114,13 @@ export default function LigasEuropeiasMetodoPage() {
           <li>
             <strong>O mapa.</strong> Fronteiras do Natural Earth (1:50 milhões, domínio público),
             simplificadas, numa projeção que mantém as áreas. A Crimeia aparece na Ucrânia, como a
-            reconhecem a ONU e a União Europeia; o Natural Earth desenha-a na Rússia. Açores,
-            Madeira e Canárias estão num quadro à parte, à mesma escala. O extremo leste da Turquia
-            fica fora da moldura.
+            reconhecem a ONU e a União Europeia; o Natural Earth desenha-a na Rússia. Os Açores, a
+            Madeira e as Canárias estão num quadro à parte, à mesma escala. O extremo leste da
+            Turquia fica fora da moldura.
           </li>
           <li>
             <strong>O que não dizemos.</strong> Que um formato é melhor ou mais justo, que o tamanho
-            do país explica o formato, nem porque é que cada liga mudou.
+            do país explica o formato, nem porque é que cada liga mudou de formato.
           </li>
           <li>
             <strong>Código:</strong> <code>scripts/build-ligas-europeias.py</code> (dados) e{' '}

@@ -15,18 +15,22 @@ import {
 } from '../../app/(public)/publicacoes/ligas-europeias/leagues-data'
 import {
   changeMark,
+  championGames,
   changeText,
   countFormats,
   finalPhaseMoves,
   formatByYear,
   formatSpans,
+  inCountry,
   isEstimate,
   leagueFormats,
   middleTexts,
+  ofCountry,
   perClubText,
   playText,
   populationText,
   seasonLabel,
+  theCountry,
 } from './ligas'
 
 const root = new URL('../../../public', import.meta.url)
@@ -133,9 +137,10 @@ test('the numbers quoted in the article', () => {
   assert.deepEqual(figures.likePortugal, {
     before: 4,
     now: 7,
+    others: ['Alemanha', 'Países Baixos', 'Turquia'],
     joined: ['Bélgica', 'França', 'Polónia'],
   })
-  assert.deepEqual([figures.large, figures.longerThanPortugal, figures.games], [10, 20, 34])
+  assert.deepEqual([figures.large, figures.longerThanPortugal, figures.games], [10, 19, 34])
   assert.deepEqual([figures.mostFinals, figures.seasons], [16, 11])
   assert.deepEqual(figures.examples.small, { clubs: 12, games: 22 })
   assert.equal(figures.similar.length, 8)
@@ -164,6 +169,44 @@ test('who took up the final phase, who dropped it and who went back', () => {
   assert.deepEqual(names(moves.returned), ['Sérvia', 'Estónia'])
   const switched = leagues.filter((league) => league.before.format !== league.now.format)
   assert.equal(moves.entered.length + moves.left.length, switched.length)
+})
+
+test('the champion plays the title group, not the longest one', () => {
+  assert.equal(championGames(leagueOf('GRC').now), 32)
+  assert.equal(leagueOf('GRC').now.maxGames, 36)
+  assert.equal(championGames(leagueOf('ROU').now), 40)
+  assert.equal(championGames(leagueOf('PRT').now), 34)
+})
+
+test('a new split inside the same format does not restart «desde»', () => {
+  const albania = leagueOf('ALB')
+  assert.equal(albania.since, '2023/24')
+  assert.deepEqual(middleTexts(albania), [])
+})
+
+test('calendar-year leagues keep their own season labels', () => {
+  const labels = (code: string) =>
+    formatSpans(leagueOf(code).history, 2026).map((span) => [span.fromLabel, span.toLabel])
+  assert.deepEqual(labels('FIN'), [
+    ['2016', '2018'],
+    ['2019', '2026'],
+  ])
+  assert.deepEqual(labels('EST')[1], ['2020', '2021'])
+  assert.deepEqual(labels('MDA')[1], ['2017', '2017'])
+  assert.deepEqual(labels('CHE').at(-1), ['2023/24', '2026/27'])
+})
+
+test('countries take the right article', () => {
+  assert.deepEqual(['Portugal', 'Áustria'].map(theCountry), ['Portugal', 'a Áustria'])
+  assert.deepEqual(['Portugal', 'Países Baixos'].map(ofCountry), [
+    'de Portugal',
+    'dos Países Baixos',
+  ])
+  assert.deepEqual(['Portugal', 'Kosovo', 'Croácia'].map(inCountry), [
+    'em Portugal',
+    'no Kosovo',
+    'na Croácia',
+  ])
 })
 
 test('every league has a format in every season, without gaps', () => {

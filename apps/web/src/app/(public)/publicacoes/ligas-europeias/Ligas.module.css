@@ -89,8 +89,10 @@
   margin: 10px 0 0;
 }
 
-.marks b {
-  color: var(--ink);
+.marks i[data-mark] {
+  display: inline-block;
+  vertical-align: 3px;
+  width: 18px;
 }
 
 /* Assinala as ligas que mudaram: um traço por baixo do número. */
@@ -255,6 +257,16 @@
   outline-offset: 1px;
 }
 
+/* Num ecrã estreito, o quadro do país fica por cima da aproximação: esta linha diz o que se escolheu. */
+.picked {
+  font-size: 0.875rem;
+  margin: 8px 0 0;
+}
+
+.picked a {
+  color: var(--link-color);
+}
+
 .panelTitle {
   color: var(--muted);
   font-size: 0.8125rem;
@@ -409,12 +421,18 @@
 }
 
 .timeline section li {
-  min-height: 24px;
+  min-height: 32px;
 }
 
 .timelineName {
   font-size: 0.8125rem;
   line-height: 1.15;
+}
+
+.timelineName small {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  white-space: nowrap;
 }
 
 .axis {
@@ -466,15 +484,24 @@
   }
 
   .timeline section li {
-    grid-template-columns: 170px minmax(0, 1fr);
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 24px;
   }
 
   .axis {
-    padding-left: 180px;
+    padding-left: 260px;
+  }
+
+  .timelineName small {
+    font-size: 0.75rem;
   }
 
   .timelineName {
     font-size: 0.875rem;
+  }
+
+  .picked {
+    display: none;
   }
 
   .layout {

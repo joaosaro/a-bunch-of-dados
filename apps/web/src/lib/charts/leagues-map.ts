@@ -98,12 +98,12 @@ const europeLabels: Readonly<Record<string, { at: Point; tag?: Point }>> = {
 /** Os países que no mapa inteiro mal se veem num telemóvel: o número e o nome vão na aproximação. */
 const balkansLabels: Readonly<Record<string, Point>> = {
   SVN: [14.75, 46.12],
-  HRV: [16.45, 45.62],
+  HRV: [16.75, 45.6],
   BIH: [17.75, 44.2],
   SRB: [20.75, 44.1],
   KOS: [20.9, 42.72],
-  ALB: [20, 40.95],
-  MKD: [21.75, 41.5],
+  ALB: [20, 40.75],
+  MKD: [21.8, 41.55],
 }
 
 export const europeLabelPlaces: readonly MapLabel[] = Object.entries(europeLabels).map(

@@ -76,7 +76,7 @@ const leaguesTable: DataTable = {
     ]
   }),
   note: note(
-    '«Assim desde» é a primeira época com o número de clubes e o formato atuais, juntos. Jogos previstos por clube, sem os play-offs à parte. O asterisco marca um formato por confirmar.',
+    '«Assim desde» é a primeira época com o número de clubes e o formato atuais, juntos. Jogos previstos por clube, sem os play-offs à parte. O asterisco marca um número de clubes e um formato por confirmar.',
   ),
 }
 
@@ -107,7 +107,7 @@ const populationTable: DataTable = {
   key: 'populacao',
   className: local.text,
   label: 'Habitantes por clube',
-  caption: `A população mais recente a dividir pelos clubes de ${seasons.now}, da liga com menos para a que tem mais.`,
+  caption: `A população mais recente a dividir pelos clubes de ${seasons.now}, da que tem menos habitantes por clube para a que tem mais.`,
   head: ['País', 'População', 'Data', 'Estado', 'Clubes', 'Habitantes por clube'],
   rows: [...rows]
     .sort((a, b) => a.peoplePerClubRank - b.peoplePerClubRank)

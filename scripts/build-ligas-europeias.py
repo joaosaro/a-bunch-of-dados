@@ -304,7 +304,7 @@ OTHER_POPULATION = {
     "SCT": (5545500, "2025-06-30", "", "ONS (National Records of Scotland)", ONS, ""),
     "WLS": (3175200, "2025-06-30", "", "ONS", ONS, ""),
     "NIR": (1928400, "2025-06-30", "", "ONS (NISRA)", ONS, ""),
-    "TUR": (85664944, "2025-01-01", "", "Eurostat (tps00001)", EUROSTAT, "O Eurostat ainda não tem 2026. Segundo a imprensa, o instituto turco conta 86 092 168 a 31 de dezembro de 2025."),
+    "TUR": (85664944, "2025-01-01", "", "Eurostat (tps00001)", EUROSTAT, "O Eurostat ainda não tem 2026."),
     "KOS": (1582322, "2025-12-31", "estimado", "Agência de Estatísticas do Kosovo (ASK)", ASK, "Estimativa a partir dos Censos de 2024. O Eurostat só tem dados até 2022, de antes dos Censos."),
     "UKR": (28500000, "2026-06-30", "estimado", "Instituto de Demografia Ptukha, citado pelo Ukrainska Pravda", "https://www.pravda.com.ua/eng/news/2026/10/22/8059280/",
             "Só o território controlado pelo governo; não há número oficial publicado. O último do Eurostat é 40 997 698, a 1 de janeiro de 2022, sem a Crimeia."),
@@ -341,6 +341,12 @@ def category(spec):
     if spec["groups"]:
         return SPLIT
     return TWO if spec["rounds"] == 2 else MORE
+
+
+def champion_games(spec):
+    """Jogos do campeão: a fase regular e o grupo do título, que é o primeiro."""
+    extra = (spec["groups"][0][0] - 1) * spec["groups"][0][1] if spec["groups"] else 0
+    return (spec["clubs"] - 1) * spec["rounds"] + extra
 
 
 def matches(spec):
@@ -409,11 +415,14 @@ def build():
         clubs_changed, format_changed = old["clubs"] != new["clubs"], category(old) != category(new)
         change = {(True, True): "ambos", (True, False): "clubes", (False, True): "formato", (False, False): "nada"}[(clubs_changed, format_changed)]
         # O formato atual e o número atual de clubes, juntos, sem interrupção até hoje
-        since = history[-1]["from"]
+        start = len(history) - 1
+        while start > 0 and (history[start - 1]["clubs"], history[start - 1]["category"]) == (new["clubs"], category(new)):
+            start -= 1  # só mudaram os grupos ou as voltas dentro do mesmo formato
+        since = history[start]["from"]
         same_ends = change == "nada" and len(history) > 1
         middle = [p for p in history if (p["clubs"], p["category"]) not in ((old["clubs"], category(old)), (new["clubs"], category(new)))]
         middle += [p for i, p in enumerate(history) if 0 < i < len(history) - 1 and p not in middle]
-        middle.sort(key=lambda p: p["from"])
+        middle = sorted((p for p in middle if p["from"] < since), key=lambda p: p["from"])
         pop = population(x["code"])
         rows.append({"league": x, "civil": civil, "change": change, "since": since, "sameEnds": same_ends, "middle": middle, "population": pop,
                      "perClub": pop["value"] / new["clubs"]})
@@ -547,6 +556,9 @@ export type League = {{
 
 export const consulted = '{CONSULTED}'
 
+/** Ligas com os clubes de 2026/27 contados também nos resultados do football-data.co.uk. */
+export const leaguesCheckedInResults = {len(FD_LEAGUES)}
+
 export const formatLabels: Readonly<Record<LeagueFormat, string>> = {ts(CATEGORIES)}
 
 export const formatCounts: Readonly<Record<'before' | 'now', Readonly<Record<LeagueFormat, number>>>> = {ts({"before": {c: counts["old"][c] for c in CATEGORIES}, "now": {c: counts["new"][c] for c in CATEGORIES}})}
@@ -583,8 +595,8 @@ def report(rows, counts):
         for r in rows:
             table.setdefault(r["league"][key]["clubs"], Counter())[category(r["league"][key])] += 1
         print("      por tamanho:", {n: dict(table[n]) for n in sorted(table)})
-        print("      jogos por clube:", min(matches(r["league"][key])[1] for r in rows), "a", max(matches(r["league"][key])[1] for r in rows), "(o campeão);",
-              "mais de 34:", sum(matches(r["league"][key])[1] > 34 for r in rows), "menos de 34:", sum(matches(r["league"][key])[1] < 34 for r in rows))
+        print("      jogos por clube:", min(champion_games(r["league"][key]) for r in rows), "a", max(champion_games(r["league"][key]) for r in rows), "(o campeão);",
+              "mais de 34:", sum(champion_games(r["league"][key]) > 34 for r in rows), "menos de 34:", sum(champion_games(r["league"][key]) < 34 for r in rows))
         print("      18 clubes e duas voltas:", names(r["league"]["name"] for r in rows if r["league"][key]["clubs"] == 18 and category(r["league"][key]) == TWO))
         print("      pontos a metade:", names(r["league"]["name"] for r in rows if r["league"][key]["points"] == HALF))
     print("== Primeira época do modelo atual:", sorted((r["since"], r["league"]["name"]) for r in rows if r["since"] > FIRST))

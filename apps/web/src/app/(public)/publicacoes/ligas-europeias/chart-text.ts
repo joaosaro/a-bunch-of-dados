@@ -1,7 +1,8 @@
 // Os textos dos gráficos, calculados a partir dos dados.
 import { formatList } from '@/lib/format'
+import { capitalize, inCountry } from '@/lib/ligas/ligas'
 
-import { countryCards, figures, seasons } from './article-data'
+import { calendarYears, countryCards, figures, seasons } from './article-data'
 
 const f = figures
 const source = 'Fontes: RSSSF, regulamentos e sites das ligas e football-data.co.uk.'
@@ -11,7 +12,7 @@ export const mapText = {
   title: `Na maioria das ${f.leagues} ligas, o campeão não se decide em duas voltas`,
   description:
     'O número é o de clubes da liga principal masculina; a cor e o padrão dizem como se decide o campeão. Escolhe um país no mapa ou na lista.',
-  caption: `A época de ${seasons.now} está em curso: conta o que está previsto. Em ${formatList(f.calendarYear)}, a época é o ano civil: comparamos 2016 com 2026. O asterisco (${formatList(unconfirmed)}) marca um formato por confirmar. A cinzento, países que não entram na comparação. ${source} Fronteiras: Natural Earth.`,
+  caption: `A época de ${seasons.now} está em curso: conta o que está previsto. ${capitalize(formatList(f.calendarYear.map(inCountry)))}, a época é o ano civil: comparamos ${calendarYears.before} com ${calendarYears.now}. O asterisco (${formatList(unconfirmed)}) marca um número de clubes e um formato por confirmar. A cinzento, países que não entram na comparação. ${source} Fronteiras: Natural Earth.`,
 } as const
 
 export const timelineText = {

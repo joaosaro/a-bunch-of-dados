@@ -41,7 +41,7 @@ export type League = {
   source: { confidence: 'alta' | 'média' | 'baixa' }
 }
 
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+export const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
 const clubsText = (clubs: number) => `${clubs} ${pluralWord(clubs, 'clube', 'clubes')}`
 /** «uma volta», «três voltas». */
 const roundsText = (rounds: number) =>
@@ -79,6 +79,30 @@ export function playText({ rounds, groups, points }: Pick<Season, 'rounds' | 'gr
 export const gamesText = ({ minGames, maxGames }: Pick<Season, 'minGames' | 'maxGames'>) =>
   minGames === maxGames ? String(minGames) : `${minGames} a ${maxGames}`
 
+/** Jogos previstos para o campeão: a fase regular e o grupo do título, que é o primeiro. */
+export const championGames = ({
+  clubs,
+  rounds,
+  groups: [title],
+}: Pick<Season, 'clubs' | 'rounds' | 'groups'>) =>
+  (clubs - 1) * rounds + (title ? (title.clubs - 1) * title.rounds : 0)
+
+/** O artigo de cada país; os que faltam são femininos. */
+const countryArticles: Readonly<Record<string, '' | 'o' | 'os'>> = {
+  Portugal: '',
+  Kosovo: 'o',
+  'País de Gales': 'o',
+  'Países Baixos': 'os',
+}
+const articleOf = (country: string) => countryArticles[country] ?? 'a'
+/** «a Áustria», «Portugal». */
+export const theCountry = (country: string) => `${articleOf(country)} ${country}`.trim()
+/** «da Áustria», «de Portugal». */
+export const ofCountry = (country: string) => `d${articleOf(country) || 'e'} ${country}`
+/** «na Áustria», «em Portugal». */
+export const inCountry = (country: string) =>
+  `${articleOf(country) ? `n${articleOf(country)}` : 'em'} ${country}`
+
 /** O que mudou entre as duas épocas, e desde quando a liga é como é hoje. */
 export function changeText(league: League, labels: Readonly<Record<LeagueFormat, string>>) {
   const { before, now, change, since } = league
@@ -95,8 +119,13 @@ export function changeText(league: League, labels: Readonly<Record<LeagueFormat,
 }
 
 /** Os modelos que a liga teve entre o primeiro e o atual: «2020/21: 21 clubes, duas voltas». */
-export const middleTexts = ({ history }: Pick<League, 'history'>) =>
-  history.slice(1, -1).map((row) => `${row.from}: ${clubsText(row.clubs)}, ${row.description}`)
+export const middleTexts = ({ history, since }: Pick<League, 'history' | 'since'>) =>
+  history
+    .slice(
+      1,
+      history.findIndex((row) => row.from === since),
+    )
+    .map((row) => `${row.from}: ${clubsText(row.clubs)}, ${row.description}`)
 
 export const isEstimate = ({ populationStatus }: Pick<League, 'populationStatus'>) =>
   populationStatus.startsWith('estimado')
@@ -137,7 +166,14 @@ export function changeMark(league: Pick<League, 'change' | 'sameEndsButChanged'>
   return league.sameEndsButChanged ? 'returned' : null
 }
 
-export type TimelineSpan = { from: number; to: number; format: LeagueFormat }
+/** `fromLabel` e `toLabel`: as épocas como a liga as escreve, «2019/20» ou, no ano civil, «2019». */
+export type TimelineSpan = {
+  from: number
+  to: number
+  fromLabel: string
+  toLabel: string
+  format: LeagueFormat
+}
 export type TimelineRow = { code: string; country: string; spans: readonly TimelineSpan[] }
 
 /** Os formatos de uma liga ao longo das épocas, juntando as seguidas com o mesmo formato. */
@@ -146,11 +182,18 @@ export function formatSpans(history: readonly HistoryRow[], lastYear: number): T
   history.forEach((row, index) => {
     const next = history[index + 1]
     const to = next ? startYear(next.from) - 1 : lastYear
+    const toLabel = row.from.includes('/') ? seasonLabel(to) : String(to)
     const previous = spans.at(-1)
     if (previous?.format === row.format) {
-      previous.to = to
+      Object.assign(previous, { to, toLabel })
     } else {
-      spans.push({ from: startYear(row.from), to, format: row.format })
+      spans.push({
+        from: startYear(row.from),
+        to,
+        fromLabel: row.from,
+        toLabel,
+        format: row.format,
+      })
     }
   })
   return spans

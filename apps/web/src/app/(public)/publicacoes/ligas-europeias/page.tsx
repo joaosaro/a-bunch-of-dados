@@ -7,6 +7,7 @@ import {
   europeView,
 } from '@/lib/charts/leagues-map'
 import { formatCountWord, formatList } from '@/lib/format'
+import { capitalize, ofCountry, theCountry } from '@/lib/ligas/ligas'
 import { articleMetadata } from '@/lib/social/metadata'
 
 import styles from '../../page.module.css'
@@ -67,8 +68,8 @@ export default function LigasEuropeiasPage() {
         {heading(0)}
         <p>
           {capitalized(f.clubs)} clubes, todos contra todos, em casa e fora. Quem soma mais pontos é
-          campeão. É assim em Portugal e, com mais ou menos clubes, em Inglaterra, Espanha, Itália,
-          Alemanha e França. É fácil pensar que é assim em toda a Europa.
+          campeão. É assim em Portugal e, com {f.clubs} ou {f.largest} clubes, em Inglaterra,
+          Espanha, Itália, Alemanha e França. É fácil pensar que é assim em toda a Europa.
         </p>
         <p>Será? Vê quantos clubes tem a liga principal de cada país e como se decide o campeão.</p>
       </div>
@@ -113,7 +114,8 @@ export default function LigasEuropeiasPage() {
           {f.games}.
         </p>
         <p>
-          Já o tamanho do país não chega para adivinhar o formato. {formatList(f.similar)} têm entre{' '}
+          Já o tamanho do país não chega para adivinhar o formato.{' '}
+          {capitalize(formatList(f.similar.map(theCountry)))} têm entre{' '}
           {millions(similarPopulation.from)} e {millions(similarPopulation.to)} milhões de
           habitantes e, juntos, usam os três.
         </p>
@@ -127,8 +129,9 @@ export default function LigasEuropeiasPage() {
         </p>
         <p>
           Há ainda {word(f.returned.length, true)} que parecem não ter mexido, mas mudaram pelo
-          meio: {formatList(f.returned)}. A liga turca chegou a ter {f.turkey.most.clubs} clubes, em{' '}
-          {f.turkey.most.from}, e voltou aos {f.turkey.now}.
+          meio: {formatList(f.returned)}. A liga turca chegou a ter {f.turkey.most.clubs} clubes em{' '}
+          {f.turkey.most.from}, porque a pandemia levou a federação a suspender as descidas na época
+          anterior. Entretanto, voltou aos {f.turkey.now}.
         </p>
         <p>E o formato, mudou em que sentido?</p>
       </div>
@@ -144,11 +147,10 @@ export default function LigasEuropeiasPage() {
           Nos dois. {capitalized(f.moves.entered.length, true)} ligas passaram a ter fase final e{' '}
           {word(f.moves.left.length, true)} largaram-na. A Suíça adotou-a em {switzerland.since},
           quando passou de {switzerland.before.clubs} para {switzerland.now.clubs} clubes. A Bélgica
-          largou-a esta época e joga agora como nós: {belgium.now.clubs} clubes, duas voltas. A
-          Estónia e a Sérvia mudaram e voltaram atrás.
+          largou-a esta época e joga agora como nós: {belgium.now.clubs} clubes, duas voltas.
         </p>
         <p>
-          Somadas, há hoje mais ligas com fase final do que em {seasons.before}:{' '}
+          Feitas as contas, há hoje mais ligas com fase final do que em {seasons.before}:{' '}
           {f.now['fase-final']}, contra {f.before['fase-final']}. Mas já foram {f.mostFinals}.
           Porque é que cada uma mudou, não investigámos.
         </p>
@@ -157,12 +159,13 @@ export default function LigasEuropeiasPage() {
         <p>
           Não somos os únicos, mas também não somos a regra. Portugal não mudou em nenhuma das{' '}
           {f.seasons} épocas e ganhou companhia: as ligas com {f.clubs} clubes e duas voltas eram{' '}
-          {word(f.likePortugal.before)} e são {word(f.likePortugal.now)}, com a entrada de{' '}
-          {formatList(f.likePortugal.joined)}.
+          {word(f.likePortugal.before)} e são {word(f.likePortugal.now)}. Além da nossa, são as{' '}
+          {formatList(f.likePortugal.others.map(ofCountry))} e, agora, também as{' '}
+          {formatList(f.likePortugal.joined.map(ofCountry))}.
         </p>
         <p>
           Dos {f.large} países com {f.clubs} ou mais clubes, Portugal é o que tem menos habitantes.
-          Mas não é cá que se joga mais: em {f.longerThanPortugal} das {f.leagues} ligas, o campeão
+          Também não é cá que o campeão joga mais: em {f.longerThanPortugal} das {f.leagues} ligas,
           faz mais do que os {f.games} jogos do português.
         </p>
       </div>

@@ -86,12 +86,12 @@ export function LeaguesMap({
             </MapStage>
             <p className={styles.marks}>
               <span>
-                <b data-mark="changed">18</b> mudou de tamanho ou de formato entre as duas épocas (
-                {marks.changed})
+                <i aria-hidden="true" data-mark="changed" /> com traço: mudou de tamanho ou de
+                formato entre as duas épocas ({marks.changed})
               </span>
               <span>
-                <b data-mark="returned">18</b> igual nas duas, mas mudou pelo meio ({marks.returned}
-                )
+                <i aria-hidden="true" data-mark="returned" /> com pontos: igual nas duas, mas mudou
+                pelo meio ({marks.returned})
               </span>
               <span>
                 <i aria-hidden="true" className={styles.outside} /> fora da comparação
@@ -112,12 +112,18 @@ export function LeaguesMap({
               </select>
             </div>
           </div>
-          <div className={styles.side}>
+          <div className={styles.side} id={`${id}-card`}>
             <Card card={card} formats={formats} season={season} />
           </div>
           <div className={styles.balkans}>
             <p className={styles.panelTitle}>Os Balcãs ocidentais, mais de perto</p>
             <MapStage {...balkans} {...panel} label="Balcãs ocidentais: escolhe um país" named />
+            {balkans.labels.some((item) => item.code === selected) ? (
+              <p className={styles.picked}>
+                <strong>{card.country}:</strong> {card[season].clubs} clubes.{' '}
+                <a href={`#${id}-card`}>Ver o quadro</a>
+              </p>
+            ) : null}
           </div>
         </div>
       </div>

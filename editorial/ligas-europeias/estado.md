@@ -3,7 +3,7 @@
 - **Slug:** ligas-europeias
 - **Versão do fluxo:** 5.2
 - **Temas:** desporto
-- **Etapa atual:** 3. Revisão independente
+- **Etapa atual:** 3. Revisão independente — volta 1 aplicada; falta a volta 2 (parcial), à espera do sim do editor
 - **Ramo:** joaosaro/ligas-europeias
 - **Atualizado em:** 2026-12-28
 
@@ -18,9 +18,19 @@
 - 2026-12-28 — (paragem 2) Ficam os dois gráficos: G1 (mapa) e G2 (faixas por época). Achados aprovados. Autorizado o lançamento da revisão independente.
 
 ## Aprovado pelo editor
-- 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local: SHA_AQUI.
+- 2026-12-28 — Paragem 2: título, achados, G1 e G2. Commit local `2c641a9`.
 
 ## Pendente
+- Lançar a revisão 2 (parcial): mudaram um número (20 → 19 ligas), uma época no mapa (Albânia) e os dois gráficos.
+- Capa (revisão 1, recomendação 6): no telemóvel corta números no topo e os padrões não têm chave. Por decidir na paragem 3.
+- Mostrar na paragem 3 o que mudou desde `2c641a9`:
+  - «em 20 das 38 ligas o campeão faz mais jogos» → **19** (na Grécia, os 36 jogos são do grupo da permanência; o campeão faz 32);
+  - Albânia, «é assim desde» 2026/27 → **2023/24**;
+  - faixas: épocas certas para leitores de ecrã nas ligas de ano civil, e «desde…» junto de cada país;
+  - Turquia: explica os 21 clubes (descidas suspensas pela pandemia; fonte: TFF);
+  - secção 3: nomeia as seis ligas que jogam como a portuguesa;
+  - mapa: legenda das marcas sem número de exemplo; no telemóvel, linha com o país escolhido por baixo dos Balcãs;
+  - cortada a frase sobre a Estónia e a Sérvia, que o gráfico já mostra; retirada a população turca citada da imprensa.
 - Mostrado na paragem 2, sem objeção nem confirmação expressa do editor; voltar a mostrar na paragem 3: Crimeia na Ucrânia, ilhas do Atlântico num quadro à parte, capa feita do mapa, artigo fora do destaque da primeira página.
 - Depois dos gráficos aprovados: cartões no Storybook.
 - Confirmar 2026/27 antes de publicar: Kosovo (confiança baixa); Sérvia, Bulgária, Grécia, Croácia, Irlanda do Norte, Eslováquia, Hungria, Eslovénia e Macedónia do Norte (média). População da Ucrânia: estimativa, sem número oficial.
@@ -33,7 +43,12 @@
 | 2026-12-28 | 1. Investigação | Opus / alto, sub-agente | Lançada com 41 países; reduzida a 38, com população, logo a seguir |
 | 2026-12-28 | 1. Investigação | Opus / alto, sub-agente | Fechada em 22 min: 38 países, 11 épocas, sem problema que obrigue a parar. O coordenador voltou a correr o script, sem erros |
 | 2026-12-28 | 2. Construção | Opus / alto, sub-agente | Primeira versão em 21 min: 2 gráficos, 514 palavras. O coordenador repetiu testes (314), lint e typecheck, sem erros. Build por correr |
+| 2026-12-28 | 3. Revisão, volta 1 | Sonnet / alto, agente revisor | Publicar com correções: 3 bloqueantes, em `revisao-1.md` |
+| 2026-12-28 | 3. Correções | Opus / o da sessão, sessão principal | Bloqueantes e recomendações aplicadas, salvo a capa. 318 testes, lint e typecheck sem erros; 542 palavras |
 
 ## Lições sobre gráficos
+- Um número por liga tirado do máximo (jogos por clube) não é o do campeão: quando a segunda fase tem grupos de tamanhos diferentes, conta-se o grupo do título.
+- Na legenda, uma marca de exemplo não leva um número verdadeiro: «18 mudou» lê-se como dado.
+- Numa cronologia com poucos anos no eixo, escreve-se o ano da mudança junto do nome.
 
 ## Verificação final

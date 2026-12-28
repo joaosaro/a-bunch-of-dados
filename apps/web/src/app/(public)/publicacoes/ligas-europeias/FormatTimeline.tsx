@@ -7,6 +7,7 @@ import {
   type FinalPhaseMoves,
   type LeagueFormat,
   type TimelineRow,
+  type TimelineSpan,
 } from '@/lib/ligas/ligas'
 
 import styles from './Ligas.module.css'
@@ -28,8 +29,8 @@ export function FormatTimeline({ text, moves, formats, firstYear, lastYear }: Fo
     { title: `Mudaram e voltaram atrás (${count(moves.returned)})`, rows: moves.returned },
   ]
   const labelOf = (format: LeagueFormat) => formats.find((item) => item.key === format)!.label
-  const range = (from: number, to: number) =>
-    from === to ? seasonLabel(from) : `${seasonLabel(from)} a ${seasonLabel(to)}`
+  const range = ({ fromLabel, toLabel }: TimelineSpan) =>
+    fromLabel === toLabel ? fromLabel : `${fromLabel} a ${toLabel}`
 
   return (
     <ChartContainer caption={text.caption} description={text.description} title={text.title}>
@@ -55,7 +56,9 @@ export function FormatTimeline({ text, moves, formats, firstYear, lastYear }: Fo
             <ul>
               {group.rows.map((row) => (
                 <li key={row.code}>
-                  <span className={styles.timelineName}>{row.country}</span>
+                  <span className={styles.timelineName}>
+                    {row.country} <small>desde {row.spans.at(-1)!.fromLabel}</small>
+                  </span>
                   <span className={styles.track}>
                     {row.spans.map((span) => (
                       <span
@@ -67,7 +70,7 @@ export function FormatTimeline({ text, moves, formats, firstYear, lastYear }: Fo
                         }}
                       >
                         <span className={styles.srOnly}>
-                          {labelOf(span.format)}, {range(span.from, span.to)}.{' '}
+                          {labelOf(span.format)}, {range(span)}.{' '}
                         </span>
                       </span>
                     ))}

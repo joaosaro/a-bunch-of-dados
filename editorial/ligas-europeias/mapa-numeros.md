@@ -1,6 +1,6 @@
-# Mapa de números: ligas-europeias — versão 1
+# Mapa de números: ligas-europeias — versão 2
 
-Cada número do `rascunho.md` (v1, 2026-12-28) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `leagues-data.ts` (gerado) e das contas em `article-data.ts` e `lib/ligas/ligas.ts`; `ligas.test.ts` compara-os com os CSV.
+Cada número do `rascunho.md` (v2, 2026-12-28) e dos gráficos, com o ID do `dossier.md`. Na página, os valores vêm de `leagues-data.ts` (gerado) e das contas em `article-data.ts` e `lib/ligas/ligas.ts`; `ligas.test.ts` compara-os com os CSV.
 
 **Arred.** = arredondado do valor do dossier (mesma unidade, período e base). **Calc.** = conta simples com números do dossier.
 
@@ -11,7 +11,7 @@ Cada número do `rascunho.md` (v1, 2026-12-28) e dos gráficos, com o ID do `dos
 | Título, subtítulo | 38 ligas; 2016/17 a 2026/27; dez anos | 38 | N1 | |
 | 1 | «é fácil pensar que é assim em toda a Europa» | crença | E1 | dita como intuição, sem a atribuir a ninguém |
 | 1 | Portugal: 18 clubes, duas voltas | 18 · 2V | N101 | |
-| 1 | Inglaterra, Espanha, Itália, Alemanha e França a duas voltas | 2V nas duas épocas | N106, N102, N126, N118, N103, E1 | verificado em `article-data.ts` |
+| 1 | Inglaterra, Espanha, Itália, Alemanha e França a duas voltas, com 18 ou 20 clubes | 2V nas duas épocas; 20, 20, 20, 18 e 18 | N106, N102, N126, N118, N103, E1 | verificado em `article-data.ts` |
 | 1 | duas voltas: 13 de 38; fase final: 15; três ou quatro voltas: 10 | 13, 15, 10 | N5, N7, N6 | 2026/27 |
 | 1 | Escócia: 12 clubes, três voltas, dois grupos de seis | 12 · FF | N107 | grupos em `ligas-por-epoca.csv` |
 | 1 | Croácia: 10 clubes, quatro voltas | 10 · 3-4V · 36 | N128 | confiança média, dito no quadro do país e no Método |
@@ -20,16 +20,16 @@ Cada número do `rascunho.md` (v1, 2026-12-28) e dos gráficos, com o ID do `dos
 | 1 | oito países entre 9 e 12 milhões usam os três formatos | 8 países, três categorias | N24 | |
 | 2 | mudaram 21 das 38; nove com mais clubes, oito com menos | 21; 9; 8 | N9, N14, N15 | |
 | 2 | quatro iguais nas pontas que mudaram pelo meio: Bulgária, Estónia, Macedónia do Norte, Turquia | 4 | N30 | |
-| 2 | Turquia: 21 clubes em 2020/21, de volta aos 18 | 18 → 21 → … → 18 | N30, N138 | |
+| 2 | Turquia: 21 clubes em 2020/21, por causa da suspensão das descidas na época anterior; de volta aos 18 | 18 → 21 → … → 18 | N30, N138; secção 5 | fonte: TFF |
 | 2 | oito passaram a ter fase final, cinco largaram-na | 8 e 5 | N16, A2 | |
 | 2 | Suíça: 2023/24, de 10 para 12 clubes | 10 → 12, desde 2023/24 | N120 | |
 | 2 | Bélgica: largou a fase final esta época; 18 clubes, duas voltas | desde 2026/27 | N104 | |
-| 2 | a Estónia e a Sérvia mudaram e voltaram atrás | Estónia: FF só em 2020 e 2021; Sérvia: 2V só em 2020/21 | N30, N18, `historico.csv` | |
+| G2 | a Estónia e a Sérvia mudaram e voltaram atrás | Estónia: FF só em 2020 e 2021; Sérvia: 2V só em 2020/21 | N30, N18, `historico.csv` | |
 | 2 | fase final: 15 contra 12; já foram 16 | 12, 15; máximo 16 | N4, N7, N17 | |
 | 3 | Portugal sem mudança em 11 épocas | sem mudança | N19, N101 | |
-| 3 | 18 clubes e duas voltas: eram quatro, são sete, com Bélgica, França e Polónia | 4 e 7 | N20, N21 | |
+| 3 | 18 clubes e duas voltas: eram quatro (com Alemanha, Países Baixos e Turquia), são sete (mais Bélgica, França e Polónia) | 4 e 7 | N20, N21 | |
 | 3 | dos 10 países com 18 ou mais clubes, Portugal tem menos habitantes | 10; 11 424 031 | N22 | |
-| 3 | em 20 das 38, o campeão faz mais do que 34 jogos | 20; 34 | N28 | |
+| 3 | em 19 das 38, o campeão faz mais do que 34 jogos | 19; 34 | N28 | corrigido na revisão 1 (era 20) |
 | Resumo | 13, 15 e 10; 21; mais seis ligas iguais | idem; 7 − 1 | N5–N7, N9, N21 | Calc. |
 
 ## Gráficos

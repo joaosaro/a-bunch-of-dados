@@ -2,6 +2,7 @@ import { requireValue } from '@/lib/article/data'
 import type { Post } from '@/lib/article/post'
 import { formatDate } from '@/lib/format'
 import {
+  championGames,
   changeMark,
   changeText,
   countFormats,
@@ -34,6 +35,7 @@ export const calendarYears = {
   before: startYear(seasons.before),
   now: startYear(seasons.now),
 } as const
+export const previousSeason = seasonLabel(calendarYears.now - 1)
 
 const byName = [...leagues].sort((a, b) => a.country.localeCompare(b.country, 'pt'))
 const names = (rows: ReadonlyArray<{ country: string }>) => rows.map((row) => row.country)
@@ -75,9 +77,16 @@ export const figures = {
   likePortugal: {
     before: likePortugal.before.length,
     now: likePortugal.now.length,
+    /** As que já eram assim em 2016/17, sem Portugal. */
+    others: names(
+      likePortugal.now.filter(
+        (league) => league !== portugal && likePortugal.before.includes(league),
+      ),
+    ),
     joined: names(likePortugal.now.filter((league) => !likePortugal.before.includes(league))),
   },
   large: large.length,
+  largest: Math.max(...large.map((league) => league.now.clubs)),
   similar: names(similar),
   smallSize,
   examples: {
@@ -86,11 +95,11 @@ export const figures = {
     croatia: leagueOf('HRV').now,
     switzerland: leagueOf('CHE'),
     belgium: leagueOf('BEL'),
-    estonia: leagueOf('EST'),
-    serbia: leagueOf('SRB'),
   },
-  longerThanPortugal: leagues.filter((league) => league.now.maxGames > portugal.now.maxGames)
-    .length,
+  /** Ligas em que o campeão faz mais jogos do que o português. */
+  longerThanPortugal: leagues.filter(
+    (league) => championGames(league.now) > championGames(portugal.now),
+  ).length,
   calendarYear: names(byName.filter((league) => league.calendarYear)),
 } as const
 const f = figures
@@ -106,6 +115,12 @@ const claims: ReadonlyArray<readonly [holds: boolean, claim: string]> = [
     'Inglaterra, Espanha, Itália, Alemanha e França jogam a duas voltas',
   ],
   [
+    ['ENG', 'ESP', 'ITA', 'DEU', 'FRA'].every((code) =>
+      [f.clubs, f.largest].includes(leagueOf(code).now.clubs),
+    ),
+    'essas cinco ligas têm 18 ou 20 clubes',
+  ],
+  [
     leagues.every((league) =>
       [league.before, league.now].every(
         ({ clubs, format }) =>
@@ -118,6 +133,14 @@ const claims: ReadonlyArray<readonly [holds: boolean, claim: string]> = [
   [
     new Set(similar.map((league) => league.now.format)).size === 3,
     'os países de 9 a 12 milhões de habitantes usam os três formatos',
+  ],
+  [
+    likePortugal.before.every((league) => likePortugal.now.includes(league)),
+    'as ligas que eram como a portuguesa continuam a sê-lo',
+  ],
+  [
+    startYear(f.turkey.most.from) === 2020,
+    'a Turquia teve mais clubes na época a seguir à suspensão das descidas',
   ],
   [
     portugal.history.length === 1 &&
@@ -166,8 +189,7 @@ const shortLabels = Object.fromEntries(
 const lowConfidence: Readonly<Record<'média' | 'baixa', string>> = {
   média:
     'Não encontrámos o regulamento desta época: o formato vem da imprensa, de clubes, de sites da especialidade ou de épocas anteriores.',
-  baixa:
-    'Por confirmar: o número de clubes desta época vem de um site de resultados e o formato é o de 2025/26.',
+  baixa: `Por confirmar: o número de clubes desta época vem de um site de resultados e o formato é o de ${previousSeason}.`,
 }
 
 type CardSeason = {
@@ -260,6 +282,10 @@ export const leaguesSources = [
   {
     label: 'RSSSF, classificações e formatos por país e época',
     url: 'https://rsssf.org/results-eur.html',
+  },
+  {
+    label: 'Federação turca (TFF), suspensão das descidas em 2019/20, TamSaha n.º 189',
+    url: 'https://www.tff.org/Resources/Tamsaha/189/38-39/',
   },
   {
     label: 'football-data.co.uk, resultados de 2026/27',
